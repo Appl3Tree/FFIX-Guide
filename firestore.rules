@@ -6,6 +6,10 @@ service cloud.firestore {
       return request.auth != null && request.auth.uid == userId;
     }
 
+    function validGuideSlug(guideSlug) {
+      return guideSlug.size() <= 32 && guideSlug.matches('^[a-z0-9-]+$');
+    }
+
     function validLibrary(library) {
       return library is map
         && library.keys().hasAll(['schemaVersion', 'deviceId', 'profiles', 'selectedProfileId'])
@@ -14,27 +18,28 @@ service cloud.firestore {
         && library.schemaVersion >= 1
         && library.schemaVersion <= 4
         && library.deviceId is string
-        && library.deviceId.size() > 0
+        && library.deviceId.trim().size() > 0
         && library.deviceId.size() <= 120
         && library.profiles is list
         && library.profiles.size() > 0
         && library.profiles.size() <= 100
+        && library.profiles[0] is map
+        && library.profiles[0].keys().hasAll(['id', 'name', 'marks'])
         && library.selectedProfileId is string
-        && library.selectedProfileId.size() > 0
+        && library.selectedProfileId.trim().size() > 0
         && library.selectedProfileId.size() <= 180;
     }
 
     function validFf9Envelope() {
       let data = request.resource.data;
-      return data.keys().hasAll(['syncSchemaVersion', 'revision', 'updatedAt', 'writerDeviceId', 'library'])
-        && data.keys().hasOnly(['syncSchemaVersion', 'guideSlug', 'revision', 'updatedAt', 'writerDeviceId', 'library'])
-        && (!data.keys().hasAny(['guideSlug']) || data.guideSlug == 'ff9')
+      return data.keys().hasOnly(['syncSchemaVersion', 'guideSlug', 'revision', 'updatedAt', 'writerDeviceId', 'library'])
+        && data.guideSlug == 'ff9'
         && data.syncSchemaVersion == 1
         && data.revision is int
         && data.revision > 0
         && data.updatedAt == request.time
         && data.writerDeviceId is string
-        && data.writerDeviceId.size() > 0
+        && data.writerDeviceId.trim().size() > 0
         && data.writerDeviceId.size() <= 120
         && validLibrary(data.library)
         && data.writerDeviceId == data.library.deviceId;
@@ -45,30 +50,34 @@ service cloud.firestore {
     // FFIX ('ff9') enforces strict envelope + monotonic revision validation while
     // keeping sibling guides compatible if these rules are deployed to ff-guides.
     match /users/{userId}/guides/{guideSlug} {
-      allow read: if owns(userId) && guideSlug.matches('^[a-z0-9-]+$');
-      allow create: if owns(userId)
-        && guideSlug.matches('^[a-z0-9-]+$')
-        && (guideSlug != 'ff9' || (validFf9Envelope() && request.resource.data.revision == 1));
-      allow update: if owns(userId)
-        && guideSlug.matches('^[a-z0-9-]+$')
-        && (guideSlug != 'ff9' || (validFf9Envelope() && request.resource.data.revision == resource.data.revision + 1));
-      allow delete: if owns(userId)
-        && guideSlug.matches('^[a-z0-9-]+$')
-        && guideSlug != 'ff9';
+      allow read: if owns(userId) && validGuideSlug(guideSlug);
+      allow create: if owns(userId) && validGuideSlug(guideSlug)
+        && (guideSlug == 'ff9'
+          ? validFf9Envelope() && request.resource.data.revision == 1
+          : request.resource.data.keys().size() <= 64);
+      allow update: if owns(userId) && validGuideSlug(guideSlug)
+        && (guideSlug == 'ff9'
+          ? validFf9Envelope() && request.resource.data.revision == resource.data.revision + 1
+          : request.resource.data.keys().size() <= 64);
+      allow delete: if owns(userId) && validGuideSlug(guideSlug) && guideSlug != 'ff9';
     }
 
     // Preserve legacy dashboard access on the shared ff-guides project.
     match /users/{userId}/opsDashboard/{documentId} {
-      allow read, write: if owns(userId);
+      allow read, delete: if owns(userId);
+      allow create, update: if owns(userId) && request.resource.data.keys().size() <= 64;
     }
 
     // Preserve Dashboard v2 owner-private collections on the shared ff-guides project.
     match /users/{userId}/{collectionName}/{documentId} {
-      allow read, write: if owns(userId)
-        && collectionName in [
+      function ownsDashboardDocument() {
+        return owns(userId) && collectionName in [
           'goals', 'items', 'completions', 'targets', 'schedule',
           'exceptions', 'fitnessLogs', 'settings', 'migrations', 'backups'
         ];
+      }
+      allow read, delete: if ownsDashboardDocument();
+      allow create, update: if ownsDashboardDocument() && request.resource.data.keys().size() <= 64;
     }
   }
 }

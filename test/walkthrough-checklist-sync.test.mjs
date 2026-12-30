@@ -90,9 +90,9 @@ test("multi-boss steal rollup requires all nine Pandemonium boss steals", () => 
 
 test("boss defeat syncs with both walkthrough objective and active platform achievement", () => {
   let steamProfile = { ...createDefaultLibrary(1).profiles[0], name: "Steam Run", platform: "steam" };
-  steamProfile = applyLinkedMarkToggle(steamProfile, "kit.enemy:enemy.maliris", "dev-1", 300);
-  assert.equal(steamProfile.marks["disc-4.memoria.maliris-achievement"]?.complete, true);
-  assert.equal(steamProfile.marks["achievement.steam.putting-out-the-fire"]?.complete, true);
+  steamProfile = applyLinkedMarkToggle(steamProfile, "kit.enemy:enemy.behemoth-treno-arena", "dev-1", 300);
+  assert.equal(steamProfile.marks["disc-4.return-to-gaia.behemoth"]?.complete, true);
+  assert.equal(steamProfile.marks["achievement.steam.dragon-lady"]?.complete, true);
 
   // Reverse direction on PS4: checking the PS4 trophy marks both objective and enemy defeated
   let ps4Profile = { ...createDefaultLibrary(1).profiles[0], name: "PS4 Run", platform: "ps4" };

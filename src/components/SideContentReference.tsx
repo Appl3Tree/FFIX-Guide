@@ -18,8 +18,6 @@ const kindLabels: Record<SideContentKind, string> = {
   "shop-hub": "Shop / hub",
 };
 
-const INLINE_OBJECTIVE_LIMIT = 12;
-
 export function SideContentReference({ profile, onToggleObjective, onOpenChapter, onNavigate, isObjectiveComplete, initialQuery, queryNonce }: {
   profile: PlaythroughProfile;
   onToggleObjective: (id: string) => void;
@@ -31,11 +29,12 @@ export function SideContentReference({ profile, onToggleObjective, onOpenChapter
 }) {
   const [query, setQuery] = useState(initialQuery ?? "");
   const [prevNonce, setPrevNonce] = useState(queryNonce);
-  if (queryNonce && queryNonce !== prevNonce) {
+  const [kindFilter, setKindFilter] = useState<SideContentKind | "all">("all");
+  if (queryNonce !== undefined && queryNonce !== prevNonce) {
     setPrevNonce(queryNonce);
     setQuery(initialQuery ?? "");
+    setKindFilter("all");
   }
-  const [kindFilter, setKindFilter] = useState<SideContentKind | "all">("all");
 
   const filteredRecords = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -55,6 +54,8 @@ export function SideContentReference({ profile, onToggleObjective, onOpenChapter
       return searchText.includes(normalizedQuery);
     });
   }, [kindFilter, query]);
+  const normalizedQuery = query.trim().toLowerCase();
+  const deepLinkQuery = queryNonce !== undefined && normalizedQuery === initialQuery?.trim().toLowerCase() ? normalizedQuery : "";
 
   const totalTracked = useMemo(() => {
     const uniqueProfileObjectiveIds = new Set<string>();
@@ -113,8 +114,9 @@ export function SideContentReference({ profile, onToggleObjective, onOpenChapter
         const recordMissables = record.missableIds
           .map((missableId) => missableById.get(missableId))
           .filter((missable): missable is NonNullable<typeof missable> => missable !== undefined);
+        const openOnNavigation = Boolean(deepLinkQuery) && (filteredRecords.length === 1 || record.name.toLowerCase() === deepLinkQuery);
         return <li className="side-content-entry" key={record.id}>
-          <details>
+          <details key={openOnNavigation ? queryNonce : undefined} open={openOnNavigation || undefined}>
             <summary>
               <span className="side-content-name">
                 <strong>{record.name}</strong>
@@ -146,7 +148,7 @@ export function SideContentReference({ profile, onToggleObjective, onOpenChapter
                 )}
               </div>}
 
-              {profileObjectives.length > 0 && profileObjectives.length <= INLINE_OBJECTIVE_LIMIT && (
+              {profileObjectives.length > 0 && (
                 <ul className="side-content-objectives" aria-label={`Tracked objectives for ${record.name}`}>
                   {profileObjectives.map((objective) => {
                     const checked = isObjectiveComplete(objective.id);
@@ -159,12 +161,6 @@ export function SideContentReference({ profile, onToggleObjective, onOpenChapter
                     </li>;
                   })}
                 </ul>
-              )}
-
-              {profileObjectives.length > INLINE_OBJECTIVE_LIMIT && (
-                <p className="side-content-bulk-note">
-                  {completedCount} of {profileObjectives.length} shared objectives completed. Use the dedicated Reference section above or the linked walkthrough chapters to mark individual steps.
-                </p>
               )}
 
             </div>

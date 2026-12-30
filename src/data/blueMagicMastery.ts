@@ -1,6 +1,7 @@
 import { blueMagicTeachersByAbility } from "./blueMagicTeacherIndex.ts";
 
 export type BlueMagicTeacher = {
+  enemyId?: string;
   enemyName: string;
   chapterId: string;
   objectiveIds: string[];
@@ -53,9 +54,13 @@ const blueMagicRows: BlueMagicRow[] = [
   { abilityName: "Auto-Life", mpCost: 14, effect: "Applies Auto-Life to one target.", sourceIds: blueMagicSources },
 ];
 
+export function blueMagicMasteryObjectiveId(abilityName: string): string {
+  return `blue-magic-mastery.quina.${abilityName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+}
+
 export const blueMagicMastery: BlueMagicMastery[] = blueMagicRows.map((entry) => ({
   ...entry,
-  id: `blue-magic-mastery.quina.${entry.abilityName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`,
+  id: blueMagicMasteryObjectiveId(entry.abilityName),
   character: "Quina",
   teachers: blueMagicTeachersByAbility[entry.abilityName] ?? [],
 }));

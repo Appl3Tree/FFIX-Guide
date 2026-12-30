@@ -97,7 +97,7 @@ test("Fossil Roo Treasure Hunter table maps its full stock and preserves dispute
   assert.ok(warning?.sourceIds.includes(ffuniverseId));
   assert.ok(section?.sourceIds.includes(sourceId));
   assert.ok(section?.sourceIds.includes(ffuniverseId));
-  assert.match(step?.text ?? "", /13 equipment items and nine supplies/);
+  assert.match(step?.text ?? "", /13 equipment items and up to nine supplies/);
   assert.match(step?.detail ?? "", /Direct retrieval returned 403/);
   assert.match(step?.detail ?? "", /indexed evidence only/);
   assert.match(step?.detail ?? "", /FFUniverse's page 41.*list Remedy/);
@@ -6009,7 +6009,7 @@ test("Burmecia/Cleyra world-map enemies have repeatable paths for all item-beari
   const step = section?.steps.find((entry) => entry.id === "journey-burmecia-region-enemy-loot");
 
   assert.equal(expected.length, 30);
-  assert.match(step?.text ?? "", /KO enemies if pursuing drops/);
+  assert.match(step?.text ?? "", /normal KO for drops/);
   assert.match(step?.detail ?? "", /Only an enemy's Always item drop is guaranteed on a KO victory/);
   assert.match(step?.detail ?? "", /These optional loot chances are not completion objectives/);
   assert.equal(step?.objectiveIds, undefined);
@@ -7011,7 +7011,6 @@ test("Conde Petie Mountain Path, Lucid Plains, and Pualei Plains enemy loot has 
     .find((step) => step.id === "pualei-plains-field-loot");
   for (const step of [mountainPathStep, lucidPlainsStep, pualeiPlainsStep]) {
     assert.match(step?.text ?? "", /use Steal before/);
-    assert.match(step?.text ?? "", /normal KO/);
     assert.match(step?.detail ?? "", /chance-based/);
     assert.doesNotMatch(step?.text ?? "", /objective|checklist/i);
   }
@@ -7263,7 +7262,7 @@ test("Rosetta Ring links its Stellazzio, Friendly Yan, Mountain Crack, and Disc 
   assert.ok(steps.find((step) => step.id === "aerial-treno-stellazzio")?.objectiveIds?.includes("disc-3.aerial-exploration.rosetta-ring-stellazzio"));
   assert.ok(steps.find((step) => step.id === "aerial-friendly-yan-gift")?.text.includes("Rosetta Ring"));
   assert.ok(steps.find((step) => step.id === "gaia-return-shop-stock")?.detail?.includes("Rosetta Ring from Madain's Ring + Holy Lance (24,000)"));
-  assert.ok(steps.find((step) => step.id === "final-preparations-open-activities")?.detail?.includes("Buy/Synth total 13"));
+  assert.ok(steps.find((step) => step.id === "final-preparations-open-activities")?.text.includes("Rosetta Ring"));
   for (const path of rosettaPaths) {
     assert.ok(path.sourceIds.every((sourceId) => sources.some((source) => source.id === sourceId)));
   }

@@ -63,8 +63,8 @@ export const PLAYER_PREPARATION_BY_SECTION: Record<string, PlayerPreparationCopy
     setup: "Heal, restock, and save at Summit Station before boarding. If Dagger knows Shell, cast it on Steiner and Marcus. Watch out for Freeze: a physical hit on a frozen character is an instant KO, so cure it with a Remedy or wait it out instead of hitting them. Blind can also blunt follow-up physicals. Have Marcus try for the Steepled Hat, Lightning Staff, and Flame Staff steals (Flame Staff is also sold in Treno right after).",
   },
   "treno-griffin-preparation": {
-    profile: "A one-on-one arena duel at Treno's Weapon Shop that closes permanently once you leave the city.",
-    setup: "Send in Steiner equipped with Blood Sword (for HP drain), Gold Choker (halves Wind damage), and Bird Killer. MP Attack or Counter speeds things up further — Auto-Reflect won't block Aero or Aera. Quina's Twister is an alternative if already learned. Stock healing items for the solo fight; winning awards the Tonberry Card.",
+    profile: "A one-on-one arena duel at Treno's Weapon Shop (Steiner or Dagger only) that closes permanently once you leave the city.",
+    setup: "Only Steiner or Dagger can enter this Disc II solo duel—send in Steiner equipped with Blood Sword (for HP drain), Gold Choker (halves Wind damage), and Bird Killer. MP Attack or Counter speeds things up further; Auto-Reflect won't block Aero or Aera. Stock healing items for the solo fight; winning awards the Tonberry Card.",
   },
   "gargan-roo-mognet-and-chests": {
     suggestedLevel: "Lv. 12–13",
@@ -105,7 +105,7 @@ export const PLAYER_PREPARATION_BY_SECTION: Record<string, PlayerPreparationCopy
   },
   "battle-iifa-return-route": {
     profile: "A downhill gauntlet of undead Mistodons that inflict Sleep.",
-    setup: "Finalize your party at the upper perch before Dagger departs (Zidane, Vivi, Eiko, and Amarant is a balanced lineup, or include Quina to Eat a weakened Mistodon for Angel's Snack). Equip Insomniac on everyone who knows it to block Sleep. Steal Hi-Potions or Ores if desired, then drop Mistodons quickly with Life or Phoenix Downs.",
+    setup: "Finalize your party at the upper perch before Dagger departs (Zidane, Vivi, Eiko, and Amarant is a balanced lineup; Quina is absent during this Disc II finale). Equip Insomniac on everyone who knows it to block Sleep. Steal Hi-Potions or Ores if desired, then drop Mistodons quickly with Life or Phoenix Downs (or normal KO if farming Peridot/Ether drops).",
   },
   "card-tournament-treno-sweep": {
     profile: "An optional one-time Disc III solo duel against Catoblepas in Treno's Weapon Shop for 15,000 Gil.",
@@ -116,9 +116,9 @@ export const PLAYER_PREPARATION_BY_SECTION: Record<string, PlayerPreparationCopy
     setup: "Before heading south, give Steiner your strongest gear plus Insomniac, Undead Killer, and Ability Up if learned — do NOT equip Blood Sword, as it heals undead. Avoid leaving limited-copy Add-Ons on Beatrix since she is a temporary guest. Beatrix's Life spell instantly defeats Mistodons.",
   },
   "trouble-library-tantarian": {
-    profile: "An optional boss with massive physical defense while closed and deadly Paper Storm, Edge, and Doom attacks when opened.",
+    profile: "An optional boss with massive physical defense and deadly Paper Storm, Edge, and Doom attacks while CLOSED, switching to harmless Poison while OPEN (pages 150–200).",
     grinding: "You don't need to match Tantarian's high level — waiting until this relaxed Disc III library window (instead of fighting under the Disc II rescue clock) makes it far easier.",
-    setup: "Save with Mosh and prepare Zidane, Freya, Vivi, and Amarant with Antibody, Devil Killer, and Counter if available. Keep healing and revival ready. Deal 150–200 total damage to pop the book open, then stop using physical attacks (they slam the book shut) and burn Tantarian down with Vivi's magic while Freya sustains with Reis's Wind and Zidane grabs his steals.",
+    setup: "Save with Mosh and prepare Zidane, Freya, Vivi, and Amarant with Antibody (blocks the open-book Poison), Devil Killer, and Counter if available. Keep healing and revival ready for Paper Storm, Edge, and Doom while the book is closed. Deal 150–200 total damage to pop Tantarian open, then stop using physical attacks (they slam the book shut) and burn it down with Vivi's magic while Freya sustains with Reis's Wind and Zidane grabs his steals.",
   },
   "trail-sinkhole-and-party-split": {
     profile: "Your party splits for two consecutive dungeons: Oeilvert seals all magic, while Desert Palace allows full magic.",
@@ -154,7 +154,7 @@ export const PLAYER_PREPARATION_BY_SECTION: Record<string, PlayerPreparationCopy
   },
   "breaking-seal-earth-shrine": {
     profile: "Zidane and Quina fight Earth Guardian alone against heavy Earthquake and -ga spells.",
-    setup: "Restore normal weapons after Ipsen's Castle and kit Quina out for support. Protect both characters with Gaia Gear, Circlet, Feather Boots, or Auto-Float; Auto-Reflect blunts the -ga spells (or drain MP with Magic Hammer). Equip Insomniac if using Night, and Devil Killer on Zidane. Open with Bad Breath (for Darkness/Mini/Slow) or Night + Insomniac while Zidane steals Avenger and Rubber Suit, then finish with Wind or Holy (never Earth).",
+    setup: "Restore normal weapons after Ipsen's Castle and kit Quina out for support. Protect both characters with Gaia Gear, Circlet, Feather Boots, or Auto-Float; Auto-Reflect blunts the -ga spells (or drain MP with Magic Hammer). Equip Insomniac if using Night, and Devil Killer on Zidane. Open with Bad Breath (for Darkness/Mini/Slow) or Night + Insomniac while Zidane finishes stealing Avenger and Rubber Suit FIRST—do NOT use Quina's Eat for Earth Shake until steals are done, because Eat ends the fight immediately! Otherwise finish with Wind or Holy (never Earth).",
   },
   "preparing-leave-departure": {
     profile: "Point of no return for Disc III — several shops, towns, and sidequests close once you fly to Shimmering Island.",
@@ -162,7 +162,7 @@ export const PLAYER_PREPARATION_BY_SECTION: Record<string, PlayerPreparationCopy
   },
   "portal-to-terra-party": {
     profile: "Choose three companions alongside Zidane for Terra; Dagger and Steiner will temporarily leave after Bran Bal.",
-    setup: "Vivi excels against Terra's elemental weaknesses and Dagger's Bahamut hits hard if learned. Because Dagger and Steiner step out after Bran Bal, make sure your remaining party can still heal and deal damage until you reform.",
+    setup: "PERMANENT MISSABLE CHECK: Include Quina in your Terra party if Magic Hammer was NOT learned from Magic Vice in Burmecia—Ring Leader on Terra is the last chance in the entire game to learn Magic Hammer (you cannot swap Quina in until Bran Bal, after Terra closes). Vivi excels against Terra's elemental weaknesses and Dagger's Bahamut hits hard if learned. Because Dagger and Steiner step out after Bran Bal, keep backup healing and offense ready.",
   },
   "portal-pandemonium-mind-control": {
     profile: "Three mandatory boss battles (Amdusias, Abadon, Shell Dragon) trigger back-to-back with no pause to swap equipment.",
@@ -197,7 +197,7 @@ export const PLAYER_PREPARATION_BY_SECTION: Record<string, PlayerPreparationCopy
   },
   "memoria-gate-to-space-and-lich": {
     profile: "Lich uses LV5 Death alongside Death, Doom, Stop, Venom, and heavy Earth spells.",
-    setup: "Avoid bringing characters at levels divisible by 5, and equip Locomotion, Antibody, Devil Killer, and Float or Earth-absorbing gear. Bring Zidane to steal Genji Gloves, Siren's Flute, and Black Robe. Slow Lich and attack with Fire, Wind, or Holy — never cast Doomsday (Lich absorbs Earth and resists Shadow).",
+    setup: "Avoid bringing characters at levels divisible by 5, and equip Locomotion, Antibody, Devil Killer, and Float or Earth-absorbing gear. Bring Zidane to steal Genji Gloves, Siren's Flute, and Black Robe. Slow Lich and attack with Fire, Wind, or Holy — avoid casting Doomsday (Lich absorbs Earth and halves Shadow damage while hitting unprotected allies).",
   },
   "memoria-crystal-world-and-deathguise": {
     profile: "Opens immediately with party-wide Meteor, switches between physical and magical stances, and casts LV5 Death.",

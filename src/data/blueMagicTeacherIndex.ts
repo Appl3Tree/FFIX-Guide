@@ -4,6 +4,7 @@ import type { BlueMagicTeacher } from "./blueMagicMastery.ts";
 export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
   "1,000 Needles": [
     {
+      "enemyId": "enemy.cactuar",
       "enemyName": "Cactuar",
       "chapterId": "disc-2.outer-continent",
       "objectiveIds": [
@@ -19,6 +20,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
   ],
   "Angel's Snack": [
     {
+      "enemyId": "enemy.memoria-behemoth-b",
       "enemyName": "Behemoth [B]",
       "chapterId": "disc-4.memoria",
       "objectiveIds": [
@@ -30,6 +32,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.epitaph",
       "enemyName": "Epitaph",
       "chapterId": "disc-3.forgotten-continent",
       "objectiveIds": [
@@ -41,6 +44,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.ironite",
       "enemyName": "Ironite",
       "chapterId": "disc-1.exploring-lindblum-kingdom",
       "objectiveIds": [
@@ -52,18 +56,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
-      "enemyName": "Mistodon [A] (Disc II)",
-      "chapterId": "disc-2.battle-of-iifa-tree",
-      "objectiveIds": [
-        "disc-2.battle-of-iifa-tree.angel-snack"
-      ],
-      "sourceIds": [
-        "gamefaqs-enemy-list-71891",
-        "gamefaqs-abilities-71891",
-        "gamefaqs-monster-list-20490"
-      ]
-    },
-    {
+      "enemyId": "enemy.mistodon-b",
       "enemyName": "Mistodon [B]",
       "chapterId": "disc-4.return-to-gaia",
       "objectiveIds": [
@@ -77,6 +70,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
   ],
   "Aqua Breath": [
     {
+      "enemyId": "enemy.axolotl",
       "enemyName": "Axolotl",
       "chapterId": "disc-1.exploring-lindblum-kingdom",
       "objectiveIds": [
@@ -88,6 +82,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.clipper",
       "enemyName": "Clipper",
       "chapterId": "disc-1.exploring-lindblum-kingdom",
       "objectiveIds": [
@@ -99,6 +94,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.sahagin",
       "enemyName": "Sahagin",
       "chapterId": "disc-2.journey-to-outer-continent",
       "objectiveIds": [
@@ -111,6 +107,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.vepal-green",
       "enemyName": "Vepal [Green]",
       "chapterId": "disc-4.return-to-gaia",
       "objectiveIds": [
@@ -124,6 +121,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
   ],
   "Auto-Life": [
     {
+      "enemyId": "enemy.carrion-worm",
       "enemyName": "Carrion Worm",
       "chapterId": "disc-2.cleyra",
       "objectiveIds": [
@@ -135,6 +133,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.cerberus",
       "enemyName": "Cerberus",
       "chapterId": "disc-3.ipsens-castle",
       "objectiveIds": [
@@ -147,6 +146,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.gimme-cat",
       "enemyName": "Gimme Cat",
       "chapterId": "disc-3.on-the-high-seas",
       "objectiveIds": [
@@ -158,6 +158,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.memoria-stilva",
       "enemyName": "Stilva",
       "chapterId": "disc-4.memoria",
       "objectiveIds": [
@@ -169,6 +170,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.yan",
       "enemyName": "Yan (normal)",
       "chapterId": "disc-3.aerial-exploration",
       "objectiveIds": [
@@ -182,6 +184,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
   ],
   "Bad Breath": [
     {
+      "enemyId": "enemy.anemone",
       "enemyName": "Anemone",
       "chapterId": "disc-3.on-the-high-seas",
       "objectiveIds": [
@@ -199,6 +202,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.malboro-pandemonium",
       "enemyName": "Malboro",
       "chapterId": "disc-3.portal-to-another-world",
       "objectiveIds": [
@@ -211,6 +215,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.worm-hydra",
       "enemyName": "Worm Hydra",
       "chapterId": "disc-3.lost-continent",
       "objectiveIds": [
@@ -224,6 +229,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
   ],
   "Doom": [
     {
+      "enemyId": "enemy.memoria-ash",
       "enemyName": "Ash",
       "chapterId": "disc-4.memoria",
       "objectiveIds": [
@@ -235,6 +241,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.veteran",
       "enemyName": "Veteran",
       "chapterId": "disc-3.ipsens-castle",
       "objectiveIds": [
@@ -247,6 +254,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.veteran",
       "enemyName": "Veteran",
       "chapterId": "disc-4.memoria",
       "objectiveIds": [
@@ -261,6 +269,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
   ],
   "Earth Shake": [
     {
+      "enemyId": "enemy.adamantoise",
       "enemyName": "Adamantoise",
       "chapterId": "disc-3.forgotten-continent",
       "objectiveIds": [
@@ -273,6 +282,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.earth-guardian",
       "enemyName": "Earth Guardian",
       "chapterId": "disc-3.breaking-the-seal",
       "objectiveIds": [
@@ -285,6 +295,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.shell-dragon-b",
       "enemyName": "Shell Dragon [B]",
       "chapterId": "disc-3.portal-to-another-world",
       "objectiveIds": [
@@ -299,6 +310,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
   ],
   "Frog Drop": [
     {
+      "enemyId": "enemy.gigan-toad-a",
       "enemyName": "Gigan Toad [A]",
       "chapterId": "disc-1.exploring-lindblum-kingdom",
       "objectiveIds": [
@@ -310,6 +322,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.gigan-toad-b",
       "enemyName": "Gigan Toad [B]",
       "chapterId": "disc-2.journey-to-outer-continent",
       "objectiveIds": [
@@ -324,6 +337,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
   ],
   "Frost": [
     {
+      "enemyId": "enemy.memoria-chimera",
       "enemyName": "Chimera",
       "chapterId": "disc-4.memoria",
       "objectiveIds": [
@@ -335,6 +349,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.memoria-kraken-b",
       "enemyName": "Kraken [B]",
       "chapterId": "disc-4.memoria",
       "objectiveIds": [
@@ -346,6 +361,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.wraith-blue",
       "enemyName": "Wraith (Blue)",
       "chapterId": "disc-3.lost-continent",
       "objectiveIds": [
@@ -359,14 +375,16 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
   ],
   "Goblin Punch": [
     {
+      "enemyId": "enemy.goblin",
       "enemyName": "Goblin",
-      "chapterId": "disc-1.evil-forest",
+      "chapterId": "disc-3.on-the-high-seas",
       "objectiveIds": [],
       "sourceIds": [
         "gamefaqs-enemy-list-71891"
       ]
     },
     {
+      "enemyId": "enemy.goblin-mage",
       "enemyName": "Goblin Mage",
       "chapterId": "disc-2.outer-continent",
       "objectiveIds": [
@@ -381,6 +399,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
   ],
   "Limit Glove": [
     {
+      "enemyId": "enemy.axe-beak",
       "enemyName": "Axe Beak",
       "chapterId": "disc-1.exploring-lindblum-kingdom",
       "objectiveIds": [
@@ -391,8 +410,9 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.blazer-beetle",
       "enemyName": "Blazer Beetle",
-      "chapterId": "disc-2.conde-petie-mountain-path",
+      "chapterId": "disc-3.on-the-high-seas",
       "objectiveIds": [],
       "sourceIds": [
         "gamefaqs-enemy-list-71891",
@@ -400,6 +420,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.catoblepas",
       "enemyName": "Catoblepas",
       "chapterId": "disc-3.forgotten-continent",
       "objectiveIds": [
@@ -411,6 +432,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.jabberwock",
       "enemyName": "Jabberwock",
       "chapterId": "disc-3.forgotten-continent",
       "objectiveIds": [
@@ -422,6 +444,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.mandragora",
       "enemyName": "Mandragora",
       "chapterId": "disc-1.exploring-lindblum-kingdom",
       "objectiveIds": [
@@ -433,8 +456,9 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.mu",
       "enemyName": "Mu",
-      "chapterId": "disc-1.ice-cavern",
+      "chapterId": "disc-3.on-the-high-seas",
       "objectiveIds": [],
       "sourceIds": [
         "gamefaqs-enemy-list-71891",
@@ -444,8 +468,9 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
   ],
   "LV3 Def-less": [
     {
+      "enemyId": "enemy.carve-spider",
       "enemyName": "Carve Spider",
-      "chapterId": "disc-1.ice-cavern",
+      "chapterId": "disc-1.exploring-lindblum-kingdom",
       "objectiveIds": [],
       "sourceIds": [
         "gamefaqs-enemy-list-71891",
@@ -453,6 +478,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.grand-dragon",
       "enemyName": "Grand Dragon",
       "chapterId": "disc-4.return-to-gaia",
       "objectiveIds": [
@@ -464,6 +490,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.lamia",
       "enemyName": "Lamia",
       "chapterId": "disc-1.journey-to-burmecia",
       "objectiveIds": [],
@@ -474,6 +501,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.lizard-man",
       "enemyName": "Lizard Man",
       "chapterId": "disc-1.journey-to-burmecia",
       "objectiveIds": [],
@@ -483,8 +511,9 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.ochu",
       "enemyName": "Ochu",
-      "chapterId": "disc-2.conde-petie-mountain-path",
+      "chapterId": "disc-3.on-the-high-seas",
       "objectiveIds": [],
       "sourceIds": [
         "gamefaqs-enemy-list-71891",
@@ -492,6 +521,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.sand-scorpion",
       "enemyName": "Sand Scorpion",
       "chapterId": "disc-1.journey-to-burmecia",
       "objectiveIds": [],
@@ -503,6 +533,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
   ],
   "LV4 Holy": [
     {
+      "enemyId": "enemy.feather-circle",
       "enemyName": "Feather Circle (ordinary)",
       "chapterId": "disc-2.journey-to-outer-continent",
       "objectiveIds": [
@@ -515,6 +546,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.torama",
       "enemyName": "Torama",
       "chapterId": "disc-3.desert-palace",
       "objectiveIds": [
@@ -528,8 +560,9 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
   ],
   "LV5 Death": [
     {
+      "enemyId": "enemy.dracozombie",
       "enemyName": "Dracozombie",
-      "chapterId": "disc-2.iifa-tree",
+      "chapterId": "disc-3.on-the-high-seas",
       "objectiveIds": [
         "disc-2.iifa-tree.lv5-death"
       ],
@@ -539,6 +572,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.memoria-lich-b",
       "enemyName": "Lich [B]",
       "chapterId": "disc-4.memoria",
       "objectiveIds": [
@@ -550,8 +584,9 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.stroper",
       "enemyName": "Stroper",
-      "chapterId": "disc-2.iifa-tree",
+      "chapterId": "disc-3.on-the-high-seas",
       "objectiveIds": [
         "disc-2.iifa-tree.lv5-death"
       ],
@@ -561,6 +596,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.whale-zombie",
       "enemyName": "Whale Zombie",
       "chapterId": "disc-4.return-to-gaia",
       "objectiveIds": [
@@ -574,6 +610,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
   ],
   "Magic Hammer": [
     {
+      "enemyId": "enemy.magic-vice",
       "enemyName": "Magic Vice",
       "chapterId": "disc-1.burmecia",
       "objectiveIds": [
@@ -585,6 +622,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.ring-leader",
       "enemyName": "Ring Leader",
       "chapterId": "disc-3.portal-to-another-world",
       "objectiveIds": [
@@ -598,6 +636,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
   ],
   "Matra Magic": [
     {
+      "enemyId": "enemy.armstrong",
       "enemyName": "Armstrong",
       "chapterId": "disc-3.forgotten-continent",
       "objectiveIds": [
@@ -609,6 +648,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.dragonfly",
       "enemyName": "Dragonfly",
       "chapterId": "disc-2.cleyra",
       "objectiveIds": [
@@ -620,6 +660,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.land-worm",
       "enemyName": "Land Worm",
       "chapterId": "disc-3.picking-up-the-trail",
       "objectiveIds": [
@@ -632,6 +673,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.land-worm",
       "enemyName": "Land Worm",
       "chapterId": "disc-4.return-to-gaia",
       "objectiveIds": [
@@ -644,6 +686,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.ogre",
       "enemyName": "Ogre",
       "chapterId": "disc-3.desert-palace",
       "objectiveIds": [
@@ -655,22 +698,16 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.trick-sparrow",
       "enemyName": "Trick Sparrow",
-      "chapterId": "disc-2.journey-to-treno",
+      "chapterId": "disc-3.on-the-high-seas",
       "objectiveIds": [],
       "sourceIds": [
         "gamefaqs-enemy-list-71891"
       ]
     },
     {
-      "enemyName": "Trick Sparrow (Festival of the Hunt)",
-      "chapterId": "disc-1.lindblum",
-      "objectiveIds": [],
-      "sourceIds": [
-        "gamefaqs-enemy-list-71891"
-      ]
-    },
-    {
+      "enemyId": "enemy.zaghnol-b",
       "enemyName": "Zaghnol [B] (regular world-map form)",
       "chapterId": "disc-2.outer-continent",
       "objectiveIds": [
@@ -687,6 +724,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
   ],
   "Mighty Guard": [
     {
+      "enemyId": "enemy.antlion-kiera-desert",
       "enemyName": "Antlion [B]",
       "chapterId": "disc-3.picking-up-the-trail",
       "objectiveIds": [
@@ -698,6 +736,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.gargoyle",
       "enemyName": "Gargoyle",
       "chapterId": "disc-3.ipsens-castle",
       "objectiveIds": [
@@ -710,6 +749,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.gigan-octopus",
       "enemyName": "Gigan Octopus",
       "chapterId": "disc-4.return-to-gaia",
       "objectiveIds": [
@@ -721,6 +761,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.myconid",
       "enemyName": "Myconid",
       "chapterId": "disc-2.magdalene-forest",
       "objectiveIds": [
@@ -732,6 +773,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.serpion",
       "enemyName": "Serpion",
       "chapterId": "disc-1.exploring-lindblum-kingdom",
       "objectiveIds": [
@@ -745,6 +787,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
   ],
   "Mustard Bomb": [
     {
+      "enemyId": "enemy.bomb",
       "enemyName": "Bomb",
       "chapterId": "disc-1.exploring-lindblum-kingdom",
       "objectiveIds": [
@@ -755,6 +798,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.grenade",
       "enemyName": "Grenade",
       "chapterId": "disc-3.lost-continent",
       "objectiveIds": [
@@ -766,6 +810,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.memoria-maliris-b",
       "enemyName": "Maliris [B]",
       "chapterId": "disc-4.memoria",
       "objectiveIds": [
@@ -777,6 +822,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.vepal-red",
       "enemyName": "Vepal (Red)",
       "chapterId": "disc-3.lost-continent",
       "objectiveIds": [
@@ -788,6 +834,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.wraith-red",
       "enemyName": "Wraith (Red)",
       "chapterId": "disc-3.lost-continent",
       "objectiveIds": [
@@ -801,6 +848,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
   ],
   "Night": [
     {
+      "enemyId": "enemy.abomination",
       "enemyName": "Abomination",
       "chapterId": "disc-2.journey-to-outer-continent",
       "objectiveIds": [
@@ -812,6 +860,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.grimlock",
       "enemyName": "Grimlock",
       "chapterId": "disc-3.desert-palace",
       "objectiveIds": [
@@ -823,6 +872,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.nymph",
       "enemyName": "Nymph",
       "chapterId": "disc-1.journey-to-burmecia",
       "objectiveIds": [
@@ -835,8 +885,9 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.seeker-bat",
       "enemyName": "Seeker Bat",
-      "chapterId": "disc-2.pinnacle-rocks",
+      "chapterId": "disc-2.journey-to-outer-continent",
       "objectiveIds": [
         "disc-1.journey-to-burmecia.blue-magic-night"
       ],
@@ -849,6 +900,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
   ],
   "Pumpkin Head": [
     {
+      "enemyId": "enemy.bandersnatch",
       "enemyName": "Bandersnatch",
       "chapterId": "disc-4.return-to-gaia",
       "objectiveIds": [
@@ -860,6 +912,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.basilisk",
       "enemyName": "Basilisk",
       "chapterId": "disc-1.burmecia",
       "objectiveIds": [],
@@ -869,6 +922,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.hedgehog-pie",
       "enemyName": "Hedgehog Pie",
       "chapterId": "disc-1.exploring-lindblum-kingdom",
       "objectiveIds": [
@@ -880,6 +934,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.ladybird",
       "enemyName": "Ladybird (Ladybug in non-PAL versions)",
       "chapterId": "disc-1.exploring-lindblum-kingdom",
       "objectiveIds": [
@@ -891,8 +946,9 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.python",
       "enemyName": "Python",
-      "chapterId": "disc-1.ice-cavern",
+      "chapterId": "disc-3.on-the-high-seas",
       "objectiveIds": [],
       "sourceIds": [
         "gamefaqs-enemy-list-71891",
@@ -900,8 +956,9 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.skeleton",
       "enemyName": "Skeleton",
-      "chapterId": "disc-1.village-of-dali",
+      "chapterId": "disc-1.journey-to-burmecia",
       "objectiveIds": [],
       "sourceIds": [
         "gamefaqs-enemy-list-71891",
@@ -910,6 +967,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.yeti",
       "enemyName": "Yeti",
       "chapterId": "disc-1.journey-to-burmecia",
       "objectiveIds": [],
@@ -921,8 +979,9 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
   ],
   "Roulette": [
     {
+      "enemyId": "enemy.ghost",
       "enemyName": "Ghost",
-      "chapterId": "disc-1.village-of-dali",
+      "chapterId": "disc-3.on-the-high-seas",
       "objectiveIds": [],
       "sourceIds": [
         "gamefaqs-enemy-list-71891",
@@ -930,6 +989,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.hecteyes",
       "enemyName": "Hecteyes",
       "chapterId": "disc-4.return-to-gaia",
       "objectiveIds": [
@@ -941,8 +1001,9 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.zombie",
       "enemyName": "Zombie",
-      "chapterId": "disc-2.iifa-tree",
+      "chapterId": "disc-3.on-the-high-seas",
       "objectiveIds": [
         "disc-3.on-the-high-seas.blue-magic"
       ],
@@ -956,6 +1017,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
   ],
   "Twister": [
     {
+      "enemyId": "enemy.abadon-b",
       "enemyName": "Abadon [B]",
       "chapterId": "disc-3.portal-to-another-world",
       "objectiveIds": [
@@ -968,6 +1030,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.red-dragon",
       "enemyName": "Red Dragon",
       "chapterId": "disc-3.lost-continent",
       "objectiveIds": [
@@ -980,6 +1043,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.tiamat-crystal-world",
       "enemyName": "Tiamat [B]",
       "chapterId": "disc-4.memoria",
       "objectiveIds": [
@@ -995,6 +1059,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
   ],
   "Vanish": [
     {
+      "enemyId": "enemy.drakan",
       "enemyName": "Drakan",
       "chapterId": "disc-3.desert-palace",
       "objectiveIds": [
@@ -1006,8 +1071,9 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.gnoll",
       "enemyName": "Gnoll",
-      "chapterId": "disc-2.conde-petie-mountain-path",
+      "chapterId": "disc-3.on-the-high-seas",
       "objectiveIds": [],
       "sourceIds": [
         "gamefaqs-enemy-list-71891",
@@ -1015,6 +1081,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.hornet",
       "enemyName": "Hornet",
       "chapterId": "disc-1.journey-to-burmecia",
       "objectiveIds": [],
@@ -1025,8 +1092,9 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.troll",
       "enemyName": "Troll",
-      "chapterId": "disc-2.conde-petie-mountain-path",
+      "chapterId": "disc-3.on-the-high-seas",
       "objectiveIds": [],
       "sourceIds": [
         "gamefaqs-enemy-list-71891",
@@ -1034,8 +1102,9 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.vice",
       "enemyName": "Vice",
-      "chapterId": "disc-1.village-of-dali",
+      "chapterId": "disc-1.exploring-lindblum-kingdom",
       "objectiveIds": [],
       "sourceIds": [
         "gamefaqs-enemy-list-71891",
@@ -1045,6 +1114,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
   ],
   "White Wind": [
     {
+      "enemyId": "enemy.garuda",
       "enemyName": "Garuda",
       "chapterId": "disc-3.aerial-exploration",
       "objectiveIds": [],
@@ -1055,6 +1125,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.griffin",
       "enemyName": "Griffin",
       "chapterId": "disc-2.outer-continent",
       "objectiveIds": [
@@ -1070,6 +1141,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.zemzelett",
       "enemyName": "Zemzelett",
       "chapterId": "disc-2.magdalene-forest",
       "objectiveIds": [
@@ -1081,6 +1153,7 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyId": "enemy.zuu",
       "enemyName": "Zuu",
       "chapterId": "disc-2.cleyra",
       "objectiveIds": [

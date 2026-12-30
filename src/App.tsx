@@ -36,6 +36,9 @@ import {
   parseClock,
 } from "./data/excalibur2";
 import { activeTimeEvents, movieCriticEligibleEvents, movieCriticTarget } from "./data/ates";
+import { blueMagicMastery } from "./data/blueMagicMastery";
+import { RAGTIME_STEP_WINDOW_BY_STEP_ID } from "./data/ragtimeMouse";
+import { RagtimeInlineTracker } from "./components/RagtimeInlineTracker";
 import {
   ateObjectiveDependencies,
   gameRouteCoverage,
@@ -84,9 +87,9 @@ import type { GlobalSearchTarget } from "./data/globalSearchTypes";
 import { PageHeading } from "./components/PageHeading";
 import type { AppView } from "./domain/navigation";
 import {
+  MAX_BACKUP_BYTES,
+  MAX_PROFILES,
   parseProgressBackup,
-  readLibrary,
-  STORAGE_KEY,
   newId,
   deleteProfile,
   isProfileNameAvailable,
@@ -95,7 +98,6 @@ import {
   setMark,
   setWarningAcknowledgement,
   type PlaythroughProfile,
-  type ProgressLibrary,
 } from "./domain/progress";
 import {
   applyLinkedMarkToggle,
@@ -113,6 +115,7 @@ import {
   computePlaystyleProgress,
   findNextMissableCutoff,
   formatCompanionChapterLabel,
+  hasUnresolvedExclusiveAte,
   isObjectiveOrExclusiveAteSatisfied,
   missableRecoveryStatus,
   type NextMissableCutoffInfo,
@@ -302,12 +305,12 @@ function profileOptionLabel(profile: PlaythroughProfile, profiles: PlaythroughPr
 }
 
 function App() {
-  const [library, setLibrary] = useState<ProgressLibrary>(() => readLibrary());
   const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileCloseButtonRef = useRef<HTMLButtonElement>(null);
   const mainColumnRef = useRef<HTMLDivElement>(null);
   const mobileCloseFocusTargetRef = useRef<"menu" | "main" | null>(null);
-  const sync = useCloudSync(library, setLibrary);
+  const sync = useCloudSync();
+  const { library, setLibrary, canUseLocalSave, canPublishTelemetry, localSaveIssue } = sync;
   const {
     state: companionState,
     setPlaystyle,
@@ -351,6 +354,7 @@ function App() {
   );
 
   useEffect(() => {
+    if (!canPublishTelemetry()) return;
     const currentLabel = formatCompanionChapterLabel(
       telemetryChapterId,
       view === "walkthrough" ? activeWalkthroughLocation?.sectionTitle : undefined,
@@ -360,20 +364,15 @@ function App() {
       nextCutoff: nextCutoffInfo?.telemetryLabel ?? null,
     });
   }, [
+    canPublishTelemetry,
+    canUseLocalSave,
+    sync.user,
     publishTelemetry,
     telemetryChapterId,
     activeWalkthroughLocation?.sectionTitle,
     view,
     nextCutoffInfo?.telemetryLabel,
   ]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(library));
-    } catch {
-      // Keep the guide usable if browser storage is unavailable; export remains available.
-    }
-  }, [library]);
 
   useEffect(() => {
     applyThemePreference(themePref);
@@ -415,8 +414,11 @@ function App() {
 
   useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
+      const hasOpenNativeDialog = Boolean(document.querySelector("dialog[open]"));
+      if (hasOpenNativeDialog || mobileNavOpen) return;
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
+        setQuickPeekItem(null);
         setSearchOpen((open) => !open);
         return;
       }
@@ -424,6 +426,7 @@ function App() {
       const inField = target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable);
       if (event.key === "/" && !inField && !event.metaKey && !event.ctrlKey && !event.altKey) {
         event.preventDefault();
+        setQuickPeekItem(null);
         setSearchOpen(true);
       }
     };
@@ -434,7 +437,7 @@ function App() {
       window.removeEventListener("keydown", handleShortcut);
       window.removeEventListener("scroll", handleScroll);
     };
-  }, []);
+  }, [mobileNavOpen]);
 
   const navigate = (nextView: View, query?: string) => {
     if (mobileNavOpen) mobileCloseFocusTargetRef.current = "main";
@@ -625,6 +628,10 @@ function App() {
   };
 
   const addProfile = () => {
+    if (library.profiles.length >= MAX_PROFILES) {
+      setProfileMessage(`You can keep up to ${MAX_PROFILES} playthrough profiles. Delete an older profile before adding a new one.`);
+      return;
+    }
     const normalizedName = profileName.trim().slice(0, 40);
     if (!normalizedName) {
       setProfileMessage("Enter a profile name of 1–40 characters.");
@@ -706,7 +713,8 @@ function App() {
             const eventComplete = groupedEvent.exclusiveGroupId
               ? complete && groupedEvent.objectiveId === selectedChoice?.objectiveId
               : complete;
-            return setMark(next, groupedEvent.objectiveId, eventComplete, current.deviceId, now);
+            if ((next.marks[groupedEvent.objectiveId]?.complete === true) === eventComplete) return next;
+            return applyLinkedMarkToggle(next, groupedEvent.objectiveId, current.deviceId, now);
           }, profile);
           return setMark(nextProfile, id, complete, current.deviceId, now);
         }
@@ -716,9 +724,13 @@ function App() {
           if (complete && event.exclusiveGroupId) {
             nextProfile = activeTimeEvents
               .filter((candidate) => candidate.exclusiveGroupId === event.exclusiveGroupId && candidate.objectiveId !== id)
-              .reduce((next, sibling) => setMark(next, sibling.objectiveId, false, current.deviceId, now), nextProfile);
+              .reduce((next, sibling) => (
+                next.marks[sibling.objectiveId]?.complete === true
+                  ? applyLinkedMarkToggle(next, sibling.objectiveId, current.deviceId, now)
+                  : next
+              ), nextProfile);
           }
-          nextProfile = setMark(nextProfile, id, complete, current.deviceId, now);
+          nextProfile = applyLinkedMarkToggle(nextProfile, id, current.deviceId, now);
           const allGroupEventsComplete = ateGroupIsComplete(nextProfile, event.groupObjectiveId);
           return setMark(nextProfile, event.groupObjectiveId, allGroupEventsComplete, current.deviceId, now);
         }
@@ -729,6 +741,16 @@ function App() {
 
   const completeStepMarks = (markIds: string[]) => {
     if (markIds.length === 0) return;
+    if (hasUnresolvedExclusiveAte(activeProfile, markIds)) {
+      const choiceEvents = activeTimeEvents.filter((event) => {
+        if (!event.exclusiveGroupId) return false;
+        return markIds.includes(event.objectiveId) || markIds.includes(event.groupObjectiveId);
+      });
+      if (choiceEvents.length > 0) {
+        setPendingAteChoice({ groupObjectiveId: choiceEvents[0].groupObjectiveId, events: choiceEvents });
+        return;
+      }
+    }
     const now = Date.now();
     setLibrary((current) => ({
       ...current,
@@ -753,7 +775,8 @@ function App() {
           const complete = event.exclusiveGroupId === branchGroupId
             ? event.objectiveId === selectedBranchObjectiveId
             : true;
-          return setMark(next, event.objectiveId, complete, current.deviceId, now);
+          if ((next.marks[event.objectiveId]?.complete === true) === complete) return next;
+          return applyLinkedMarkToggle(next, event.objectiveId, current.deviceId, now);
         }, profile);
         return setMark(nextProfile, groupObjectiveId, true, current.deviceId, now);
       }),
@@ -776,6 +799,10 @@ function App() {
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
+    if (file.size > MAX_BACKUP_BYTES) {
+      setProfileMessage("That backup file is too large (maximum 2 MB). Export a fresh FFIX Guide backup and try again.");
+      return;
+    }
     try {
       const parsed = JSON.parse(await file.text());
       const restored = parseProgressBackup(parsed);
@@ -783,7 +810,7 @@ function App() {
         setProfileMessage("This file is not a valid FFIX Guide backup or uses a newer backup version.");
         return;
       }
-      setLibrary(restored);
+      if (!sync.notifyBackupRestored(restored)) return;
       setProfileMessage(`Restored ${restored.profiles.length} playthrough profile${restored.profiles.length === 1 ? "" : "s"}.`);
     } catch {
       setProfileMessage("That file could not be read as an FFIX Guide backup.");
@@ -887,6 +914,17 @@ function App() {
         </header>
 
         <main id="main-content" tabIndex={-1} className="content-area">
+          {localSaveIssue && (
+            <div className="auth-alert auth-alert-error" role="status" aria-live="polite">
+              <AlertTriangle size={15} aria-hidden="true" />
+              <span>{localSaveIssue}</span>
+            </div>
+          )}
+          {!canUseLocalSave ? (
+            <section className="panel" role="status" aria-live="polite">
+              <p>Checking account session and loading your saved playthrough…</p>
+            </section>
+          ) : <>
           {view === "overview" && <Overview
             profile={activeProfile}
             profileCount={library.profiles.length}
@@ -913,6 +951,7 @@ function App() {
               routeCheckpointTimes: { ...activeProfile.routeCheckpointTimes, [checkpointId]: seconds },
             })}
             onNavigate={navigate}
+            onOpenReference={(refSection) => handleSelectSearchTarget({ view: "reference", refSection })}
             onOpenChapter={openChapter}
             onToggle={toggleObjective}
             onExport={exportProgress}
@@ -933,11 +972,12 @@ function App() {
             onToggleWakeLock={() => setWakeLockEnabled((enabled) => !enabled)}
             onActiveLocationChange={setActiveWalkthroughLocation}
             onNavigate={navigate}
+            onOpenReference={(refSection) => handleSelectSearchTarget({ view: "reference", refSection })}
             onToggleObjective={toggleObjective}
             onCompleteStepMarks={completeStepMarks}
             onSetCurrentArea={requestCurrentAreaChange}
-            onAdvanceToNextChapter={(nextId, preCompleteMarkIds) =>
-              requestCurrentAreaChange(nextId, { openOnAdvance: true, preCompleteMarkIds })
+            onAdvanceToNextChapter={(nextId) =>
+              requestCurrentAreaChange(nextId, { openOnAdvance: true })
             }
             onPeekItem={setQuickPeekItem}
             onAcknowledgeWarning={acknowledgeWarning}
@@ -953,11 +993,14 @@ function App() {
             onExport={exportProgress}
             onImport={() => importInput.current?.click()}
             onToggleObjective={toggleObjective}
+            isMarked={(markId) => activeProfile.marks[markId]?.complete === true}
+            onToggleMark={toggleObjective}
             onOpenChapter={openChapter}
             onNavigate={navigate}
             isObjectiveComplete={(objectiveId) => objectiveIsComplete(activeProfile, objectiveId)}
           /></Suspense>}
           <input ref={importInput} className="sr-only" type="file" accept="application/json,.json" aria-label="Restore progress backup" tabIndex={-1} onChange={importProgress} />
+          </>}
         </main>
       </div>
       {pendingGateReview && <GateReviewDialog
@@ -1068,7 +1111,7 @@ function AteBranchChoiceDialog({ events, onCancel, onConfirm }: {
   return <dialog ref={dialogRef} className="gate-review-dialog" aria-labelledby="ate-choice-title" aria-describedby="ate-choice-description" onCancel={(event) => { event.preventDefault(); onCancel(); }}>
     <div className="gate-review-heading"><span className="gate-review-icon"><Clapperboard size={18} aria-hidden="true" /></span><div><span className="eyebrow">ONE SAVE · ONE BRANCH</span><h2 id="ate-choice-title">Which Treno ATE did you view?</h2></div></div>
     <p id="ate-choice-description">Vivi's Treno decision produces one of two scenes. Choose the scene on this save so the chapter checklist can track the 79-event Movie Critic route without counting both alternatives.</p>
-    <fieldset className="ate-choice-options"><legend>Recorded scene</legend>{events.map((event) => <label key={event.objectiveId}><input type="radio" name="ate-choice" value={event.objectiveId} checked={selectedId === event.objectiveId} onChange={() => setSelectedId(event.objectiveId)} /><span><strong>{event.title}</strong><small>{event.trigger}</small></span></label>)}</fieldset>
+    <fieldset className="ate-choice-options"><legend>Recorded scene</legend>{events.map((event) => <label key={event.objectiveId}><input type="radio" name="ate-choice" value={event.objectiveId} checked={selectedId === event.objectiveId} onChange={() => setSelectedId(event.objectiveId)} /><span><strong>{event.title}</strong><small>{formatPlayerText(event.trigger)}</small></span></label>)}</fieldset>
     <div className="gate-review-actions"><button className="secondary-button" type="button" onClick={onCancel}>Cancel</button><button ref={confirmButtonRef} className="record-checkpoint-button" type="button" disabled={!selectedId} onClick={() => onConfirm(selectedId)}>Record branch and complete checklist</button></div>
   </dialog>;
 }
@@ -1105,7 +1148,7 @@ function Sidebar({
     const focusable = [...event.currentTarget.querySelectorAll<HTMLElement>("button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])")]
       .filter((element) => {
         const style = getComputedStyle(element);
-        return style.display !== "none" && style.visibility !== "hidden";
+        return style.display !== "none" && element.getClientRects().length > 0;
       });
     if (focusable.length === 0) return;
     const first = focusable[0];
@@ -1186,6 +1229,7 @@ function Overview({
   onPlaytimeChange,
   onRecordRouteCheckpoint,
   onNavigate,
+  onOpenReference,
   onOpenChapter,
   onToggle,
   onExport,
@@ -1214,6 +1258,7 @@ function Overview({
   onPlaytimeChange: (seconds: number | null) => void;
   onRecordRouteCheckpoint: (checkpointId: string, seconds: number) => void;
   onNavigate: (view: View) => void;
+  onOpenReference: (refSection: ReferenceDeepLink["section"]) => void;
   onOpenChapter: (chapterId: string) => void;
   onToggle: (id: string) => void;
   onExport: () => void;
@@ -1256,6 +1301,10 @@ function Overview({
   const completedAchievementCount = useMemo(
     () => platformAchievementObjectives.filter((objective) => profile.marks[objective.id]?.complete === true).length,
     [platformAchievementObjectives, profile.marks],
+  );
+  const completedBlueMagicCount = useMemo(
+    () => blueMagicMastery.filter((spell) => profile.marks[spell.id]?.complete === true).length,
+    [profile.marks],
   );
   const customObjectiveCount = profile.goal === "custom" ? applicableProfileObjectives.length : 0;
   const [clockInput, setClockInput] = useState(profile.playtimeSeconds === null ? "" : formatClock(profile.playtimeSeconds));
@@ -1336,6 +1385,10 @@ function Overview({
                 <span>ATE scenes</span>
                 <strong>{Math.min(completedAteCount, movieCriticTarget)} / {movieCriticTarget}</strong>
               </button>
+              <button type="button" className="run-metric-chip" onClick={() => onOpenReference("abilities")}>
+                <span>Blue Magic</span>
+                <strong>{completedBlueMagicCount} / {blueMagicMastery.length}</strong>
+              </button>
               <button type="button" className="run-metric-chip" onClick={() => onNavigate("achievements")}>
                 <span>Achievements</span>
                 <strong>{platformAchievementObjectives.length > 0 ? `${completedAchievementCount} / ${platformAchievementObjectives.length}` : platformLabels[profile.platform]}</strong>
@@ -1364,10 +1417,19 @@ function Overview({
             <label className="current-area-field" htmlFor="current-area"><span className="label-muted">CURRENT AREA</span><select id="current-area" value={profile.currentAreaId ?? ""} onChange={(event) => onCurrentAreaChange(event.target.value || null)}><option value="">Not started</option>{arcs.map((arc) => <optgroup label={arc.label} key={arc.id}>{arc.areas.map((area) => <option value={`${arc.id}.${area.id}`} key={area.id}>{area.title}</option>)}</optgroup>)}</select></label>
           <div className="clock-field"><label className="label-muted" htmlFor="playtime-clock">GAME CLOCK {profile.route !== "standard" && <span>(MANUAL)</span>}</label>{profile.route !== "standard"
               ? <input id="playtime-clock" value={clockInput} onChange={(event) => setClockInput(event.target.value)} onBlur={() => {
-                  const seconds = parseClock(clockInput);
+                  const trimmed = clockInput.trim();
+                  const normalizedClock = /^\d{5,6}$/.test(trimmed)
+                    ? `${trimmed.slice(0, -4)}:${trimmed.slice(-4, -2)}:${trimmed.slice(-2)}`
+                    : /^\d{3,4}$/.test(trimmed)
+                      ? `${trimmed.slice(0, -2)}:${trimmed.slice(-2)}`
+                      : trimmed;
+                  const seconds = parseClock(normalizedClock);
                   if (seconds === undefined) setClockInput(profile.playtimeSeconds === null ? "" : formatClock(profile.playtimeSeconds));
-                  else onPlaytimeChange(seconds);
-                }} placeholder="HH:MM:SS" inputMode="numeric" aria-describedby="playtime-note" />
+                  else {
+                    setClockInput(seconds === null ? "" : formatClock(seconds));
+                    onPlaytimeChange(seconds);
+                  }
+                }} placeholder="HH:MM:SS" inputMode="text" aria-describedby="playtime-note" />
               : <strong>Not tracked</strong>}</div>
             <button className="text-action" onClick={() => onNavigate("route")}>View route map <span aria-hidden="true">↗</span></button>
           </div>
@@ -1443,7 +1505,7 @@ function Overview({
       </section>
 
       <section className="profile-tools" aria-labelledby="profiles-title">
-        <div className="profile-tools-copy"><div className="eyebrow">PLAYTHROUGH PROFILES</div><h2 id="profiles-title">Keep separate saves apart.</h2><p>{profileCount} profile{profileCount === 1 ? "" : "s"} on this device. Sign in from the header to sync across devices when Firebase is configured.</p></div>
+        <div className="profile-tools-copy"><div className="eyebrow">PLAYTHROUGH PROFILES</div><h2 id="profiles-title">Keep separate saves apart.</h2><p>{profileCount} profile{profileCount === 1 ? "" : "s"} on this device. Sign in from the header to sync your saves across devices.</p></div>
         <div className="profile-tools-actions">
           {profiles.length > 1 && (
             <label className="setup-profile-switch" htmlFor="setup-profile-select">
@@ -1898,6 +1960,7 @@ function Walkthrough({
   onToggleWakeLock,
   onActiveLocationChange,
   onNavigate,
+  onOpenReference,
   onToggleObjective,
   onCompleteStepMarks,
   onSetCurrentArea,
@@ -1918,10 +1981,11 @@ function Walkthrough({
   onToggleWakeLock: () => void;
   onActiveLocationChange: (loc: { chapterId: string; sectionTitle?: string } | null) => void;
   onNavigate: (view: View) => void;
+  onOpenReference: (refSection: ReferenceDeepLink["section"]) => void;
   onToggleObjective: (id: string) => void;
   onCompleteStepMarks: (markIds: string[]) => void;
   onSetCurrentArea: (areaId: string) => void;
-  onAdvanceToNextChapter: (nextChapterId: string, preCompleteMarkIds?: readonly string[]) => void;
+  onAdvanceToNextChapter: (nextChapterId: string) => void;
   onPeekItem: (itemName: string) => void;
   onAcknowledgeWarning: (warningId: string) => void;
 }) {
@@ -1994,13 +2058,13 @@ function Walkthrough({
     const map = new globalThis.Map<string, { completed: number; total: number }>();
     for (const objective of objectives) {
       if (!objectiveAppliesToProfile(objective, profile) || !objective.chapterIds?.length) continue;
+      const canonicalChapterId = objectiveCanonicalChapter[objective.id] ?? objective.chapterIds[0];
+      if (!canonicalChapterId) continue;
       const done = objectiveIsComplete(profile, objective.id);
-      for (const chapterId of objective.chapterIds) {
-        const entry = map.get(chapterId) ?? { completed: 0, total: 0 };
-        entry.total += 1;
-        if (done) entry.completed += 1;
-        map.set(chapterId, entry);
-      }
+      const entry = map.get(canonicalChapterId) ?? { completed: 0, total: 0 };
+      entry.total += 1;
+      if (done) entry.completed += 1;
+      map.set(canonicalChapterId, entry);
     }
     return map;
   }, [profile]);
@@ -2029,6 +2093,30 @@ function Walkthrough({
       done += sectionData.treasures.filter((entry) => profile.marks[entry.markId]?.complete === true).length;
     }
     return total > 0 ? { done, total } : null;
+  }, [activeInline, profile.marks]);
+
+  const chapterBlueMagicCounts = useMemo(() => {
+    if (!activeInline) return null;
+    const spellMarkIds = new Set<string>();
+    for (const sectionData of Object.values(activeInline.sections)) {
+      for (const pool of sectionData.areaPools) {
+        for (const enemy of pool.enemies) {
+          for (const bm of enemy.blueMagic) {
+            spellMarkIds.add(bm.markId);
+          }
+        }
+      }
+      for (const enc of sectionData.bossEncounters) {
+        for (const enemy of enc.enemies) {
+          for (const bm of enemy.blueMagic) {
+            spellMarkIds.add(bm.markId);
+          }
+        }
+      }
+    }
+    if (spellMarkIds.size === 0) return null;
+    const done = [...spellMarkIds].filter((id) => profile.marks[id]?.complete === true).length;
+    return { done, total: spellMarkIds.size };
   }, [activeInline, profile.marks]);
 
   const chapterAteCounts = useMemo(() => {
@@ -2166,10 +2254,11 @@ function Walkthrough({
       profile,
       playstyle,
       inlineBundle: activeInline,
+      targetStepIdByObjective,
       isObjectiveComplete: (id) => objectiveIsComplete(profile, id),
       isInlineMarked: (markId) => profile.marks[markId]?.complete === true,
     });
-  }, [activeArea, profile, playstyle, activeInline]);
+  }, [activeArea, profile, playstyle, activeInline, targetStepIdByObjective]);
 
   const flattenedChapterSteps = useMemo(() => {
     if (!activeChapter) return [];
@@ -2473,6 +2562,11 @@ function Walkthrough({
                     ATEs {chapterAteCounts.done}/{chapterAteCounts.total}
                   </span>
                 )}{" "}
+                {chapterBlueMagicCounts && (
+                  <span className={`chapter-progress-badge ${chapterBlueMagicCounts.done === chapterBlueMagicCounts.total ? "is-complete" : ""}`}>
+                    Blue Magic {chapterBlueMagicCounts.done}/{chapterBlueMagicCounts.total}
+                  </span>
+                )}{" "}
                 {chapterAchievementCounts && activeAchievementPlatform && (
                   <span className={`chapter-progress-badge ${chapterAchievementCounts.done === chapterAchievementCounts.total ? "is-complete" : ""}`}>
                     {activeAchievementPlatform === "ps4" ? "Trophies" : "Achievements"} {chapterAchievementCounts.done}/{chapterAchievementCounts.total}
@@ -2543,6 +2637,7 @@ function Walkthrough({
                 playstyle={playstyle}
                 onToggleItem={onToggleObjective}
                 onJumpToStep={jumpToStep}
+                onOpenReference={onOpenReference}
               />
             )}
 
@@ -2562,20 +2657,29 @@ function Walkthrough({
                 }
               };
               const handleCompleteAndAdvance = () => {
-                const unchecked = meta.stepCheckableIds.filter(
-                  (id) => !isObjectiveOrExclusiveAteSatisfied(
-                    id,
-                    (candidateId) => objectiveIsComplete(profile, candidateId) || isInlineMarked(candidateId),
-                  ),
+                // Never auto-check boss steals or unresolved exclusive ATE branches, and
+                // never pre-complete unchecked items across a chapter boundary (so cutoff
+                // GateReviewDialog always evaluates actual saved progress).
+                const safeUnchecked = meta.stepCheckableIds.filter(
+                  (id) =>
+                    !id.startsWith("kit.steal:") &&
+                    !isObjectiveOrExclusiveAteSatisfied(
+                      id,
+                      (candidateId) => objectiveIsComplete(profile, candidateId) || isInlineMarked(candidateId),
+                    ),
                 );
+                if (hasUnresolvedExclusiveAte(profile, safeUnchecked)) {
+                  onCompleteStepMarks(safeUnchecked);
+                  return;
+                }
                 if (hasNextStep) {
-                  if (unchecked.length > 0) onCompleteStepMarks(unchecked);
+                  if (safeUnchecked.length > 0) onCompleteStepMarks(safeUnchecked);
                   setFocusedStepId(flattenedChapterSteps[resolvedFocusIndex + 1].step.id);
                 } else if (nextArea) {
                   setFocusedStepId(null);
-                  onAdvanceToNextChapter(nextArea.id, unchecked);
-                } else if (unchecked.length > 0) {
-                  onCompleteStepMarks(unchecked);
+                  onAdvanceToNextChapter(nextArea.id);
+                } else if (safeUnchecked.length > 0) {
+                  onCompleteStepMarks(safeUnchecked);
                 }
               };
               return (
@@ -2613,6 +2717,7 @@ function Walkthrough({
                   {sectionInline && sectionInline.areaPools.length > 0 && (
                     <InlineAreaEnemiesBlock
                       pools={sectionInline.areaPools}
+                      chapterId={activeArea.id}
                       isMarked={isInlineMarked}
                       onToggleMark={onToggleObjective}
                       onPeekItem={onPeekItem}
@@ -2638,6 +2743,15 @@ function Walkthrough({
                         </div>
                       );
                     })}
+                    {RAGTIME_STEP_WINDOW_BY_STEP_ID[step.id] && (
+                      <RagtimeInlineTracker
+                        mode="inline"
+                        chapterId={activeArea.id}
+                        windowHint={RAGTIME_STEP_WINDOW_BY_STEP_ID[step.id]!.window}
+                        isObjectiveComplete={(id) => objectiveIsComplete(profile, id)}
+                        onToggleObjective={onToggleObjective}
+                      />
+                    )}
                     <WalkthroughStepAttachments
                       treasures={meta.stepTreasures}
                       ates={meta.stepAtes}
@@ -2646,6 +2760,7 @@ function Walkthrough({
                       synthesis={meta.stepSynth}
                       achievements={meta.stepAchievements}
                       achievementPlatform={activeAchievementPlatform}
+                      chapterId={activeArea.id}
                       stepProse={meta.bossProseContext}
                       isMarked={isInlineMarked}
                       onToggleMark={onToggleObjective}
@@ -2692,6 +2807,7 @@ function Walkthrough({
                     {sectionInline && (
                       <InlineAreaEnemiesBlock
                         pools={sectionInline.areaPools}
+                        chapterId={activeArea.id}
                         isMarked={isInlineMarked}
                         onToggleMark={onToggleObjective}
                         onPeekItem={onPeekItem}
@@ -2846,6 +2962,15 @@ function Walkthrough({
                               </small>
                             </div>;
                           })}
+                          {RAGTIME_STEP_WINDOW_BY_STEP_ID[step.id] && (
+                            <RagtimeInlineTracker
+                              mode="inline"
+                              chapterId={activeArea.id}
+                              windowHint={RAGTIME_STEP_WINDOW_BY_STEP_ID[step.id]!.window}
+                              isObjectiveComplete={(id) => objectiveIsComplete(profile, id)}
+                              onToggleObjective={onToggleObjective}
+                            />
+                          )}
                           <WalkthroughStepAttachments
                             treasures={stepTreasures}
                             ates={stepAtes}
@@ -2854,6 +2979,7 @@ function Walkthrough({
                             synthesis={stepSynth}
                             achievements={stepAchievements}
                             achievementPlatform={activeAchievementPlatform}
+                            chapterId={activeArea.id}
                             stepProse={bossProseContext}
                             isMarked={isInlineMarked}
                             onToggleMark={onToggleObjective}
@@ -2880,6 +3006,7 @@ function Walkthrough({
                         />
                         <InlineBossBlock
                           encounters={sectionInline.bossEncounters.filter((entry) => !entry.stepId)}
+                          chapterId={activeArea.id}
                           isMarked={isInlineMarked}
                           onToggleMark={onToggleObjective}
                           onPeekItem={onPeekItem}

@@ -2,6 +2,20 @@ import { objectiveCategories, type GameObjective, type GoalProfile, type Objecti
 
 export const LIBRARY_SCHEMA_VERSION = 4;
 export const STORAGE_KEY = "FFIX-Guide.progress";
+export const MAX_BACKUP_BYTES = 2 * 1024 * 1024;
+export const MAX_PROFILES = 100;
+export const MAX_CURRENT_AREA_ID_LENGTH = 120;
+export const MAX_PROGRESS_KEY_LENGTH = 180;
+export const MAX_PROGRESS_MARKS = 12_000;
+export const MAX_ROUTE_CHECKPOINTS = 200;
+
+export function isSafeRecordKey(key: string): boolean {
+  return key !== "__proto__" && key !== "constructor" && key !== "prototype" && !/^__.*__$/.test(key);
+}
+
+export function isProgressMapKey(key: string): boolean {
+  return key.length > 0 && key.length <= MAX_PROGRESS_KEY_LENGTH && isSafeRecordKey(key);
+}
 
 export type ProgressMark = {
   complete: boolean;
@@ -118,62 +132,65 @@ function normalizeCustomCategories(value: unknown): ObjectiveCategory[] {
   return objectiveCategories.filter((category) => selected.has(category));
 }
 
+function normalizeMap<T>(value: unknown, limit: number, normalize: (entry: unknown) => T | null): Record<string, T> {
+  const result: Record<string, T> = {};
+  if (!isRecord(value)) return result;
+  let count = 0;
+  for (const key in value) {
+    if (!Object.hasOwn(value, key) || !isProgressMapKey(key)) continue;
+    const entry = normalize(value[key]);
+    if (entry === null) continue;
+    result[key] = entry;
+    if (++count === limit) break;
+  }
+  return result;
+}
+
+function hasBoundedMapKeys(value: unknown, limit: number): boolean {
+  if (!isRecord(value)) return false;
+  let count = 0;
+  for (const key in value) {
+    if (!Object.hasOwn(value, key)) continue;
+    if (++count > limit || !isProgressMapKey(key)) return false;
+  }
+  return true;
+}
+
 export function normalizeLibrary(value: unknown): ProgressLibrary {
-  const fallback = createDefaultLibrary();
-  if (!isRecord(value) || !Array.isArray(value.profiles)) return fallback;
-  const deviceId = typeof value.deviceId === "string" && value.deviceId.trim().length > 0 && value.deviceId.length <= 120
-    ? value.deviceId
-    : fallback.deviceId;
+  if (!isRecord(value) || !Array.isArray(value.profiles)) return createDefaultLibrary();
   const seenProfileIds = new Set<string>();
-  const profiles = value.profiles.filter(isRecord).flatMap((raw): PlaythroughProfile[] => {
-    if (seenProfileIds.size >= 100) return [];
-    if (typeof raw.id !== "string" || raw.id.trim().length === 0 || raw.id.length > 180 || seenProfileIds.has(raw.id)) return [];
-    if (typeof raw.name !== "string" || raw.name.trim().length === 0 || raw.name.length > 80) return [];
+  const profiles: PlaythroughProfile[] = [];
+  for (const raw of value.profiles) {
+    if (!isRecord(raw) || typeof raw.id !== "string" || !raw.id.trim()
+      || !isProgressMapKey(raw.id) || seenProfileIds.has(raw.id)) continue;
+    if (typeof raw.name !== "string" || !raw.name.trim() || raw.name.length > 80) continue;
     seenProfileIds.add(raw.id);
-    const marks = isRecord(raw.marks)
-      ? Object.fromEntries(Object.entries(raw.marks).flatMap(([id, mark]) => {
-          const normalized = normalizeMark(mark);
-          return normalized ? [[id, normalized]] : [];
-        }))
-      : {};
-    const acknowledgedWarnings = isRecord(raw.acknowledgedWarnings)
-      ? Object.fromEntries(Object.entries(raw.acknowledgedWarnings).flatMap(([id, mark]) => {
-          const normalized = normalizeMark(mark);
-          return normalized ? [[id, normalized]] : [];
-        }))
-      : {};
-    const goal = isGoal(raw.goal) ? raw.goal : "comprehensive";
-    const customCategories = normalizeCustomCategories(raw.customCategories);
-    const route = isRoute(raw.route) ? raw.route : "standard";
-    const platform = isPlatform(raw.platform) ? raw.platform : "unselected";
-    const routeCheckpointTimes = isRecord(raw.routeCheckpointTimes)
-      ? Object.fromEntries(Object.entries(raw.routeCheckpointTimes).flatMap(([id, seconds]) =>
-          typeof seconds === "number" && Number.isFinite(seconds) && seconds >= 0
-            ? [[id, Math.floor(seconds)]]
-            : [],
-        ))
-      : {};
     const createdAt = typeof raw.createdAt === "number" && Number.isFinite(raw.createdAt) ? raw.createdAt : Date.now();
     const updatedAt = typeof raw.updatedAt === "number" && Number.isFinite(raw.updatedAt) ? raw.updatedAt : createdAt;
-    return [{
+    profiles.push({
       id: raw.id,
       name: raw.name,
-      goal,
-      customCategories,
-      route,
-      platform,
-      currentAreaId: typeof raw.currentAreaId === "string" ? raw.currentAreaId : null,
+      goal: isGoal(raw.goal) ? raw.goal : "comprehensive",
+      customCategories: normalizeCustomCategories(raw.customCategories),
+      route: isRoute(raw.route) ? raw.route : "standard",
+      platform: isPlatform(raw.platform) ? raw.platform : "unselected",
+      currentAreaId: typeof raw.currentAreaId === "string" && raw.currentAreaId.length <= MAX_CURRENT_AREA_ID_LENGTH ? raw.currentAreaId : null,
       playtimeSeconds: typeof raw.playtimeSeconds === "number" && Number.isFinite(raw.playtimeSeconds) && raw.playtimeSeconds >= 0 ? raw.playtimeSeconds : null,
-      routeCheckpointTimes,
-      acknowledgedWarnings,
-      marks,
+      routeCheckpointTimes: normalizeMap(raw.routeCheckpointTimes, MAX_ROUTE_CHECKPOINTS, (seconds) =>
+        typeof seconds === "number" && Number.isFinite(seconds) && seconds >= 0 ? Math.floor(seconds) : null),
+      acknowledgedWarnings: normalizeMap(raw.acknowledgedWarnings, MAX_PROGRESS_MARKS, normalizeMark),
+      marks: normalizeMap(raw.marks, MAX_PROGRESS_MARKS, normalizeMark),
       createdAt,
       updatedAt,
-    }];
-  });
-  if (profiles.length === 0) return fallback;
-  const selectedProfileId = profiles.some((profile) => profile.id === value.selectedProfileId)
-    ? String(value.selectedProfileId)
+    });
+    if (profiles.length === MAX_PROFILES) break;
+  }
+  if (profiles.length === 0) return createDefaultLibrary();
+  const deviceId = typeof value.deviceId === "string" && value.deviceId.trim() && value.deviceId.length <= 120
+    ? value.deviceId
+    : newId("device");
+  const selectedProfileId = typeof value.selectedProfileId === "string" && seenProfileIds.has(value.selectedProfileId)
+    ? value.selectedProfileId
     : profiles[0].id;
   return { schemaVersion: LIBRARY_SCHEMA_VERSION, deviceId, profiles, selectedProfileId };
 }
@@ -190,18 +207,21 @@ export function parseProgressBackup(value: unknown): ProgressLibrary | null {
     || typeof value.selectedProfileId !== "string"
     || !Array.isArray(value.profiles)
     || value.profiles.length === 0
-    || value.profiles.length > 100) return null;
+    || value.profiles.length > MAX_PROFILES) return null;
 
   const profileIds = new Set<string>();
   for (const raw of value.profiles) {
     if (!isRecord(raw)
       || typeof raw.id !== "string"
       || !raw.id.trim()
-      || raw.id.length > 180
+      || !isProgressMapKey(raw.id)
       || typeof raw.name !== "string"
       || !raw.name.trim()
       || raw.name.trim().length > 40
-      || !isRecord(raw.marks)
+      || (typeof raw.currentAreaId === "string" && raw.currentAreaId.length > MAX_CURRENT_AREA_ID_LENGTH)
+      || !hasBoundedMapKeys(raw.marks, MAX_PROGRESS_MARKS)
+      || (raw.acknowledgedWarnings !== undefined && !hasBoundedMapKeys(raw.acknowledgedWarnings, MAX_PROGRESS_MARKS))
+      || (raw.routeCheckpointTimes !== undefined && !hasBoundedMapKeys(raw.routeCheckpointTimes, MAX_ROUTE_CHECKPOINTS))
       || profileIds.has(raw.id)) return null;
     profileIds.add(raw.id);
   }
@@ -212,35 +232,52 @@ export function parseProgressBackup(value: unknown): ProgressLibrary | null {
 }
 
 export function setMark(profile: PlaythroughProfile, objectiveId: string, complete: boolean, deviceId: string, now = Date.now()): PlaythroughProfile {
-  const previous = profile.marks[objectiveId];
+  if (!isProgressMapKey(objectiveId)) return profile;
+  const previous = Object.hasOwn(profile.marks, objectiveId) ? profile.marks[objectiveId] : undefined;
+  if (!previous && Object.keys(profile.marks).length >= MAX_PROGRESS_MARKS) return profile;
   return {
     ...profile,
     updatedAt: now,
     marks: {
       ...profile.marks,
-      [objectiveId]: {
-        complete,
-        updatedAt: now,
-        deviceId,
-        revision: (previous?.revision ?? 0) + 1,
-      },
+      [objectiveId]: nextMark(previous, complete, deviceId, now),
     },
   };
 }
 
+/** Apply linked checklist updates in one copy, without revising unchanged marks. */
+export function setMarks(profile: PlaythroughProfile, changes: ReadonlyMap<string, boolean>, deviceId: string, now: number): PlaythroughProfile {
+  let marks = profile.marks;
+  let count: number | undefined;
+  for (const [id, complete] of changes) {
+    if (!isProgressMapKey(id)) continue;
+    const previous = Object.hasOwn(marks, id) ? marks[id] : undefined;
+    if (previous?.complete === complete) continue;
+    if (!previous) {
+      count ??= Object.keys(marks).length;
+      if (count >= MAX_PROGRESS_MARKS) break;
+      count += 1;
+    }
+    if (marks === profile.marks) marks = { ...marks };
+    marks[id] = nextMark(previous, complete, deviceId, now);
+  }
+  return marks === profile.marks ? profile : { ...profile, marks, updatedAt: now };
+}
+
+function nextMark(previous: ProgressMark | undefined, complete: boolean, deviceId: string, now: number): ProgressMark {
+  return { complete, updatedAt: now, deviceId, revision: (previous?.revision ?? 0) + 1 };
+}
+
 export function setWarningAcknowledgement(profile: PlaythroughProfile, warningId: string, acknowledged: boolean, deviceId: string, now = Date.now()): PlaythroughProfile {
-  const previous = profile.acknowledgedWarnings[warningId];
+  if (!isProgressMapKey(warningId)) return profile;
+  const previous = Object.hasOwn(profile.acknowledgedWarnings, warningId) ? profile.acknowledgedWarnings[warningId] : undefined;
+  if (!previous && Object.keys(profile.acknowledgedWarnings).length >= MAX_PROGRESS_MARKS) return profile;
   return {
     ...profile,
     updatedAt: now,
     acknowledgedWarnings: {
       ...profile.acknowledgedWarnings,
-      [warningId]: {
-        complete: acknowledged,
-        updatedAt: now,
-        deviceId,
-        revision: (previous?.revision ?? 0) + 1,
-      },
+      [warningId]: nextMark(previous, acknowledged, deviceId, now),
     },
   };
 }
@@ -248,11 +285,12 @@ export function setWarningAcknowledgement(profile: PlaythroughProfile, warningId
 export function mergeMarks(local: Record<string, ProgressMark>, cloud: Record<string, ProgressMark>) {
   const merged: Record<string, ProgressMark> = {};
   for (const id of new Set([...Object.keys(local), ...Object.keys(cloud)])) {
-    const localMark = local[id];
-    const cloudMark = cloud[id];
-    if (!localMark) merged[id] = cloudMark;
-    else if (!cloudMark) merged[id] = localMark;
-    else merged[id] = compareMarkVersions(localMark, cloudMark) >= 0 ? localMark : cloudMark;
+    if (!isProgressMapKey(id)) continue;
+    const localMark = Object.hasOwn(local, id) ? local[id] : undefined;
+    const cloudMark = Object.hasOwn(cloud, id) ? cloud[id] : undefined;
+    if (localMark && cloudMark) merged[id] = compareMarkVersions(localMark, cloudMark) >= 0 ? localMark : cloudMark;
+    else if (localMark) merged[id] = localMark;
+    else if (cloudMark) merged[id] = cloudMark;
   }
   return merged;
 }

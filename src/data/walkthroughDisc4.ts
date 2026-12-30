@@ -1,7 +1,7 @@
 import type { WalkthroughChapter } from "./guide";
 import { deathguisePreparationGuidance, hadesPreparationGuidance, krakenMemoriaPreparationGuidance, lichMemoriaPreparationGuidance, malirisMemoriaPreparationGuidance, necronPreparationGuidance, novaDragonPreparationGuidance, ozmaPreparationGuidance, qualePreparationGuidance, tiamatMemoriaPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
 import { chocoboBeachLocations, chocoboBeachObjectiveId } from "./chocobo.ts";
-import { ragtimeMouseQuestions } from "./ragtimeMouse.ts";
+import { ragtimeMouseQuestionObjectiveIds } from "./ragtimeMouse.ts";
 
 
 export const walkthroughChapters: WalkthroughChapter[] = [
@@ -374,7 +374,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "gaia-return-magical-fingertip",
             kind: "optional",
-            text: "In Daguerreo, speak with the old man near the Inn to start Magical Fingertip. At Treno, ensure Une's Mirror and Doga's Artifact have been resold to the Scholar in the Synthesis Shop, and Griffin's Heart and Rat Tail to the Nobleman near the Auction House / Queen's House; then win Magical Fingertip at auction and return it to the old man for Steiner's Excalibur.",
+            text: "In Daguerreo, speak with the old man near the Inn to start Magical Fingertip. At Treno, ensure Doga's Artifact has been resold to the Scholar inside the Synthesis Shop (10,000 Gil), Une's Mirror to the Nobleman outside the Synthesis Shop / Cafe Carta walkway (up to 15,000 Gil on his 2nd offer), and Griffin's Heart (up to 10,000 Gil) plus Rat Tail (up to 25,000 Gil) to the Adventurer outside the Synthesis Shop / Cafe Carta walkway; then win Magical Fingertip at auction and return it to the old man for Steiner's Excalibur.",
             detail: "GameFAQs expects at least 40,000 Gil for the Magical Fingertip auction. The four key-item sale flags may already be complete from earlier discs, so check the auction after speaking with the old man before buying anything again. Sword of Kings is awarded for completing this quest on supported achievement versions.",
             objectiveIds: ["disc-4.return-to-gaia.magical-fingertip", "disc-3.on-the-high-seas.auction-house"],
           },
@@ -382,7 +382,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "gaia-return-nero-family-start",
             kind: "optional",
             text: "Before entering Memoria, go to Tantalus Hideout in Lindblum's Theater District and speak to Zenero and Benero to register the Nero Family quest's first checkpoint.",
-            detail: "The quest has 18 possible checkpoints tied to Memoria story scenes and battles; nine are required for the Protect Ring. Later checkpoints replace earlier ones, so return to the hideout whenever the Memoria walkthrough calls out a checkpoint. Starting later risks leaving too few chances to reach nine.",
+            detail: "Registering Checkpoint #1 before entering Memoria is the safest way to start. The quest has 18 possible checkpoints tied to Memoria scenes and bosses, and 9 total earn the Protect Ring. Later checkpoints replace earlier ones—Checkpoint #10 (Quina's drowning scene in Birth, right after Tiamat and the Two Planets scene) is the final mathematical Point of No Return to start and still complete 9 checkpoints (#10 through #18).",
             objectiveIds: ["disc-4.return-to-gaia.nero-family"],
           },
         ],
@@ -503,7 +503,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "memoria-nero-checkpoint-02",
             kind: "optional",
             text: "Nero Family checkpoint 2: after entering Memoria. If you still need checkpoint credit, return to Tantalus Hideout in Lindblum before continuing; a later checkpoint replaces this one.",
-            detail: "Use the entrance light to reach the Invincible, fly to Lindblum, and speak with the Nero brothers in the hideout. Mark the checkpoint only after registering it. Nine of the 18 total checkpoints earn the Protect Ring, so stop making returns once the reward threshold is secured.",
+            detail: "Use the entrance light to reach the Invincible, fly to Lindblum, and speak with the Nero brothers in the hideout. Registering Checkpoint #1 before Memoria is safest; 9 of 18 checkpoints earn the Protect Ring, and Checkpoint #10 (Quina's drowning scene in Birth, right after Tiamat and Two Planets) is the final mathematical Point of No Return to start and still reach 9 checkpoints. Stop making trips once you claim the Protect Ring.",
             objectiveIds: ["disc-4.memoria.nero-checkpoint-02"],
           },
           {
@@ -606,9 +606,9 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         steps: [
           {
             id: "memoria-ruins-checkpoints-09-10",
-            kind: "optional",
-            text: "Follow the linear path through Ruins. In Lost Memory, search near the pots for the Strong Phantom. After the two-planets scene, register Nero Family checkpoint 9 if needed; in Birth, the scene with Quina is checkpoint 10.",
-            detail: "The card opponent is tucked beside the pots. If you are still below nine Nero Family checkpoints, return to Tantalus after each new story checkpoint before advancing to the next scene.",
+            kind: "cutoff",
+            text: "Follow the linear path through Ruins. In Lost Memory, search near the pots for the Strong Phantom. After the Two Planets scene, register Nero Family Checkpoint #9 if needed; in Birth, Quina's drowning scene is Checkpoint #10—the final mathematical Point of No Return to begin the 9-stage Protect Ring quest.",
+            detail: "Only 9 checkpoints remain from Checkpoint #10 through Checkpoint #18 (after Deathguise), so if you have not yet registered any Nero Family stops, you MUST return to Tantalus Hideout at Checkpoint #10 and register every remaining checkpoint to earn the Protect Ring.",
             objectiveIds: ["disc-4.memoria.phantom-players", "disc-4.memoria.nero-checkpoint-09", "disc-4.memoria.nero-checkpoint-10"],
           },
           {
@@ -622,7 +622,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "memoria-hades-synthesis-shop",
             kind: "optional",
             text: "When Hades's Master Synthesist shop is accessible, review its fifteen documented recipes before spending rare ingredients or Queen Stella's Hammer.",
-            detail: "RPGClassics lists fifteen outputs: Robe of Lords, Tin Armor, Protect Ring, Pumice, Garnet, Amethyst, Peridot, Sapphire, Opal, Topaz, Lapis Lazuli, Pumice Piece, Save the Queen, Phoenix Pinion, and Ether. Compare the conditional paths in the item catalog; the unique Hammer is consumed by Tin Armor or Pumice Piece, and the Pumice Piece recipe also consumes Dagger's Ark Pumice. GameFAQs says the shop opens after victory, while RPGClassics describes a two-Pumice-Piece handoff; the exact trigger remains unresolved pending direct game verification.",
+            detail: "Defeating Hades unlocks his synthesis shop with 15 outputs: Robe of Lords, Tin Armor, Protect Ring, Pumice, Garnet, Amethyst, Peridot, Sapphire, Opal, Topaz, Lapis Lazuli, Pumice Piece, Save the Queen, Phoenix Pinion, and Ether. Check the inline Hades synthesis recipes below before crafting: Queen Stella's unique Hammer is consumed by Tin Armor or Pumice Piece, and the Pumice Piece recipe also consumes the Pumice used to teach Dagger Ark.",
             objectiveIds: ["disc-4.memoria.hades"],
           },
         ],
@@ -704,7 +704,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "memoria-lich-steals",
             kind: "combat",
             text: "Before Lich, bring Zidane, remove anyone whose level is divisible by five if possible, and equip Earth protection, Antibody, Locomotion, and Devil Killer. Steal Genji Gloves, Siren's Flute, and Black Robe; attack with Fire, Wind, or Holy and apply Slow.",
-            detail: "Level 71 is Lich's enemy stat, not a party-level target. Lich absorbs Earth and resists Shadow. LV5 Death KOs characters whose levels are multiples of five; other threats include Death, Stop, Doom, Venom, and Earth attacks. Do not cast Doomsday, which Lich absorbs. Phoenix Pinion is the listed guaranteed drop. If a steal is missed, unclaimed Dead Pepper Dive Spot #1 yields Genji Gloves and Black Robe; Black Mage Village sells Siren's Flute on Disc IV for 7,000 Gil, and Daguerreo synthesizes Black Robe from Gaia Gear + N-Kai Armlet for 8,000 Gil. GameFAQs Items lists Genji Gloves end-inventory #3 but a limited-quantity total of 2; its own definition and the Perfect Game guide identify 2 as the maximum from Lich and Dive Spot #1. Treat #3 as contradicted and likely unattainable, not as evidence of a missing third route; direct game and release verification remain open. These routes do not recover Lich's steal copy.",
+            detail: "Lich is Level 71, absorbs Earth, and halves Shadow damage. LV5 Death KOs characters whose levels are multiples of five; other threats include Death, Stop, Doom, Venom, and Earth attacks. Avoid casting Doomsday—Lich halves Shadow damage while hitting unprotected allies, so use Fire, Wind, or Holy instead. Phoenix Pinion is a guaranteed drop. If you miss a steal, Dead Pepper Dive Spot #1 yields Genji Gloves and Black Robe, Black Mage Village sells Siren's Flute on Disc IV for 7,000 Gil, and Daguerreo synthesizes Black Robe from Gaia Gear + N-Kai Armlet for 8,000 Gil. Only two Genji Gloves exist in total (from Lich and Dive Spot #1), so missing Lich's steal cannot be made up later.",
             objectiveIds: ["disc-4.memoria.lich-steals", "disc-4.memoria.lich-achievement"],
           },
           {
@@ -762,7 +762,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
       {
         id: "final-preparations-return-window",
         title: "Open return window — save and finish selected side content",
-        summary: "All previously available activities remain open after Deathguise. Use the tracker to decide what still matters for this playthrough goal.",
+        summary: "All previously available activities remain open after Deathguise. Wrap up any remaining sidequests, pickups, or optional bosses before approaching Kuja.",
         sourceIds: ["gamefaqs-final-preparations-71891", "gamefaqs-memoria-71891", "gamefaqs-return-to-gaia-71891", "gamefaqs-ragtime-mouse-71891", "rpgsite-ragtime-mouse", "rpgclassics-ragtime-mouse", "cour89-ragtime-quiz", "gamerguides-ragtime-blues", "trueachievements-ragtime-mouse", "flactem-disc-3-hilda-garde-ragtime"],
         steps: [
           {
@@ -774,16 +774,16 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "final-preparations-open-activities",
             kind: "optional",
-            text: "Review the selected profile's open objectives and Missables warnings. Finish any remaining optional sidequest, treasure, shop, card, Mognet, ATE, Chocobo, Frog Catching, or achievement route that matters to this goal; use the White Robe, Reflect Ring, Madain's Ring, or Rosetta Ring recovery routes if earlier opportunities were skipped.",
-            detail: "GameFAQs says previously available activities remain available at this stage. This is a cleanup window, not a new permanent deadline for every earlier activity. White Robe remains available at Daguerreo for 8,000 Gil; its source-specific end-inventory #3 and Buy/Synth total 1 figures are optional planning targets. Reflect Ring and Madain's Ring have repeatable synthesis routes with separate optional end-inventory and Buy/Synth targets. Rosetta Ring can be synthesized at Black Mage Village from Madain's Ring + Holy Lance for 24,000 Gil; its end-inventory #9 and Buy/Synth total 13 figures are optional source targets. These figures are not universal requirements. Fossil Roo mining is still required for The One Ring achievement/trophy on supported releases.",
+            text: "Finish any remaining sidequests, treasures, shops, cards, Mognet deliveries, Chocobo digs, Frog Catching, or optional bosses before committing to Kuja. If you skipped earlier copies, Daguerreo still sells White Robe (8,000 Gil), Black Mage Village synthesizes Rosetta Ring (Madain's Ring + Holy Lance, 24,000 Gil), and Reflect Ring / Madain's Ring synthesis remains repeatable.",
+            detail: "All open-world side activities remain available after Deathguise until you approach Kuja. Remember that Fossil Roo mining is still required for The One Ring achievement/trophy.",
             objectiveIds: ["disc-4.final-preparations.final-audit", "disc-3.white-robe", "disc-2.reflect-ring", "disc-2.madain-ring", "disc-3.aerial-exploration.rosetta-ring-stellazzio", "disc-3.aerial-exploration.friendly-yan"],
           },
           {
             id: "final-preparations-ragtime-mouse",
             kind: "optional",
-            text: "Before approaching Kuja, finish any remaining Ragtime Mouse questions in a world-map forest, then meet it once more after question 16 to claim the final reward. The quiz is still available in Disc IV after Mount Gulug.",
-            detail: "Use the answer key in Aerial Exploration. A wrong answer or timeout is reported to advance past that question permanently; Gamer Guides warns that attacking Ragtime Mouse may do the same, while cour89.com says it repeats the question after an invalid encounter. Save before attempting the quiz and hit only the correct answer symbol. If you already missed a question, the Protect Ring can still be earned with at least 13 correct answers. Mark the all-correct objective only after the successful final encounter.",
-            objectiveIds: [...ragtimeMouseQuestions.map((question) => question.objectiveId), "disc-3.aerial-exploration.ragtime-mouse"],
+            text: "Before approaching Kuja, finish any remaining Ragtime Mouse statements in a world-map forest, then meet it once more after question 16 to claim the final reward. The quiz remains available on Disc IV.",
+            detail: "Save before entering a forest and use the inline Ragtime Mouse quiz tracker right on this step to search each statement. Attack ONLY the red O for TRUE or the blue X for FALSE—never hit Ragtime Mouse itself or let the timer expire, because a wrong answer or timeout advances past that statement permanently. Even if you missed a question earlier, 13+ correct answers still earn the Protect Ring; all 16 correct earn Beating the Ragtime Blues.",
+            objectiveIds: [...ragtimeMouseQuestionObjectiveIds, "disc-3.aerial-exploration.ragtime-mouse"],
           },
           {
             id: "final-preparations-memoria-return",

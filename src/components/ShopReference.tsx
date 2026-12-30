@@ -12,7 +12,7 @@ const availabilityLabels: Record<string, string> = {
   "limited-window": "limited window",
   conditional: "conditional",
   repeatable: "repeatable",
-  "window-unverified": "check shop stock",
+  "window-unverified": "stock may vary",
 };
 
 const sellerKindLabels: Record<string, string> = {
@@ -23,7 +23,7 @@ const sellerKindLabels: Record<string, string> = {
 
 function chapterScopeLabel(chapterId: string) {
   const area = areaById.get(chapterId);
-  if (!area) return chapterId;
+  if (!area) return "World Map / Multiple";
   const arc = arcById.get(area.arcId);
   return `${arc?.label ?? "Story"} · ${area.title}`;
 }
@@ -35,12 +35,14 @@ export function ShopReference({ onOpenChapter, initialQuery, queryNonce }: {
 }) {
   const [query, setQuery] = useState(initialQuery ?? "");
   const [prevNonce, setPrevNonce] = useState(queryNonce);
-  if (queryNonce && queryNonce !== prevNonce) {
-    setPrevNonce(queryNonce);
-    setQuery(initialQuery ?? "");
-  }
   const [discFilter, setDiscFilter] = useState<string>("all");
   const [kindFilter, setKindFilter] = useState<"all" | "shop" | "mogshop" | "auction">("all");
+  if (queryNonce !== undefined && queryNonce !== prevNonce) {
+    setPrevNonce(queryNonce);
+    setQuery(initialQuery ?? "");
+    setDiscFilter("all");
+    setKindFilter("all");
+  }
   const [shopReferenceGroups, setShopReferenceGroups] = useState<ShopReferenceGroup[] | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [loadAttempt, setLoadAttempt] = useState(0);
@@ -76,7 +78,7 @@ export function ShopReference({ onOpenChapter, initialQuery, queryNonce }: {
       })
       .map((group) => {
         if (!normalizedQuery) return group;
-        const groupHay = `${group.shopName} ${chapterScopeLabel(group.chapterId)}`.toLowerCase();
+        const groupHay = `${formatPlayerLabel(group.shopName)} ${chapterScopeLabel(group.chapterId)}`.toLowerCase();
         if (groupHay.includes(normalizedQuery)) return group;
         const matchingEntries = group.entries.filter((entry) =>
           `${entry.itemName} ${entry.itemCategory} ${entry.conditions ?? ""} ${entry.notes ?? ""}`.toLowerCase().includes(normalizedQuery),
@@ -87,7 +89,9 @@ export function ShopReference({ onOpenChapter, initialQuery, queryNonce }: {
   }, [discFilter, kindFilter, loadedGroups, query]);
 
   const visibleListings = useMemo(() => filteredGroups.reduce((sum, group) => sum + group.entries.length, 0), [filteredGroups]);
-  const hasFilters = query.trim().length > 0 || discFilter !== "all" || kindFilter !== "all";
+  const normalizedQuery = query.trim().toLowerCase();
+  const deepLinkQuery = queryNonce !== undefined && normalizedQuery === initialQuery?.trim().toLowerCase() ? normalizedQuery : "";
+  const hasFilters = Boolean(normalizedQuery) || discFilter !== "all" || kindFilter !== "all";
 
   return (
     <section className="synthesis-reference" aria-labelledby="shop-reference-heading">
@@ -145,12 +149,17 @@ export function ShopReference({ onOpenChapter, initialQuery, queryNonce }: {
       </div>
 
       <ol className="directory-group-list">
-        {filteredGroups.map((group) => (
-          <li className="synthesis-recipe-entry" key={group.id}>
-            <details>
+        {filteredGroups.map((group) => {
+          const shopName = formatPlayerLabel(group.shopName);
+          const openOnNavigation = Boolean(deepLinkQuery) && (filteredGroups.length === 1
+            || shopName.toLowerCase() === deepLinkQuery
+            || areaById.get(group.chapterId)?.title.toLowerCase() === deepLinkQuery
+            || group.entries.some((entry) => entry.itemName.toLowerCase() === deepLinkQuery));
+          return <li className="synthesis-recipe-entry" key={group.id}>
+            <details key={openOnNavigation ? queryNonce : undefined} open={openOnNavigation || undefined}>
               <summary>
                 <span className="synthesis-recipe-name">
-                  <strong>{formatPlayerLabel(group.shopName)}</strong>
+                  <strong>{shopName}</strong>
                   <small>{chapterScopeLabel(group.chapterId)} · {sellerKindLabels[group.kind]} · {group.entries.length} {group.entries.length === 1 ? "item" : "items"}</small>
                 </span>
                 <ChevronDown className="enemy-record-chevron" size={16} aria-hidden="true" />
@@ -179,8 +188,8 @@ export function ShopReference({ onOpenChapter, initialQuery, queryNonce }: {
                 </ul>
               </div>
             </details>
-          </li>
-        ))}
+          </li>;
+        })}
       </ol>
 
       {shopReferenceGroups !== null && filteredGroups.length === 0 && <div className="empty-state">No shop tables or items match those filters.</div>}

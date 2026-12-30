@@ -1,3 +1,4 @@
+import { actionAbilityMastery, supportAbilityMastery } from "../data/abilityMastery.ts";
 import {
   androidAchievements,
   iosAchievements,
@@ -6,7 +7,8 @@ import {
   xboxAchievements,
 } from "../data/achievements.ts";
 import { activeTimeEvents, type ActiveTimeEvent } from "../data/ates.ts";
-import type { ChapterInlineBundle, InlineRecoveryStatus } from "../data/chapterInlineTypes.ts";
+import { blueMagicMastery, type BlueMagicMastery } from "../data/blueMagicMastery.ts";
+import type { ChapterInlineBundle, InlineChapterAchievement, InlineRecoveryStatus } from "../data/chapterInlineTypes.ts";
 import {
   arcs,
   guideAreas,
@@ -17,10 +19,19 @@ import {
   type PlatformChoice,
 } from "../data/guide.ts";
 import { guideChapterSequence } from "../data/progression.ts";
+import { synthesisRecipes } from "../data/synthesis.ts";
+import { objectiveToInlineMarks } from "../data/walkthroughObjectiveLinks.ts";
 import { objectiveAppliesToProfile, setMark, type PlaythroughProfile } from "./progress.ts";
 import type { PlaystyleMode } from "../lib/companionStore.ts";
 import { formatPlayerText } from "../lib/playerCopy.ts";
-import { applyLinkedMarkToggle, objectiveCanonicalChapter } from "../lib/walkthroughChecklistSync.ts";
+import {
+  applyLinkedMarkToggle,
+  NERO_FAMILY_CHECKPOINT_IDS,
+  NERO_FAMILY_GOAL_ID,
+  NERO_FAMILY_REQUIRED_CHECKPOINTS,
+  objectiveCanonicalChapter,
+  objectiveToChildObjectives,
+} from "../lib/walkthroughChecklistSync.ts";
 
 export type PlaystyleOption = {
   id: PlaystyleMode;
@@ -46,13 +57,22 @@ export const PLAYSTYLE_OPTIONS: readonly PlaystyleOption[] = [
     id: "100%",
     shortLabel: "True 100%",
     label: "True 100%",
-    description: "Full completionist denominator across all objectives, treasures, ATEs, shops, synthesis, and collections.",
+    description: "Single-save completionist checklist across all route objectives, ATEs, 24 Blue Magic spells, synthesis, ability masteries, and collections.",
   },
 ];
 
 export type AchievementPlatformId = "steam" | "ps4" | "xbox" | "ios" | "android";
 
-export function resolvePlatinumPlatform(platform: PlatformChoice): AchievementPlatformId {
+export function isOneTimeAvailability(availability?: string): boolean {
+  return (
+    availability === "one-time" ||
+    availability === "single-use" ||
+    availability === "one-time-encounter" ||
+    availability === "limited-window"
+  );
+}
+
+export function resolvePlatinumPlatform(platform: PlatformChoice): AchievementPlatformId | null {
   if (
     platform === "steam" ||
     platform === "ps4" ||
@@ -62,7 +82,7 @@ export function resolvePlatinumPlatform(platform: PlatformChoice): AchievementPl
   ) {
     return platform;
   }
-  return "steam";
+  return null;
 }
 
 const achievementRecordsByPlatform: Record<AchievementPlatformId, readonly { objectiveId: string; guideObjectiveIds?: string[] }[]> = {
@@ -126,7 +146,38 @@ for (const record of missables) {
 }
 
 const ICONIC_STORY_SIDEQUEST_RE =
-  /(?:stellazzio|friendly-|stiltzkin|coffee|mognet-central|ozma|hades|ultima-weapon|chocograph|excalibur(?!-ii))/i;
+  /(?:stellazzio|friendly-|stiltzkin|coffee|mognet-central|ozma|hades|ultima-weapon|chocograph|nero|excalibur(?!-ii))/i;
+
+const FESTIVAL_FREYA_WIN_ID = "disc-1.lindblum.festival-freya-win";
+const FESTIVAL_VIVI_WIN_ID = "disc-1.lindblum.festival-vivi-win";
+const FESTIVAL_WINNER_GROUP_ID = "disc-1.lindblum.festival-winner";
+const FESTIVAL_WINNER_ANY_OF: readonly string[] = [
+  FESTIVAL_FREYA_WIN_ID,
+  FESTIVAL_VIVI_WIN_ID,
+  "achievement.steam.a-hunting-we-will-go",
+  "achievement.ps4.a-hunting-we-will-go",
+  "achievement.xbox.a-hunting-we-will-go",
+  "achievement.ios.a-hunting-we-will-go",
+  "achievement.android.a-hunting-we-will-go",
+];
+const HAMMER_ENDING_ID = "disc-4.final-preparations.hammer-ending";
+const HAMMER_CHOICE_GROUP_ID = "disc-4.final-preparations.hammer-choice";
+const HAMMER_EXCLUSIVE_SYNTH_IDS = new Set<string>([
+  "kit.synth:synthesis-recipe.tin-armor",
+  "kit.synth:synthesis-recipe.pumice-piece",
+]);
+const HAMMER_CHOICE_ANY_OF: readonly string[] = [
+  HAMMER_ENDING_ID,
+  "kit.synth:synthesis-recipe.tin-armor",
+  "kit.synth:synthesis-recipe.pumice-piece",
+];
+const NERO_CHECKPOINT_ID_SET = new Set<string>(NERO_FAMILY_CHECKPOINT_IDS);
+const NON_DEFEAT_OPTIONAL_ENEMY_IDS: Record<string, true> = {
+  "enemy.friendly-yan": true,
+  "enemy.ragtime-mouse": true,
+  "enemy.ragtime-true": true,
+  "enemy.ragtime-false": true,
+};
 
 const chapterIndexById = new Map<string, number>(
   guideChapterSequence.map((chapterId, index) => [chapterId, index]),
@@ -134,15 +185,54 @@ const chapterIndexById = new Map<string, number>(
 const areaById = new Map(guideAreas.map((area) => [area.id, area]));
 const arcLabelById = new Map(arcs.map((arc) => [arc.id, arc.label]));
 
+const objectiveById = new Map<string, GameObjective>(objectives.map((objective) => [objective.id, objective]));
 const ateByObjectiveId = new Map<string, ActiveTimeEvent>(
   activeTimeEvents.map((event) => [event.objectiveId, event]),
 );
+const ateEventsByGroupObjectiveId = new Map<string, ActiveTimeEvent[]>();
 const ateExclusiveSiblingsByGroupId = new Map<string, ActiveTimeEvent[]>();
 for (const event of activeTimeEvents) {
+  const grouped = ateEventsByGroupObjectiveId.get(event.groupObjectiveId) ?? [];
+  grouped.push(event);
+  ateEventsByGroupObjectiveId.set(event.groupObjectiveId, grouped);
   if (!event.exclusiveGroupId) continue;
   const list = ateExclusiveSiblingsByGroupId.get(event.exclusiveGroupId) ?? [];
   list.push(event);
   ateExclusiveSiblingsByGroupId.set(event.exclusiveGroupId, list);
+}
+const activeTimeEventGroupIds = new Set<string>(ateEventsByGroupObjectiveId.keys());
+
+const blueMagicByAbilityName = new Map<string, BlueMagicMastery>(
+  blueMagicMastery.map((entry) => [entry.abilityName, entry]),
+);
+const blueMagicMasteryIds: readonly string[] = blueMagicMastery.map((entry) => entry.id);
+const synthesisRecipeMarkIds: readonly string[] = synthesisRecipes
+  .map((recipe) => `kit.synth:${recipe.id}`)
+  .filter((markId) => !HAMMER_EXCLUSIVE_SYNTH_IDS.has(markId));
+const supportMasteryIds: readonly string[] = supportAbilityMastery.map((entry) => entry.id);
+const actionMasteryIds: readonly string[] = actionAbilityMastery.map((entry) => entry.id);
+
+const coveredChildRollupObjectiveIds = new Set<string>(
+  Object.entries(objectiveToChildObjectives)
+    .filter(([, childIds]) =>
+      childIds.length > 0 &&
+      childIds.every((childId) => {
+        const child = objectiveById.get(childId);
+        return Boolean(
+          child &&
+          !child.mandatoryStory &&
+          !child.proseOnly &&
+          (!child.profileIds || child.profileIds.includes("comprehensive")),
+        );
+      }),
+    )
+    .map(([parentId]) => parentId),
+);
+
+function computeCompletionPercent(completed: number, total: number): number {
+  if (total <= 0) return 0;
+  if (completed >= total) return 100;
+  return Math.min(99, Math.max(completed > 0 ? 1 : 0, Math.round((completed / total) * 100)));
 }
 
 /**
@@ -164,9 +254,10 @@ function isAteGroupSatisfied(
   profile: PlaythroughProfile,
   groupObjectiveId: string,
 ): boolean {
-  const groupedEvents = activeTimeEvents.filter((event) => {
-    if (event.groupObjectiveId !== groupObjectiveId) return false;
-    const objective = objectives.find((item) => item.id === event.objectiveId);
+  const candidates = ateEventsByGroupObjectiveId.get(groupObjectiveId);
+  if (!candidates || candidates.length === 0) return false;
+  const groupedEvents = candidates.filter((event) => {
+    const objective = objectiveById.get(event.objectiveId);
     return !objective || objectiveAppliesToProfile(objective, profile);
   });
   if (groupedEvents.length === 0) return false;
@@ -189,9 +280,43 @@ function defaultObjectiveComplete(profile: PlaythroughProfile, objectiveId: stri
 }
 
 /**
+ * Returns true if any ID in `objectiveIds` references a mutually exclusive ATE branch
+ * (directly or via a chapter ATE group rollup) that has no recorded branch choice yet.
+ */
+export function hasUnresolvedExclusiveAte(
+  profile: PlaythroughProfile,
+  objectiveIds: readonly string[],
+): boolean {
+  for (const id of objectiveIds) {
+    const groupedEvents = ateEventsByGroupObjectiveId.get(id);
+    if (groupedEvents && groupedEvents.length > 0) {
+      const checkedGroups = new Set<string>();
+      for (const groupedEvent of groupedEvents) {
+        if (!groupedEvent.exclusiveGroupId || checkedGroups.has(groupedEvent.exclusiveGroupId)) continue;
+        checkedGroups.add(groupedEvent.exclusiveGroupId);
+        const siblings = ateExclusiveSiblingsByGroupId.get(groupedEvent.exclusiveGroupId) ?? [];
+        if (!siblings.some((sibling) => profile.marks[sibling.objectiveId]?.complete === true)) {
+          return true;
+        }
+      }
+      continue;
+    }
+    const ateEvent = ateByObjectiveId.get(id);
+    if (ateEvent?.exclusiveGroupId) {
+      const siblings = ateExclusiveSiblingsByGroupId.get(ateEvent.exclusiveGroupId) ?? [];
+      if (!siblings.some((sibling) => profile.marks[sibling.objectiveId]?.complete === true)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+/**
  * Atomically applies a batch of unchecked step marks onto `profile` (used by Focus Mode's
  * "Complete Step & Advance" and final-step chapter advancement so cutoff gate evaluation
- * sees the newly completed objectives synchronously).
+ * sees the newly completed objectives synchronously). Never auto-picks an unresolved
+ * mutually exclusive ATE branch.
  */
 export function applyStepMarksToProfile(
   profile: PlaythroughProfile,
@@ -209,36 +334,28 @@ export function applyStepMarksToProfile(
       isObjectiveOrExclusiveAteSatisfied(id, (candidateId) => nextProfile.marks[candidateId]?.complete === true);
     if (alreadyDone) continue;
 
-    // Handle chapter ATE group rollup objectives without marking both mutually exclusive branches.
-    const groupedEvents = activeTimeEvents.filter((event) => event.groupObjectiveId === id);
-    if (groupedEvents.length > 0) {
-      const handledExclusiveGroups = new Set<string>();
+    // Handle chapter ATE group rollup objectives without auto-picking unresolved exclusive branches.
+    const groupedEvents = ateEventsByGroupObjectiveId.get(id);
+    if (groupedEvents && groupedEvents.length > 0) {
       for (const groupedEvent of groupedEvents) {
-        if (groupedEvent.exclusiveGroupId) {
-          if (handledExclusiveGroups.has(groupedEvent.exclusiveGroupId)) continue;
-          handledExclusiveGroups.add(groupedEvent.exclusiveGroupId);
-          const siblings = groupedEvents.filter((c) => c.exclusiveGroupId === groupedEvent.exclusiveGroupId);
-          const existingChoice = siblings.find((c) => nextProfile.marks[c.objectiveId]?.complete === true);
-          if (!existingChoice && siblings[0]) {
-            nextProfile = setMark(nextProfile, siblings[0].objectiveId, true, deviceId, now);
-          }
-        } else if (nextProfile.marks[groupedEvent.objectiveId]?.complete !== true) {
-          nextProfile = setMark(nextProfile, groupedEvent.objectiveId, true, deviceId, now);
+        if (groupedEvent.exclusiveGroupId) continue;
+        if (nextProfile.marks[groupedEvent.objectiveId]?.complete !== true) {
+          nextProfile = applyLinkedMarkToggle(nextProfile, groupedEvent.objectiveId, deviceId, now);
         }
       }
-      nextProfile = setMark(nextProfile, id, true, deviceId, now);
+      if (isAteGroupSatisfied(nextProfile, id)) {
+        nextProfile = setMark(nextProfile, id, true, deviceId, now);
+      }
       continue;
     }
 
     const ateEvent = ateByObjectiveId.get(id);
     if (ateEvent) {
       if (ateEvent.exclusiveGroupId) {
-        const siblings = ateExclusiveSiblingsByGroupId.get(ateEvent.exclusiveGroupId) ?? [];
-        if (siblings.some((candidate) => nextProfile.marks[candidate.objectiveId]?.complete === true)) {
-          continue;
-        }
+        // Leave unresolved mutually exclusive ATE branches for AteBranchChoiceDialog.
+        continue;
       }
-      nextProfile = setMark(nextProfile, id, true, deviceId, now);
+      nextProfile = applyLinkedMarkToggle(nextProfile, id, deviceId, now);
       const allGroupEventsComplete = isAteGroupSatisfied(nextProfile, ateEvent.groupObjectiveId);
       nextProfile = setMark(nextProfile, ateEvent.groupObjectiveId, allGroupEventsComplete, deviceId, now);
     } else {
@@ -246,6 +363,163 @@ export function applyStepMarksToProfile(
     }
   }
   return nextProfile;
+}
+
+export type True100ObjectiveGroup = {
+  id: string;
+  anyOf?: readonly string[];
+  threshold?: {
+    keys: readonly string[];
+    minimum: number;
+  };
+};
+
+export type True100TrackableGroups = {
+  objectives: True100ObjectiveGroup[];
+  blueMagic: string[];
+  synthesis: string[];
+  supportMastery: string[];
+  actionMastery: string[];
+};
+
+export type CanonicalTrue100Counts = {
+  objectives: number;
+  blueMagic: number;
+  synthesis: number;
+  supportMastery: number;
+  actionMastery: number;
+  total: number;
+};
+
+export type CanonicalTrue100Keys = {
+  keys: {
+    objectives: string[];
+    blueMagic: string[];
+    synthesis: string[];
+    supportMastery: string[];
+    actionMastery: string[];
+  };
+  counts: CanonicalTrue100Counts;
+};
+
+/**
+ * Evaluates a True 100% objective group: complete if its direct `id` mark is complete,
+ * OR any `anyOf` alias/branch mark is complete, OR at least `threshold.minimum` keys
+ * in `threshold.keys` are complete.
+ */
+export function isTrue100ObjectiveGroupComplete(
+  group: True100ObjectiveGroup,
+  isComplete: (id: string) => boolean,
+): boolean {
+  if (isComplete(group.id)) return true;
+  if (group.anyOf?.some((candidate) => isComplete(candidate))) return true;
+  if (group.threshold) {
+    let completed = 0;
+    for (const key of group.threshold.keys) {
+      if (isComplete(key)) {
+        completed += 1;
+        if (completed >= group.threshold.minimum) return true;
+      }
+    }
+  }
+  return false;
+}
+
+/**
+ * Canonical single-save True 100% trackable groups for a playthrough's route.
+ * Excludes platform achievements (tracked in Platinum), deduplicates Blue Magic mastery
+ * (`blue-magic-mastery.*`), chapter ATE rollups, and covered child-objective rollups,
+ * collapses mutually exclusive branches (Festival of the Hunt, Vivi Treno ATE), and
+ * models Nero Family as the in-game 9-checkpoint Protect Ring threshold.
+ */
+export function getTrue100TrackableGroups(
+  profile: Pick<PlaythroughProfile, "route" | "platform"> = { route: "standard", platform: "unselected" },
+): True100TrackableGroups {
+  const objectiveGroups: True100ObjectiveGroup[] = [];
+  const seenExclusiveAteGroups = new Set<string>();
+  let seenFestival = false;
+  let seenNero = false;
+
+  for (const objective of objectives) {
+    if (objective.mandatoryStory || objective.proseOnly) continue;
+    if (objective.id.startsWith("achievement.")) continue;
+    if (objective.id.startsWith("blue-magic-mastery.")) continue;
+    if (objective.id === HAMMER_ENDING_ID) {
+      objectiveGroups.push({ id: HAMMER_CHOICE_GROUP_ID, anyOf: HAMMER_CHOICE_ANY_OF });
+      continue;
+    }
+    if (objective.category === "advanced" && profile.route !== "excalibur-ii") continue;
+    if (objective.profileIds && !objective.profileIds.includes("comprehensive")) continue;
+    if (activeTimeEventGroupIds.has(objective.id)) continue;
+    if (coveredChildRollupObjectiveIds.has(objective.id)) continue;
+
+    if (objective.id === FESTIVAL_FREYA_WIN_ID || objective.id === FESTIVAL_VIVI_WIN_ID) {
+      if (seenFestival) continue;
+      seenFestival = true;
+      objectiveGroups.push({ id: FESTIVAL_WINNER_GROUP_ID, anyOf: FESTIVAL_WINNER_ANY_OF });
+      continue;
+    }
+
+    if (NERO_CHECKPOINT_ID_SET.has(objective.id)) continue;
+    if (objective.id === NERO_FAMILY_GOAL_ID) {
+      if (seenNero) continue;
+      seenNero = true;
+      objectiveGroups.push({
+        id: NERO_FAMILY_GOAL_ID,
+        threshold: { keys: NERO_FAMILY_CHECKPOINT_IDS, minimum: NERO_FAMILY_REQUIRED_CHECKPOINTS },
+      });
+      continue;
+    }
+
+    const ate = ateByObjectiveId.get(objective.id);
+    if (ate?.exclusiveGroupId) {
+      if (seenExclusiveAteGroups.has(ate.exclusiveGroupId)) continue;
+      seenExclusiveAteGroups.add(ate.exclusiveGroupId);
+      const siblings = ateExclusiveSiblingsByGroupId.get(ate.exclusiveGroupId) ?? [ate];
+      objectiveGroups.push({
+        id: ate.exclusiveGroupId,
+        anyOf: siblings.map((sibling) => sibling.objectiveId),
+      });
+      continue;
+    }
+
+    objectiveGroups.push({ id: objective.id });
+  }
+
+  return {
+    objectives: objectiveGroups,
+    blueMagic: [...blueMagicMasteryIds],
+    synthesis: [...synthesisRecipeMarkIds],
+    supportMastery: [...supportMasteryIds],
+    actionMastery: [...actionMasteryIds],
+  };
+}
+
+export function getCanonicalTrue100Keys(
+  profile?: Pick<PlaythroughProfile, "route" | "platform">,
+): CanonicalTrue100Keys {
+  const groups = getTrue100TrackableGroups(profile);
+  const keys = {
+    objectives: groups.objectives.map((group) => group.id),
+    blueMagic: groups.blueMagic,
+    synthesis: groups.synthesis,
+    supportMastery: groups.supportMastery,
+    actionMastery: groups.actionMastery,
+  };
+  const counts: CanonicalTrue100Counts = {
+    objectives: keys.objectives.length,
+    blueMagic: keys.blueMagic.length,
+    synthesis: keys.synthesis.length,
+    supportMastery: keys.supportMastery.length,
+    actionMastery: keys.actionMastery.length,
+    total:
+      keys.objectives.length +
+      keys.blueMagic.length +
+      keys.synthesis.length +
+      keys.supportMastery.length +
+      keys.actionMastery.length,
+  };
+  return { keys, counts };
 }
 
 export function objectiveAppliesToPlaystyle(
@@ -272,7 +546,7 @@ export function objectiveAppliesToPlaystyle(
 
   if (playstyle === "platinum") {
     const platform = resolvePlatinumPlatform(profile.platform);
-    if (platinumObjectiveIdsByPlatform[platform].has(objective.id)) return true;
+    if (platform && platinumObjectiveIdsByPlatform[platform].has(objective.id)) return true;
     if (isProtectedMissable) {
       if (objective.category === "advanced" && profile.route !== "excalibur-ii") return false;
       return true;
@@ -280,30 +554,10 @@ export function objectiveAppliesToPlaystyle(
     return false;
   }
 
-  // True 100%: full completionist denominator.
-  // If user configured a custom goal, honor comprehensive + active platform achievements for True 100% mode
-  // so Playstyle selector always reflects the full completionist denominator cleanly.
-  if (profile.goal === "comprehensive") {
-    if (objectiveAppliesToProfile(objective, profile)) return true;
-    if (
-      profile.platform === "steam" ||
-      profile.platform === "ps4" ||
-      profile.platform === "xbox" ||
-      profile.platform === "ios" ||
-      profile.platform === "android"
-    ) {
-      return objective.id.startsWith(`achievement.${profile.platform}.`);
-    }
-    return false;
-  }
-  const comprehensiveProfile: Pick<PlaythroughProfile, "goal" | "platform" | "customCategories"> = {
-    goal: "comprehensive",
-    platform: profile.platform,
-    customCategories: profile.customCategories,
-  };
-  if (objectiveAppliesToProfile(objective, comprehensiveProfile)) return true;
-  if (objectiveAppliesToProfile(objective, profile)) return true;
-  return false;
+  // True 100%: complete single-save in-game checklist for the chosen route (no platform achievements).
+  if (objective.id.startsWith("achievement.")) return false;
+  if (objective.category === "advanced" && profile.route !== "excalibur-ii") return false;
+  return !objective.profileIds || objective.profileIds.includes("comprehensive");
 }
 
 export type PlaystyleProgressSummary = {
@@ -313,7 +567,7 @@ export type PlaystyleProgressSummary = {
   percent: number;
   permanentMissablesCompleted: number;
   permanentMissablesTotal: number;
-  platinumPlatform: AchievementPlatformId;
+  platinumPlatform: AchievementPlatformId | null;
 };
 
 export function computePlaystyleProgress(
@@ -322,25 +576,71 @@ export function computePlaystyleProgress(
   isObjectiveComplete: (objectiveId: string) => boolean = (id) => defaultObjectiveComplete(profile, id),
 ): PlaystyleProgressSummary {
   const platinumPlatform = resolvePlatinumPlatform(profile.platform);
-  const matching = objectives.filter((objective) => objectiveAppliesToPlaystyle(objective, playstyle, profile));
-  const seenExclusiveGroups = new Set<string>();
+  const isMarkComplete = (id: string) => profile.marks[id]?.complete === true || isObjectiveComplete(id);
   let total = 0;
   let completed = 0;
-  for (const objective of matching) {
-    const ate = ateByObjectiveId.get(objective.id);
-    if (ate?.exclusiveGroupId) {
-      if (seenExclusiveGroups.has(ate.exclusiveGroupId)) continue;
-      seenExclusiveGroups.add(ate.exclusiveGroupId);
+
+  if (playstyle === "100%") {
+    const groups = getTrue100TrackableGroups(profile);
+    for (const group of groups.objectives) {
       total += 1;
-      const siblings = ateExclusiveSiblingsByGroupId.get(ate.exclusiveGroupId) ?? [ate];
-      if (siblings.some((sibling) => isObjectiveComplete(sibling.objectiveId))) {
-        completed += 1;
-      }
-      continue;
+      if (isTrue100ObjectiveGroupComplete(group, isObjectiveComplete)) completed += 1;
     }
-    total += 1;
-    if (isObjectiveComplete(objective.id)) completed += 1;
+    for (const id of groups.blueMagic) {
+      total += 1;
+      if (isMarkComplete(id)) completed += 1;
+    }
+    for (const id of groups.synthesis) {
+      total += 1;
+      if (profile.marks[id]?.complete === true) completed += 1;
+    }
+    for (const id of groups.supportMastery) {
+      total += 1;
+      if (profile.marks[id]?.complete === true) completed += 1;
+    }
+    for (const id of groups.actionMastery) {
+      total += 1;
+      if (profile.marks[id]?.complete === true) completed += 1;
+    }
+  } else {
+    const matching = objectives.filter((objective) => objectiveAppliesToPlaystyle(objective, playstyle, profile));
+    const seenExclusiveGroups = new Set<string>();
+    let seenNero = false;
+    for (const objective of matching) {
+      if (NERO_CHECKPOINT_ID_SET.has(objective.id)) continue;
+      if (objective.id === NERO_FAMILY_GOAL_ID) {
+        if (seenNero) continue;
+        seenNero = true;
+        total += 1;
+        if (
+          isTrue100ObjectiveGroupComplete(
+            {
+              id: NERO_FAMILY_GOAL_ID,
+              threshold: { keys: NERO_FAMILY_CHECKPOINT_IDS, minimum: NERO_FAMILY_REQUIRED_CHECKPOINTS },
+            },
+            isObjectiveComplete,
+          )
+        ) {
+          completed += 1;
+        }
+        continue;
+      }
+      const ate = ateByObjectiveId.get(objective.id);
+      if (ate?.exclusiveGroupId) {
+        if (seenExclusiveGroups.has(ate.exclusiveGroupId)) continue;
+        seenExclusiveGroups.add(ate.exclusiveGroupId);
+        total += 1;
+        const siblings = ateExclusiveSiblingsByGroupId.get(ate.exclusiveGroupId) ?? [ate];
+        if (siblings.some((sibling) => isObjectiveComplete(sibling.objectiveId))) {
+          completed += 1;
+        }
+        continue;
+      }
+      total += 1;
+      if (isObjectiveComplete(objective.id)) completed += 1;
+    }
   }
+
   const applicableProtectedIds = new Set<string>();
   for (const record of missables) {
     if (!isProtectedCutoffRecord(record)) continue;
@@ -353,7 +653,7 @@ export function computePlaystyleProgress(
       permanentMissablesCompleted += 1;
     }
   }
-  const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+  const percent = computeCompletionPercent(completed, total);
   return {
     playstyle,
     completed,
@@ -467,6 +767,7 @@ export type CutoffGateItem = {
   sectionId?: string;
   stepId?: string;
   detail?: string;
+  reference?: "cards";
 };
 
 export type ChapterCutoffGate = {
@@ -515,6 +816,7 @@ export function computeChapterCutoffGate({
   profile,
   playstyle,
   inlineBundle,
+  targetStepIdByObjective,
   isObjectiveComplete = (id) => defaultObjectiveComplete(profile, id),
   isInlineMarked = (markId) => profile.marks[markId]?.complete === true,
 }: {
@@ -522,6 +824,7 @@ export function computeChapterCutoffGate({
   profile: PlaythroughProfile;
   playstyle: PlaystyleMode;
   inlineBundle?: ChapterInlineBundle;
+  targetStepIdByObjective?: ReadonlyMap<string, string>;
   isObjectiveComplete?: (objectiveId: string) => boolean;
   isInlineMarked?: (markId: string) => boolean;
 }): ChapterCutoffGate {
@@ -529,12 +832,269 @@ export function computeChapterCutoffGate({
   const discLabel = area ? (arcLabelById.get(area.arcId) ?? "Disc") : "Disc";
   const chapterTitle = area?.title ?? chapterId;
   const chapterIndex = chapterIndexById.get(chapterId) ?? -1;
+  const platinumPlatform = resolvePlatinumPlatform(profile.platform);
+
+  const neroSatisfied = isTrue100ObjectiveGroupComplete(
+    {
+      id: NERO_FAMILY_GOAL_ID,
+      threshold: { keys: NERO_FAMILY_CHECKPOINT_IDS, minimum: NERO_FAMILY_REQUIRED_CHECKPOINTS },
+    },
+    isObjectiveComplete,
+  );
+  const festivalSatisfied = FESTIVAL_WINNER_ANY_OF.some(
+    (candidate) => isInlineMarked(candidate) || isObjectiveComplete(candidate),
+  );
+
+  // Pre-collect inline gate items so rollup objectives whose marks are already represented
+  // individually in this chapter gate can be deduplicated cleanly.
+  const inlineItems: CutoffGateItem[] = [];
+  const gateInlineMarkIds = new Set<string>();
+  const seenInlineIds = new Set<string>();
+  const addInlineItem = (item: CutoffGateItem, extraRepresentedIds?: readonly string[]) => {
+    if (seenInlineIds.has(item.id)) return;
+    seenInlineIds.add(item.id);
+    gateInlineMarkIds.add(item.id);
+    for (const extraId of extraRepresentedIds ?? []) {
+      seenInlineIds.add(extraId);
+      gateInlineMarkIds.add(extraId);
+    }
+    inlineItems.push(item);
+  };
+
+  const addChapterAchievement = (ach: InlineChapterAchievement, sectionId?: string) => {
+    if (!platinumPlatform) return;
+    if (ach.parityId === "ps4-platinum") return;
+    if (ach.parityId === "the-ultimate-sword" && profile.route !== "excalibur-ii") return;
+    if (playstyle === "100%" && ach.parityId === "a-hunting-we-will-go" && festivalSatisfied) return;
+    const info = ach.byPlatform[platinumPlatform];
+    if (!info) return;
+    const linkedMissables = missableRecordsByObjectiveId.get(info.objectiveId) ?? [];
+    const recoveryStatus: InlineRecoveryStatus = linkedMissables.some(
+      (record) => missableRecoveryStatus(record) === "permanent",
+    )
+      ? "permanent"
+      : "recoverable";
+    addInlineItem({
+      id: info.objectiveId,
+      label: info.name,
+      kind: "achievement",
+      completed: isInlineMarked(info.objectiveId) || isObjectiveComplete(info.objectiveId),
+      recoveryStatus,
+      sectionId,
+      stepId: ach.stepId ?? targetStepIdByObjective?.get(info.objectiveId),
+      detail: info.criteria,
+    });
+  };
+
+  if (inlineBundle) {
+    if (platinumPlatform && (playstyle === "platinum" || playstyle === "100%")) {
+      for (const ach of inlineBundle.chapterAchievements ?? []) {
+        addChapterAchievement(ach);
+      }
+    }
+
+    for (const [sectionId, sectionData] of Object.entries(inlineBundle.sections)) {
+      for (const treasure of sectionData.treasures) {
+        const isMissablePickup =
+          isOneTimeAvailability(treasure.availability) || treasure.recoveryStatus === "permanent";
+        if (playstyle !== "100%" && !isMissablePickup) continue;
+        const qtySuffix = treasure.quantity && treasure.quantity > 1 ? ` ×${treasure.quantity}` : "";
+        addInlineItem({
+          id: treasure.markId,
+          label: `${treasure.itemName}${qtySuffix}`,
+          kind: "treasure",
+          completed: isInlineMarked(treasure.markId),
+          recoveryStatus: treasure.recoveryStatus ?? (isMissablePickup ? "permanent" : "recoverable"),
+          sectionId,
+          stepId: treasure.stepId,
+          detail: treasure.location ? formatPlayerText(treasure.location) : undefined,
+        });
+      }
+
+      for (const shop of sectionData.shops) {
+        for (const shopItem of shop.items) {
+          if (!shopItem.isFinalShop) continue;
+          const isPermanent = shopItem.recoveryStatus === "permanent" || isOneTimeAvailability(shopItem.availability);
+          if (playstyle === "story" && !isPermanent) continue;
+          addInlineItem({
+            id: shopItem.markId,
+            label: `${shopItem.itemName} (${shop.shopName})`,
+            kind: "objective",
+            completed: isInlineMarked(shopItem.markId),
+            recoveryStatus: shopItem.recoveryStatus ?? (isPermanent ? "permanent" : "recoverable"),
+            sectionId,
+            stepId: shop.stepId,
+            detail: shopItem.cutoffLabel ? `Final shop — ${shopItem.cutoffLabel}` : "Final shop window",
+          });
+        }
+      }
+
+      for (const synthGroup of sectionData.synthesis) {
+        for (const recipe of synthGroup.recipes) {
+          if (!recipe.isSynthLocked) continue;
+          const isPermanent = recipe.recoveryStatus === "permanent";
+          if (playstyle === "story" && !isPermanent) continue;
+          addInlineItem({
+            id: recipe.markId,
+            label: `Synth: ${recipe.resultName} (${synthGroup.shopName})`,
+            kind: "objective",
+            completed: isInlineMarked(recipe.markId),
+            recoveryStatus: recipe.recoveryStatus ?? "permanent",
+            sectionId,
+            stepId: synthGroup.stepId,
+            detail: recipe.synthLockNote ? formatPlayerText(recipe.synthLockNote) : recipe.ingredients,
+          });
+        }
+      }
+
+      if (playstyle === "100%") {
+        const addEnemyBlueMagic = (
+          enemyName: string,
+          spells: readonly { abilityName: string; markId: string }[],
+          stepId?: string,
+        ) => {
+          for (const spell of spells) {
+            const mastery = blueMagicByAbilityName.get(spell.abilityName);
+            const markId = mastery?.id ?? spell.markId;
+            const hasLaterTeacher = mastery
+              ? mastery.teachers.some((teacher) => (chapterIndexById.get(teacher.chapterId) ?? -1) > chapterIndex)
+              : false;
+            addInlineItem({
+              id: markId,
+              label: `Blue Magic: ${spell.abilityName}`,
+              kind: "objective",
+              completed: isInlineMarked(markId) || isObjectiveComplete(markId),
+              recoveryStatus: hasLaterTeacher ? "recoverable" : "permanent",
+              sectionId,
+              stepId,
+              detail: `Quina Eat — ${enemyName}`,
+            });
+          }
+        };
+
+        for (const encounter of sectionData.bossEncounters) {
+          for (const enemy of encounter.enemies) {
+            if (encounter.optional && !NON_DEFEAT_OPTIONAL_ENEMY_IDS[enemy.enemyId]) {
+              addInlineItem({
+                id: enemy.markId,
+                label: `Optional Boss: ${enemy.name}`,
+                kind: "objective",
+                completed: isInlineMarked(enemy.markId),
+                recoveryStatus: "permanent",
+                sectionId,
+                stepId: encounter.stepId,
+                detail: encounter.title,
+              });
+            }
+            for (const steal of enemy.steals) {
+              addInlineItem({
+                id: steal.markId,
+                label: `Steal ${steal.itemName} (${enemy.name})`,
+                kind: "treasure",
+                completed: isInlineMarked(steal.markId),
+                recoveryStatus: "permanent",
+                sectionId,
+                stepId: encounter.stepId,
+                detail: `${steal.slot} steal — ${encounter.title}`,
+              });
+            }
+            addEnemyBlueMagic(enemy.name, enemy.blueMagic, encounter.stepId);
+          }
+        }
+
+        for (const pool of sectionData.areaPools) {
+          for (const enemy of pool.enemies) {
+            addEnemyBlueMagic(enemy.name, enemy.blueMagic);
+          }
+        }
+      }
+
+      if (playstyle === "100%" || playstyle === "platinum") {
+        for (const ate of sectionData.ates) {
+          const isForcedTutorial = ate.triggerMode === "automatic" && !ate.countsTowardMovieCritic;
+          if (isForcedTutorial) continue;
+          const ateRecord = ateByObjectiveId.get(ate.markId);
+          if (ateRecord?.exclusiveGroupId) {
+            const siblings = ateExclusiveSiblingsByGroupId.get(ateRecord.exclusiveGroupId) ?? [ateRecord];
+            if (siblings.some((sibling) => seenInlineIds.has(sibling.objectiveId))) continue;
+            const chosenSibling = siblings.find(
+              (sibling) => isInlineMarked(sibling.objectiveId) || isObjectiveComplete(sibling.objectiveId),
+            );
+            const branchNames = siblings.map((sibling) => sibling.title).join(" or ");
+            const targetId = chosenSibling?.objectiveId ?? ate.markId;
+            addInlineItem(
+              {
+                id: targetId,
+                label: `ATE Branch (choose 1): ${branchNames}`,
+                kind: "ate",
+                completed: Boolean(chosenSibling),
+                recoveryStatus: "permanent",
+                sectionId,
+                stepId: ate.stepId,
+                detail: chosenSibling
+                  ? `Recorded branch: ${chosenSibling.title}`
+                  : "Mutually exclusive single-save ATE branch — mark whichever scene you watch.",
+              },
+              siblings.map((sibling) => sibling.objectiveId),
+            );
+            continue;
+          }
+          addInlineItem({
+            id: ate.markId,
+            label: `ATE: ${ate.title}`,
+            kind: "ate",
+            completed: isInlineMarked(ate.markId) || isObjectiveComplete(ate.markId),
+            recoveryStatus: "permanent",
+            sectionId,
+            stepId: ate.stepId,
+            detail: ate.location,
+          });
+        }
+
+        if (platinumPlatform) {
+          for (const ach of sectionData.achievements ?? []) {
+            addChapterAchievement(ach, sectionId);
+          }
+        }
+      }
+    }
+  }
+
+  // Canonical chapter objectives eligible for this gate (used to deduplicate parent rollups
+  // whose children are all present in the same chapter gate).
+  const chapterObjectives = objectives.filter((objective) => {
+    if (!objective.chapterIds?.includes(chapterId)) return false;
+    if (objectiveCanonicalChapter[objective.id] && objectiveCanonicalChapter[objective.id] !== chapterId) {
+      return false;
+    }
+    return objectiveAppliesToPlaystyle(objective, playstyle, profile);
+  });
+  const chapterObjectiveIds = new Set<string>(chapterObjectives.map((objective) => objective.id));
+
+  const isRollupRepresentedInGate = (objectiveId: string): boolean => {
+    if (Object.hasOwn(objectiveToInlineMarks, objectiveId)) {
+      const marks = objectiveToInlineMarks[objectiveId];
+      if (marks.length > 0 && marks.every((markId) => gateInlineMarkIds.has(markId))) return true;
+    }
+    if (Object.hasOwn(objectiveToChildObjectives, objectiveId)) {
+      const childIds = objectiveToChildObjectives[objectiveId];
+      if (childIds.length > 0 && childIds.every((childId) => chapterObjectiveIds.has(childId) || gateInlineMarkIds.has(childId))) {
+        return true;
+      }
+    }
+    const groupedEvents = ateEventsByGroupObjectiveId.get(objectiveId);
+    if (groupedEvents && groupedEvents.length > 0 && groupedEvents.every((event) => gateInlineMarkIds.has(event.objectiveId))) {
+      return true;
+    }
+    return false;
+  };
 
   const items: CutoffGateItem[] = [];
   const seenIds = new Set<string>();
-  const addItem = (item: CutoffGateItem) => {
+  const addItem = (item: CutoffGateItem, extraSeenIds?: readonly string[]) => {
     if (seenIds.has(item.id)) return;
     seenIds.add(item.id);
+    for (const extraId of extraSeenIds ?? []) seenIds.add(extraId);
     items.push(item);
   };
 
@@ -553,107 +1113,90 @@ export function computeChapterCutoffGate({
     if (finalWarningIndex !== chapterIndex) continue;
 
     hasHardCutoff = true;
+    if (NERO_CHECKPOINT_ID_SET.has(record.objectiveId) && record.objectiveId !== "disc-4.return-to-gaia.nero-family" && neroSatisfied) {
+      continue;
+    }
+    if (isRollupRepresentedInGate(record.objectiveId)) continue;
+    if (playstyle === "100%" && (record.objectiveId === FESTIVAL_VIVI_WIN_ID || record.objectiveId === FESTIVAL_FREYA_WIN_ID)) {
+      addItem(
+        {
+          id: FESTIVAL_FREYA_WIN_ID,
+          label: "Festival of the Hunt — win with Freya (Coral Ring) or Vivi",
+          kind: "cutoff",
+          completed: festivalSatisfied,
+          recoveryStatus: "permanent",
+          stepId: targetStepIdByObjective?.get(FESTIVAL_FREYA_WIN_ID) ?? targetStepIdByObjective?.get(FESTIVAL_VIVI_WIN_ID),
+          detail: formatPlayerText(record.deadline),
+        },
+        [FESTIVAL_VIVI_WIN_ID],
+      );
+      continue;
+    }
     addItem({
       id: record.objectiveId,
       label: formatPlayerText(record.title),
       kind: "cutoff",
       completed: isObjectiveComplete(record.objectiveId),
       recoveryStatus: missableRecoveryStatus(record),
+      stepId: targetStepIdByObjective?.get(record.objectiveId),
       detail: formatPlayerText(record.deadline),
     });
   }
 
-  // 2. Inline treasures / field pickups, trackable ATEs, and platform achievements in this chapter.
-  // GATE RELEASE INVARIANT: In True 100% mode, EVERY unchecked field pickup / treasure / trackable ATE
-  // in this chapter keeps the gate open until checked off!
-  if (inlineBundle) {
-    const platinumPlatform = resolvePlatinumPlatform(profile.platform);
-    for (const [sectionId, sectionData] of Object.entries(inlineBundle.sections)) {
-      for (const treasure of sectionData.treasures) {
-        const isMissablePickup =
-          treasure.availability === "one-time" || treasure.availability === "limited-window";
-        if (playstyle !== "100%" && !isMissablePickup) continue;
-        const qtySuffix = treasure.quantity && treasure.quantity > 1 ? ` ×${treasure.quantity}` : "";
-        addItem({
-          id: treasure.markId,
-          label: `${treasure.itemName}${qtySuffix}`,
-          kind: "treasure",
-          completed: isInlineMarked(treasure.markId),
-          recoveryStatus: treasure.recoveryStatus ?? (isMissablePickup ? "permanent" : "recoverable"),
-          sectionId,
-          stepId: treasure.stepId,
-          detail: treasure.location ? formatPlayerText(treasure.location) : undefined,
-        });
-      }
-
-      if (playstyle === "100%" || playstyle === "platinum") {
-        for (const ate of sectionData.ates) {
-          const isForcedTutorial = ate.triggerMode === "automatic" && !ate.countsTowardMovieCritic;
-          if (isForcedTutorial) continue;
-          const ateRecord = ateByObjectiveId.get(ate.markId);
-          if (ateRecord?.exclusiveGroupId) {
-            const siblings = ateExclusiveSiblingsByGroupId.get(ateRecord.exclusiveGroupId) ?? [ateRecord];
-            if (siblings.some((sibling) => seenIds.has(sibling.objectiveId))) continue;
-            const chosenSibling = siblings.find(
-              (sibling) => isInlineMarked(sibling.objectiveId) || isObjectiveComplete(sibling.objectiveId),
-            );
-            const branchNames = siblings.map((sibling) => sibling.title).join(" or ");
-            const targetId = chosenSibling?.objectiveId ?? ate.markId;
-            addItem({
-              id: targetId,
-              label: `ATE Branch (choose 1): ${branchNames}`,
-              kind: "ate",
-              completed: Boolean(chosenSibling),
-              recoveryStatus: "permanent",
-              sectionId,
-              stepId: ate.stepId,
-              detail: chosenSibling
-                ? `Recorded branch: ${chosenSibling.title}`
-                : "Mutually exclusive single-save ATE branch — mark whichever scene you watch.",
-            });
-            for (const sibling of siblings) seenIds.add(sibling.objectiveId);
-            continue;
-          }
-          addItem({
-            id: ate.markId,
-            label: `ATE: ${ate.title}`,
-            kind: "ate",
-            completed: isInlineMarked(ate.markId) || isObjectiveComplete(ate.markId),
-            recoveryStatus: "permanent",
-            sectionId,
-            stepId: ate.stepId,
-            detail: ate.location,
-          });
-        }
-      }
-
-      if (playstyle === "platinum") {
-        for (const ach of sectionData.achievements ?? []) {
-          const info = ach.byPlatform[platinumPlatform];
-          if (!info) continue;
-          addItem({
-            id: info.objectiveId,
-            label: info.name,
-            kind: "achievement",
-            completed: isInlineMarked(info.objectiveId) || isObjectiveComplete(info.objectiveId),
-            recoveryStatus: "permanent",
-            sectionId,
-            stepId: ach.stepId,
-            detail: info.criteria,
-          });
-        }
-      }
-    }
+  // 2. Inline items collected from the chapter bundle (treasures, final shops, synth-locked recipes,
+  // boss steals, optional bosses, chapter Blue Magic, ATEs, and active platform achievements).
+  for (const inlineItem of inlineItems) {
+    const ateRecord = ateByObjectiveId.get(inlineItem.id);
+    const extraIds = ateRecord?.exclusiveGroupId
+      ? (ateExclusiveSiblingsByGroupId.get(ateRecord.exclusiveGroupId) ?? []).map((sibling) => sibling.objectiveId)
+      : undefined;
+    addItem(inlineItem, extraIds);
   }
 
   // 3. Canonical chapter objectives for the active Playstyle Mode.
-  for (const objective of objectives) {
-    if (!objective.chapterIds?.includes(chapterId)) continue;
-    if (objectiveCanonicalChapter[objective.id] && objectiveCanonicalChapter[objective.id] !== chapterId) {
+  let tetraMasterTotal = 0;
+  let tetraMasterCompleted = 0;
+
+  for (const objective of chapterObjectives) {
+    if (objective.id.startsWith("tetra-master.card.")) {
+      tetraMasterTotal += 1;
+      if (isObjectiveComplete(objective.id)) tetraMasterCompleted += 1;
       continue;
     }
-    if (!objectiveAppliesToPlaystyle(objective, playstyle, profile)) continue;
+    if (objective.id === HAMMER_ENDING_ID && playstyle === "100%") continue;
+    if (NERO_CHECKPOINT_ID_SET.has(objective.id) && objective.id !== "disc-4.return-to-gaia.nero-family") continue;
     if (seenIds.has(objective.id)) continue;
+    if (isRollupRepresentedInGate(objective.id)) continue;
+
+    if (playstyle === "100%" && (objective.id === FESTIVAL_FREYA_WIN_ID || objective.id === FESTIVAL_VIVI_WIN_ID)) {
+      if (seenIds.has(FESTIVAL_FREYA_WIN_ID) || seenIds.has(FESTIVAL_VIVI_WIN_ID)) continue;
+      addItem(
+        {
+          id: FESTIVAL_FREYA_WIN_ID,
+          label: "Festival of the Hunt — win with Freya (Coral Ring) or Vivi",
+          kind: "objective",
+          completed: festivalSatisfied,
+          recoveryStatus: "permanent",
+          stepId: targetStepIdByObjective?.get(FESTIVAL_FREYA_WIN_ID) ?? targetStepIdByObjective?.get(FESTIVAL_VIVI_WIN_ID),
+          detail: "Single-save mutually exclusive outcome — mark whichever winner you complete.",
+        },
+        [FESTIVAL_VIVI_WIN_ID],
+      );
+      continue;
+    }
+
+    if (objective.id === NERO_FAMILY_GOAL_ID) {
+      addItem({
+        id: NERO_FAMILY_GOAL_ID,
+        label: formatPlayerText(objective.title),
+        kind: "objective",
+        completed: neroSatisfied,
+        recoveryStatus: "permanent",
+        stepId: targetStepIdByObjective?.get(NERO_FAMILY_GOAL_ID),
+        detail: "Complete any 9 of 18 Nero Family checkpoints and claim the Protect Ring at Tantalus Hideout.",
+      });
+      continue;
+    }
 
     const ateRecord = ateByObjectiveId.get(objective.id);
     if (ateRecord?.exclusiveGroupId) {
@@ -662,17 +1205,20 @@ export function computeChapterCutoffGate({
       const chosenSibling = siblings.find(
         (sibling) => isInlineMarked(sibling.objectiveId) || isObjectiveComplete(sibling.objectiveId),
       );
-      addItem({
-        id: chosenSibling?.objectiveId ?? objective.id,
-        label: `ATE Branch (choose 1): ${siblings.map((sibling) => sibling.title).join(" or ")}`,
-        kind: "ate",
-        completed: Boolean(chosenSibling),
-        recoveryStatus: "permanent",
-        detail: chosenSibling
-          ? `Recorded branch: ${chosenSibling.title}`
-          : "Mutually exclusive single-save ATE branch — mark whichever scene you watch.",
-      });
-      for (const sibling of siblings) seenIds.add(sibling.objectiveId);
+      addItem(
+        {
+          id: chosenSibling?.objectiveId ?? objective.id,
+          label: `ATE Branch (choose 1): ${siblings.map((sibling) => sibling.title).join(" or ")}`,
+          kind: "ate",
+          completed: Boolean(chosenSibling),
+          recoveryStatus: "permanent",
+          stepId: targetStepIdByObjective?.get(chosenSibling?.objectiveId ?? objective.id),
+          detail: chosenSibling
+            ? `Recorded branch: ${chosenSibling.title}`
+            : "Mutually exclusive single-save ATE branch — mark whichever scene you watch.",
+        },
+        siblings.map((sibling) => sibling.objectiveId),
+      );
       continue;
     }
 
@@ -689,6 +1235,22 @@ export function computeChapterCutoffGate({
       kind: objective.id.startsWith("achievement.") ? "achievement" : "objective",
       completed: isObjectiveComplete(objective.id),
       recoveryStatus,
+      stepId: targetStepIdByObjective?.get(objective.id),
+    });
+  }
+
+  if (tetraMasterTotal > 0) {
+    const remainingCards = tetraMasterTotal - tetraMasterCompleted;
+    addItem({
+      id: "tetra-master.cards.summary",
+      label: remainingCards === 0
+        ? `Tetra Master — all ${tetraMasterTotal} cards collected`
+        : `Tetra Master — ${remainingCards}/${tetraMasterTotal} cards remaining`,
+      kind: "objective",
+      completed: remainingCards === 0,
+      recoveryStatus: "recoverable",
+      detail: "Track all 100 Tetra Master cards in Reference → Cards.",
+      reference: "cards",
     });
   }
 

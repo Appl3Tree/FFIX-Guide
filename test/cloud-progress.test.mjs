@@ -17,13 +17,16 @@ test("Firebase config stays local-only when absent or partial, validates the gui
   assert.equal(partial.enabled, false);
   assert.equal(partial.incomplete, true);
   assert.equal(evaluateFirebaseConfig({ measurementId: "analytics-only" }).incomplete, true);
-  const complete = evaluateFirebaseConfig({ apiKey: "key", authDomain: "auth", projectId: "project", appId: "app", guideSlug: "ff9" });
+  const complete = evaluateFirebaseConfig({ apiKey: "key", authDomain: "ff-guides.firebaseapp.com", projectId: "project", appId: "app", guideSlug: "ff9" });
   assert.equal(complete.enabled, true);
   assert.equal(complete.incomplete, false);
   assert.deepEqual(complete.missing, []);
-  const badSlug = evaluateFirebaseConfig({ apiKey: "key", authDomain: "auth", projectId: "project", appId: "app", guideSlug: "FFIX-Guide" });
+  const badSlug = evaluateFirebaseConfig({ apiKey: "key", authDomain: "ff-guides.firebaseapp.com", projectId: "project", appId: "app", guideSlug: "FFIX-Guide" });
   assert.equal(badSlug.enabled, false);
   assert.equal(badSlug.incomplete, true);
+  const placeholder = evaluateFirebaseConfig({ apiKey: "replace-me", authDomain: "ff-guides.firebaseapp.com", projectId: "project", appId: "app", guideSlug: "ff9" });
+  assert.equal(placeholder.enabled, false);
+  assert.equal(placeholder.incomplete, true);
 });
 
 test("cloud library validation accepts the current profile schema", () => {

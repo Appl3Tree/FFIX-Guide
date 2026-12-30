@@ -9,7 +9,7 @@ import { walkthroughChapters as disc4WalkthroughChapters } from "../src/data/wal
 
 test("every objective has at least one valid guide chapter pointer", () => {
   const chapterIds = new Set(guideAreas.map((area) => area.id));
-  assert.equal(objectives.length, 1038);
+  assert.equal(objectives.length, 1040);
   for (const objective of objectives) {
     assert.ok(objective.chapterIds?.length, objective.id);
     assert.ok(objective.chapterIds.every((chapterId) => chapterIds.has(chapterId)), objective.id);

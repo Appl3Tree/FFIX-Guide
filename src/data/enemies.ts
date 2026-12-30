@@ -367,7 +367,6 @@ const battleIifaTreeMistodonReferenceSources = [...battleIifaTreeEnemySources, "
 const battleIifaTreeMistodonStealsObjectiveId = "disc-2.battle-of-iifa-tree.mistodon-steals";
 const battleIifaTreeMistodonStealsMissableId = "missable.disc-2.battle-of-iifa-tree.mistodon-steals";
 const battleIifaTreeMistodonStealsCutoffId = "cutoff.iifa-tree-return.mistodon-steals";
-const battleIifaTreeAngelSnackObjectiveId = "disc-2.battle-of-iifa-tree.angel-snack";
 const scarletHairStealsObjectiveId = "disc-2.return-to-madain-sari.scarlet-hair-steals";
 const scarletHairStealsMissableId = "missable.disc-2.return-to-madain-sari.scarlet-hair-steals";
 const scarletHairStealsCutoffId = "cutoff.return-to-madain-sari.scarlet-hair-steals";
@@ -398,11 +397,14 @@ const hadesEnemySources = [...hadesEncounterSources, "cavesofnarshe-hades", "ffo
 const finalBattleEnemySources = ["gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown", "rpgclassics-memoria"];
 const finalBattleStatsSources = ["gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown"];
 const ozmaEnemySources = ["gamefaqs-ultimate-monster-71891", "gamefaqs-items-71891", "gamefaqs-final-preparations-71891", "gamefaqs-boss-guide-31490", "cavesofnarshe-ozma", "rpgclassics-ozma", "ffwiki-ozma"];
-type LocalEnemyInput = Pick<EnemyRecord, "id" | "name" | "encounterIds" | "stats" | "steals" | "drops" | "facts" | "blueMagic" | "strategies" | "preparationGuidance" | "routeObjectiveIds" | "notes">;
+type LocalEnemyInput = Pick<EnemyRecord, "id" | "name" | "stats" | "steals" | "drops" | "facts" | "blueMagic" | "strategies" | "preparationGuidance" | "routeObjectiveIds" | "notes"> & {
+  encounterIds?: string[];
+};
 
 function chapterEnemy(record: LocalEnemyInput, chapterId: string, sourceIds: string[]): EnemyRecord {
   return {
     ...record,
+    encounterIds: record.encounterIds ?? worldMapEncounterIdsByEnemy.get(record.id) ?? [],
     kind: "ordinary",
     chapterId,
     versionScope: "PlayStation walkthrough data; parity with remastered releases has not been audited.",
@@ -3914,10 +3916,10 @@ const battleIifaTreeEncounters: EnemyEncounter[] = [
     kind: "fixed",
     formation: [{ enemyId: "enemy.mistodon-a", quantity: 2 }],
     sourceIds: [...battleIifaTreeEnemySources, "ffwiki-iifa-tree"],
-    objectiveIds: [battleIifaTreeMistodonStealsObjectiveId, battleIifaTreeAngelSnackObjectiveId],
+    objectiveIds: [battleIifaTreeMistodonStealsObjectiveId],
     missableIds: [battleIifaTreeMistodonStealsMissableId],
     cutoffIds: [battleIifaTreeMistodonStealsCutoffId],
-    notes: ["GameFAQs, Jegged, and Gamer Guides identify this as a scripted two-Mistodon fight. Complete any desired steals or Quina Eat attempt before using Life, Phoenix Down, or other undead-kill tactics."],
+    notes: ["GameFAQs, Jegged, and Gamer Guides identify this as a scripted two-Mistodon fight. Complete any desired steals before using Life or another quick way to defeat undead enemies."],
   },
   {
     id: "encounter.iifa-tree-return.mistodon-after-dagger",
@@ -3927,7 +3929,7 @@ const battleIifaTreeEncounters: EnemyEncounter[] = [
     kind: "fixed",
     formation: [{ enemyId: "enemy.mistodon-a", quantity: 1 }],
     sourceIds: [...battleIifaTreeEnemySources, "ffwiki-iifa-tree"],
-    objectiveIds: [battleIifaTreeMistodonStealsObjectiveId, battleIifaTreeAngelSnackObjectiveId],
+    objectiveIds: [battleIifaTreeMistodonStealsObjectiveId],
     missableIds: [battleIifaTreeMistodonStealsMissableId],
     cutoffIds: [battleIifaTreeMistodonStealsCutoffId],
     notes: ["Jegged describes one solo Mistodon battle after Dagger leaves. Other guides group the following waves differently, so this fixed encounter records only the separately described solo battle."],
@@ -3940,7 +3942,7 @@ const battleIifaTreeEncounters: EnemyEncounter[] = [
     kind: "fixed",
     formation: [{ enemyId: "enemy.mistodon-a", quantity: null, quantityRange: { min: 1, max: 2 } }],
     sourceIds: ["ff9-kouryaku-disc2-iifa-tree"],
-    objectiveIds: [battleIifaTreeMistodonStealsObjectiveId, battleIifaTreeAngelSnackObjectiveId],
+    objectiveIds: [battleIifaTreeMistodonStealsObjectiveId],
     missableIds: [battleIifaTreeMistodonStealsMissableId],
     cutoffIds: [battleIifaTreeMistodonStealsCutoffId],
     notes: ["Kouryaku.red describes a story-triggered fight at this point with one or two Mistodon [A], preserved as a 1–2 formation range. The source does not say whether this is the same pool GameFAQs calls random or whether it resets after leaving and re-entering."],
@@ -3953,7 +3955,7 @@ const battleIifaTreeEncounters: EnemyEncounter[] = [
     kind: "fixed",
     formation: [{ enemyId: "enemy.mistodon-a", quantity: null, quantityRange: { min: 1, max: 2 } }],
     sourceIds: ["ff9-kouryaku-disc2-iifa-tree"],
-    objectiveIds: [battleIifaTreeMistodonStealsObjectiveId, battleIifaTreeAngelSnackObjectiveId],
+    objectiveIds: [battleIifaTreeMistodonStealsObjectiveId],
     missableIds: [battleIifaTreeMistodonStealsMissableId],
     cutoffIds: [battleIifaTreeMistodonStealsCutoffId],
     notes: ["Kouryaku.red describes a second story-triggered fight immediately before the Summoning Mound, with one or two Mistodon [A], preserved as a 1–2 formation range. The source does not say whether this is the same pool GameFAQs calls random or whether it resets after leaving and re-entering."],
@@ -3966,7 +3968,7 @@ const battleIifaTreeEncounters: EnemyEncounter[] = [
     kind: "random-pool",
     formation: [{ enemyId: "enemy.mistodon-a", quantity: null }],
     sourceIds: [...battleIifaTreeEnemySources, "flactem-iifa-tree", "ffwiki-iifa-tree"],
-    objectiveIds: [battleIifaTreeMistodonStealsObjectiveId, battleIifaTreeAngelSnackObjectiveId],
+    objectiveIds: [battleIifaTreeMistodonStealsObjectiveId],
     missableIds: [battleIifaTreeMistodonStealsMissableId],
     cutoffIds: [battleIifaTreeMistodonStealsCutoffId],
     notes: ["GameFAQs' Excalibur II route calls one or two fights on the later descent random, and its PS1 walkthrough says Mistodons continue to appear after leaving at the top and returning. Kouryaku.red instead describes two lower-route trigger points, each with one or two Mistodon [A], without discussing re-entry or whether they are the same pool. Other story guides describe forced Mistodon waves. Final Fantasy Wiki's Iifa Tree page calls the lower Tree Path encounters fixed, adding counterevidence to the random-pool report, but does not discuss leaving and re-entering. Flactem's Disc II route independently lists Mistodon with Ore/Hi-Potion steals and Angel's Snack, then describes additional fights along the story descent; it does not call those battles random or report a post-exit/re-entry reset. EliteGrindLab says the scripted waves cannot be refought or farmed. Keep the reported downhill pool separate from Kouryaku.red's two source-scoped trigger points and the fixed upper pair/solo; whether any lower encounter repeats or offers the same loot table remains unverified."],
@@ -4308,11 +4310,22 @@ export const enemyEncounters: EnemyEncounter[] = allEnemyEncounters.map((encount
   sourceIds: [...new Set(encounter.sourceIds)],
 }));
 
+// Read world-map backlinks from the formations rather than maintaining a second roster.
+const worldMapEncounterIdsByEnemy = new Map<string, string[]>();
+for (const pool of [disc12MistContinentEncounters, disc3MistContinentEncounters, disc4MistContinentEncounters, disc4WorldMapEncounters]) {
+  for (const encounter of pool) {
+    for (const { enemyId } of encounter.formation) {
+      const ids = worldMapEncounterIdsByEnemy.get(enemyId);
+      if (ids) ids.push(encounter.id);
+      else worldMapEncounterIdsByEnemy.set(enemyId, [encounter.id]);
+    }
+  }
+}
+
 const disc4WorldMapEnemyRecords: EnemyRecord[] = [
   disc4WorldMapEnemy({
     id: "enemy.bandersnatch",
     name: "Bandersnatch",
-    encounterIds: [],
     stats: disc4WorldMapStats([["level", 14], ["HP", 899], ["MP", 464], ["EXP", 787], ["AP", 2], ["Gil", 347]], "rpgclassics-bestiary-a-c", "cour89-monster-index"),
     steals: [
       sourcedLoot("common", "game-item.potion", [enemyListSourceId, "rpgclassics-bestiary-a-c", "opatil-steal-list"]),
@@ -4359,7 +4372,6 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
   disc4WorldMapEnemy({
     id: "enemy.grand-dragon",
     name: "Grand Dragon",
-    encounterIds: [],
     stats: disc4WorldMapStats([["level", 60], ["HP", 13206], ["MP", 2550], ["EXP", 35208], ["AP", 3], ["Gil", 2604]], "rpgclassics-bestiary-c-g", "cour89-monster-index"),
     steals: [sourcedLoot("common", "game-item.tent", [enemyListSourceId, "rpgclassics-bestiary-c-g"]), sourcedLoot("uncommon", "game-item.ether", [enemyListSourceId, "rpgclassics-bestiary-c-g"]), enemyLoot("semi-rare", null, "Nothing"), sourcedLoot("rare", "game-item.rising-sun", [enemyListSourceId, "rpgclassics-bestiary-c-g"])],
     drops: [enemyLoot("always", null, "Nothing"), sourcedLoot("common", "game-item.phoenix-down", [enemyListSourceId, "rpgclassics-bestiary-c-g"]), sourcedLoot("uncommon", "game-item.ether", [enemyListSourceId, "rpgclassics-bestiary-c-g"]), sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "rpgclassics-bestiary-c-g"])],
@@ -4396,7 +4408,6 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
   disc4WorldMapEnemy({
     id: "enemy.hecteyes",
     name: "Hecteyes",
-    encounterIds: [],
     stats: disc4WorldMapStats([["level", 51], ["HP", 9567], ["MP", 2033], ["EXP", 17096], ["AP", 3], ["Gil", 2049]], "rpgclassics-kraken-bestiary", "cour89-monster-index"),
     steals: [sourcedLoot("common", "game-item.hi-potion", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), sourcedLoot("uncommon", "game-item.vaccine", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), sourcedLoot("semi-rare", "game-item.phoenix-pinion", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), enemyLoot("rare", null, "Nothing")],
     drops: [enemyLoot("always", null, "Nothing"), sourcedLoot("common", "game-item.phoenix-down", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), sourcedLoot("uncommon", "game-item.vaccine", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "rpgclassics-kraken-bestiary"])],
@@ -4444,7 +4455,6 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
   disc4WorldMapEnemy({
     id: "enemy.vepal-green",
     name: "Vepal [Green]",
-    encounterIds: [],
     stats: disc4WorldMapStats([["level", 34], ["HP", 4363], ["MP", 1188], ["EXP", 6434], ["AP", 2], ["Gil", 1270]], "rpgclassics-bestiary-t-z"),
     steals: [sourcedLoot("common", "game-item.hi-potion", [enemyListSourceId, "rpgclassics-bestiary-t-z"]), enemyLoot("uncommon", null, "Nothing"), sourcedLoot("semi-rare", "game-item.phoenix-pinion", [enemyListSourceId, "rpgclassics-bestiary-t-z"]), sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "rpgclassics-bestiary-t-z"])],
     drops: [enemyLoot("always", null, "Nothing"), sourcedLoot("common", "game-item.hi-potion", [enemyListSourceId, "rpgclassics-bestiary-t-z"]), sourcedLoot("uncommon", "game-item.echo-screen", [enemyListSourceId, "rpgclassics-bestiary-t-z"]), enemyLoot("rare", null, "Nothing")],
@@ -4462,7 +4472,6 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
   disc4WorldMapEnemy({
     id: "enemy.mistodon-b",
     name: "Mistodon [B]",
-    encounterIds: [],
     stats: disc4WorldMapStats([["level", 56], ["HP", 11434], ["MP", 2301], ["EXP", 24276], ["AP", 2], ["Gil", 2023]], "rpgclassics-kraken-bestiary", "ffsky-monster-encyclopedia-m"),
     steals: [sourcedLoot("common", "game-item.ore", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), sourcedLoot("uncommon", "game-item.hi-potion", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
     drops: [enemyLoot("always", null, "Nothing"), sourcedLoot("common", "game-item.peridot", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), sourcedLoot("uncommon", "game-item.ether", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), enemyLoot("rare", null, "Nothing")],
@@ -5132,10 +5141,10 @@ const battleIifaTreeEnemyRecords: EnemyRecord[] = [
         sourcedFact("status-vulnerability", "Berserk, Confuse, Darkness, KO, Doom, Freeze, Heat, Mini, Petrify, Poison, Silence, Sleep, Slow, Stop, Trouble, and Venom", [enemyListSourceId, "ffsky-monster-encyclopedia-m"]),
         sourcedFact("attack", "Mist", [enemyListSourceId, "ffsky-monster-encyclopedia-m"], "Can inflict Sleep on the party."),
       ],
-      blueMagic: [{ name: "Angel's Snack", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "gamefaqs-monster-list-20490"], objectiveIds: [battleIifaTreeAngelSnackObjectiveId] }],
-      strategies: [{ title: "Prepare for Sleep and exploit its undead nature", detail: "Mist can put the party to Sleep, so equip Insomniac where available. Life or Phoenix Down defeats Mistodon quickly; use those only after any desired Hi-Potion/Ore steals or Quina's Angel's Snack Eat attempt. Conditional Peridot/Ether drops require a normal KO victory, so do not use an undead-kill shortcut if pursuing those drop slots.", sourceIds: battleIifaTreeEnemySources }],
+      blueMagic: [],
+      strategies: [{ title: "Prepare for Sleep and exploit its undead nature", detail: "Mist can put the party to Sleep, so equip Insomniac. Steal the Hi-Potion and Ore before using Life. Use damage to finish the fight instead if you want a chance at Peridot or Ether drops.", sourceIds: battleIifaTreeEnemySources }],
       preparationGuidance: battleIifaTreePreparationGuidance,
-      routeObjectiveIds: [battleIifaTreeMistodonStealsObjectiveId, battleIifaTreeAngelSnackObjectiveId],
+      routeObjectiveIds: [battleIifaTreeMistodonStealsObjectiveId],
       notes: ["GameFAQs, Jegged, and Cour89 agree on the Disc II variant's level and HP; Cour89 also matches GameFAQs on MP, EXP, and Gil. GameFAQs reports AP 2, while Cour89 and the older PAL PlayStation Monster List report AP 2–3; retain each published value as a source-specific discrepancy. Cour89's page lists Ore at 100% and Hi-Potion at 25% for steals, then Peridot at 37.5%/approximately 0.4% and Ether at 12.5% for drops; the older PAL table reports corresponding 256/256, 64/256, 96/256, 1/256, and 32/256 values. These are published table rates, not measured or release-verified behavior. GameFAQs assigns Peridot to Common and Rare drop slots and Ether to Uncommon; Jegged reports those same item identities at Uncommon Peridot, Rare Ether, and Very Rare Peridot, with differing source-reported rates. Cour89's table lists no Eat result, while GameFAQs lists Angel's Snack. Preserve these source-scoped disagreements. The fixed pair and solo fight are separate from the later random downhill encounters reported by GameFAQs; whether that pool repeats the same loot table after leaving and re-entering remains disputed, so the linked cutoff is not a conclusive permanent-loss claim."],
     }, battleIifaTreeChapterId, battleIifaTreeMistodonReferenceSources),
     missableIds: [battleIifaTreeMistodonStealsMissableId],
@@ -7549,7 +7558,6 @@ const trenoGriffinEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [
       { title: "Use Steiner's recommended equipment", detail: "Jegged recommends Blood Sword, Gold Choker, and Bird Killer: the sword restores HP on each hit, the accessory halves Wind damage, and Bird Killer increases damage against the Griffin.", sourceIds: ["jegged-treno"] },
-      { title: "Choose Quina if Twister is ready", detail: "RPGClassics also recommends fighting with Quina and casting Twister if the spell has been learned.", sourceIds: ["rpgclassics-treno-monsters"] },
     ],
     preparationGuidance: trenoGriffinPreparationGuidance,
     routeObjectiveIds: [trenoGriffinObjectiveId],
@@ -7977,7 +7985,7 @@ const lindblumEnemyRecords: EnemyRecord[] = [
       sourcedFact("status-vulnerability", "Berserk, Confuse, Darkness, KO, Doom, Freeze, Heat, Mini, Petrify, Poison, Silence, Sleep, Slow, Stop, Trouble, and Venom", [enemyListSourceId, "cavesofnarshe-hunt-enemies"]),
       sourcedFact("attack", "Drain", [enemyListSourceId], "Can drain roughly 50 HP from Zidane during the Festival."),
     ],
-    blueMagic: [{ name: "Matra Magic", command: "Eat", sourceIds: [enemyListSourceId], objectiveIds: [] }],
+    blueMagic: [],
     strategies: [{ title: "Keep its points in context", detail: "Trick Sparrow is a weaker point source than Fang. Sources disagree on its ordinary EXP/AP/Gil and whether the Common Ore steal applies during the Festival: EliteGrindLab reports one Ore, while GameFAQs' Festival text says Hunt battles give no item rewards and Caves of Narshe lists no steal.", sourceIds: [...huntEnemySources, "elitegrindlab-lindblum"] }],
     routeObjectiveIds: [],
     notes: ["The normal Trick Sparrow table lists an Ore steal, 65 EXP, 1 AP, and 198 Gil. The Festival minigame reference says Hunt enemies award no EXP/AP/Gil/items, while Caves of Narshe's Hunt row repeats the normal EXP/AP/Gil but lists no steals or drops. EliteGrindLab reports a single Ore steal for Trick Sparrow (Hunt). This event-only record preserves the conflict instead of treating the base loot table as certain Hunt behavior."],
@@ -9093,39 +9101,10 @@ const gimmeCatEnemyRecords: EnemyRecord[] = [
   }, lanarMarshChapterId, [...gimmeCatSources, "ffwiki-gimme-cat"]),
 ];
 
-const disc4WorldMapEncounterIdsByEnemy = new Map<string, string[]>();
-for (const encounter of disc4WorldMapEncounters) {
-  for (const { enemyId } of encounter.formation) {
-    disc4WorldMapEncounterIdsByEnemy.set(enemyId, [...(disc4WorldMapEncounterIdsByEnemy.get(enemyId) ?? []), encounter.id]);
-  }
-}
-
-const disc3MistContinentEncounterIdsByEnemy = new Map<string, string[]>();
-for (const encounter of disc3MistContinentEncounters) {
-  for (const { enemyId } of encounter.formation) {
-    disc3MistContinentEncounterIdsByEnemy.set(enemyId, [...(disc3MistContinentEncounterIdsByEnemy.get(enemyId) ?? []), encounter.id]);
-  }
-}
-
-const disc12MistContinentEncounterIdsByEnemy = new Map<string, string[]>();
-for (const encounter of disc12MistContinentEncounters) {
-  for (const { enemyId } of encounter.formation) {
-    disc12MistContinentEncounterIdsByEnemy.set(enemyId, [...(disc12MistContinentEncounterIdsByEnemy.get(enemyId) ?? []), encounter.id]);
-  }
-}
-
-const disc4MistContinentEncounterIdsByEnemy = new Map<string, string[]>();
-for (const encounter of disc4MistContinentEncounters) {
-  for (const { enemyId } of encounter.formation) {
-    disc4MistContinentEncounterIdsByEnemy.set(enemyId, [...(disc4MistContinentEncounterIdsByEnemy.get(enemyId) ?? []), encounter.id]);
-  }
-}
-
 const disc3MistContinentEnemyRecords: EnemyRecord[] = [
   chapterEnemy({
     id: "enemy.garuda",
     name: "Garuda",
-    encounterIds: [],
     stats: crossCheckedStats([["level", 35], ["HP", 3521], ["MP", 1216], ["EXP", 6933], ["Gil", 1279]], ["gamefaqs-monster-list-20490", "rpgclassics-bestiary-c-g"]),
     steals: [
       sourcedLoot("common", "game-item.ore", garudaLootSources),
@@ -9216,7 +9195,6 @@ const disc3MistContinentEnemyRecords: EnemyRecord[] = [
     ...chapterEnemy({
       id: "enemy.friendly-garuda",
       name: "Friendly Garuda",
-      encounterIds: [],
       stats: [
         ...crossCheckedStats([["level", 42], ["MP", 1570], ["EXP", 0], ["Gil", 0]], ["gamefaqs-monster-list-20490", "ffwiki-garuda-ix"]),
         ...crossCheckedStats([["AP", 40]], ["gamefaqs-monster-list-20490", "rpgclassics-friendly-monsters"]),
@@ -9907,11 +9885,7 @@ function ordinaryLootConflict(enemyId: string, method: "steal" | "drop", slot: E
 }
 
 export const enemyRecords: EnemyRecord[] = allEnemyRecords.map((enemy) => {
-  const disc12MistEncounterIds = disc12MistContinentEncounterIdsByEnemy.get(enemy.id) ?? [];
-  const disc4MistEncounterIds = disc4MistContinentEncounterIdsByEnemy.get(enemy.id) ?? [];
-  const disc4EncounterIds = disc4WorldMapEncounterIdsByEnemy.get(enemy.id) ?? [];
-  const disc3MistEncounterIds = disc3MistContinentEncounterIdsByEnemy.get(enemy.id) ?? [];
-  const additionalEncounterIds = [...disc12MistEncounterIds, ...disc3MistEncounterIds, ...disc4MistEncounterIds, ...disc4EncounterIds];
+  const worldMapEncounterIds = worldMapEncounterIdsByEnemy.get(enemy.id);
   const ordinaryLootSourceId = ordinaryLootCrossCheckSourceIds[enemy.id];
   const crossCheckedLoot = (method: "steal" | "drop", slots: EnemyLootSlot[]) => slots.map((slot) => {
     const conflict = ordinaryLootConflict(enemy.id, method, slot.slot);
@@ -9929,7 +9903,9 @@ export const enemyRecords: EnemyRecord[] = allEnemyRecords.map((enemy) => {
       ...enemy.facts.flatMap((fact) => fact.sourceIds),
       ...enemy.strategies.flatMap((strategy) => strategy.sourceIds),
     ])],
-    encounterIds: [...new Set([...enemy.encounterIds, ...additionalEncounterIds])],
+    encounterIds: worldMapEncounterIds && enemy.encounterIds !== worldMapEncounterIds
+      ? [...new Set([...enemy.encounterIds, ...worldMapEncounterIds])]
+      : enemy.encounterIds,
     stats: enemy.stats.map((claim) => ({ ...claim, sourceIds: [...new Set(claim.sourceIds)] })),
     steals: crossCheckedLoot("steal", enemy.steals),
     drops: crossCheckedLoot("drop", enemy.drops),

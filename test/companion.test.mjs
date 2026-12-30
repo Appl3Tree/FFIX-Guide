@@ -12,6 +12,7 @@ import {
   computeChapterCutoffGate,
   computePlaystyleProgress,
   findNextMissableCutoff,
+  getCanonicalTrue100Keys,
   isObjectiveOrExclusiveAteSatisfied,
   isProtectedCutoffRecord,
   objectiveAppliesToPlaystyle,
@@ -401,13 +402,12 @@ test("mutually exclusive Vivi Treno ATEs fold into a single slot for gate releas
   );
   assert.equal(viviBranchItems.length, 1, "mutually exclusive Vivi ATEs must fold into one gate slot");
 
-  // Complete every chapter gate item using ONLY ate.treno-hippos-prize (never ate.treno-home-sweet-home)
+  // Record explicit Vivi Treno ATE choice (applyStepMarksToProfile refuses to guess exclusive ATE branches)
+  profile = setMark(profile, "ate.treno-hippos-prize", true, lib.deviceId, 195);
+  // Complete remaining chapter gate items using ONLY ate.treno-hippos-prize (never ate.treno-home-sweet-home)
   for (const item of initialGate.remainingItems) {
-    if (item.id === "ate.treno-home-sweet-home") {
-      profile = applyStepMarksToProfile(profile, ["ate.treno-hippos-prize"], lib.deviceId, 200);
-    } else {
-      profile = applyStepMarksToProfile(profile, [item.id], lib.deviceId, 200);
-    }
+    if (item.id === "ate.treno-home-sweet-home" || item.id === "ate.treno-hippos-prize") continue;
+    profile = applyStepMarksToProfile(profile, [item.id], lib.deviceId, 200);
   }
   assert.equal(profile.marks["ate.treno-hippos-prize"]?.complete, true);
   assert.notEqual(profile.marks["ate.treno-home-sweet-home"]?.complete, true);
@@ -436,6 +436,15 @@ test("mutually exclusive Vivi Treno ATEs fold into a single slot for gate releas
     if (objective.mandatoryStory || objective.proseOnly) continue;
     if (objective.id === "ate.treno-home-sweet-home") continue;
     fullProfile = setMark(fullProfile, objective.id, true, lib.deviceId, 300);
+  }
+  const canonicalKeys = getCanonicalTrue100Keys(fullProfile).keys;
+  for (const key of [
+    ...canonicalKeys.blueMagic,
+    ...canonicalKeys.synthesis,
+    ...canonicalKeys.supportMastery,
+    ...canonicalKeys.actionMastery,
+  ]) {
+    fullProfile = setMark(fullProfile, key, true, lib.deviceId, 300);
   }
   for (const mode of ["story", "platinum", "100%"]) {
     const summary = computePlaystyleProgress(fullProfile, mode);

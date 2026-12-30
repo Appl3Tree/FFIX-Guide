@@ -6,6 +6,7 @@ import { chocographRewardItems, chocographRewardPaths } from "../data/chocograph
 import { tetraMasterCards } from "../data/tetraMasterCards";
 import { objectiveAppliesToProfile, type PlaythroughProfile } from "../domain/progress";
 import { formatPlayerText } from "../lib/playerCopy";
+import { objectiveCanonicalChapter } from "../data/walkthroughObjectiveLinks";
 
 const itemById = new Map(chocographRewardItems.map((item) => [item.id, item] as const));
 
@@ -45,7 +46,7 @@ export function ChocographReference({ profile, onToggleObjective, onOpenChapter,
 }) {
   const [query, setQuery] = useState(initialQuery ?? "");
   const [prevNonce, setPrevNonce] = useState(queryNonce);
-  if (queryNonce && queryNonce !== prevNonce) {
+  if (queryNonce !== undefined && queryNonce !== prevNonce) {
     setPrevNonce(queryNonce);
     setQuery(initialQuery ?? "");
   }
@@ -77,13 +78,15 @@ export function ChocographReference({ profile, onToggleObjective, onOpenChapter,
       return searchText.includes(normalizedQuery);
     });
   }, [profileMaps, query]);
+  const normalizedQuery = query.trim().toLowerCase();
+  const deepLinkQuery = queryNonce !== undefined && normalizedQuery === initialQuery?.trim().toLowerCase() ? normalizedQuery : "";
 
   return <section className="chocograph-reference" aria-labelledby="chocograph-reference-heading">
     <div className="chocograph-reference-heading">
       <div>
         <div className="eyebrow">CHOCOBO EXPLORATION · 24 MAPS</div>
         <h2 id="chocograph-reference-heading">Chocograph routes and rewards</h2>
-        <p>{completedMaps} of {profileMaps.length} maps marked found. The map checkbox shares its progress ID with the walkthrough; collecting its separate world-map treasure is covered by the all-24 checkpoint.</p>
+        <p>{completedMaps} of {profileMaps.length} maps marked found. After digging up a map, take Choco to the spot it shows to recover the treasure. Check off all 24 treasures in the walkthrough when you have them.</p>
       </div>
     </div>
 
@@ -98,10 +101,12 @@ export function ChocographReference({ profile, onToggleObjective, onOpenChapter,
       {filteredMaps.map((map) => {
         const objectiveId = chocographMapObjectiveId(map.number);
         const objective = objectives.find((entry) => entry.id === objectiveId);
-        const chapterId = objective?.chapterIds?.[0] ?? map.chapterId;
+        const chapterId = objectiveCanonicalChapter[objectiveId] ?? objective?.chapterIds?.[0];
         const chapter = guideAreas.find((entry) => entry.id === chapterId);
         const rewards = chocographRewardIndex.get(map.number);
         const complete = isObjectiveComplete(objectiveId);
+        const openOnNavigation = Boolean(deepLinkQuery) && (filteredMaps.length === 1 || map.name.toLowerCase() === deepLinkQuery);
+        const treasureRequirement = formatPlayerText(map.treasureAbility);
 
         return <li className="chocograph-entry" key={map.number}>
           <div
@@ -117,14 +122,14 @@ export function ChocographReference({ profile, onToggleObjective, onOpenChapter,
               <span className="custom-check"><Check size={12} /></span>
               <span className="chocograph-map-name"><span className="chocograph-map-number">#{String(map.number).padStart(2, "0")}</span><strong>{map.name}</strong></span>
             </label>
-            <details className="chocograph-map-details">
+            <details className="chocograph-map-details" key={openOnNavigation ? queryNonce : undefined} open={openOnNavigation || undefined}>
               <summary>Route and rewards <ChevronDown size={15} aria-hidden="true" /></summary>
               <div className="chocograph-map-body">
                 <dl className="chocograph-route-facts">
                   <div><dt>Dig up at</dt><dd>{map.digSite}</dd></div>
                   <div><dt>Dig requirement</dt><dd>{map.digAbility === "None" ? "No special Choco ability" : map.digAbility}</dd></div>
                   <div><dt>Treasure location</dt><dd>{formatPlayerText(map.treasureLocation)}</dd></div>
-                  <div><dt>Treasure requirement</dt><dd>{formatPlayerText(map.treasureAbility)}</dd></div>
+                  {treasureRequirement && <div><dt>Treasure requirement</dt><dd>{treasureRequirement}</dd></div>}
                   <div><dt>Map clue</dt><dd>{map.mapClue}</dd></div>
                   <div><dt>Mene hint</dt><dd>{map.meneHint}</dd></div>
                   {map.rewardAbility && <div><dt>Choco ability reward</dt><dd>{map.rewardAbility}</dd></div>}

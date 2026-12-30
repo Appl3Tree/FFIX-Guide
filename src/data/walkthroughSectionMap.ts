@@ -1,6 +1,8 @@
 // Canonical chronological section placements for every walkthrough treasure, encounter, shop, synthesis hub, and ATE.
 // Verified across all 44 chapters (230 sections) and enforced by test/walkthrough-inline.test.mjs.
 
+import { enemyEncounters } from "./enemies.ts";
+
 export type WalkthroughSectionPlacement = {
   chapterId?: string;
   sectionId: string;
@@ -68,9 +70,33 @@ export const walkthroughFixedEncounterSupplements: WalkthroughFixedEncounterSupp
   },
 ];
 
+const highSeasBlueMagicPools = [
+  ["encounter.iifa-tree.tree-roots-pool", "Zombie, Stroper and Dracozombie — Iifa Tree roots", ["enemy.zombie", "enemy.stroper", "enemy.dracozombie"]],
+  ["encounter.lost-continent.disc-3.beach-pool", "Whale Zombie — Lost Continent beaches", ["enemy.whale-zombie"]],
+  ["encounter.lost-continent.feather-circle-teacher", "Feather Circle — Mitmakis Ice Field", ["enemy.feather-circle"]],
+  ["encounter.mist-continent-disc-3.king-ed-plains", "Ironite — King Ed Plains", ["enemy.ironite"]],
+  ["encounter.forgotten-continent.blairsurpass-marsh-pool", "Adamantoise — Blairsurpass Plains marsh", ["enemy.adamantoise"]],
+  ["encounter.lanar-island.qus-marsh.anemone-opportunity", "Anemone — Lanar Island Qu's Marsh", ["enemy.anemone"]],
+  ["encounter.on-the-high-seas.gimme-cat-island-grass", "Gimme Cat — island grasslands", ["enemy.gimme-cat"]],
+] as const;
+
 // Verified regular enemies already in src/data/enemies.ts that supplement narrow dungeon/map pools
 // so players see the complete combat roster when entering each map in the Walkthrough.
 export const walkthroughAreaPoolSupplements: WalkthroughAreaPoolSupplement[] = [
+  ...highSeasBlueMagicPools.map(([encounterId, title, enemyIds]) => {
+    const encounter = enemyEncounters.find((record) => record.id === encounterId);
+    if (encounter?.kind !== "random-pool" || !enemyIds.every((id) => encounter.formation.some(({ enemyId }) => enemyId === id))) {
+      throw new Error(`Invalid Blue Magic encounter placement: ${encounterId}`);
+    }
+    return {
+      chapterId: "disc-3.on-the-high-seas",
+      sectionId: "high-seas-blue-magic-world",
+      encounterId,
+      title,
+      location: encounter.location,
+      enemyIds: [...enemyIds],
+    };
+  }),
   {
     chapterId: "disc-2.cleyra",
     sectionId: "cleyra-trunk",
@@ -696,7 +722,6 @@ export const encounterSectionMap: Record<string, WalkthroughSectionPlacement> = 
   "encounter.aerial-exploration.vile-island-yan-pool": { sectionId: "aerial-friendly-yan", order: 1 },
   "encounter.aerial-exploration.vile-island-friendly-yan": { sectionId: "aerial-friendly-yan", stepId: "aerial-yan-prerequisite", order: 2 },
   "encounter.portal-to-another-world.ring-leader-pool": { sectionId: "portal-terra-route", order: 1 },
-  "encounter.ragtime-mouse.world-map-forest-quiz": { sectionId: "ice-ragtime-mouse-early-window", stepId: "ice-ragtime-mouse-safety", order: 1 },
 };
 
 export const shopSectionMap: Record<string, WalkthroughSectionPlacement> = {

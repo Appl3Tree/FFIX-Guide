@@ -1,11 +1,31 @@
 const env = import.meta.env ?? {};
 
-export const GUIDE_SLUG_PATTERN = /^[a-z0-9-]+$/;
+export const GUIDE_SLUG_PATTERN = /^[a-z0-9-]{1,32}$/;
 export const GUIDE_SLUG = (env.VITE_GUIDE_SLUG ?? "ff9").trim();
+
+const SAFE_AUTH_HOST_PATTERN =
+  /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\.[a-z]{2,63}$/i;
+
+function isPlaceholder(value: string | undefined): boolean {
+  const trimmed = value?.trim().toLowerCase() ?? "";
+  return !trimmed || trimmed.includes("replace-me");
+}
+
+export function getSafeAuthHost(domain: string | undefined): string | null {
+  const host = domain?.trim().toLowerCase() ?? "";
+  if (host.length > 253 || isPlaceholder(host) || !SAFE_AUTH_HOST_PATTERN.test(host)) return null;
+  try {
+    const origin = `https://${host}`;
+    const parsed = new URL(origin);
+    return parsed.hostname === host && parsed.origin === origin ? host : null;
+  } catch {
+    return null;
+  }
+}
 
 export const firebaseConfig = {
   apiKey: env.VITE_FIREBASE_API_KEY?.trim(),
-  authDomain: env.VITE_FIREBASE_AUTH_DOMAIN?.trim(),
+  authDomain: getSafeAuthHost(env.VITE_FIREBASE_AUTH_DOMAIN) ?? undefined,
   projectId: env.VITE_FIREBASE_PROJECT_ID?.trim(),
   appId: env.VITE_FIREBASE_APP_ID?.trim(),
   ...(env.VITE_FIREBASE_STORAGE_BUCKET?.trim() ? { storageBucket: env.VITE_FIREBASE_STORAGE_BUCKET.trim() } : {}),
@@ -36,7 +56,9 @@ export function evaluateFirebaseConfig(values: {
     [requiredFirebaseConfigKeys[2], values.projectId],
     [requiredFirebaseConfigKeys[3], values.appId],
   ] as const;
-  const missing = required.filter(([, value]) => !value).map(([key]) => key);
+  const missing = required.filter(([key, value]) => key === "VITE_FIREBASE_AUTH_DOMAIN"
+    ? !getSafeAuthHost(value)
+    : isPlaceholder(value)).map(([key]) => key);
   const slug = values.guideSlug ?? "ff9";
   const slugValid = GUIDE_SLUG_PATTERN.test(slug);
   const anyPresent = Boolean(
@@ -54,7 +76,7 @@ export function evaluateFirebaseConfig(values: {
 
 const configState = evaluateFirebaseConfig({
   ...firebaseConfig,
-  measurementId: env.VITE_FIREBASE_MEASUREMENT_ID?.trim(),
+  authDomain: env.VITE_FIREBASE_AUTH_DOMAIN?.trim(),
   guideSlug: GUIDE_SLUG,
 });
 export const missingFirebaseConfigKeys = configState.missing;

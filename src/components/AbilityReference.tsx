@@ -7,7 +7,6 @@ import {
   abilityEquipmentClaims,
   abilityEquipmentItems,
   actionAbilityRouteSummaries,
-  type AbilityEquipmentClaim,
   type AbilityEquipmentItem,
 } from "../data/abilityEquipmentIndex";
 import { gameRouteEdges, guideChapterSequence } from "../data/progression";
@@ -23,7 +22,7 @@ const acquisitionMethodLabels: Record<string, string> = {
   "fixed-pickup": "Pickup",
   "moogle-shop": "Moogle shop",
   shop: "Shop",
-  "shop-candidate": "Shop candidate",
+  "shop-candidate": "Shop",
   mogshop: "Mogshop",
   "mognet-reward": "Mognet reward",
   "quest-reward": "Quest reward",
@@ -45,7 +44,7 @@ const acquisitionAvailabilityLabels: Record<string, string> = {
   "limited-window": "limited window",
   conditional: "conditional",
   repeatable: "repeatable",
-  "window-unverified": "check shop stock",
+  "window-unverified": "stock may vary",
 };
 
 type AbilityReferenceProps = {
@@ -59,7 +58,7 @@ type AbilityReferenceProps = {
 export function AbilityReference({ profile, onToggleObjective, onOpenChapter, initialQuery, queryNonce }: AbilityReferenceProps) {
   const [abilityQuery, setAbilityQuery] = useState(initialQuery ?? "");
   const [prevNonce, setPrevNonce] = useState(queryNonce);
-  if (queryNonce && queryNonce !== prevNonce) {
+  if (queryNonce !== undefined && queryNonce !== prevNonce) {
     setPrevNonce(queryNonce);
     setAbilityQuery(initialQuery ?? "");
   }
@@ -89,44 +88,29 @@ export function AbilityReference({ profile, onToggleObjective, onOpenChapter, in
     return distances;
   }, [currentGuideIndex, profile.currentAreaId]);
 
-  const learningChapterPosition = (chapterId: string) => {
-    const index = guideChapterSequence.indexOf(chapterId);
-    if (index < 0) return "Guide position not mapped";
-    if (currentGuideIndex < 0) return "Set current area to compare";
-    if (chapterId === profile.currentAreaId) return "Current marker";
-    if (modeledRouteDistances.has(chapterId)) return "Linked in modeled route";
-    if (index < currentGuideIndex) return "Before marker · return link not mapped";
-    return "After marker · route link not mapped";
-  };
-
-  const routePositionLabel = (chapterId: string, chapterIndex: number, routeDistance: number | null) => {
-    if (currentGuideIndex < 0) return "Guide-order listing";
-    if (chapterId === profile.currentAreaId) return "Current area";
-    if (routeDistance !== null) return "Linked from current area in route map";
-    return chapterIndex > currentGuideIndex
-      ? "Later in guide order · route link not mapped"
-      : "Earlier chapter · return link not mapped";
+  const learningChapterPosition = (chapterId: string, index = guideChapterSequence.indexOf(chapterId)) => {
+    if (currentGuideIndex < 0 || index < 0) return null;
+    if (index === currentGuideIndex) return "Current chapter";
+    if (index > currentGuideIndex) return "Upcoming chapter";
+    return modeledRouteDistances.has(chapterId)
+      ? "Earlier chapter — backtrack required"
+      : "Earlier chapter — may no longer be reachable";
   };
 
   const equipmentAbilityIndex = useMemo(() => {
     const itemById = new globalThis.Map(abilityEquipmentItems.map((item) => [item.id, item] as const));
-    const byAbility = new globalThis.Map<string, globalThis.Map<string, { item: AbilityEquipmentItem; sourceIds: Set<string>; verification: AbilityEquipmentClaim["verification"]; sourceConflict?: string }>>();
+    const byAbility = new Map<string, Map<string, AbilityEquipmentItem>>();
     for (const claim of abilityEquipmentClaims) {
       const item = itemById.get(claim.itemId);
       if (!item) continue;
-      const equipment = byAbility.get(claim.abilityName) ?? new globalThis.Map<string, { item: AbilityEquipmentItem; sourceIds: Set<string>; verification: AbilityEquipmentClaim["verification"]; sourceConflict?: string }>();
-      const entry = equipment.get(item.id) ?? { item, sourceIds: new Set<string>(), verification: claim.verification, sourceConflict: claim.sourceConflict };
-      claim.sourceIds.forEach((sourceId) => entry.sourceIds.add(sourceId));
-      equipment.set(item.id, entry);
+      const equipment = byAbility.get(claim.abilityName) ?? new Map<string, AbilityEquipmentItem>();
+      equipment.set(item.id, item);
       byAbility.set(claim.abilityName, equipment);
     }
     return [...byAbility.entries()].map(([name, equipment]) => ({
       name,
-      equipment: [...equipment.values()].map(({ item, sourceIds, verification, sourceConflict }) => ({
+      equipment: [...equipment.values()].map((item) => ({
         item,
-        sourceIds: [...sourceIds],
-        verification,
-        sourceConflict,
         chapterIds: abilityEquipmentChapterIds[item.id] ?? [],
       })).sort((left, right) => left.item.name.localeCompare(right.item.name)),
     })).sort((left, right) => left.name.localeCompare(right.name));
@@ -185,6 +169,7 @@ export function AbilityReference({ profile, onToggleObjective, onOpenChapter, in
       ability.equipment.some(({ item }) => item.name.toLowerCase().includes(normalizedAbilityQuery)))
     : abilityReferenceIndex;
 
+  const deepLinkQuery = queryNonce !== undefined && normalizedAbilityQuery === initialQuery?.trim().toLowerCase() ? normalizedAbilityQuery : "";
   const catalogEquipmentNames = useMemo(() => new Set(abilityEquipmentItems.map((item) => item.name)), []);
 
   const nextLearningRoutes = useMemo(() => {
@@ -228,7 +213,7 @@ export function AbilityReference({ profile, onToggleObjective, onOpenChapter, in
           const sourcePaths = (pathsByItemId.get(item.id) ?? []).filter((path) => path.chapterId === chapterId);
           const sourceSummary = [...new Set(sourcePaths.map((path) =>
             `${acquisitionMethodLabels[path.method] ?? path.method} · ${acquisitionAvailabilityLabels[path.availability] ?? path.availability}`,
-          ))].slice(0, 3).join("; ") || "Acquisition details not indexed";
+          ))].slice(0, 3).join("; ");
           routes.push({
             entryId: entry.id,
             character: entry.character,
@@ -262,7 +247,7 @@ export function AbilityReference({ profile, onToggleObjective, onOpenChapter, in
           chapterIndex,
           routeDistance: modeledRouteDistances.get(teacher.chapterId) ?? null,
           learningDetail: `Eat at ≤25% HP · ${teacher.enemyName}`,
-          sourceSummary: "Enemy teacher · successful Eat required",
+          sourceSummary: "Or use Cook in Trance at 50% HP or less.",
         });
       }
       routes.sort(compareRoutes);
@@ -278,7 +263,7 @@ export function AbilityReference({ profile, onToggleObjective, onOpenChapter, in
   }, [currentGuideIndex, modeledRouteDistances, profile.marks]);
 
   return <>
-    <div className="equipment-ability-index-heading"><p>{abilityReferenceIndex.length} abilities across {supportAbilityMastery.length} support entries, {actionAbilityMastery.length} action entries for {new Set(actionAbilityMastery.map(({ character }) => character)).size} characters, and {blueMagicMastery.length} Quina Blue Magic spells. Learned marks save to your active profile.</p></div>
+    <div className="equipment-ability-index-heading"><p>Browse {abilityReferenceIndex.length} abilities, including all {blueMagicMastery.length} of Quina’s Blue Magic spells. Mark each ability after learning it in-game.</p></div>
     <label className="equipment-ability-search">
       <Search size={15} aria-hidden="true" />
       <span className="sr-only">Search ability, character, or equipment</span>
@@ -291,31 +276,36 @@ export function AbilityReference({ profile, onToggleObjective, onOpenChapter, in
       <div className="ability-next-sources-heading"><span className="eyebrow">UPCOMING UNLEARNED ABILITIES</span><h3 id="ability-next-sources-heading">Next learning routes</h3></div>
       <p>Highlights upcoming equipment-learned action abilities and Quina’s Blue Magic teachers based on your current story position.</p>
       {nextLearningRoutes.length > 0 ? <ol className="ability-next-source-list">
-        {nextLearningRoutes.map(({ entryId, character, abilityName, learningKind, chapterId, chapterIndex, routeDistance, learningDetail, sourceSummary }) => {
+        {nextLearningRoutes.map(({ entryId, character, abilityName, learningKind, chapterId, chapterIndex, learningDetail, sourceSummary }) => {
           const chapter = guideAreaById.get(chapterId);
-          const routePosition = routePositionLabel(chapterId, chapterIndex, routeDistance);
+          const routePosition = learningChapterPosition(chapterId, chapterIndex);
           return chapter ? <li key={entryId}>
             <strong>{character} · {abilityName}</strong>
             <span className="ability-source-kind">{learningKind}</span>
             <span>{learningDetail}</span>
-            <span className="ability-source-position">{routePosition}</span>
-            <span className="ability-source-acquisition">{sourceSummary}</span>
+            {routePosition && <span className="ability-source-position">{routePosition}</span>}
+            {sourceSummary && <span className="ability-source-acquisition">{sourceSummary}</span>}
             <button type="button" className="inline-link" onClick={() => onOpenChapter(chapter.id)}>{chapter.title}</button>
           </li> : null;
         })}
-      </ol> : <p>{currentGuideIndex < 0
-        ? "No unlearned action ability or Blue Magic teacher has a route indexed in the current data."
-        : "No unlearned action ability or Blue Magic teacher is linked from this marker or later in guide order."} Earlier items or encounters may still be usable if you already have access to them.</p>}
+      </ol> : <p>{actionAbilityMastery.every(({ id }) => profile.marks[id]?.complete) && blueMagicMastery.every(({ id }) => profile.marks[id]?.complete)
+        ? "All tracked action abilities and Blue Magic learned."
+        : "No upcoming opportunities for your remaining action abilities or Blue Magic. Check your equipment and enemies in earlier areas you can still visit."}</p>}
     </section>
     <div className="equipment-ability-index-list">
       {filteredEquipmentAbilityIndex.map((ability) => {
-        const masteryEntries = [...ability.mastery, ...ability.actionMastery];
+        const masteryEntries = [...ability.mastery, ...ability.actionMastery, ...ability.blueMagicMastery];
         const learnedCount = masteryEntries.filter((entry) => profile.marks[entry.id]?.complete === true).length;
         const actionEquipmentWithoutItemRecord = [...new Set(ability.actionMastery.flatMap((entry) => entry.equipmentNames))]
           .filter((name) => !catalogEquipmentNames.has(name));
-        return <details className="equipment-ability-entry" key={ability.name}>
+        const openOnNavigation = Boolean(deepLinkQuery) && (filteredEquipmentAbilityIndex.length === 1 || ability.name.toLowerCase() === deepLinkQuery);
+        const summary = [
+          masteryEntries.length > 0 ? `${learnedCount}/${masteryEntries.length} learned` : "",
+          ability.equipment.length > 0 ? `${ability.equipment.length} equipment ${ability.equipment.length === 1 ? "source" : "sources"}` : "",
+        ].filter(Boolean).join(" · ");
+        return <details className="equipment-ability-entry" key={openOnNavigation ? `${ability.name}:${queryNonce}` : ability.name} open={openOnNavigation || undefined}>
           <summary>
-            <span className="equipment-ability-name"><strong>{ability.name}</strong><small>{masteryEntries.length > 0 ? `${masteryEntries.length} mastery record${masteryEntries.length === 1 ? "" : "s"} · ${learnedCount}/${masteryEntries.length} learned · ` : ""}{ability.equipment.length > 0 ? `${ability.equipment.length} equipment ${ability.equipment.length === 1 ? "source" : "sources"}` : "no equipment source recorded"}</small></span>
+            <span className="equipment-ability-name"><strong>{ability.name}</strong>{summary && <small>{summary}</small>}</span>
             <ChevronDown className="enemy-record-chevron" size={16} aria-hidden="true" />
           </summary>
           {ability.mastery.length > 0 && <section className="equipment-ability-mastery" aria-label={`${ability.name} character mastery requirements`}>
@@ -417,9 +407,10 @@ export function AbilityReference({ profile, onToggleObjective, onOpenChapter, in
                 <span>Where to find</span>
                 {chapterIds.map((chapterId) => {
                   const chapter = guideAreaById.get(chapterId);
+                  const position = learningChapterPosition(chapterId);
                   return chapter ? <div className="equipment-ability-chapter-route" key={chapterId}>
                     <button type="button" className="inline-link" onClick={() => onOpenChapter(chapter.id)}>{chapter.title}</button>
-                    <small>{learningChapterPosition(chapterId)}</small>
+                    {position && <small>{position}</small>}
                   </div> : null;
                 })}
               </div>}

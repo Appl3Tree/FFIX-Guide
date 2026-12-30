@@ -15,9 +15,11 @@ export function TetraMasterReference({ profile, onToggleObjective, onOpenChapter
 }) {
   const [query, setQuery] = useState(initialQuery ?? "");
   const [prevNonce, setPrevNonce] = useState(queryNonce);
-  if (queryNonce && queryNonce !== prevNonce) {
+  const [cardsOpen, setCardsOpen] = useState(() => queryNonce !== undefined || Boolean(initialQuery?.trim()));
+  if (queryNonce !== undefined && queryNonce !== prevNonce) {
     setPrevNonce(queryNonce);
     setQuery(initialQuery ?? "");
+    setCardsOpen(true);
   }
   const cardsForProfile = tetraMasterCards.filter((card) => {
     const objective = objectives.find((entry) => entry.id === card.objectiveId);
@@ -69,7 +71,7 @@ export function TetraMasterReference({ profile, onToggleObjective, onOpenChapter
         </details>
       </aside>;
     })}
-    <details className="tetra-master-card-disclosure">
+    <details className="tetra-master-card-disclosure" open={cardsOpen} onToggle={(event) => setCardsOpen(event.currentTarget.open)}>
       <summary><span>Show or update the 100 card types</span><small>{heldCards}/100 held</small></summary>
       <label className="tetra-master-card-search">
         <Search size={15} aria-hidden="true" />

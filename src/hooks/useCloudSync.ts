@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import type { User } from "firebase/auth";
 import {
-  normalizeLibrary,
+  createDefaultLibrary,
   type ProgressLibrary,
 } from "../domain/progress.ts";
 import {
@@ -13,13 +13,30 @@ import {
 } from "../domain/sync.ts";
 import type { CloudProgressSnapshot } from "../domain/cloudProgress.ts";
 import { CloudProgressError } from "../domain/cloudErrors.ts";
-import { validateProgressLibrary } from "../domain/cloudLibrary.ts";
 import { firebaseConfigIncomplete, firebaseEnabled } from "../lib/firebaseConfig.ts";
+import {
+  createLocalProgressStore,
+  decideInitialSyncAction,
+  rebaseAcknowledgedProgress,
+  sameProgress,
+  type Handoff,
+  type LocalProgress,
+} from "../lib/localProgressStore.ts";
 
-const SYNC_STORAGE_PREFIX = "FFIX-Guide.sync.v1.";
-const LOCAL_OWNER_KEY = "FFIX-Guide.localOwnerUid";
+export const SUITE_SSO_KEY = "ff-guides:sso";
 
-export type SyncStatus = "local" | "config-incomplete" | "signed-out" | "checking" | "synced" | "syncing" | "offline" | "choice-required" | "conflict" | "too-large" | "error";
+export type SyncStatus =
+  | "local"
+  | "config-incomplete"
+  | "signed-out"
+  | "checking"
+  | "synced"
+  | "syncing"
+  | "offline"
+  | "choice-required"
+  | "conflict"
+  | "too-large"
+  | "error";
 
 export type InitialSyncChoice = "cloud" | "device" | "merge";
 
@@ -35,33 +52,168 @@ export type PendingProgressConflict = {
   local: ProgressLibrary;
 };
 
-type StoredSyncState = {
-  uid: string;
-  revision: number;
-  base: ProgressLibrary;
+type ConflictOrigin = "sync" | "initial-merge";
+
+export type CloudSyncController = {
+  library: ProgressLibrary;
+  setLibrary: Dispatch<SetStateAction<ProgressLibrary>>;
+  canUseLocalSave: boolean;
+  canPublishTelemetry: () => boolean;
+  localSaveIssue: string;
+  user: User | null;
+  authReady: boolean;
+  status: SyncStatus;
+  message: string;
+  initialSync: PendingInitialSync | null;
+  conflict: PendingProgressConflict | null;
+  signIn: () => Promise<void>;
+  signInWithGoogle: () => Promise<void>;
+  signInWithEmail: (email: string, password: string) => Promise<void>;
+  createAccountWithEmail: (email: string, password: string) => Promise<void>;
+  resetPassword: (email: string) => Promise<void>;
+  signOut: () => Promise<void>;
+  chooseInitialSync: (choice: InitialSyncChoice) => Promise<void>;
+  resolveConflicts: (choices: Record<string, ProgressConflictChoice>) => Promise<void>;
+  dismissChoice: () => void;
+  notifyBackupRestored: (restored: ProgressLibrary) => boolean;
+  retry: () => Promise<void> | false | null;
+  conflictKey: typeof progressConflictKey;
 };
 
-export function useCloudSync(library: ProgressLibrary, setLibrary: Dispatch<SetStateAction<ProgressLibrary>>) {
+export function useCloudSync(): CloudSyncController;
+export function useCloudSync(
+  externalLibrary: ProgressLibrary,
+  externalSetLibrary: Dispatch<SetStateAction<ProgressLibrary>>,
+): CloudSyncController;
+export function useCloudSync(
+  externalLibrary?: ProgressLibrary,
+  externalSetLibrary?: Dispatch<SetStateAction<ProgressLibrary>>,
+): CloudSyncController {
+  const managed = externalSetLibrary === undefined;
+  const [store] = useState(() => createLocalProgressStore(() => window.localStorage));
+  const [initial] = useState<{ save: LocalProgress; handoff: Handoff }>(() => (
+    firebaseEnabled
+      ? { save: { uid: null, library: createDefaultLibrary() }, handoff: "unchanged" }
+      : store.open(null, false)
+  ));
+  const [ownedSave, setOwnedSave] = useState<LocalProgress>(initial.save);
+  const [sessionId, setSessionId] = useState(0);
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(!firebaseEnabled);
-  const [status, setStatus] = useState<SyncStatus>(firebaseEnabled ? "checking" : firebaseConfigIncomplete ? "config-incomplete" : "local");
+  const [status, setStatus] = useState<SyncStatus>(
+    firebaseEnabled ? "checking" : firebaseConfigIncomplete ? "config-incomplete" : "local",
+  );
   const [message, setMessage] = useState("");
+  const [localSaveIssue, setLocalSaveIssue] = useState(() => (firebaseEnabled ? "" : store.notice(initial.save)));
   const [initialSync, setInitialSync] = useState<PendingInitialSync | null>(null);
   const [conflict, setConflict] = useState<PendingProgressConflict | null>(null);
-  const libraryRef = useRef(library);
-  const setLibraryRef = useRef(setLibrary);
+
+  const saveRef = useRef<LocalProgress>(
+    managed ? initial.save : { uid: null, library: externalLibrary ?? initial.save.library },
+  );
+  const externalSetLibraryRef = useRef(externalSetLibrary);
   const userRef = useRef<User | null>(null);
+  const authInitializedRef = useRef(!firebaseEnabled);
+  const activeUidRef = useRef<string | null>(null);
+  const canUseLocalSaveRef = useRef(!firebaseEnabled);
+  const sessionIdRef = useRef(0);
   const generationRef = useRef(0);
   const busyRef = useRef(false);
+  const rerunRequestedRef = useRef(false);
   const autoSyncUidRef = useRef<string | null>(null);
+  const backupChoicePendingRef = useRef(false);
+  const initialSyncRef = useRef<PendingInitialSync | null>(null);
+  const conflictRef = useRef<PendingProgressConflict | null>(null);
+  const conflictOriginRef = useRef<ConflictOrigin>("sync");
   const retryCountRef = useRef(new Map<string, number>());
+  const runSyncRef = useRef<(targetUser: User) => Promise<void>>(async () => {});
 
-  libraryRef.current = library;
-  setLibraryRef.current = setLibrary;
-  userRef.current = user;
+  externalSetLibraryRef.current = externalSetLibrary;
+  if (!managed && externalLibrary !== undefined) {
+    saveRef.current = { uid: saveRef.current.uid, library: externalLibrary };
+  }
+
+  const library = managed ? ownedSave.library : (externalLibrary ?? ownedSave.library);
+  const canUseLocalSave = authReady;
+
+  const applySave = useCallback((nextSave: LocalProgress) => {
+    saveRef.current = nextSave;
+    if (managed) {
+      setOwnedSave(nextSave);
+    } else {
+      externalSetLibraryRef.current?.(nextSave.library);
+    }
+  }, [managed]);
+
+  const setLibrary: Dispatch<SetStateAction<ProgressLibrary>> = useCallback((action) => {
+    if (!canUseLocalSaveRef.current || sessionId !== sessionIdRef.current) return;
+    const current = saveRef.current;
+    const nextLibrary = typeof action === "function" ? action(current.library) : action;
+    if (nextLibrary === current.library) return;
+    const nextSave: LocalProgress = { uid: current.uid, library: nextLibrary };
+    saveRef.current = nextSave;
+    if (managed) {
+      setOwnedSave(nextSave);
+      store.write(nextSave);
+      setLocalSaveIssue(store.notice(nextSave));
+    } else {
+      externalSetLibraryRef.current?.(nextLibrary);
+    }
+  }, [managed, sessionId, store]);
+
+  const canPublishTelemetry = useCallback(() => {
+    if (!canUseLocalSaveRef.current) return false;
+    return store.canPublishTelemetry(saveRef.current);
+  }, [store]);
+
+  const commitAcknowledged = useCallback((
+    uid: string,
+    written: CloudProgressSnapshot,
+    startingLocal: ProgressLibrary,
+    claimGuest: boolean,
+  ) => {
+    const latestLocal = saveRef.current.library;
+    const rebased = rebaseAcknowledgedProgress(startingLocal, latestLocal, written.library);
+    const nextSave: LocalProgress = { uid, library: rebased };
+    const alreadyDurable = saveRef.current.uid === uid
+      && sameProgress(latestLocal, rebased)
+      && store.isActiveDurable(uid);
+    const persisted = alreadyDurable ? true : store.write(nextSave, { claimGuest });
+    if (!alreadyDurable || saveRef.current.library !== rebased || saveRef.current.uid !== uid) {
+      applySave(nextSave);
+    }
+    store.saveBase(uid, { revision: written.revision, base: written.library }, persisted);
+    setLocalSaveIssue(store.notice(nextSave));
+  }, [applySave, store]);
+
+  const scheduleFollowUpSync = useCallback((operationUid: string, generation: number) => {
+    const currentUser = userRef.current;
+    if (!currentUser) return;
+    const shouldRerun = rerunRequestedRef.current;
+    rerunRequestedRef.current = false;
+    if (backupChoicePendingRef.current && !shouldRerun) return;
+    if (shouldRerun || generation !== generationRef.current || currentUser.uid !== operationUid) {
+      window.setTimeout(() => {
+        if (userRef.current?.uid === currentUser.uid) void runSyncRef.current(currentUser);
+      }, 0);
+      return;
+    }
+    if (autoSyncUidRef.current === operationUid && !initialSyncRef.current && !conflictRef.current) {
+      const saved = store.readBase(operationUid);
+      if (saved && !sameProgress(saveRef.current.library, saved.base)) {
+        window.setTimeout(() => {
+          if (userRef.current?.uid === currentUser.uid) void runSyncRef.current(currentUser);
+        }, 0);
+      }
+    }
+  }, [store]);
 
   const runSync = useCallback(async (targetUser: User) => {
-    if (busyRef.current || !firebaseEnabled) return;
+    if (!firebaseEnabled || userRef.current?.uid !== targetUser.uid) return;
+    if (busyRef.current) {
+      rerunRequestedRef.current = true;
+      return;
+    }
     const generation = generationRef.current;
     if (!navigator.onLine) {
       setStatus("offline");
@@ -69,52 +221,62 @@ export function useCloudSync(library: ProgressLibrary, setLibrary: Dispatch<SetS
       return;
     }
     busyRef.current = true;
+    rerunRequestedRef.current = false;
     let completed = false;
     setStatus("checking");
     setMessage("");
     try {
       const cloud = await import("../domain/cloudProgress.ts");
-      const [remote, stored, localOwnerUid] = await Promise.all([
-        cloud.readCloudProgress(targetUser.uid),
-        readStoredSyncState(targetUser.uid),
-        readLocalOwnerUid(),
-      ]);
+      const remote = await cloud.readCloudProgress(targetUser.uid);
       if (generation !== generationRef.current || userRef.current?.uid !== targetUser.uid) return;
-      const local = libraryRef.current;
-      const accountChanged = Boolean(localOwnerUid && localOwnerUid !== targetUser.uid);
 
-      if (!stored || accountChanged) {
-        if (remote && (!hasProgress(local) || sameProgress(local, remote.library))) {
-          setLibraryRef.current(remote.library);
-          saveSyncState(targetUser.uid, remote.revision, remote.library);
-          saveLocalOwnerUid(targetUser.uid);
+      const stored = store.readBase(targetUser.uid);
+      const currentSave = saveRef.current;
+      const local = currentSave.library;
+      const isOwnedByTarget = currentSave.uid === targetUser.uid;
+      const claimGuest = !isOwnedByTarget;
+
+      if (!stored || !isOwnedByTarget || backupChoicePendingRef.current) {
+        const action = decideInitialSyncAction({
+          local,
+          remote: remote?.library ?? null,
+          ownedByTarget: isOwnedByTarget,
+          backupChoicePending: backupChoicePendingRef.current,
+        });
+        if (action === "adopt-remote" && remote) {
+          commitAcknowledged(targetUser.uid, remote, local, claimGuest);
           autoSyncUidRef.current = targetUser.uid;
           completed = true;
           setStatus("synced");
           setMessage("Cloud progress loaded.");
           return;
         }
-        if (!remote && !hasProgress(local)) {
+        if (action === "create-remote") {
           const created = await cloud.writeCloudProgress(targetUser.uid, null, local);
           if (generation !== generationRef.current || userRef.current?.uid !== targetUser.uid) return;
-          saveSyncState(targetUser.uid, created.revision, created.library);
-          saveLocalOwnerUid(targetUser.uid);
+          commitAcknowledged(targetUser.uid, created, local, claimGuest);
           autoSyncUidRef.current = targetUser.uid;
           completed = true;
           setStatus("synced");
           setMessage("Cloud sync is ready.");
           return;
         }
-        setInitialSync({ remote, local });
+        const pendingInitial: PendingInitialSync = { remote, local };
+        initialSyncRef.current = pendingInitial;
+        setInitialSync(pendingInitial);
         autoSyncUidRef.current = null;
         completed = true;
         setStatus("choice-required");
-        setMessage(remote ? "Choose how to combine this browser and cloud progress." : "Choose whether to copy this browser's progress to the cloud.");
+        setMessage(remote
+          ? "Choose how to combine this browser and cloud progress."
+          : "Choose whether to copy this browser's progress to the cloud.");
         return;
       }
 
       if (!remote) {
-        setInitialSync({ remote: null, local });
+        const pendingInitial: PendingInitialSync = { remote: null, local };
+        initialSyncRef.current = pendingInitial;
+        setInitialSync(pendingInitial);
         autoSyncUidRef.current = null;
         completed = true;
         setStatus("choice-required");
@@ -124,7 +286,15 @@ export function useCloudSync(library: ProgressLibrary, setLibrary: Dispatch<SetS
 
       const reconciliation = reconcileLibraries(stored.base, local, remote.library);
       if (reconciliation.conflicts.length > 0) {
-        setConflict({ uid: targetUser.uid, revision: remote.revision, reconciliation, local });
+        const pendingConflict: PendingProgressConflict = {
+          uid: targetUser.uid,
+          revision: remote.revision,
+          reconciliation,
+          local,
+        };
+        conflictOriginRef.current = "sync";
+        conflictRef.current = pendingConflict;
+        setConflict(pendingConflict);
         autoSyncUidRef.current = null;
         completed = true;
         setStatus("conflict");
@@ -133,9 +303,7 @@ export function useCloudSync(library: ProgressLibrary, setLibrary: Dispatch<SetS
       }
 
       if (sameProgress(reconciliation.library, remote.library)) {
-        if (!sameProgress(local, reconciliation.library)) setLibraryRef.current(reconciliation.library);
-        saveSyncState(targetUser.uid, remote.revision, remote.library);
-        saveLocalOwnerUid(targetUser.uid);
+        commitAcknowledged(targetUser.uid, remote, local, false);
         autoSyncUidRef.current = targetUser.uid;
         completed = true;
         setStatus("synced");
@@ -144,23 +312,20 @@ export function useCloudSync(library: ProgressLibrary, setLibrary: Dispatch<SetS
       }
 
       setStatus("syncing");
-      const startingLocal = stableSerialize(local);
       const written = await cloud.writeCloudProgress(targetUser.uid, remote.revision, reconciliation.library);
       if (generation !== generationRef.current || userRef.current?.uid !== targetUser.uid) return;
-      saveSyncState(targetUser.uid, written.revision, written.library);
-      saveLocalOwnerUid(targetUser.uid);
-      if (stableSerialize(libraryRef.current) === startingLocal) setLibraryRef.current(reconciliation.library);
+      commitAcknowledged(targetUser.uid, written, local, false);
       autoSyncUidRef.current = targetUser.uid;
       completed = true;
       setStatus("synced");
       setMessage("Progress synced.");
     } catch (error) {
-      if (generation !== generationRef.current) return;
+      if (generation !== generationRef.current || userRef.current?.uid !== targetUser.uid) return;
       autoSyncUidRef.current = null;
       if (error instanceof CloudProgressError && error.code === "revision-conflict") {
         setStatus("checking");
         setMessage("Cloud progress changed during sync. Loading the latest copy.");
-        window.setTimeout(() => { void runSync(targetUser); }, 0);
+        rerunRequestedRef.current = true;
         return;
       }
       if (error instanceof CloudProgressError && error.code === "too-large") setStatus("too-large");
@@ -174,116 +339,222 @@ export function useCloudSync(library: ProgressLibrary, setLibrary: Dispatch<SetS
           const delay = [1_000, 4_000, 12_000][attempts - 1];
           setMessage(`Temporary cloud issue. Retrying in ${Math.round(delay / 1000)} seconds (${attempts}/3).`);
           window.setTimeout(() => {
-            if (userRef.current?.uid === targetUser.uid) void runSync(targetUser);
+            if (
+              generation === generationRef.current
+              && userRef.current?.uid === targetUser.uid
+              && !backupChoicePendingRef.current
+            ) {
+              void runSyncRef.current(targetUser);
+            }
           }, delay);
         } else {
           setMessage(errorText(error));
         }
-      } else setMessage(errorText(error));
+      } else {
+        setMessage(errorText(error));
+      }
     } finally {
       busyRef.current = false;
       if (completed) retryCountRef.current.delete(targetUser.uid);
-      const latestUser = userRef.current;
-      if (latestUser && (generation !== generationRef.current || latestUser.uid !== targetUser.uid)) {
-        window.setTimeout(() => { void runSync(latestUser); }, 0);
-      } else if (latestUser?.uid === targetUser.uid && autoSyncUidRef.current === targetUser.uid) {
-        const saved = readStoredSyncState(targetUser.uid);
-        if (saved && !sameProgress(libraryRef.current, saved.base)) {
-          window.setTimeout(() => { void runSync(latestUser); }, 0);
-        }
-      }
+      scheduleFollowUpSync(targetUser.uid, generation);
     }
-  }, []);
+  }, [commitAcknowledged, scheduleFollowUpSync, store]);
+
+  runSyncRef.current = runSync;
 
   useEffect(() => {
     if (!firebaseEnabled) {
+      canUseLocalSaveRef.current = true;
       setAuthReady(true);
       setStatus(firebaseConfigIncomplete ? "config-incomplete" : "local");
       return;
     }
     let active = true;
     let unsubscribe: (() => void) | undefined;
+
+    const handleInitFailure = (nextStatus: SyncStatus, nextMessage: string) => {
+      if (!active) return;
+      authInitializedRef.current = true;
+      activeUidRef.current = null;
+      const opened = store.open(null, false);
+      applySave(opened.save);
+      canUseLocalSaveRef.current = true;
+      setAuthReady(true);
+      setLocalSaveIssue(store.notice(opened.save));
+      setStatus(nextStatus);
+      setMessage(nextMessage);
+    };
+
     void import("../lib/firebase.ts").then(({ firebaseAuth }) => {
       if (!active) return;
       if (!firebaseAuth) {
-        setAuthReady(true);
-        setStatus("config-incomplete");
-        setMessage("Firebase could not initialize. Progress remains saved on this device.");
+        handleInitFailure("config-incomplete", "Firebase could not initialize. Progress remains saved on this device.");
         return;
       }
       const auth = firebaseAuth;
       void import("firebase/auth").then(({ getRedirectResult, onAuthStateChanged }) => {
         if (!active) return;
         unsubscribe = onAuthStateChanged(auth, (nextUser) => {
+          if (!active) return;
+          const nextUid = nextUser?.uid ?? null;
+
+          // Same-UID reauth / token refresh: preserve in-flight writes, backup restore choices, and open reviews.
+          if (authInitializedRef.current && activeUidRef.current === nextUid) {
+            userRef.current = nextUser;
+            setUser(nextUser);
+            if (
+              nextUser
+              && !busyRef.current
+              && !backupChoicePendingRef.current
+              && !initialSyncRef.current
+              && !conflictRef.current
+              && autoSyncUidRef.current !== nextUid
+            ) {
+              void runSyncRef.current(nextUser);
+            }
+            return;
+          }
+
+          const previousOwnedUid = saveRef.current.uid;
+          authInitializedRef.current = true;
+          activeUidRef.current = nextUid;
           generationRef.current += 1;
+          rerunRequestedRef.current = false;
+          sessionIdRef.current += 1;
+          setSessionId(sessionIdRef.current);
           userRef.current = nextUser;
           autoSyncUidRef.current = null;
+          backupChoicePendingRef.current = false;
+          initialSyncRef.current = null;
+          conflictRef.current = null;
           setUser(nextUser);
-          setAuthReady(true);
           setInitialSync(null);
           setConflict(null);
+
+          const opened = store.open(nextUid, true, previousOwnedUid);
+          applySave(opened.save);
+          canUseLocalSaveRef.current = true;
+          setAuthReady(true);
+          setLocalSaveIssue(store.notice(opened.save));
+
           if (!nextUser) {
             setStatus("signed-out");
-            setMessage("Progress remains saved on this device.");
+            setMessage(signedOutMessage(opened.handoff));
+            return;
+          }
+          if (!navigator.onLine) {
+            setStatus("offline");
+            setMessage("Saved on this device. Cloud sync will retry when you reconnect.");
             return;
           }
           setStatus("checking");
-          void runSync(nextUser);
+          setMessage("");
+          void runSyncRef.current(nextUser);
         });
-        void getRedirectResult(auth).catch((error) => {
-          if (active) setMessage(errorText(error));
+        void getRedirectResult(auth).then((credential) => {
+          if (active && credential?.user) broadcastSuiteSso(credential.user.uid);
+        }).catch((error) => {
+          if (active && navigator.onLine) setMessage(errorText(error));
         });
       }).catch((error) => {
-        if (active) {
-          setAuthReady(true);
-          setStatus("error");
-          setMessage(errorText(error));
-        }
+        handleInitFailure("error", errorText(error));
       });
     }).catch((error) => {
-      if (active) {
-        setAuthReady(true);
-        setStatus("error");
-        setMessage(errorText(error));
-      }
+      handleInitFailure("error", errorText(error));
     });
     return () => {
       active = false;
       generationRef.current += 1;
       unsubscribe?.();
     };
-  }, [runSync]);
+  }, [applySave, store]);
 
   useEffect(() => {
-    if (!user || autoSyncUidRef.current !== user.uid || initialSync || conflict) return;
+    if (!user || autoSyncUidRef.current !== user.uid || initialSync || conflict || backupChoicePendingRef.current) return;
     const timer = window.setTimeout(() => { void runSync(user); }, 750);
     return () => window.clearTimeout(timer);
   }, [library, user, initialSync, conflict, runSync]);
 
   useEffect(() => {
-    const retry = () => {
+    const retryOnOnline = () => {
       const currentUser = userRef.current;
-      if (currentUser) void runSync(currentUser);
+      if (currentUser && !backupChoicePendingRef.current && !initialSyncRef.current && !conflictRef.current) {
+        void runSync(currentUser);
+      }
     };
-    window.addEventListener("online", retry);
-    return () => window.removeEventListener("online", retry);
+    window.addEventListener("online", retryOnOnline);
+    return () => window.removeEventListener("online", retryOnOnline);
+  }, [runSync]);
+
+  useEffect(() => {
+    if (!firebaseEnabled) return;
+    let active = true;
+    const handleSuiteSso = (payload: unknown) => {
+      if (!active || typeof payload !== "object" || payload === null || Array.isArray(payload) || !("uid" in payload)) return;
+      const incomingUid = payload.uid;
+      if (incomingUid !== null && typeof incomingUid !== "string") return;
+      // Treat ff-guides:sso strictly as a hint; Firebase's onAuthStateChanged observer is authoritative.
+      void import("../lib/firebase.ts").then(async ({ firebaseAuth }) => {
+        if (!active || !firebaseAuth) return;
+        await firebaseAuth.authStateReady();
+        if (!active) return;
+        const current = firebaseAuth.currentUser;
+        if (
+          current
+          && current.uid === incomingUid
+          && current.uid === userRef.current?.uid
+          && !backupChoicePendingRef.current
+          && !initialSyncRef.current
+          && !conflictRef.current
+          && !busyRef.current
+        ) {
+          void runSync(current);
+        }
+      }).catch(() => {
+        // Ignore transient auth check errors; Firebase's observer remains authoritative.
+      });
+    };
+
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key !== SUITE_SSO_KEY || !event.newValue) return;
+      try {
+        handleSuiteSso(JSON.parse(event.newValue));
+      } catch {
+        // Ignore malformed suite notices.
+      }
+    };
+
+    let channel: BroadcastChannel | undefined;
+    try {
+      channel = new BroadcastChannel(SUITE_SSO_KEY);
+      channel.onmessage = (event) => handleSuiteSso(event.data);
+    } catch {
+      // BroadcastChannel is unavailable in some private/legacy contexts; storage events still run.
+    }
+
+    window.addEventListener("storage", handleStorage);
+    return () => {
+      active = false;
+      channel?.close();
+      window.removeEventListener("storage", handleStorage);
+    };
   }, [runSync]);
 
   const signInWithGoogle = useCallback(async () => {
     setMessage("");
     try {
-      const [{ firebaseAuth, googleProvider, persistFirebaseAuthSession }, { signInWithPopup, signInWithRedirect }] = await Promise.all([
+      const [{ firebaseAuth, googleProvider }, { signInWithPopup, signInWithRedirect }] = await Promise.all([
         import("../lib/firebase.ts"),
         import("firebase/auth"),
       ]);
       if (!firebaseAuth || !googleProvider) return;
-      await persistFirebaseAuthSession();
       const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
       if (mobile) {
         await signInWithRedirect(firebaseAuth, googleProvider);
       } else {
         try {
-          await signInWithPopup(firebaseAuth, googleProvider);
+          const credential = await signInWithPopup(firebaseAuth, googleProvider);
+          broadcastSuiteSso(credential.user.uid);
         } catch (error) {
           if (error instanceof Error && "code" in error && error.code === "auth/popup-blocked") {
             await signInWithRedirect(firebaseAuth, googleProvider);
@@ -302,13 +573,13 @@ export function useCloudSync(library: ProgressLibrary, setLibrary: Dispatch<SetS
   const signInWithEmail = useCallback(async (email: string, password: string) => {
     setMessage("");
     try {
-      const [{ firebaseAuth, persistFirebaseAuthSession }, { signInWithEmailAndPassword }] = await Promise.all([
+      const [{ firebaseAuth }, { signInWithEmailAndPassword }] = await Promise.all([
         import("../lib/firebase.ts"),
         import("firebase/auth"),
       ]);
       if (!firebaseAuth) throw new Error("Firebase is not configured for this build.");
-      await persistFirebaseAuthSession();
-      await signInWithEmailAndPassword(firebaseAuth, email.trim(), password);
+      const credential = await signInWithEmailAndPassword(firebaseAuth, email.trim(), password);
+      broadcastSuiteSso(credential.user.uid);
     } catch (error) {
       const friendly = errorText(error);
       setMessage(friendly);
@@ -319,13 +590,13 @@ export function useCloudSync(library: ProgressLibrary, setLibrary: Dispatch<SetS
   const createAccountWithEmail = useCallback(async (email: string, password: string) => {
     setMessage("");
     try {
-      const [{ firebaseAuth, persistFirebaseAuthSession }, { createUserWithEmailAndPassword }] = await Promise.all([
+      const [{ firebaseAuth }, { createUserWithEmailAndPassword }] = await Promise.all([
         import("../lib/firebase.ts"),
         import("firebase/auth"),
       ]);
       if (!firebaseAuth) throw new Error("Firebase is not configured for this build.");
-      await persistFirebaseAuthSession();
-      await createUserWithEmailAndPassword(firebaseAuth, email.trim(), password);
+      const credential = await createUserWithEmailAndPassword(firebaseAuth, email.trim(), password);
+      broadcastSuiteSso(credential.user.uid);
     } catch (error) {
       const friendly = errorText(error);
       setMessage(friendly);
@@ -350,150 +621,370 @@ export function useCloudSync(library: ProgressLibrary, setLibrary: Dispatch<SetS
   }, []);
 
   const signOutUser = useCallback(async () => {
+    const signingOutUser = userRef.current;
+    const signingOutUid = signingOutUser?.uid ?? null;
+    if (!signingOutUser || !signingOutUid) return;
     try {
       const [{ firebaseAuth }, { signOut }] = await Promise.all([
         import("../lib/firebase.ts"),
         import("firebase/auth"),
       ]);
-      if (!firebaseAuth) return;
+      if (!firebaseAuth || userRef.current?.uid !== signingOutUid) return;
+
+      const ownedBySigningOutUser = saveRef.current.uid === signingOutUid;
+      if (ownedBySigningOutUser) {
+        const savedBefore = store.readBase(signingOutUid);
+        const hasUnsyncedChanges = !savedBefore
+          || !sameProgress(saveRef.current.library, savedBefore.base)
+          || store.hasUnsavedMemory(signingOutUid);
+        if (
+          hasUnsyncedChanges
+          && navigator.onLine
+          && !busyRef.current
+          && autoSyncUidRef.current === signingOutUid
+          && !backupChoicePendingRef.current
+        ) {
+          await runSync(signingOutUser);
+        }
+        if (userRef.current?.uid !== signingOutUid) return;
+        const savedAfter = store.readBase(signingOutUid);
+        const cloudConfirmed = Boolean(savedAfter && sameProgress(saveRef.current.library, savedAfter.base));
+        if (!cloudConfirmed) {
+          if (!navigator.onLine) setStatus("offline");
+          setMessage("Sign-out paused because your latest edits are not confirmed in the cloud yet. Reconnect and sync first, or export a JSON backup.");
+          return;
+        }
+      }
+
       await signOut(firebaseAuth);
+      broadcastSuiteSso(null);
     } catch (error) {
       setMessage(errorText(error));
     }
-  }, []);
+  }, [runSync, store]);
 
-  const saveMergedLibrary = useCallback(async (uid: string, revision: number | null, nextLibrary: ProgressLibrary) => {
-    if (!user || user.uid !== uid || userRef.current?.uid !== uid || busyRef.current) return;
+  const notifyBackupRestored = useCallback((restored: ProgressLibrary): boolean => {
+    if (!canUseLocalSaveRef.current || sessionId !== sessionIdRef.current) return false;
+    generationRef.current += 1;
+    rerunRequestedRef.current = false;
+    autoSyncUidRef.current = null;
+    initialSyncRef.current = null;
+    conflictRef.current = null;
+    setConflict(null);
+    setInitialSync(null);
+    const currentUser = userRef.current;
+    if (!currentUser) {
+      backupChoicePendingRef.current = false;
+      const nextSave: LocalProgress = { uid: null, library: restored };
+      applySave(nextSave);
+      if (managed) {
+        store.write(nextSave);
+        setLocalSaveIssue(store.notice(nextSave));
+      }
+      return true;
+    }
+    backupChoicePendingRef.current = true;
+    const claimGuest = saveRef.current.uid !== currentUser.uid;
+    const nextSave: LocalProgress = { uid: currentUser.uid, library: restored };
+    applySave(nextSave);
+    const persisted = managed ? store.write(nextSave, { claimGuest }) : true;
+    store.saveBase(currentUser.uid, null, persisted);
+    if (managed) setLocalSaveIssue(store.notice(nextSave));
+    setStatus("choice-required");
+    setMessage("Backup restored on this device. Choose Sync to replace or merge with your cloud copy.");
+    return true;
+  }, [applySave, managed, sessionId, store]);
+
+  const saveMergedLibrary = useCallback(async (
+    uid: string,
+    revision: number | null,
+    nextLibrary: ProgressLibrary,
+    startingLocal: ProgressLibrary,
+    claimGuest: boolean,
+  ): Promise<boolean> => {
+    if (userRef.current?.uid !== uid || busyRef.current) return false;
+    const generation = generationRef.current;
     busyRef.current = true;
+    rerunRequestedRef.current = false;
     try {
       setStatus("syncing");
+      setMessage("");
       const { writeCloudProgress } = await import("../domain/cloudProgress.ts");
+      if (generation !== generationRef.current || userRef.current?.uid !== uid) return false;
       const written = await writeCloudProgress(uid, revision, nextLibrary);
-      if (userRef.current?.uid !== uid) return;
-      setLibrary(nextLibrary);
-      saveSyncState(uid, written.revision, written.library);
-      saveLocalOwnerUid(uid);
+      if (generation !== generationRef.current || userRef.current?.uid !== uid) return false;
+      commitAcknowledged(uid, written, startingLocal, claimGuest);
       autoSyncUidRef.current = uid;
+      backupChoicePendingRef.current = false;
       setStatus("synced");
       setMessage("Progress synced.");
+      return true;
     } catch (error) {
-      if (userRef.current?.uid !== uid) return;
+      if (generation !== generationRef.current || userRef.current?.uid !== uid) return false;
       autoSyncUidRef.current = null;
       if (error instanceof CloudProgressError && error.code === "revision-conflict") {
+        initialSyncRef.current = null;
+        conflictRef.current = null;
         setInitialSync(null);
         setConflict(null);
         setStatus("checking");
         setMessage("Cloud progress changed during the choice. Loading the latest copy.");
-        window.setTimeout(() => {
-          const currentUser = userRef.current;
-          if (currentUser) void runSync(currentUser);
-        }, 0);
+        rerunRequestedRef.current = true;
       } else {
-        setLibrary(nextLibrary);
-        setStatus(error instanceof CloudProgressError && error.code === "too-large" ? "too-large" : "error");
+        setStatus(
+          error instanceof CloudProgressError && error.code === "too-large"
+            ? "too-large"
+            : !navigator.onLine ? "offline" : "error",
+        );
         setMessage(errorText(error));
       }
       throw error;
     } finally {
       busyRef.current = false;
-      const currentUser = userRef.current;
-      const saved = readStoredSyncState(uid);
-      if (currentUser && currentUser.uid !== uid) {
-        window.setTimeout(() => { void runSync(currentUser); }, 0);
-      } else if (currentUser?.uid === uid && autoSyncUidRef.current === uid && saved && !sameProgress(libraryRef.current, saved.base)) {
-        window.setTimeout(() => { void runSync(currentUser); }, 0);
-      }
+      scheduleFollowUpSync(uid, generation);
     }
-  }, [runSync, setLibrary, user]);
+  }, [commitAcknowledged, scheduleFollowUpSync]);
 
   const chooseInitialSync = useCallback(async (choice: InitialSyncChoice) => {
-    if (!user || userRef.current?.uid !== user.uid || !initialSync) return;
+    const currentUser = userRef.current;
+    const pending = initialSyncRef.current;
+    if (!currentUser || !pending || busyRef.current) return;
+    const generation = generationRef.current;
+    const latestSave = saveRef.current;
+    const latestLocal = latestSave.library;
+    const claimGuest = latestSave.uid !== currentUser.uid;
+
+    if (!sameProgress(latestLocal, pending.local)) {
+      const refreshed: PendingInitialSync = { remote: pending.remote, local: latestLocal };
+      initialSyncRef.current = refreshed;
+      setInitialSync(refreshed);
+      setStatus("choice-required");
+      setMessage("Local progress changed while choosing. Review the updated browser progress and choose again.");
+      return;
+    }
+
     if (choice === "cloud") {
-      if (!initialSync.remote) return;
-      setLibrary(initialSync.remote.library);
-      saveSyncState(user.uid, initialSync.remote.revision, initialSync.remote.library);
-      saveLocalOwnerUid(user.uid);
-      autoSyncUidRef.current = user.uid;
+      if (!pending.remote) return;
+      if (generation !== generationRef.current || userRef.current?.uid !== currentUser.uid) return;
+      commitAcknowledged(currentUser.uid, pending.remote, latestLocal, claimGuest);
+      autoSyncUidRef.current = currentUser.uid;
+      backupChoicePendingRef.current = false;
+      initialSyncRef.current = null;
       setInitialSync(null);
       setStatus("synced");
       setMessage("Cloud progress loaded into this browser.");
       return;
     }
-    if (choice === "merge" && initialSync.remote) {
-      const base = { ...initialSync.local, profiles: [] };
-      const reconciliation = reconcileLibraries(base, initialSync.local, initialSync.remote.library);
+
+    if (choice === "merge" && pending.remote) {
+      const base = { ...latestLocal, profiles: [] };
+      const reconciliation = reconcileLibraries(base, latestLocal, pending.remote.library);
       if (reconciliation.conflicts.length > 0) {
-        setConflict({ uid: user.uid, revision: initialSync.remote.revision, reconciliation, local: initialSync.local });
+        const nextConflict: PendingProgressConflict = {
+          uid: currentUser.uid,
+          revision: pending.remote.revision,
+          reconciliation,
+          local: latestLocal,
+        };
+        conflictOriginRef.current = "initial-merge";
+        conflictRef.current = nextConflict;
+        initialSyncRef.current = null;
+        setConflict(nextConflict);
         setInitialSync(null);
         setStatus("conflict");
         setMessage(`${reconciliation.conflicts.length} progress change${reconciliation.conflicts.length === 1 ? "" : "s"} need your choice.`);
         return;
       }
       try {
-        await saveMergedLibrary(user.uid, initialSync.remote.revision, reconciliation.library);
-        setInitialSync(null);
+        const synced = await saveMergedLibrary(
+          currentUser.uid,
+          pending.remote.revision,
+          reconciliation.library,
+          latestLocal,
+          claimGuest,
+        );
+        if (generation !== generationRef.current || userRef.current?.uid !== currentUser.uid) return;
+        if (synced) {
+          initialSyncRef.current = null;
+          setInitialSync(null);
+        }
       } catch {
-        // saveMergedLibrary retains the local copy and presents its sync error.
+        // saveMergedLibrary retains the latest local copy and presents its sync error.
       }
       return;
     }
+
     try {
-      await saveMergedLibrary(user.uid, initialSync.remote?.revision ?? null, initialSync.local);
-      setInitialSync(null);
-    } catch (error) {
-      setStatus(error instanceof CloudProgressError && error.code === "too-large" ? "too-large" : "error");
-      setMessage(errorText(error));
+      const synced = await saveMergedLibrary(
+        currentUser.uid,
+        pending.remote?.revision ?? null,
+        latestLocal,
+        latestLocal,
+        claimGuest,
+      );
+      if (generation !== generationRef.current || userRef.current?.uid !== currentUser.uid) return;
+      if (synced) {
+        initialSyncRef.current = null;
+        setInitialSync(null);
+      }
+    } catch {
+      // saveMergedLibrary retains the latest local copy and presents its sync error.
     }
-  }, [initialSync, saveMergedLibrary, setLibrary, user]);
+  }, [commitAcknowledged, saveMergedLibrary]);
+
+  const rebuildInitialMergeComparison = useCallback((
+    uid: string,
+    latestRemote: CloudProgressSnapshot | null,
+    reason: string,
+  ) => {
+    const freshLocal = saveRef.current.library;
+    if (!latestRemote) {
+      const pendingInitial: PendingInitialSync = { remote: null, local: freshLocal };
+      conflictRef.current = null;
+      initialSyncRef.current = pendingInitial;
+      setConflict(null);
+      setInitialSync(pendingInitial);
+      setStatus("choice-required");
+      setMessage("The cloud copy is missing. Choose whether to recreate it from this browser.");
+      return;
+    }
+    const rebuilt = reconcileLibraries({ ...freshLocal, profiles: [] }, freshLocal, latestRemote.library);
+    if (rebuilt.conflicts.length > 0) {
+      const nextConflict: PendingProgressConflict = {
+        uid,
+        revision: latestRemote.revision,
+        reconciliation: rebuilt,
+        local: freshLocal,
+      };
+      conflictOriginRef.current = "initial-merge";
+      conflictRef.current = nextConflict;
+      initialSyncRef.current = null;
+      setInitialSync(null);
+      setConflict(nextConflict);
+      setStatus("conflict");
+      setMessage(`${reason} Review the updated conflicts.`);
+      return;
+    }
+    const pendingInitial: PendingInitialSync = { remote: latestRemote, local: freshLocal };
+    conflictRef.current = null;
+    initialSyncRef.current = pendingInitial;
+    setConflict(null);
+    setInitialSync(pendingInitial);
+    setStatus("choice-required");
+    setMessage(`${reason} No overlapping conflicts remain; confirm how you want to sync.`);
+  }, []);
 
   const resolveConflicts = useCallback(async (choices: Record<string, ProgressConflictChoice>) => {
-    if (!user || userRef.current?.uid !== user.uid || !conflict || conflict.uid !== user.uid || busyRef.current) return;
-    const resolved = resolveProgressConflicts(conflict.reconciliation.library, conflict.reconciliation.conflicts, choices);
+    const currentUser = userRef.current;
+    const pending = conflictRef.current;
+    if (!currentUser || !pending || pending.uid !== currentUser.uid || busyRef.current) return;
+    const generation = generationRef.current;
+    const origin = conflictOriginRef.current;
+    const latestSave = saveRef.current;
+    const claimGuest = latestSave.uid !== currentUser.uid;
+    const localChangedBeforeRead = !sameProgress(latestSave.library, pending.local);
+
+    if (localChangedBeforeRead) {
+      conflictRef.current = null;
+      setConflict(null);
+      autoSyncUidRef.current = null;
+      if (!navigator.onLine) {
+        setStatus("offline");
+        setMessage("Local progress changed while offline. Reconnect to reload the latest comparison.");
+        return;
+      }
+      if (origin === "sync") {
+        setStatus("checking");
+        setMessage("Local progress changed during review. Reloading the latest comparison.");
+        void runSync(currentUser);
+        return;
+      }
+      busyRef.current = true;
+      rerunRequestedRef.current = false;
+      setStatus("checking");
+      setMessage("Local progress changed during review. Rebuilding the latest comparison.");
+      try {
+        const { readCloudProgress } = await import("../domain/cloudProgress.ts");
+        if (generation !== generationRef.current || userRef.current?.uid !== currentUser.uid) return;
+        const latest = await readCloudProgress(currentUser.uid);
+        if (generation !== generationRef.current || userRef.current?.uid !== currentUser.uid) return;
+        rebuildInitialMergeComparison(currentUser.uid, latest, "Local progress changed during review.");
+      } catch (error) {
+        if (generation !== generationRef.current || userRef.current?.uid !== currentUser.uid) return;
+        setStatus(!navigator.onLine ? "offline" : "error");
+        setMessage(errorText(error));
+      } finally {
+        busyRef.current = false;
+        scheduleFollowUpSync(currentUser.uid, generation);
+      }
+      return;
+    }
+
+    const resolved = resolveProgressConflicts(pending.reconciliation.library, pending.reconciliation.conflicts, choices);
     busyRef.current = true;
+    rerunRequestedRef.current = false;
     setStatus("syncing");
+    setMessage("");
+    conflictRef.current = null;
     setConflict(null);
     try {
       const { readCloudProgress, writeCloudProgress } = await import("../domain/cloudProgress.ts");
-      const latest = await readCloudProgress(user.uid);
-      if (userRef.current?.uid !== user.uid) return;
-      if (!latest || latest.revision !== conflict.revision) {
+      if (generation !== generationRef.current || userRef.current?.uid !== currentUser.uid) return;
+      const latest = await readCloudProgress(currentUser.uid);
+      if (generation !== generationRef.current || userRef.current?.uid !== currentUser.uid) return;
+
+      const remoteChanged = !latest || latest.revision !== pending.revision;
+      const localChangedDuringRead = !sameProgress(saveRef.current.library, pending.local);
+      if (remoteChanged || localChangedDuringRead) {
         autoSyncUidRef.current = null;
-        setStatus("checking");
-        setMessage("Cloud progress changed during review. Loading the latest copy.");
-        window.setTimeout(() => { void runSync(user); }, 0);
+        const reason = remoteChanged
+          ? "Cloud progress changed during review."
+          : "Local progress changed during review.";
+        if (origin === "initial-merge" && latest) {
+          rebuildInitialMergeComparison(currentUser.uid, latest, reason);
+        } else {
+          setStatus("checking");
+          setMessage(`${reason} Loading the latest comparison.`);
+          rerunRequestedRef.current = true;
+        }
         return;
       }
-      const written = await writeCloudProgress(user.uid, latest.revision, resolved);
-      if (userRef.current?.uid !== user.uid) return;
-      setLibrary(resolved);
-      saveSyncState(user.uid, written.revision, written.library);
-      saveLocalOwnerUid(user.uid);
-      autoSyncUidRef.current = user.uid;
+
+      const written = await writeCloudProgress(currentUser.uid, latest.revision, resolved);
+      if (generation !== generationRef.current || userRef.current?.uid !== currentUser.uid) return;
+      commitAcknowledged(currentUser.uid, written, pending.local, claimGuest);
+      autoSyncUidRef.current = currentUser.uid;
+      backupChoicePendingRef.current = false;
       setStatus("synced");
       setMessage("Your conflict choices were synced.");
     } catch (error) {
-      if (userRef.current?.uid !== user.uid) return;
+      if (generation !== generationRef.current || userRef.current?.uid !== currentUser.uid) return;
       autoSyncUidRef.current = null;
-      if (!(error instanceof CloudProgressError && error.code === "revision-conflict")) setLibrary(resolved);
-      setStatus(error instanceof CloudProgressError && error.code === "too-large" ? "too-large" : "error");
-      setMessage(errorText(error));
       if (error instanceof CloudProgressError && error.code === "revision-conflict") {
         setStatus("checking");
-        window.setTimeout(() => { void runSync(user); }, 0);
+        setMessage("Cloud progress changed during review. Loading the latest copy.");
+        rerunRequestedRef.current = true;
+      } else {
+        if (sameProgress(saveRef.current.library, pending.local)) {
+          conflictRef.current = pending;
+          setConflict(pending);
+        }
+        setStatus(
+          error instanceof CloudProgressError && error.code === "too-large"
+            ? "too-large"
+            : !navigator.onLine ? "offline" : "error",
+        );
+        setMessage(errorText(error));
       }
     } finally {
       busyRef.current = false;
-      const currentUser = userRef.current;
-      const saved = readStoredSyncState(user.uid);
-      if (currentUser && currentUser.uid !== user.uid) {
-        window.setTimeout(() => { void runSync(currentUser); }, 0);
-      } else if (currentUser?.uid === user.uid && autoSyncUidRef.current === user.uid && saved && !sameProgress(libraryRef.current, saved.base)) {
-        window.setTimeout(() => { void runSync(currentUser); }, 0);
-      }
+      scheduleFollowUpSync(currentUser.uid, generation);
     }
-  }, [conflict, runSync, setLibrary, user]);
+  }, [commitAcknowledged, rebuildInitialMergeComparison, runSync, scheduleFollowUpSync]);
 
   const dismissChoice = useCallback(() => {
+    initialSyncRef.current = null;
+    conflictRef.current = null;
     setInitialSync(null);
     setConflict(null);
     autoSyncUidRef.current = null;
@@ -501,7 +992,17 @@ export function useCloudSync(library: ProgressLibrary, setLibrary: Dispatch<SetS
     setMessage("Progress remains local until you choose how to sync it.");
   }, []);
 
+  const retry = useCallback(() => {
+    const currentUser = userRef.current;
+    return currentUser ? runSync(currentUser) : null;
+  }, [runSync]);
+
   return {
+    library,
+    setLibrary,
+    canUseLocalSave,
+    canPublishTelemetry,
+    localSaveIssue,
     user,
     authReady,
     status,
@@ -517,68 +1018,42 @@ export function useCloudSync(library: ProgressLibrary, setLibrary: Dispatch<SetS
     chooseInitialSync,
     resolveConflicts,
     dismissChoice,
-    retry: () => user && runSync(user),
+    notifyBackupRestored,
+    retry,
     conflictKey: progressConflictKey,
   };
 }
 
-function readStoredSyncState(uid: string): StoredSyncState | null {
+function signedOutMessage(handoff: Handoff): string {
+  if (handoff === "parked") {
+    return "Signed out. Unsynced changes were stored privately for your account until you sign back in.";
+  }
+  if (handoff === "protected") {
+    return "Signed out. Unsynced changes remain protected privately in browser storage until that account signs back in.";
+  }
+  if (handoff === "reset") {
+    return "Signed out. This browser was reset to a clean guest session.";
+  }
+  return "Progress remains saved on this device.";
+}
+
+function broadcastSuiteSso(uid: string | null) {
+  const payload = { uid, updatedAt: Date.now() };
   try {
-    const raw = localStorage.getItem(`${SYNC_STORAGE_PREFIX}${uid}`);
-    if (!raw) return null;
-    const value: unknown = JSON.parse(raw);
-    if (!isRecord(value) || value.uid !== uid || typeof value.revision !== "number" || !Number.isInteger(value.revision)) return null;
-    return { uid, revision: value.revision, base: validateProgressLibrary(value.base) };
+    localStorage.setItem(SUITE_SSO_KEY, JSON.stringify(payload));
   } catch {
-    return null;
+    // Storage may be unavailable even when BroadcastChannel works.
   }
-}
-
-function saveSyncState(uid: string, revision: number, base: ProgressLibrary) {
-  localStorage.setItem(`${SYNC_STORAGE_PREFIX}${uid}`, JSON.stringify({ uid, revision, base }));
-}
-
-function readLocalOwnerUid() {
   try {
-    return localStorage.getItem(LOCAL_OWNER_KEY);
+    const channel = new BroadcastChannel(SUITE_SSO_KEY);
+    try {
+      channel.postMessage(payload);
+    } finally {
+      channel.close();
+    }
   } catch {
-    return null;
+    // BroadcastChannel is unavailable in some contexts.
   }
-}
-
-function saveLocalOwnerUid(uid: string) {
-  localStorage.setItem(LOCAL_OWNER_KEY, uid);
-}
-
-function hasProgress(library: ProgressLibrary) {
-  if (library.profiles.length !== 1 || library.selectedProfileId !== library.profiles[0]?.id) return true;
-  return library.profiles.some((profile) => profile.name !== "First playthrough"
-    || profile.goal !== "comprehensive"
-    || profile.route !== "standard"
-    || profile.platform !== "unselected"
-    || profile.currentAreaId !== null
-    || profile.playtimeSeconds !== null
-    || Object.keys(profile.routeCheckpointTimes).length > 0
-    || Object.keys(profile.acknowledgedWarnings).length > 0
-    || Object.keys(profile.marks).length > 0);
-}
-
-function sameProgress(a: ProgressLibrary, b: ProgressLibrary) {
-  const left = normalizeLibrary({ ...a, deviceId: "device-compare" });
-  const right = normalizeLibrary({ ...b, deviceId: "device-compare" });
-  return stableSerialize(left) === stableSerialize(right);
-}
-
-function stableSerialize(value: unknown): string {
-  if (Array.isArray(value)) return `[${value.map(stableSerialize).join(",")}]`;
-  if (isRecord(value)) {
-    return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableSerialize(value[key])}`).join(",")}}`;
-  }
-  return JSON.stringify(value);
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 function errorText(error: unknown) {

@@ -25,7 +25,7 @@ const acquisitionMethodLabels: Record<string, string> = {
   "fixed-pickup": "Pickup",
   "moogle-shop": "Moogle shop",
   shop: "Shop",
-  "shop-candidate": "Shop candidate",
+  "shop-candidate": "Shop",
   mogshop: "Mogshop",
   "mognet-reward": "Mognet reward",
   "quest-reward": "Quest reward",
@@ -47,13 +47,13 @@ const acquisitionAvailabilityLabels: Record<string, string> = {
   "limited-window": "limited window",
   conditional: "conditional",
   repeatable: "repeatable",
-  "window-unverified": "check shop stock",
+  "window-unverified": "stock may vary",
 };
 
 function enemyChapterScope(areaId: string) {
   const area = guideAreas.find((chapter) => chapter.id === areaId);
   const arc = area ? arcs.find((entry) => entry.id === area.arcId) : undefined;
-  return area ? (arc?.label ?? "Story") + " · " + area.title : areaId;
+  return area ? (arc?.label ?? "Story") + " · " + area.title : "World Map / Multiple";
 }
 
 const inventoryTargetBasisLabels: Record<ItemInventoryTarget["basis"], string> = {
@@ -92,12 +92,13 @@ function routeSearchText(paths: ItemAcquisitionPath[]) {
   ]).filter(Boolean).join(" ").toLowerCase();
 }
 
-function ItemReferenceEntry({ entry, loadedPaths, onOpenChapter }: {
+function ItemReferenceEntry({ entry, loadedPaths, onOpenChapter, initiallyOpen }: {
   entry: ItemReferenceRecord;
   loadedPaths?: ItemAcquisitionPath[];
   onOpenChapter: (id: string) => void;
+  initiallyOpen: boolean;
 }) {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(initiallyOpen);
   const [itemPaths, setItemPaths] = useState<ItemAcquisitionPath[] | null>(() => (entry.pathCount === 0 ? [] : loadedPaths ?? null));
   const resolvedPaths = loadedPaths ?? itemPaths;
 
@@ -112,7 +113,7 @@ function ItemReferenceEntry({ entry, loadedPaths, onOpenChapter }: {
     };
   }, [entry.item.id, isOpen, resolvedPaths]);
 
-  return <details className="item-reference-entry" onToggle={(event) => setIsOpen(event.currentTarget.open)}>
+  return <details className="item-reference-entry" open={isOpen} onToggle={(event) => setIsOpen(event.currentTarget.open)}>
     <summary>
       <span className="item-reference-name"><strong>{entry.item.name}</strong><small>{entry.item.category} · {entry.pathCount} {entry.pathCount === 1 ? "route" : "routes"}{entry.targets.length > 0 ? ` · ${entry.targets.length} ${entry.targets.length === 1 ? "quantity target" : "quantity targets"}` : ""}{entry.abilities.length > 0 ? ` · teaches ${entry.abilities.length} ${entry.abilities.length === 1 ? "ability" : "abilities"}` : ""}</small></span>
       <ChevronDown size={15} aria-hidden="true" />
@@ -173,7 +174,7 @@ type ItemAbilityReferenceProps = {
 export function ItemAbilityReference({ onOpenChapter, initialQuery, queryNonce }: ItemAbilityReferenceProps) {
   const [itemQuery, setItemQuery] = useState(initialQuery ?? "");
   const [prevNonce, setPrevNonce] = useState(queryNonce);
-  if (queryNonce && queryNonce !== prevNonce) {
+  if (queryNonce !== undefined && queryNonce !== prevNonce) {
     setPrevNonce(queryNonce);
     setItemQuery(initialQuery ?? "");
   }
@@ -235,6 +236,7 @@ export function ItemAbilityReference({ onOpenChapter, initialQuery, queryNonce }
         (routeSearchByItemId?.get(entry.item.id)?.includes(normalizedItemQuery) ?? false),
       )
     : itemReferenceIndex;
+  const deepLinkQuery = queryNonce !== undefined && normalizedItemQuery === initialQuery?.trim().toLowerCase() ? normalizedItemQuery : "";
   return <>
     <div className="item-reference-index-heading"><p>{gameItems.length} items, {totalItemAcquisitionPaths.toLocaleString()} acquisition routes, and {equipmentAbilityClaims.length} equipment-taught abilities across Discs I–IV.</p></div>
     <div className="item-reference-browser">
@@ -245,7 +247,16 @@ export function ItemAbilityReference({ onOpenChapter, initialQuery, queryNonce }
       </label>
       <p className="item-reference-result-count" aria-live="polite">Showing {filteredItemReferenceIndex.length} of {itemReferenceIndex.length} items.</p>
       <div className="item-reference-list">
-        {filteredItemReferenceIndex.map((entry) => <ItemReferenceEntry key={entry.item.id} entry={entry} loadedPaths={allPathsByItem?.[entry.item.id]} onOpenChapter={onOpenChapter} />)}
+        {filteredItemReferenceIndex.map((entry) => {
+          const openOnNavigation = Boolean(deepLinkQuery) && (filteredItemReferenceIndex.length === 1 || entry.item.name.toLowerCase() === deepLinkQuery);
+          return <ItemReferenceEntry
+            key={openOnNavigation ? `${entry.item.id}:${queryNonce}` : entry.item.id}
+            entry={entry}
+            loadedPaths={allPathsByItem?.[entry.item.id]}
+            onOpenChapter={onOpenChapter}
+            initiallyOpen={openOnNavigation}
+          />;
+        })}
         {filteredItemReferenceIndex.length === 0 && <p className="empty-state">No item records match that search.</p>}
       </div>
     </div>

@@ -1,15 +1,8 @@
 import type { WalkthroughChapter } from "./guide";
 import { arkPreparationGuidance, earthGuardianPreparationGuidance, meltigeminiPreparationGuidance, shimmeringIslandDeparturePreparationGuidance, tantarianPreparationGuidance, trenoAmdusiasChallengePreparationGuidance, trenoCatoblepasChallengePreparationGuidance, valiaPiraPreparationGuidance } from "./preparationGuidance.ts";
 import { chocographMapObjectiveId, chocographPieceObjectiveId } from "./chocobo.ts";
-import { ragtimeMouseQuestions, type RagtimeMouseQuestion } from "./ragtimeMouse.ts";
-
-const ragtimeQuestionSteps = (chapterPrefix: string, questions: RagtimeMouseQuestion[]) => questions.map((question) => ({
-  id: `ragtime-${chapterPrefix}-${question.id}`,
-  kind: "optional" as const,
-  text: question.statement,
-  detail: `Correct response: ${question.answer ? "TRUE — choose the red O" : "FALSE — choose the blue X"}. Mark this fact after answering it correctly.`,
-  objectiveIds: [question.objectiveId],
-}));
+import { blueMagicMasteryObjectiveId } from "./blueMagicMastery.ts";
+import { ragtimeMouseQuestionObjectiveIds } from "./ragtimeMouse.ts";
 
 export const walkthroughChapters: WalkthroughChapter[] = [
 {
@@ -32,9 +25,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "home-front-jump-rope-recovery",
             kind: "optional",
-            text: "If you missed King of Jump Rope on Disc I, check the girls by the Ticket Booth while Vivi is active (you can also return later after Alexandria is damaged, when the minigame moves to the Steeple bell tower for Vivi or Eiko).",
-            detail: "Confirm the King of Jump Rope key item at 1,000 jumps before marking the shared objective complete; Vivi or Eiko must be in the party to play.",
-            objectiveIds: ["disc-1.alexandria.jump-rope-king"],
+            text: "Jump Rope is NOT playable at the Ticket Booth during this coronation visit—do not waste time hunting for it here. If you missed King of Jump Rope on Disc I, it returns after Alexandria is damaged, inside the Alexandria Steeple (with Vivi or Eiko in the party) starting in On the High Seas and continuing through Return to Gaia.",
+            detail: "Track and complete the Steeple recovery step once you revisit the ruined town in On the High Seas (or anytime through Disc IV Return to Gaia).",
           },
           {
             id: "home-front-hippaul-race",
@@ -46,8 +38,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "home-front-vivi-ates",
             kind: "optional",
-            text: "View the first four Alexandria ATEs while Vivi is active: It's So Big! appears to the right of the pub; Long Time No See! is available back to the left; To Fly High appears near the square; Artemicion becomes available on the route toward the steeple. View each prompt before continuing through the city.",
-            detail: "The other two scenes in this local set occur only after Vivi rejoins Zidane: I Forgot! and Clowns on a Dark Night. The chapter tracks all six together after those later prompts appear.",
+            text: "View the first four Alexandria ATEs while Vivi is active: It's So Big! appears to the right of the Pub; Long Time No See! appears back to the left; check the Pub screen as well as Main Square right after Long Time No See! for To Fly High before walking past Artemicion on the route toward the Steeple.",
+            detail: "The other two scenes in this local set occur only after Vivi rejoins Zidane: I Forgot! and Clowns on a Dark Night. Movie Critic requires 79 scenes on one save out of 80 eligible scenes (plus 3 automatic tutorial ATEs = 83 total).",
           },
         ],
       },
@@ -245,8 +237,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "card-tournament-oglop-card-recovery",
             kind: "optional",
-            text: "If the Oglop Card is still missing, win it from Sailor Erin during the Treno card tournament; the card-location FAQ lists her as a Disc III source.",
-            detail: "This recovers the card type only. It does not repeat Bryan Rootrunner's separate Mountain Path trade, and the source is scoped to the original PlayStation release.",
+            text: "If the Oglop Card is still missing, you can win it from Sailor Erin's Oglop deck when you face her as the Round 3 Champion (Final Match, AFTER finishing the Dali Burman Coffee detour below).",
+            detail: "Sailor Erin is exclusively the Round 3 Champion—do not look for her in Round 1 or Round 2, and do not start Round 3 until after the Dali detour. This recovers the Oglop Card type only and does not repeat Bryan Rootrunner's separate Mountain Path trade.",
             objectiveIds: ["disc-2.conde-petie-mountain-path.oglop-card-type"],
           },
           {
@@ -258,8 +250,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "card-tournament-round-two-namingway",
             kind: "required",
-            text: "Win round two (after beating Sailor Erin in round one; Erin awaits as the round-three champion). If Vivi stayed in Treno and you watched Hippo's Prize, your round-two opponent is Mario—win his Namingway Card here if you want the early copy. If Vivi went home, you face the alternate opponent (Joe) and can still pick up the Namingway Card later on the table in Kuja's Desert Palace quarters.",
-            detail: "Because the Desert Palace table supplies a guaranteed Namingway Card later in Disc III, sending Vivi home does not lock you out of the card type. Save after the match before starting the Dali detour.",
+            text: "Win round two. If Vivi stayed in Treno and you watched Hippo's Prize, your round-two opponent is Mario—win his Namingway Card here if you want the early copy. If Vivi went home, you face the alternate opponent (Joe) and can still pick up the Namingway Card later on the table in Kuja's Desert Palace quarters. Do NOT start the Round 3 Final Match against Champion Sailor Erin until after finishing the Dali Burman Coffee detour below.",
+            detail: "Because the Desert Palace table supplies a guaranteed Namingway Card later in Disc III, sending Vivi home does not lock you out of the card type. Save after round two before starting the Dali detour.",
             objectiveIds: ["disc-3.card-tournament.namingway-card"],
           },
           {
@@ -365,7 +357,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "card-tournament-later-synthesis-review",
             kind: "optional",
-            text: "Before leaving Treno on Disc III, review the later synthesis counter for gear you still need; use the item catalog to confirm the recipe and displayed fee.",
+            text: "Before leaving Treno on Disc III, review the inline synthesis table below for any gear you still need and confirm each recipe and fee in-game.",
             detail: "GameFAQs Shops, RPGClassics, and Gorilla Wiki list 25 products in their later Treno synthesis tables. The catalog now cross-references all 25, including the Disc III route for Black Belt. GameFAQs Shops and RPGClassics list different Rune Tooth prices, and Gorilla Wiki lists a different Coral Ring price. GameFAQs Items' Magician Robe and Extension figures are sell values, not synthesis fees; its page legend separates Sell Value from Buy/Synth quantities. Published shop tables do not verify the live menu or newer-release behavior.",
             objectiveIds: ["disc-3.card-tournament.treno-later-synthesis-review"],
           },
@@ -393,7 +385,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "card-tournament-rebirth-ring",
             kind: "required",
-            text: "Enter the third match and defeat the champion to receive the Rebirth Ring. It teaches Auto-Life, Life, and Revive and is a strong early accessory for whichever character can use its abilities.",
+            text: "Enter the Round 3 Final Match and defeat Champion Sailor Erin to receive the Rebirth Ring (her Oglop-heavy deck is also your Disc III chance to win an Oglop Card if still needed). The Rebirth Ring teaches Auto-Life, Life, and Revive.",
             detail: "The story proceeds if you lose; saving beforehand lets you retry if you want this early copy. Another Ring is available later from Chocograph #24, synthesis at Daguerreo, or Trance Kuja, so this is a recoverable prize rather than a permanent item-type loss.",
             objectiveIds: ["disc-3.card-tournament.rebirth-ring"],
           },
@@ -762,8 +754,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "high-seas-angel-snack",
             kind: "optional",
-            text: "With Quina back in the party, learn Angel's Snack by Eating an Ironite (available around the Forgotten Continent / Mount Gulug) or an Epitaph/Behemoth later in Disc III.",
-            detail: "Angel's Snack uses one Remedy to cure status ailments across the entire party at once.",
+            text: "With Quina back in the party, learn Angel's Snack by Eating a weakened Ironite on the Mist Continent (such as King Ed Plains), or later from Epitaph in Oeilvert (if Quina joins the Oeilvert team) or Mistodon [B] / Behemoth [B] on Disc IV.",
+            detail: "Angel's Snack uses one Remedy to cure status ailments across the entire party at once. Check the inline encounter roster above for each teacher's location and stats.",
             objectiveIds: ["disc-2.battle-of-iifa-tree.angel-snack"],
           },
         ],
@@ -847,9 +839,16 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "high-seas-alexandria-streets-letter",
             kind: "pickup",
-            text: "Search the flowerbed south of the Square for an Ether, the main street doorway opposite Ilia's grandmother's home for a Sapphire, and the ground just northeast of the Steeple entrance for a Tent. Inside the Steeple, deliver Kuppo's Mognet letter to Kupo if your Kupo Nut slot is empty—and if you still need Jump Rope rewards, the minigame has relocated inside the Steeple bell tower (playable with Vivi or Eiko in the party).",
+            text: "Search the flowerbed south of the Square for an Ether, the main street doorway opposite Ilia's grandmother's home for a Sapphire, and the ground just northeast of the Steeple entrance for a Tent. Inside the Steeple, deliver Kuppo's Mognet letter to Kupo if your Kupo Nut slot is empty.",
             detail: "The Mognet exchange is conditional on still holding the letter and having room to receive the nut. If Mogki's earlier letter to Moodon is still pending, return to Lindblum's Inn and deliver it; skip that stop if the Aftermath route already completed it.",
             objectiveIds: ["disc-3.on-the-high-seas.alexandria-ruins", "disc-3.on-the-high-seas.kuppo-letter"],
+          },
+          {
+            id: "high-seas-alexandria-jump-rope-steeple",
+            kind: "optional",
+            text: "Jump Rope Recovery (Alexandria Steeple): Now that Alexandria has been damaged, Jump Rope has reopened inside the Steeple bell tower. Put Vivi or Eiko in the active party and speak to the girls inside the Steeple to finish 100 jumps (Skip to My Lou) and 1,000 consecutive jumps for King of Jump Rope.",
+            detail: "This Steeple recovery window stays open from On the High Seas all the way through Disc IV Return to Gaia before the final battle. Confirm the King of Jump Rope key item in your inventory before checking off the objective.",
+            objectiveIds: ["disc-1.alexandria.jump-rope-king"],
           },
           {
             id: "high-seas-alexandria-return-blue-narciss",
@@ -1735,7 +1734,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "lost-continent-lindblum-ates",
             kind: "required",
             text: "Watch the Team and Recovery ATEs during the forced Lindblum sequence. Both scenes appear as the story proceeds, and the game then awards the Garnet stone for Dagger's summon ability.",
-            detail: "GameFAQs identifies both as mandatory ATEs in its Movie Critic sequence. Keep them in the ATE checklist even though the story plays them automatically.",
+            detail: "Both scenes play automatically during the Lindblum return sequence and count toward Movie Critic (79 scenes on one save out of 80 eligible scenes, plus 3 automatic tutorial ATEs = 83 total).",
             objectiveIds: ["disc-3.lost-continent.lindblum-ates"],
           },
           {
@@ -1854,10 +1853,10 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "aerial-ragtime-count",
             kind: "optional",
-            text: "After Mount Gulug and obtaining Hilda Garde III, revisit world-map forests and answer any remaining questions. The prompt order can vary; the question about whether Ragtime Mouse can be defeated is always last and its correct answer is True.",
-            detail: "Answer by striking the red O for True or blue X for False; do not strike Ragtime Mouse. Gamer Guides says hitting it advances past the question, while cour89.com says the question repeats after this invalid encounter. The conservative route is to avoid the target and save before the quiz. Pause to check the fact list if needed. The first ten facts can appear earlier, so their saved checkboxes may already be complete.",
+            text: "After Mount Gulug and obtaining Hilda Garde III, revisit world-map forests and answer any remaining Ragtime Mouse statements (all 16 are now available). The prompt order varies, except “You can defeat Ragtime Mouse” is always #16 and its answer is TRUE.",
+            detail: "Save before entering a forest and wait at least 20 seconds after a battle or entering the world map between attempts. Search the inline Ragtime Mouse quiz tracker on this step for the prompt that appears, then strike ONLY the red O for TRUE or the blue X for FALSE—never hit Ragtime Mouse itself or let the timer run out. Statements you answered in earlier chapters remain checked.",
+            objectiveIds: [...ragtimeMouseQuestionObjectiveIds],
           },
-          ...ragtimeQuestionSteps("aerial-exploration", ragtimeMouseQuestions),
           {
             id: "aerial-ragtime-final-reward",
             kind: "optional",
@@ -2009,7 +2008,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             text: "Continue to the Four-Armed Man. After your treasure sweep, ask him to check your Treasure Hunter rank; if he awards Rank S, return to the entrance area for the Rank S Medal. Save first if you still need to win cards from him.",
             detailSummary: "Route details",
             detail: "Treasure Hunter uses points: one for each opened chest, searched hidden field icon, item gained during an event sequence, and qualifying Treno Auction House key item; two for each Chocobo world-map treasure. Hot & Cold digging and Stiltzkin purchases score zero. GameFAQs excludes Magical Fingertip and Pearl Rouge from the Treno auction category, while Jegged does not name those exceptions. Rank S requires 340 points (about 75% of all treasures), and Another Man's Treasure unlocks at Rank S, so you do not need every treasure. The exact Rank S Medal handoff order differs between sources. Ride the lift to Noggy and inspect the synthesis shop. If needed, Daguerreo repeats Madain's Ring (Bone Wrist + Stardust Rod, 3,000 Gil), Reflect Ring (Anklet + Madain's Ring, 7,000 Gil), Battle Boots (Feather Boots + Wing Edge, 6,500 Gil), or White Robe from Gaia Gear + Jade Armlet for 8,000 Gil. White Robe remains a recovery route and also supplies the Robe of Lords ingredient. Jegged, Final Fantasy Wiki, VGKAMI, and Vriske list Gold Choker (Linen Cuirass + Soft, 1,300 Gil) at Daguerreo on Disc III; FF9Guide.info repeats the Wiki location and says its synthesis locations follow that source. The older GameFAQs Item Location Guide and Meristation list Daguerreo without dating it. _ATadeo_'s PlayStation walkthrough does too; its separate Disc III tables list this recipe at Alexandria, Lindblum, and Treno, not in a dated Daguerreo table. The dated GameFAQs Equipment List omits Daguerreo, and detailed GameFAQs Shops, RPGClassics, and Xiamut Daguerreo tables also omit it; Cour89's general Daguerreo synthesis table also omits the recipe without labeling stock by disc. FFUniverse's Swedish guide lists Gold Choker at Treno on Disc III and Black Mage Village on Disc IV but omits it from its detailed Disc III Daguerreo synthesis table; this is table-only counterevidence, not proof the recipe is absent. DrSlice's search-indexed Disk 3 Daguerreo synthesis table also omits Gold Choker; direct retrieval returned a cache miss, so this is indirect table-only counterevidence, not proof about live stock. Kamigame's 2025-updated Japanese item page lists Lindblum, Treno, Black Mage Village, and Alexandria with chapter ranges but omits Daguerreo; its accessible table leaves ingredients blank and does not identify a build. Gamers Wiki's disc-indexed synthesis table also lists the Gold Choker recipe at those four sellers but omits Daguerreo, while its shop index dates Daguerreo's opening to Disc III; this is scoped table counterevidence, not live-menu proof. These conflicting tables do not prove the live recipe is absent: treat the published Disc III Daguerreo listing as a source-reported limited window while preserving the seller conflict and checking the displayed stock before relying on it. Daguerreo also offers Angel Bless (Mythril Dagger + Gladius, 9,000 Gil), Sargatanas (Gladius + Zorlin Shape, 12,000 Gil), and Black Belt (Twist Headband + Survival Vest, 4,000 Gil), plus all six Ore-based summon-jewel recipes: Garnet (Remedy, 350 Gil), Amethyst (Annoyntment, 200), Peridot (Soft, 100), Sapphire (Antidote, 200), Opal (Potion, 100), and Topaz (Eye Drops, 100). Final Fantasy Exodus's Disc III Daguerreo table also lists Black Robe from Gaia Gear + N-Kai Armlet for 8,000 Gil; the synthesis route is source-reported and repeatable, though live-menu and release/build stock remain unverified.",
-            objectiveIds: ["disc-3.aerial-exploration.daguerreo-sweep", "disc-3.aerial-exploration.daguerreo-stock", "disc-3.white-robe", "disc-2.reflect-ring", "disc-2.madain-ring"],
+            objectiveIds: ["disc-3.aerial-exploration.daguerreo-sweep", "disc-3.aerial-exploration.treasure-hunter-rank-s", "disc-3.aerial-exploration.daguerreo-stock", "disc-3.white-robe", "disc-2.reflect-ring", "disc-2.madain-ring"],
           },
           {
             id: "aerial-gold-choker-menu-check",
@@ -2344,15 +2343,15 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "breaking-seal-earth-guardian-steals",
             kind: "combat",
-            text: "Have Zidane attempt to steal the Avenger and Rubber Suit before ending the encounter. Quina can use Bad Breath to try for Darkness, Mini, and Slow, then Night can exploit the Guardian's Sleep weakness if Insomniac is equipped so your party is protected.",
-            detail: "The boss's -ga spells are single-target; Auto-Reflect can blunt them, while Magic Hammer is an alternative if that ability is unavailable. Earth protection helps against Earthquake. The one-time steal attempts can fail, but both item types have later sources. Use Wind or Holy damage and heal as needed.",
+            text: "Have Zidane finish stealing Avenger and Rubber Suit FIRST—before Quina uses Eat or deals the killing blow. Quina can open with Bad Breath (for Darkness, Mini, and Slow) or Night with Insomniac equipped so Zidane can steal safely.",
+            detail: "The boss's -ga spells are single-target; Auto-Reflect blunts them, or drain its MP with Magic Hammer. Protect both characters against Earth for Earthquake. Complete both steals before Quina uses Eat, because Eat ends the battle immediately.",
             objectiveIds: ["disc-3.breaking-the-seal.earth-guardian-steals"],
           },
           {
             id: "breaking-seal-earth-shake",
             kind: "combat",
-            text: "If Quina still needs Earth Shake, use Eat on the weakened Earth Guardian before defeating it. The guaranteed battle reward is a Phoenix Pinion; the listed encounter reward also includes 11 AP and 4,512 Gil.",
-            detail: "Earth Shake has other enemy teachers later, so this is a convenient Blue Magic opportunity rather than a permanent-loss warning. The boss is reported at Level 54 and 20,756 HP by GameFAQs and Jegged; the route does not require a specific level or exact damage target.",
+            text: "ONLY AFTER Zidane finishes stealing Avenger and Rubber Suit, weaken Earth Guardian and have Quina use Eat to learn Earth Shake—Eat ends the fight immediately and closes the steal window! Victory awards a Phoenix Pinion, 11 AP, and 4,512 Gil.",
+            detail: "Do not let Quina use Eat before finishing your steals, since Eat instantly ends the encounter. Earth Shake also has other teachers (such as Adamantoise and Shell Dragon [B]), so this is a convenient opportunity rather than a permanent missable.",
             objectiveIds: ["disc-3.breaking-the-seal.earth-shake", "disc-3.breaking-the-seal.complete-shrines"],
           },
         ],
@@ -2411,7 +2410,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "preparing-leave-amdasias",
             kind: "optional",
             text: "Return to Treno's Weapon Shop. If Amdusias is still the current monster, defeat it and collect its Running Shoes reward before the Disc IV Behemoth replaces it.",
-            detail: "This is a one-time arena reward, not the only Running Shoes source: Quan's Dwelling has another copy, and the earlier Tantarian opportunity is separate. Use the existing Aerial Exploration objective to track Amdusias and the available Stellazzio turn-in together.",
+            detail: "This is a one-time arena reward, though another Running Shoes copy is at Quan's Dwelling (and Tantarian drops one earlier). Defeating Amdusias here also clears the Treno arena check from Aerial Exploration.",
             objectiveIds: ["disc-3.aerial-exploration.treno-return"],
           },
           {
@@ -2500,7 +2499,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           levelRationale: "The reviewed story route gives no numeric party-level target for entering Terra; its character advice depends on learned abilities and how well each character is trained.",
           difficultyAssessment: "The sources publish no common difficulty rating. GameFAQs recommends a party based on Terra's elemental weaknesses, available summons, and character development rather than a fixed level.",
           optionalGrinding: "No extra party-level grind is specified. The separate PlayStation Excalibur II route budgets three random encounters from the portal through Bran Bal, then keeps its later zero-encounter Pandemonium segments separate; follow that route's own EXP and timer plan.",
-          setupAdvice: "At the prompt, choose three characters alongside Zidane. Vivi is useful for Terra's elemental weaknesses, and Dagger can use Bahamut if she learned it. Dagger and Steiner leave after Bran Bal, so plan who can cover their roles before confirming; the party can be reformed after the village sequence.",
+          setupAdvice: "At the prompt, choose three characters alongside Zidane. CRITICAL: Bring Quina into Terra if Magic Hammer was NOT already learned from Magic Vice in Burmecia—Ring Leader on Terra is the final chance to learn the only permanently missable Blue Magic spell in FFIX! Vivi excels against Terra's elemental weaknesses, and Dagger can summon Bahamut if learned. Dagger and Steiner temporarily step out after Bran Bal, so keep backup healing and offense ready.",
           confidence: "partial",
           sourceIds: ["gamefaqs-portal-to-another-world-71891", "gamefaqs-perfect-game-41181"],
         },
@@ -2508,7 +2507,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "portal-to-terra-entry",
             kind: "required",
-            text: "After saving and finishing the chosen Gaia-side checks, fly the Hilda Garde 3 to Shimmering Island and enter the portal. When prompted, choose three characters alongside Zidane; the story forces Zidane into the group.",
+            text: "After saving and finishing the chosen Gaia-side checks, fly the Hilda Garde 3 to Shimmering Island and enter the portal. When prompted, choose three characters alongside Zidane—INCLUDE QUINA if Magic Hammer has not yet been learned from Magic Vice in Burmecia!",
+            detail: "Magic Hammer is the ONLY permanently missable Blue Magic spell in Final Fantasy IX. Ring Leader on Terra is its second and final teacher, and you cannot swap Quina into the party until reaching Bran Bal—at which point Terra's path closes permanently.",
             objectiveIds: ["disc-3.portal-to-another-world.party-and-gate"],
           },
         ],
@@ -2539,6 +2539,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             text: "Cross the next bridge and climb the spiral structure. About halfway up, take the path that appears to enter the left wall; it curves behind the route to a Minerva's Plate chest below. Return to the stairs and check your equipment before the final ascent.",
             detail: "This is Terra's seventh chest. Earth and Lightning protection or Antibody can help against the area's encounters, but none is a required equipment check. The main sources describe Hecteyes, Movers, and Ring Leaders here; they do not list a fixed boss in this approach.",
             objectiveIds: ["disc-3.portal-to-another-world.terra-treasures"],
+          },
+          {
+            id: "portal-terra-magic-hammer-cutoff",
+            kind: "cutoff",
+            text: "PERMANENT MISSABLE — Before finishing the final stairs into Bran Bal and Pandemonium, if Quina still does not know Magic Hammer, encounter a Ring Leader on Terra, weaken it to 25% HP or below, and use Eat to learn Magic Hammer.",
+            detail: "Magic Hammer is the ONLY permanently missable Blue Magic spell in Final Fantasy IX. Its only two teachers are Magic Vice (Burmecia) and Ring Leader (Terra). Once you advance into Bran Bal and Pandemonium, Terra closes permanently and Magic Hammer can never be learned on this save.",
+            objectiveIds: [blueMagicMasteryObjectiveId("Magic Hammer")],
           },
           {
             id: "portal-terra-enter-bran-bal",

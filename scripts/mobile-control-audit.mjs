@@ -542,7 +542,7 @@ async function runAudit() {
 
   let browser;
   try {
-    browser = await chromium.launch({ headless: true });
+    browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined });
 
     for (const viewport of VIEWPORTS) {
       const { width, height } = viewport;
@@ -673,7 +673,7 @@ async function runAudit() {
         const isOpen = await page.locator(".sidebar.is-open").isVisible().catch(() => false);
         if (!isOpen) {
           await page.locator(".mobile-menu").click();
-          await page.locator(".sidebar.is-open").waitFor({ state: "visible", timeout: 10_000 });
+          await page.locator(".sidebar.is-open .nav-link").first().waitFor({ state: "visible", timeout: 10_000 });
         }
       };
 

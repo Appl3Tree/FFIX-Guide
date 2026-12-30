@@ -11,6 +11,7 @@ import {
   chocographPieceObjectiveId,
 } from "./chocobo.ts";
 import { ragtimeMouseFinalRewardObjectiveId, ragtimeMouseQuestions, ragtimeQuestionSourceIds } from "./ragtimeMouse.ts";
+import { blueMagicMasteryObjectiveId } from "./blueMagicMastery.ts";
 
 export type ArcId = "disc-1" | "disc-2" | "disc-3" | "disc-4";
 
@@ -300,8 +301,8 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-1.alexandria.jump-rope-king",
     title: "Earn the King of Jump Rope key item (1,000 consecutive jumps)",
     category: "side-content",
-    sourceIds: ["jegged-alexandria", "jegged-achievements", "vgkami-alexandria", "gamefaqs-achievements-71891", "steam-achievements", "playstationtrophies-FFIX-list", "xboxachievements-FFIX-list", "ios-game-center-achievements", "android-google-play-achievements", "gamefaqs-jump-rope-71891", "gamefaqs-home-front-71891", "jegged-home-front"],
-    chapterIds: ["disc-1.alexandria", "disc-3.the-home-front"],
+    sourceIds: ["jegged-alexandria", "jegged-achievements", "vgkami-alexandria", "gamefaqs-achievements-71891", "steam-achievements", "playstationtrophies-FFIX-list", "xboxachievements-FFIX-list", "ios-game-center-achievements", "android-google-play-achievements", "gamefaqs-jump-rope-71891", "gamefaqs-on-the-high-seas-71891", "gamefaqs-home-front-71891", "jegged-home-front"],
+    chapterIds: ["disc-1.alexandria", "disc-3.on-the-high-seas", "disc-4.return-to-gaia"],
     profileIds: ["comprehensive", "achievements", "custom", "perfect"],
     verification: "partial",
   },
@@ -484,6 +485,7 @@ const objectiveRecords: GameObjective[] = [
     category: "side-content",
     sourceIds: ["gamefaqs-exploring-lindblum-71891", "gamefaqs-journey-to-cleyra-71891", "gamefaqs-journey-to-outer-continent-71891", "gamefaqs-cleyra-71891", "jegged-gargan-roo", "jegged-cleyra", "arrpeegeez-qus-marsh-chocobo-forest", "elitegrindlab-qus-marsh"],
     chapterIds: ["disc-1.exploring-lindblum-kingdom", "disc-2.journey-to-cleyra"],
+    achievementPlatforms: ["steam", "ps4", "xbox", "android"],
     profileIds: ["comprehensive", "achievements", "perfect", "custom"],
     verification: "partial",
   },
@@ -1132,7 +1134,7 @@ const objectiveRecords: GameObjective[] = [
     sourceIds: ["cour89-ate", "gamefaqs-treno-71891", "gamefaqs-treno-79143", "gamefaqs-supplemental-78369", "jegged-treno", "gamerguides-treno", "balambgarden-treno-ate", "kouryakukuukan-treno-ate", "kinkoma-ate-guide", "atwiki-xboxone-achievements", "mizukendayo-gargan-roo-video-guide", "himatrophy-ps4-ate-guide", "elitegrindlab-treno", "trueachievements-treno-ate-walkthrough", "trophieshunter-movie-critic", "playstationtrophies-your-lucky-day", "steam-achievements", "xboxachievements-final-fantasy-ix"],
     chapterIds: ["disc-2.treno"],
     achievementPlatforms: ["steam", "ps4", "xbox", "android"],
-    profileIds: ["comprehensive", "achievements", "custom"],
+    profileIds: ["achievements", "custom"],
     verification: "partial",
   },
   {
@@ -1662,7 +1664,7 @@ const objectiveRecords: GameObjective[] = [
     sourceIds: ["gamefaqs-outer-continent-71891", "jegged-conde-petie", "gamerguides-movie-critic-guide", "elitegrindlab-conde-petie"],
     chapterIds: ["disc-2.outer-continent"],
     achievementPlatforms: ["steam", "ps4", "xbox", "android"],
-    profileIds: ["comprehensive", "achievements", "custom", "perfect"],
+    profileIds: ["achievements", "custom"],
     verification: "partial",
   },
   {
@@ -1681,7 +1683,7 @@ const objectiveRecords: GameObjective[] = [
     sourceIds: ["gamefaqs-magdalene-forest-71891", "jegged-black-mage-village", "gamerguides-movie-critic-guide"],
     chapterIds: ["disc-2.magdalene-forest"],
     achievementPlatforms: ["steam", "ps4", "xbox", "android"],
-    profileIds: ["comprehensive", "achievements", "custom", "perfect"],
+    profileIds: ["achievements", "custom"],
     verification: "partial",
   },
   {
@@ -1736,7 +1738,7 @@ const objectiveRecords: GameObjective[] = [
     sourceIds: ["gamefaqs-conde-petie-mountain-path-71891", "jegged-conde-petie-mountain-path", "gamerguides-movie-critic-guide"],
     chapterIds: ["disc-2.conde-petie-mountain-path"],
     achievementPlatforms: ["steam", "ps4", "xbox", "android"],
-    profileIds: ["comprehensive", "achievements", "custom", "perfect"],
+    profileIds: ["achievements", "custom"],
     verification: "partial",
   },
   {
@@ -1976,7 +1978,7 @@ const objectiveRecords: GameObjective[] = [
     sourceIds: ["gamefaqs-madain-sari-71891", "jegged-madain-sari", "gamerguides-madain-sari", "rpgclassics-madain-sari", "arrpeegeez-madain-sari", "elitegrindlab-madain-sari", "gamerguides-movie-critic-guide", "steam-community-ate-guide"],
     chapterIds: ["disc-2.madain-sari"],
     achievementPlatforms: ["steam", "ps4", "xbox", "android"],
-    profileIds: ["comprehensive", "achievements", "custom", "perfect"],
+    profileIds: ["achievements", "custom"],
     verification: "partial",
   },
   {
@@ -2177,7 +2179,7 @@ const objectiveRecords: GameObjective[] = [
     sourceIds: ["gamefaqs-home-front-71891", "jegged-home-front", "gamerguides-home-front", "elitegrindlab-home-front", "gamerguides-movie-critic-guide", "steam-achievements"],
     chapterIds: ["disc-3.the-home-front"],
     achievementPlatforms: ["steam", "ps4", "xbox", "android"],
-    profileIds: ["comprehensive", "achievements", "custom", "perfect"],
+    profileIds: ["achievements", "custom"],
     verification: "partial",
   },
   {
@@ -2315,7 +2317,7 @@ const objectiveRecords: GameObjective[] = [
     sourceIds: ["gamefaqs-the-aftermath-71891", "jegged-the-aftermath", "gamerguides-the-aftermath"],
     chapterIds: ["disc-3.the-aftermath"],
     achievementPlatforms: ["steam", "ps4", "xbox", "android"],
-    profileIds: ["comprehensive", "achievements", "custom", "perfect"],
+    profileIds: ["achievements", "custom"],
     verification: "partial",
   },
   {
@@ -2948,6 +2950,15 @@ const objectiveRecords: GameObjective[] = [
     verification: "partial",
   },
   {
+    id: "disc-3.aerial-exploration.treasure-hunter-rank-s",
+    title: "Reach Treasure Hunter Rank S (340 pts) and claim the Rank S Medal from the Four-Armed Man in Daguerreo",
+    category: "side-content",
+    sourceIds: ["jegged-treasure-hunter", "gamefaqs-achievements-71891", "gamefaqs-chocobo-hot-cold-ysf-9771", "gamefaqs-daguerreo-71891", "jegged-daguerreo"],
+    chapterIds: ["disc-3.aerial-exploration", "disc-4.return-to-gaia"],
+    profileIds: ["comprehensive", "achievements", "custom", "perfect"],
+    verification: "partial",
+  },
+  {
     id: "disc-3.aerial-exploration.capricorn-stellazzio",
     title: "Collect Capricorn from Daguerreo's entrance pool",
     category: "collection",
@@ -3216,7 +3227,7 @@ const objectiveRecords: GameObjective[] = [
     sourceIds: ["gamefaqs-card-tournament-71891", "jegged-treno-tournament", "gamerguides-treno-tournament", "elitegrindlab-treno-tournament", "rpgclassics-treno-tournament", "steam-achievements", "jegged-achievements"],
     chapterIds: ["disc-3.card-tournament"],
     achievementPlatforms: ["steam", "ps4", "xbox", "android"],
-    profileIds: ["comprehensive", "achievements", "custom", "perfect"],
+    profileIds: ["achievements", "custom"],
     verification: "partial",
   },
   {
@@ -3407,7 +3418,16 @@ const objectiveRecords: GameObjective[] = [
     sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-bran-bal", "rpgclassics-bran-bal", "gamerguides-four-shrines-terra", "gamerguides-movie-critic-guide", "steam-achievements", "xboxachievements-final-fantasy-ix", "jegged-achievements"],
     chapterIds: ["disc-3.portal-to-another-world"],
     achievementPlatforms: ["steam", "ps4", "xbox", "android"],
-    profileIds: ["comprehensive", "achievements", "custom", "perfect"],
+    profileIds: ["achievements", "custom"],
+    verification: "partial",
+  },
+  {
+    id: blueMagicMasteryObjectiveId("Magic Hammer"),
+    title: "Learn Quina's Magic Hammer (Magic Vice in Burmecia or Ring Leader on Terra before Bran Bal)",
+    category: "collection",
+    sourceIds: ["gamefaqs-abilities-71891", "icksmehl-ffix-blue-magic", "gamefaqs-portal-to-another-world-71891", "jegged-four-shrines-terra", "ffwiki-ring-leader"],
+    chapterIds: ["disc-1.burmecia", "disc-3.portal-to-another-world"],
+    profileIds: ["comprehensive", "custom", "perfect"],
     verification: "partial",
   },
   {
@@ -3444,7 +3464,7 @@ const objectiveRecords: GameObjective[] = [
     sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium"],
     chapterIds: ["disc-3.portal-to-another-world"],
     achievementPlatforms: ["steam", "ps4", "xbox", "android"],
-    profileIds: ["comprehensive", "achievements", "custom", "perfect"],
+    profileIds: ["achievements", "custom"],
     verification: "partial",
   },
   {
@@ -3748,7 +3768,7 @@ const objectiveRecords: GameObjective[] = [
     category: "side-content" as const,
     sourceIds: ["gamefaqs-nero-brothers-71891", "cavesofnarshe-nero-family"],
     chapterIds: ["disc-4.memoria"],
-    profileIds: ["comprehensive", "custom", "perfect"] as GoalProfile[],
+    profileIds: ["custom"] as GoalProfile[],
     verification: "partial" as const,
   })),
   {
@@ -4198,6 +4218,7 @@ const proseOnlyObjectiveIds: Record<string, true> = {
   "disc-3.card-tournament.linen-cuirass-stock-check": true,
   "disc-3.card-tournament.rune-tooth-stock-check": true,
   "disc-3.card-tournament.treno-later-synthesis-review": true,
+  "disc-3.on-the-high-seas.lindblum-later-shop-stock": true,
   "disc-3.magic-racket": true,
   "disc-3.on-the-high-seas.lindblum-synthesis": true,
   "disc-3.on-the-high-seas.auction-house": true,
@@ -4209,6 +4230,7 @@ const proseOnlyObjectiveIds: Record<string, true> = {
   "disc-3.ipsens-castle.coronet-mogshop-check": true,
   "disc-3.breaking-the-seal.optional-prep": true,
   "disc-3.preparing-to-leave.cutoff-review": true,
+  "disc-4.return-to-gaia.burmecia-pickup-sweep": true,
   "disc-4.return-to-gaia.updated-shops": true,
   "disc-4.return-to-gaia.dali-rubber-helm-stock": true,
   "disc-4.return-to-gaia.grand-armor-synthesis": true,

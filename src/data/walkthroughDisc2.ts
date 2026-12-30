@@ -1,14 +1,6 @@
 import type { WalkthroughChapter } from "./guide";
 import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, blackWaltz3RematchPreparationGuidance, garganRooLevelingPreparationGuidance, hilgigarsPreparationGuidance, laniPreparationGuidance, ralvuimagoPreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, trenoGriffinPreparationGuidance } from "./preparationGuidance.ts";
-import { ragtimeMouseQuestions, type RagtimeMouseQuestion } from "./ragtimeMouse.ts";
-
-const ragtimeQuestionSteps = (chapterPrefix: string, questions: RagtimeMouseQuestion[]) => questions.map((question) => ({
-  id: `ragtime-${chapterPrefix}-${question.id}`,
-  kind: "optional" as const,
-  text: question.statement,
-  detail: `Correct response: ${question.answer ? "TRUE — choose the red O" : "FALSE — choose the blue X"}. Mark this fact after answering it correctly.`,
-  objectiveIds: [question.objectiveId],
-}));
+import { ragtimeMouseQuestionObjectiveIds } from "./ragtimeMouse.ts";
 
 export const walkthroughChapters: WalkthroughChapter[] = [
 {
@@ -200,7 +192,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "treno-griffin-arena",
             kind: "combat",
             text: "Before leaving Treno, consider the first Knight's House Monster Challenge. Speak with the Weapon Shop owner and choose one active fighter; Steiner is a strong pick. Equip Blood Sword, Gold Choker, and Bird Killer, then win the solo Griffin fight for the Tonberry Card.",
-            detail: "Level 16 is the arena Griffin's enemy stat, not a party target. An older GameFAQs guide suggests a Level 15–16 Steiner, but labels the fight Disc I; the current route sources place it in Disc II, so that benchmark remains optional. Jegged says Blood Sword, Gold Choker, and Bird Killer can win in two or three hits even at lower levels. VGR's MP Attack/Counter options require the relevant Power Belt abilities; Aero/Aera can still KO the fighter, and Auto-Reflect does not block them. Quina's Twister is a separate alternative only if already learned. GameFAQs says the arena grants no EXP, AP, or Gil and no ordinary drops beyond its fixed reward. VGR says a loss can be retried after healing while Treno is still at this stage; leaving advances the ladder and closes the Griffin fight. The Tonberry Card itself has later sources, tracked separately.",
+            detail: "The arena Griffin is Level 16, though you do not need to match its level. Only Steiner or Dagger can enter this Disc II solo duel; equipping Blood Sword, Gold Choker, and Bird Killer lets Steiner win in two or three hits even at lower levels, and MP Attack or Counter (from Power Belt) speeds it up further. Watch out for Aero and Aera, which bypass Auto-Reflect. The arena grants no EXP, AP, Gil, or ordinary drops beyond the one-time Tonberry Card reward. If you lose, heal and retry while Treno is still in this stage; leaving town closes the Griffin fight permanently (the Tonberry Card type itself remains recoverable later).",
             objectiveIds: ["disc-2.treno.griffin-challenge", "disc-2.tonberry-card"],
           },
         ],
@@ -220,7 +212,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "treno-fairy-earrings-auction",
             kind: "optional",
-            text: "After the party reunites, return to the Auction House before leaving Treno and check its Disc II offers. Wait until the final seconds of a lot before placing a winning bid so NPCs stop escalating. Fairy Earrings, Madain's Ring, Magician Robe, Griffin's Heart, Doga's Artifact, and Une's Mirror can repeat when not in inventory; Reflect Ring and Mini-Cid are one-time lots. Resell Doga's Artifact and Une's Mirror to the Scholar in the Synthesis Shop, and Griffin's Heart (plus Rat Tail later) to the Nobleman near the Auction House / Queen's House for the Disc IV Excalibur chain. If you pass on Reflect Ring, Black Mage Village or later shops can synthesize it.",
+            text: "After the party reunites, return to the Auction House before leaving Treno and check its Disc II offers. Wait until the final seconds of a lot before placing a winning bid so NPCs stop escalating. Fairy Earrings, Madain's Ring, Magician Robe, Griffin's Heart, Doga's Artifact, and Une's Mirror can repeat when not in inventory; Reflect Ring and Mini-Cid are one-time lots. For the Disc IV Excalibur chain, resell Doga's Artifact to the Scholar inside the Synthesis Shop (10,000 Gil), Une's Mirror to the Nobleman outside the Synthesis Shop / Cafe Carta walkway (up to 15,000 Gil on his 2nd offer), and Griffin's Heart (plus Rat Tail on Disc III+) to the Adventurer outside the Synthesis Shop / Cafe Carta walkway (up to 10,000 Gil for Griffin's Heart and up to 25,000 Gil for Rat Tail on his 2nd offer). If you pass on Reflect Ring, Black Mage Village or later shops can synthesize it.",
             detail: "GameFAQs marks Griffin's Heart, Doga's Artifact, and Une's Mirror repeatable when none are in inventory; their Treno buyers accept each once for the Excalibur chain. Mini-Cid cannot be sold and is a one-time Disc II offer. GameFAQs lists Magician Robe as repeatable from Disc II at an estimated 7,700 Gil, so it can be deferred to Chocograph #10 or later synthesis if the bid is too high. The estimate is not a fixed auction price. GameFAQs lists Reflect Ring as a non-repeatable Disc II offer at an estimated 15,000 Gil, while Madain's Ring is repeatable at an estimated 8,700 Gil. Jegged also marks Reflect Ring as obtainable only once at the auction. Missing that listing does not remove Reflect Ring from item-type recovery; Fairy Earrings remains obtainable from Fossil Roo, later auction offers, and synthesis.",
             objectiveIds: ["disc-2.treno.fairy-earrings-auction", "disc-2.reflect-ring", "disc-2.madain-ring"],
           },
@@ -327,7 +319,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "journey-cleyra-atla-mogshop-return",
             kind: "optional",
-            text: "If you want Atla's Mogshop on Disc II, re-enter Burmecia and check the full 16-product stock before returning through Gizamaluke's Grotto and entering Cleyra. Use the item reference to choose any needed copies; you do not need to buy every product.",
+            text: "If you want Atla's Mogshop on Disc II, re-enter Burmecia and check the full 16-product stock before returning through Gizamaluke's Grotto and entering Cleyra. Check the inline Mogshop list below to choose any needed copies; you do not need to buy every product.",
             detail: "Flactem confirms the optional Disc II return before Cleyra; GameFAQs and Caves of Narshe list Atla's stock. The Mythril Gloves price conflicts (720 Gil in the newer GameFAQs shop table, 980 Gil in Caves of Narshe and older GameFAQs shop/equipment references). icksmehl's Disc I Burmecia Mogshop table and German glove reference also list Mithrilfäustling for 980 Gil; this supports the Disc I price only and does not establish Disc II return stock. Check the displayed price. This is a limited window for this shop visit, not proof that every listed item type becomes permanently unavailable. It confirms access to Atla's Mogshop before Cleyra, not the accessibility of every Disc I chest room.",
             objectiveIds: ["disc-2.journey-to-cleyra.atla-mogshop-stock"],
           },
@@ -807,7 +799,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "return-lindblum-third-jewel-ate",
             kind: "cutoff",
             text: "Before talking to the man by the fountain, leave the shop square through its south exit to trigger The Third Jewel ATE. View it before returning to the shops.",
-            detail: "This is the ATE to initiate manually on the return visit. Guides list two more scenes that play automatically during the departure sequence; all 80 eligible Movie Critic scenes are tracked in the ATE Tracker.",
+            detail: "This is the one ATE you must initiate manually on the return visit; the other two play automatically during departure. Movie Critic requires 79 scenes on one save out of 80 eligible scenes (due to Treno's mutually exclusive Vivi branch, plus 3 automatic tutorial ATEs = 83 scenes total), and every ATE is tracked inline on its walkthrough step.",
             objectiveIds: ["disc-2.return-to-lindblum.ates"],
           },
         ],
@@ -1020,7 +1012,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "fossil-roo-stiltzkin-mogki",
             kind: "cutoff",
-            text: "Speak with Stiltzkin beside Mogki and buy his 555 Gil bundle: Phoenix Pinion, Remedy, and Ether. Then choose Mognet with Mogki to read Kuppo's letter, check the eight-item Mogshop, and save before starting the maze. Also review the separate Treasure Hunter inventory before leaving: published tables list 13 equipment items and nine supplies. Compare prices in the Item Reference and buy only the copies your route needs; Neoseeker's indexed Stardust Rod price is 760 Gil versus 750 in GameFAQs Shops. Four published tables list a disputed 300-Gil Remedy under Treasure Hunter, not Mogki; GameFAQs omits it from all three Fossil Roo seller tables. Check displayed stock before relying on this optional copy.",
+            text: "Speak with Stiltzkin beside Mogki and buy his 555 Gil bundle: Phoenix Pinion, Remedy, and Ether. Then choose Mognet with Mogki to read Kuppo's letter, check the eight-item Mogshop, and save before starting the maze. Also check the separate Treasure Hunter shop (13 equipment items and up to nine supplies) in the inline shop tables below and buy only what you need—confirm the displayed Stardust Rod price (750–760 Gil) and whether Remedy (300 Gil, carried by the Treasure Hunter and not Mogki) appears in your release.",
             detail: "This is Stiltzkin's third of eight required purchases for the final Ribbon and the Driving the Hard Bargain achievement/trophy on supported platforms. Keep enough Gil and inventory space for the pack; the purchase cannot be repeated after leaving the story window. GameFAQs Shops and Neoseeker's Fossil Roo tables list the same 13 equipment products and eight non-Remedy supplies; Neoseeker's indexed Treasure Hunter's Inventory adds Remedy for 300 Gil and separates it from the eight Mogshop products. Direct retrieval returned 403, so that page is indexed evidence only. BradyGames, RPGClassics, and FFUniverse's page 41 directly list Remedy under Treasure Hunter, while GameFAQs' named tables omit it from all three Fossil Roo sellers. The seller identity remains disputed, but the modeled opportunity shares the source-reported pre-final-Gargant window with the other inner-route shop copies. Active stock and newer-release parity remain unverified.",
             objectiveIds: ["disc-2.fossil-roo.stiltzkin-3", "disc-2.journey-to-outer-continent.mognet-letters", "disc-2.journey-to-outer-continent.treasure-sweep"],
           },
@@ -1136,16 +1128,15 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "outer-continent-ragtime-window",
             kind: "optional",
-            text: "Before looping up to Conde Petie, detour through a world-map forest if you want to progress Ragtime Mouse. By the time Hilda Garde III becomes available, you can encounter it up to ten times in total (four before the Outer Continent, plus six more in this window).",
-            detail: "The quiz can be postponed until Hilda Garde III after Mount Gulug; GameFAQs and Flactem place the final six encounters in this later window. cour89.com instead places questions 1–15 after the Blue Narciss becomes available, so the earliest trigger remains source-conflicted. A wrong response or timeout does not repeat that prompt. Guides also conflict about whether attacking Ragtime Mouse advances permanently or repeats the same question; use the answer rows and hit only the matching O/X symbol. Wait at least 20 seconds after a battle or entering the world map before seeking the next encounter.",
-            objectiveIds: ["disc-3.aerial-exploration.ragtime-mouse"],
+            text: "Before looping up to Conde Petie, you can detour through a world-map forest to progress Ragtime Mouse. Up to 10 of the 16 True/False questions are now available (4 early + 6 Outer Continent).",
+            detail: "Save before entering a forest and wait at least 20 seconds after a battle or entering the world map between attempts. Use the inline Ragtime Mouse quiz tracker on this step to search the statement that appears, then attack ONLY the red O for TRUE or the blue X for FALSE—never strike Ragtime Mouse itself or let the timer expire, because a wrong answer or timeout advances permanently. You can also postpone any remaining questions until Hilda Garde III after Mount Gulug.",
+            objectiveIds: [...ragtimeMouseQuestionObjectiveIds.slice(0, 10), "disc-3.aerial-exploration.ragtime-mouse"],
           },
-          ...ragtimeQuestionSteps("outer-continent", ragtimeMouseQuestions.filter((question) => question.conservativeWindow !== "after-mount-gulug")),
           {
             id: "outer-continent-encounters-and-blue-magic",
             kind: "optional",
             text: "Terrain determines which Outer Continent encounters can appear: dirt at Donna Plains, Dyshnose Shores, Gegalrich Shores, and Kognish Shores has Cactuar, Goblin Mage, Griffin, and Zaghnol; grass at Donna Plains and Gegalrich Shores, plus world-map forests, can also include Friendly Ladybird; beaches and Donna Plains marshes list Griffin and Zaghnol. If Quina is missing a spell, Eat a weakened Goblin Mage for Goblin Punch, Cactuar for 1,000 Needles, Griffin for White Wind, or Zaghnol for Matra Magic.",
-            detail: "The terrain guide records possible formation rosters, not encounter odds or a claim that every listed enemy appears together. White Wind and Matra Magic are also available earlier from Zuu and Dragonfly in Cleyra's Trunk. Enemy references disagree on Cactuar's level (1 or 30) and AP, Goblin Mage AP (0 or 1/2), and Zaghnol's MP/AP; the bestiary keeps those claims separate. Ragtime Mouse is a separate world-map forest event; its question limits and answer key are listed above.",
+            detail: "White Wind and Matra Magic are also available earlier from Zuu and Dragonfly in Cleyra's Trunk. Ragtime Mouse is a separate world-map forest quiz event tracked inline on the step above.",
             objectiveIds: ["disc-2.outer-continent.blue-magic", "disc-3.forgotten-continent.blue-magic-recovery"],
           },
           {
@@ -1220,7 +1211,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           },
           {
             id: "conde-petie-dagger-and-william",
-            kind: "optional",
+            kind: "cutoff",
             text: "After Quina Can't Communicate, return to the entrance and go east toward the Item Shop to view Dagger and William. Wait for the ATE before talking to shopkeepers or moving upstairs.",
           },
           {
@@ -1303,7 +1294,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "magdalene-forest-field-encounters",
             kind: "optional",
             text: "The GameFAQs terrain table lists Griffin, Friendly Ladybird, and Zaghnol in the Magdalene Forest world-map forest. Jegged's broader location lists also include Cactuar and Goblin Mage there, but does not map them to a terrain formation. The Dead Forest field area has a separate Griffin, Myconid, and Zemzelett roster.",
-            detail: "In the Dead Forest, Quina can learn Mighty Guard from Myconid and White Wind from Zemzelett; the world-map Griffin is another White Wind teacher, and Zaghnol can teach Matra Magic after Cleyra's Trunk. The source difference about Cactuar/Goblin Mage here remains open; use the detailed terrain roster as the conservative world-map encounter list. Ragtime Mouse is a separate world-map forest event, not part of the Dead Forest field encounter roster; its quiz key is in the Disc III Aerial Exploration chapter.",
+            detail: "In the Dead Forest, Quina can learn Mighty Guard from Myconid and White Wind from Zemzelett; world-map Griffins also teach White Wind, and Zaghnol can teach Matra Magic after Cleyra's Trunk. Ragtime Mouse is a separate world-map forest quiz event—use the inline Ragtime Mouse quiz tracker in the Outer Continent, Aerial Exploration, or Final Preparations chapters.",
             objectiveIds: ["disc-2.outer-continent.blue-magic"],
           },
           {
@@ -1372,7 +1363,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "black-mage-village-life-cycle",
             kind: "cutoff",
             text: "Enter the Synthesis Shop and view Life Cycle when Dagger leaves. This completes the six-scene first-visit ATE sequence; do not continue to the Inn rest until the prompt has been viewed.",
-            detail: "The 79-of-80 Movie Critic target is verified. GameFAQs, Jegged, and Gamer Guides agree on these six scenes and their safe order; their exact trigger-screen directions differ and still need live release verification.",
+            detail: "Movie Critic requires 79 scenes on one save out of 80 eligible scenes (due to Treno's mutually exclusive Vivi branch, plus 3 automatic tutorial ATEs = 83 scenes total). Watch all six scenes in order, checking adjacent village screens if a prompt does not appear immediately.",
             objectiveIds: ["disc-2.magdalene-forest.ates"],
           },
         ],
@@ -1466,7 +1457,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "conde-petie-nuptial-joy-ate",
             kind: "cutoff",
             text: "During the ceremony choices, select “Why don't you guys get married, too?” for Vivi and Quina, then watch the Nuptial Joy ATE before leaving town.",
-            detail: "The main story can continue without this optional scene. Track it if you want Movie Critic on a supported achievement platform; the 79-of-80 target is verified, while the full route is still being audited.",
+            detail: "The main story can continue without this optional scene, but view it if you are pursuing Movie Critic (79 scenes on one save out of 80 eligible scenes, plus 3 automatic tutorial ATEs = 83 total).",
             objectiveIds: ["disc-2.conde-petie-mountain-path.nuptial-joy"],
           },
           {
@@ -1568,7 +1559,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "mountain-path-field-loot",
             kind: "optional",
-            text: "If you want supplies from Mountain Path fights, use Steal before ending the battle and finish by normal KO to try for a drop. The item reference lists separate slots for Gnoll, Ochu, and Troll.",
+            text: "If you want supplies from Mountain Path fights, use Steal before ending the battle and finish by normal KO to try for a drop. Check the inline encounter roster above for Gnoll, Ochu, and Troll steals and drops.",
             detail: "Gnoll's Common drop is a Sapphire. Steal attempts and non-Always drops are chance-based; a KO does not guarantee a drop. The source roster does not provide exact formations or encounter rates.",
           },
           {
@@ -1612,7 +1603,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "lucid-plains-field-loot",
             kind: "optional",
-            text: "On Lucid Plains, use Steal before a battle ends if you are targeting loot from Blazer Beetle, Goblin Mage, or Troll. A normal KO can trigger the separate drop checks; see the item reference for each enemy's slots.",
+            text: "On Lucid Plains, use Steal before a battle ends if you are targeting loot from Blazer Beetle, Goblin Mage, or Troll. Check the inline encounter roster above for each enemy's steals and drops.",
             detail: "Steals may fail and non-Always drops remain chance-based. The area roster does not establish exact formations or encounter rates.",
           },
           {
@@ -1804,7 +1795,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "pualei-plains-field-loot",
             kind: "optional",
-            text: "On Pualei Plains, use Steal before a battle ends if you are targeting loot from Blazer Beetle, Goblin Mage, or Troll. A normal KO can trigger the separate drop checks; see the item reference for each enemy's slots.",
+            text: "On Pualei Plains, use Steal before a battle ends if you are targeting loot from Blazer Beetle, Goblin Mage, or Troll. Check the inline encounter roster above for each enemy's steals and drops.",
             detail: "Steals may fail and non-Always drops remain chance-based. The source-listed area roster does not establish exact formations or encounter rates.",
           },
           {

@@ -1,15 +1,34 @@
 import { useMemo, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { AlertTriangle, BookOpen, Check } from "lucide-react";
+import { blueMagicMastery } from "../data/blueMagicMastery";
+import { chocoboBeachLocations, chocoboBeachObjectiveId } from "../data/chocobo";
 import { guideAreas, missables, objectives } from "../data/guide";
+import { guideChapterSequence } from "../data/progression";
 import { sideContentRecords } from "../data/sideContent";
+import { objectiveCanonicalChapter } from "../data/walkthroughObjectiveLinks";
 import type { PlaythroughProfile } from "../domain/progress";
 import { formatPlayerText } from "../lib/playerCopy";
 
-type CollectionKey = "stellazzio" | "friendly" | "stiltzkin" | "coffees" | "mognet";
+type CollectionKey =
+  | "stellazzio"
+  | "friendly"
+  | "stiltzkin"
+  | "coffees"
+  | "mognet"
+  | "blue-magic"
+  | "nero-family"
+  | "chocobo-beaches";
+
+const NERO_OPENING_ID = "disc-4.return-to-gaia.nero-family";
+const NERO_REWARD_ID = "disc-4.return-to-gaia.nero-family-checkpoints";
+const NERO_PONR_ID = "disc-4.memoria.nero-checkpoint-10";
+const NERO_PROTECT_RING_THRESHOLD = 9;
+
+const chapterOrderById = new Map(guideChapterSequence.map((id, idx) => [id, idx] as const));
 
 const COLLECTION_TABS: Array<{
   key: CollectionKey;
-  sideContentId: string;
+  sideContentId?: string;
   label: string;
   shortNote: string;
 }> = [
@@ -43,7 +62,26 @@ const COLLECTION_TABS: Array<{
     label: "Mognet Central",
     shortNote: "Every Moogle letter handoff across Discs I–IV and the Disc IV Superslick repair chain.",
   },
+  {
+    key: "blue-magic",
+    label: "Blue Magic",
+    shortNote: "All 24 of Quina's Blue Magic spells. Eat enemies at ≤25% HP (or Trance Cook at ≤50% HP) to learn.",
+  },
+  {
+    key: "nero-family",
+    sideContentId: "side-content.nero-brothers",
+    label: "Nero Family",
+    shortNote: "Register #1 at Lindblum's Tantalus Hideout before Memoria, then return across 9 Memoria checkpoints for the Protect Ring.",
+  },
+  {
+    key: "chocobo-beaches",
+    label: "Chocobo Beaches",
+    shortNote: "Visit all 21 shoreline beaches with Choco on Disc IV (press Confirm/Circle at each beach) for full-party rest healing and Beach Bum.",
+  },
 ];
+
+// eslint-disable-next-line react-refresh/only-export-components
+export const COLLECTION_TAB_COUNT = COLLECTION_TABS.length;
 
 const COLLECTION_QUICK_HINTS: Record<string, string> = {
   // Stellazzio Coins & milestones
@@ -96,6 +134,27 @@ const chapterTitleById = new Map(guideAreas.map((area) => [area.id, area.title])
 const objectiveById = new Map(objectives.map((objective) => [objective.id, objective]));
 const missableByObjectiveId = new Map(missables.map((record) => [record.objectiveId, record]));
 
+const sortedBlueMagic = blueMagicMastery.map((spell) => {
+  const teachers = [...spell.teachers].sort(
+    (left, right) =>
+      (chapterOrderById.get(left.chapterId) ?? Number.MAX_SAFE_INTEGER)
+      - (chapterOrderById.get(right.chapterId) ?? Number.MAX_SAFE_INTEGER)
+      || left.enemyName.localeCompare(right.enemyName),
+  );
+  return { ...spell, teachers };
+});
+
+type CollectionChecklistRow = {
+  id: string;
+  title: string;
+  badge?: string;
+  badgeTone?: "warn" | "cutoff" | "teal";
+  extraBadge?: string;
+  hint?: string;
+  meta: string;
+  chapterId?: string;
+};
+
 export function CollectionsTracker({
   onToggleObjective,
   onOpenChapter,
@@ -114,31 +173,151 @@ export function CollectionsTracker({
   const [hideCompleted, setHideCompleted] = useState(false);
   const [prevNonce, setPrevNonce] = useState(queryNonce);
 
-  if (queryNonce && queryNonce !== prevNonce) {
+  if (queryNonce !== undefined && queryNonce !== prevNonce) {
     setPrevNonce(queryNonce);
     const q = (initialQuery ?? "").toLowerCase();
     if (q.includes("friendly") || q.includes("yan") || q.includes("jabberwock")) setActiveKey("friendly");
     else if (q.includes("stiltzkin")) setActiveKey("stiltzkin");
     else if (q.includes("coffee") || q.includes("morrid") || q.includes("burman")) setActiveKey("coffees");
     else if (q.includes("mognet") || q.includes("superslick")) setActiveKey("mognet");
+    else if (q.includes("blue magic") || q.includes("quina") || q.includes("magic hammer")) setActiveKey("blue-magic");
+    else if (q.includes("nero") || q.includes("tantalus")) setActiveKey("nero-family");
+    else if (q.includes("beach") || q.includes("shores") || q.includes("coast")) setActiveKey("chocobo-beaches");
     else if (q.includes("stellazzio") || q.includes("ophiuchus") || q.includes("ophiucus") || q.includes("hammer")) setActiveKey("stellazzio");
   }
 
   const summaries = useMemo(() => {
     return COLLECTION_TABS.map((tab) => {
+      if (tab.key === "blue-magic") {
+        const rows: CollectionChecklistRow[] = sortedBlueMagic.map((spell) => {
+          const isMagicHammer = spell.abilityName === "Magic Hammer";
+          const earliestChapterId = spell.teachers[0]?.chapterId;
+          const teacherList = spell.teachers
+            .slice(0, 4)
+            .map((t) => {
+              const ch = chapterTitleById.get(t.chapterId);
+              return ch ? `${t.enemyName} (${ch})` : t.enemyName;
+            })
+            .join(" · ");
+          const extraTeachers = spell.teachers.length > 4 ? ` +${spell.teachers.length - 4} more` : "";
+          return {
+            id: spell.id,
+            title: spell.abilityName,
+            badge: isMagicHammer ? "Permanent Missable" : undefined,
+            badgeTone: isMagicHammer ? "cutoff" : undefined,
+            extraBadge: `${spell.mpCost} MP`,
+            hint: isMagicHammer
+              ? "Only taught by Magic Vice (Burmecia) and Ring Leader (Pandemonium) — both close permanently before Disc IV."
+              : spell.effect,
+            meta: teacherList ? `Earliest teachers: ${teacherList}${extraTeachers}` : "Quina Eat (≤25% HP) or Trance Cook (≤50% HP)",
+            chapterId: earliestChapterId,
+          };
+        });
+        const done = rows.filter((row) => isObjectiveComplete(row.id)).length;
+        return { ...tab, record: undefined, rows, done, total: rows.length, meterLabel: `${done} / ${rows.length} spells` };
+      }
+
+      if (tab.key === "chocobo-beaches") {
+        const rows: CollectionChecklistRow[] = chocoboBeachLocations.map((beach) => {
+          const id = chocoboBeachObjectiveId(beach.id);
+          const objective = objectiveById.get(id);
+          const chapterId = objectiveCanonicalChapter[id] ?? objective?.chapterIds?.[0] ?? "disc-4.return-to-gaia";
+          const locationHint = "location" in beach ? formatPlayerText(beach.location) : "";
+          return {
+            id,
+            title: beach.name,
+            extraBadge: beach.region,
+            hint: locationHint || undefined,
+            meta: `Chapter: ${chapterTitleById.get(chapterId) ?? "Return to Gaia"}`,
+            chapterId,
+          };
+        });
+        const done = rows.filter((row) => isObjectiveComplete(row.id)).length;
+        return { ...tab, record: undefined, rows, done, total: rows.length, meterLabel: `${done} / ${rows.length} beaches` };
+      }
+
       const record = sideContentRecords.find((item) => item.id === tab.sideContentId);
-      const ids = record?.objectiveIds ?? [];
-      const done = ids.filter((id) => isObjectiveComplete(id)).length;
-      return { ...tab, record, ids, done, total: ids.length };
+      const rawIds = record?.objectiveIds ?? [];
+      const orderedIds = tab.key === "nero-family"
+        ? [
+            ...rawIds.filter((id) => id !== NERO_REWARD_ID),
+            ...rawIds.filter((id) => id === NERO_REWARD_ID),
+          ]
+        : rawIds;
+
+      const rows: CollectionChecklistRow[] = orderedIds.flatMap((objectiveId) => {
+        const objective = objectiveById.get(objectiveId);
+        if (!objective) return [];
+        const missable = missableByObjectiveId.get(objectiveId);
+        const chapterId = objectiveCanonicalChapter[objectiveId] ?? objective.chapterIds?.[0];
+        const chapterTitle = chapterId ? chapterTitleById.get(chapterId) : undefined;
+        const laterChapters = (objective.chapterIds ?? [])
+          .filter((id) => id !== chapterId)
+          .map((id) => chapterTitleById.get(id))
+          .filter(Boolean);
+        const quickHint = COLLECTION_QUICK_HINTS[objectiveId]
+          ?? (objectiveId === NERO_OPENING_ID
+            ? "Visit Tantalus Hideout in Lindblum before entering Memoria to register #1."
+            : objectiveId === NERO_PONR_ID
+              ? "Point of No Return — only 9 checkpoints remain from #10 through #18. Do not pass #10 with 0 prior returns."
+              : objectiveId === NERO_REWARD_ID
+                ? "Claim the Protect Ring chest in Tantalus Hideout after logging 9 checkpoints."
+                : undefined);
+        const badge = objectiveId === NERO_PONR_ID
+          ? "Point of No Return"
+          : objectiveId === NERO_OPENING_ID
+            ? "#1 Registration"
+            : missable
+              ? "Missable"
+              : undefined;
+        const badgeTone = objectiveId === NERO_PONR_ID
+          ? "cutoff" as const
+          : badge
+            ? "warn" as const
+            : undefined;
+        return [{
+          id: objectiveId,
+          title: formatPlayerText(objective.title),
+          badge,
+          badgeTone,
+          hint: quickHint,
+          meta: [
+            chapterTitle ? `Chapter: ${chapterTitle}` : "World map / multi-chapter",
+            laterChapters.length > 0 ? `Also reachable: ${laterChapters.join(", ")}` : "",
+            missable ? `Cutoff: ${formatPlayerText(missable.deadline)}` : "",
+          ].filter(Boolean).join(" · "),
+          chapterId,
+        }];
+      });
+
+      if (tab.key === "nero-family") {
+        const checkpointRows = rows.filter((row) => row.id !== NERO_REWARD_ID);
+        const checkpointsLogged = checkpointRows.filter((row) => isObjectiveComplete(row.id)).length;
+        const rewardClaimed = isObjectiveComplete(NERO_REWARD_ID);
+        const stages = rewardClaimed
+          ? NERO_PROTECT_RING_THRESHOLD
+          : Math.min(NERO_PROTECT_RING_THRESHOLD, checkpointsLogged);
+        return {
+          ...tab,
+          record,
+          rows,
+          done: stages,
+          total: NERO_PROTECT_RING_THRESHOLD,
+          meterLabel: `${stages} / ${NERO_PROTECT_RING_THRESHOLD} Protect Ring threshold${checkpointsLogged > NERO_PROTECT_RING_THRESHOLD ? ` (${checkpointsLogged}/${checkpointRows.length} logged)` : ""}`,
+        };
+      }
+
+      const done = rows.filter((row) => isObjectiveComplete(row.id)).length;
+      return { ...tab, record, rows, done, total: rows.length, meterLabel: `${done} / ${rows.length} steps` };
     });
   }, [isObjectiveComplete]);
 
   const active = summaries.find((item) => item.key === activeKey) ?? summaries[0];
   const percent = active.total > 0 ? Math.round((active.done / active.total) * 100) : 0;
 
-  const visibleIds = useMemo(() => {
-    return active.ids.filter((id) => !hideCompleted || !isObjectiveComplete(id));
-  }, [active.ids, hideCompleted, isObjectiveComplete]);
+  const visibleRows = useMemo(() => {
+    return active.rows.filter((row) => !hideCompleted || !isObjectiveComplete(row.id));
+  }, [active.rows, hideCompleted, isObjectiveComplete]);
 
   const handlePillKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const keys = summaries.map((item) => item.key);
@@ -183,7 +362,7 @@ export function CollectionsTracker({
             <p>{active.record ? formatPlayerText(active.record.summary) : active.shortNote}</p>
           </div>
           <div className="collections-meter-box">
-            <strong>{active.done} / {active.total} steps ({percent}%)</strong>
+            <strong>{active.meterLabel} ({percent}%)</strong>
             <progress
               className="collections-meter"
               aria-label={`${active.label} progress`}
@@ -197,49 +376,48 @@ export function CollectionsTracker({
           </div>
         </div>
 
+        {active.key === "nero-family" ? (
+          <div className="collections-alert-banner" role="note">
+            <AlertTriangle size={15} aria-hidden="true" />
+            <p>
+              <strong>#1 Registration &amp; Checkpoint #10 Point of No Return:</strong> Speak to Zenero and Benero in Lindblum’s Tantalus Hideout <em>before</em> entering Memoria, then return to Lindblum after 9 of the 18 checkpoints to open the Protect Ring chest. Only 9 checkpoints remain from <strong>Checkpoint #10</strong> through #18 — passing #10 with too few prior returns permanently locks out the Protect Ring.
+            </p>
+          </div>
+        ) : null}
+
         <ol className="collections-checklist">
-          {visibleIds.map((objectiveId, index) => {
-            const objective = objectiveById.get(objectiveId);
-            if (!objective) return null;
-            const done = isObjectiveComplete(objectiveId);
-            const missable = missableByObjectiveId.get(objectiveId);
-            const firstChapterId = objective.chapterIds?.[0];
-            const firstChapterTitle = firstChapterId ? chapterTitleById.get(firstChapterId) : undefined;
-            const laterChapters = (objective.chapterIds ?? []).slice(1).map((id) => chapterTitleById.get(id)).filter(Boolean);
-            const quickHint = COLLECTION_QUICK_HINTS[objectiveId];
+          {visibleRows.map((row, index) => {
+            const done = isObjectiveComplete(row.id);
             const handleRowClick = (event: MouseEvent<HTMLLIElement>) => {
               if (event.target instanceof Element && event.target.closest("button, a, input, label, summary")) return;
               if (window.getSelection()?.toString()) return;
-              onToggleObjective(objectiveId);
+              onToggleObjective(row.id);
             };
             return (
-              <li key={objectiveId} className={`collections-row${done ? " is-complete" : ""}`} onClick={handleRowClick}>
+              <li key={row.id} className={`collections-row${done ? " is-complete" : ""}`} onClick={handleRowClick}>
                 <label className="collections-check">
-                  <input type="checkbox" checked={done} onChange={() => onToggleObjective(objectiveId)} />
+                  <input type="checkbox" checked={done} onChange={() => onToggleObjective(row.id)} />
                   <span className="custom-check" aria-hidden="true"><Check size={13} /></span>
                   <span className="collections-row-copy">
                     <span className="collections-row-top">
                       <span className="collections-row-num">{String(index + 1).padStart(2, "0")}</span>
-                      <strong>{formatPlayerText(objective.title)}</strong>
-                      {missable ? (
-                        <span className="wt-badge wt-badge-warn">
-                          <AlertTriangle size={10} aria-hidden="true" /> Missable
+                      <strong>{row.title}</strong>
+                      {row.extraBadge ? <span className="wt-badge">{row.extraBadge}</span> : null}
+                      {row.badge ? (
+                        <span className={`wt-badge ${row.badgeTone === "cutoff" ? "wt-badge-cutoff" : "wt-badge-warn"}`}>
+                          <AlertTriangle size={10} aria-hidden="true" /> {row.badge}
                         </span>
                       ) : null}
                     </span>
-                    {quickHint ? <small className="collections-row-hint">{quickHint}</small> : null}
-                    <small className="collections-row-meta">
-                      {firstChapterTitle ? `Chapter: ${firstChapterTitle}` : "World map / multi-chapter"}
-                      {laterChapters.length > 0 ? ` · Also reachable: ${laterChapters.join(", ")}` : ""}
-                      {missable ? ` · Cutoff: ${formatPlayerText(missable.deadline)}` : ""}
-                    </small>
+                    {row.hint ? <small className="collections-row-hint">{row.hint}</small> : null}
+                    <small className="collections-row-meta">{row.meta}</small>
                   </span>
                 </label>
-                {firstChapterId ? (
+                {row.chapterId ? (
                   <button
                     type="button"
                     className="collections-jump-btn"
-                    onClick={() => onOpenChapter(firstChapterId)}
+                    onClick={() => onOpenChapter(row.chapterId!)}
                   >
                     <BookOpen size={13} aria-hidden="true" />
                     <span>Walkthrough</span>
@@ -248,8 +426,8 @@ export function CollectionsTracker({
               </li>
             );
           })}
-          {visibleIds.length === 0 ? (
-            <li className="collections-empty">All {active.total} steps in {active.label} are marked complete!</li>
+          {visibleRows.length === 0 ? (
+            <li className="collections-empty">All items in {active.label} are marked complete!</li>
           ) : null}
         </ol>
       </div>

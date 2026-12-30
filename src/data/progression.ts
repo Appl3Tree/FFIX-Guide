@@ -1836,9 +1836,9 @@ export const gameRouteCutoffs: GameRouteCutoff[] = [
     edgeId: "story.portal-to-return-to-gaia",
     title: "Terra and Bran Bal before the green gate",
     certainty: "conservative",
-    trigger: "Before following Mikoto through the green gate toward Pandemonium, finish the Terra/Bran Bal pickup route, view the Bran Bal ATEs, buy Stiltzkin's seventh bundle, and review Moorock's early stock if desired. The same stock is available after the forced fights in Pandemonium, where Zorlin Shape has its final purchase cutoff before the Maze.",
-    missableIds: ["missable.disc-3.portal-to-another-world.terra-bran-bal-treasures", "missable.disc-3.portal-to-another-world.stiltzkin-7", "missable.disc-3.portal-to-another-world.bran-bal-ates", "missable.disc-3.portal-to-another-world.demons-vest-bran-bal-shop"],
-    sourceIds: ["gamefaqs-portal-to-another-world-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "jegged-bran-bal", "jegged-pandemonium", "rpgclassics-bran-bal", "rpgclassics-shops", "gamerguides-four-shrines-terra", "gamerguides-movie-critic-guide", "gamefaqs-stiltzkin-shopping-71891", "elitegrindlab-bran-bal", "ffwiki-shops"],
+    trigger: "Before entering Bran Bal and following Mikoto through the green gate toward Pandemonium, make sure Quina has learned Magic Hammer from Ring Leader on Terra (if missed in Burmecia), finish the Terra/Bran Bal pickup route, view the Bran Bal ATEs, buy Stiltzkin's seventh bundle, and review Moorock's early stock if desired. The same stock is available after the forced fights in Pandemonium, where Zorlin Shape has its final purchase cutoff before the Maze.",
+    missableIds: ["missable.disc-3.portal-to-another-world.magic-hammer", "missable.disc-3.portal-to-another-world.terra-bran-bal-treasures", "missable.disc-3.portal-to-another-world.stiltzkin-7", "missable.disc-3.portal-to-another-world.bran-bal-ates", "missable.disc-3.portal-to-another-world.demons-vest-bran-bal-shop"],
+    sourceIds: ["gamefaqs-portal-to-another-world-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "jegged-bran-bal", "jegged-pandemonium", "rpgclassics-bran-bal", "rpgclassics-shops", "gamerguides-four-shrines-terra", "gamerguides-movie-critic-guide", "gamefaqs-stiltzkin-shopping-71891", "elitegrindlab-bran-bal", "ffwiki-shops", "gamefaqs-abilities-71891", "icksmehl-ffix-blue-magic", "ffwiki-ring-leader"],
   },
   {
     id: "cutoff.pandemonium.moorock-mognet-letter",
@@ -2133,7 +2133,7 @@ export const gameRouteCutoffs: GameRouteCutoff[] = [
     edgeId: "story.return-to-gaia-to-second-iifa-tree",
     title: "Nero Family opening checkpoint",
     certainty: "conservative",
-    trigger: "At the first Disc IV return to Gaia, visit the Tantalus Hideout in Lindblum and register the opening Nero Family checkpoint before following the Iifa Tree story route. Continue marking the later Memoria checkpoints when they occur.",
+    trigger: "At the first Disc IV return to Gaia, visit the Tantalus Hideout in Lindblum and register Checkpoint #1 before entering Memoria (safest route). Nine of 18 checkpoints earn the Protect Ring, and Checkpoint #10 (Quina's drowning scene in Birth) is the final mathematical Point of No Return to begin and still finish 9 checkpoints.",
     missableIds: ["missable.disc-4.return-to-gaia.nero-family-start"],
     sourceIds: ["gamefaqs-nero-brothers-71891", "cavesofnarshe-nero-family"],
   },
@@ -2169,7 +2169,7 @@ export const gameRouteCutoffs: GameRouteCutoff[] = [
     edgeId: "story.memoria-to-final-battle",
     title: "Lich's one-fight steal table",
     certainty: "source-supported",
-    trigger: "Attempt Lich's selected steals at Gate to Space before defeating it. Prepare Earth protection and status defenses; do not use Doomsday while the boss absorbs Shadow.",
+    trigger: "Attempt Lich's selected steals at Gate to Space before defeating it. Prepare Earth protection and status defenses; avoid Doomsday because Lich absorbs Earth and halves Shadow damage while hitting unprotected allies.",
     missableIds: ["missable.disc-4.memoria.lich-steals"],
     sourceIds: ["gamefaqs-memoria-71891", "rpgclassics-memoria", "gamefaqs-items-71891"],
   },
@@ -2205,15 +2205,6 @@ export const gameRouteCutoffs: GameRouteCutoff[] = [
 // ATE-to-ATE ordering and cross-objective access requirements share the graph,
 // but stay typed separately so an access requirement is not misread as a hard
 // ATE trigger order.
-export const ateObjectiveDependencies: ObjectiveDependency[] = activeTimeEvents.flatMap((event) =>
-  (event.prerequisites ?? []).map((prerequisiteObjectiveId) => ({
-    kind: "ate-sequence" as const,
-    prerequisiteObjectiveId,
-    dependentObjectiveId: event.objectiveId,
-    sourceIds: event.sourceIds,
-  })),
-);
-
 export const objectiveAccessDependencies: ObjectiveDependency[] = [
   {
     kind: "objective-access",
@@ -2403,6 +2394,21 @@ export const questPrerequisiteDependencies: ObjectiveDependency[] = [
   ...mognetCentralQuestPrerequisiteDependencies,
   ...chocoboBeachQuestDependencies,
 ];
+
+const objectiveAccessEdgeKeys = new Set(
+  objectiveAccessDependencies.map((dep) => `${dep.prerequisiteObjectiveId}->${dep.dependentObjectiveId}`),
+);
+
+export const ateObjectiveDependencies: ObjectiveDependency[] = activeTimeEvents.flatMap((event) =>
+  (event.prerequisites ?? [])
+    .filter((prerequisiteObjectiveId) => !objectiveAccessEdgeKeys.has(`${prerequisiteObjectiveId}->${event.objectiveId}`))
+    .map((prerequisiteObjectiveId) => ({
+      kind: "ate-sequence" as const,
+      prerequisiteObjectiveId,
+      dependentObjectiveId: event.objectiveId,
+      sourceIds: event.sourceIds,
+    })),
+);
 
 export const objectiveDependencies: ObjectiveDependency[] = [
   ...ateObjectiveDependencies,

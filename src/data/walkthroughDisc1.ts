@@ -1,15 +1,7 @@
 import type { WalkthroughChapter } from "./guide";
 import { blackWaltz2PreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, gizamalukePreparationGuidance, iceCavernBossPreparationGuidance, maskedManPreparationGuidance, plantBrainPreparationGuidance, prisonCageSequencePreparationGuidance, zaghnolHuntPreparationGuidance } from "./preparationGuidance.ts";
 import { chocographMapObjectiveId } from "./chocobo.ts";
-import { ragtimeMouseQuestions, type RagtimeMouseQuestion } from "./ragtimeMouse.ts";
-
-const ragtimeQuestionSteps = (chapterPrefix: string, questions: RagtimeMouseQuestion[]) => questions.map((question) => ({
-  id: `ragtime-${chapterPrefix}-${question.id}`,
-  kind: "optional" as const,
-  text: question.statement,
-  detail: `Correct response: ${question.answer ? "TRUE — choose the red O" : "FALSE — choose the blue X"}. Mark this fact after answering it correctly.`,
-  objectiveIds: [question.objectiveId],
-}));
+import { ragtimeMouseQuestionObjectiveIds } from "./ragtimeMouse.ts";
 
 export const walkthroughChapters: WalkthroughChapter[] = [
 {
@@ -340,7 +332,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "set-abilities-and-gear",
             kind: "required",
             text: "Equip Zidane with Mage Masher if available and review Menu > Ability > Equip after Blank explains the system. Put the best current defensive gear on the active party; Silk Shirt and Leather Wrist teach Vivi useful early abilities while equipped, so keep them on until learned.",
-            detail: "If you claimed the Moonstone in Alexandria, equip it to teach Beast Killer (use the Abilities tab in Reference to track every character's learned skills).",
+            detail: "If you claimed the Moonstone in Alexandria, equip it on Zidane or Steiner right away to start learning Beast Killer before the forest boss fights.",
           },
 
           {
@@ -509,11 +501,10 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "ice-ragtime-mouse-safety",
             kind: "optional",
-            text: "Before entering Ice Cavern, you can detour through a world-map forest. Ragtime Mouse appears only in forests; after a battle or entering the world map, wait at least 20 seconds before trying again.",
-            detail: "The encounter order varies. A wrong answer or timeout is reported to advance to a question that will not repeat, which can void the all-correct achievement. Gamer Guides also warns that striking Ragtime Mouse has the same effect, while cour89.com's guide says the encounter is invalidated and the question repeats; this attack behavior is unresolved. Save first and hit only the red O for True or blue X for False. Skipping this early visit does not itself lose the quest; later windows remain open. Gamer Guides describes short directional taps as an optional way to reduce ordinary encounters, but control behavior is not verified across releases.",
-            objectiveIds: ["disc-3.aerial-exploration.ragtime-mouse"],
+            text: "Before entering Ice Cavern, you can optionally hunt for Ragtime Mouse in any world-map forest (up to 4 of its 16 True/False statements are available now). Wait at least 20 seconds after a battle or entering the world map between attempts.",
+            detail: "Save before entering a forest. Use the inline Ragtime Mouse quiz tracker on this step to search the statement that appears, then attack ONLY the red O for TRUE or the blue X for FALSE—never strike Ragtime Mouse itself or let the timer run out, as a wrong answer or timeout advances past that statement permanently and forfeits Beating the Ragtime Blues. Skipping this early window does not lose any questions; all 16 remain available later.",
+            objectiveIds: [...ragtimeMouseQuestionObjectiveIds.slice(0, 4), "disc-3.aerial-exploration.ragtime-mouse"],
           },
-          ...ragtimeQuestionSteps("ice-cavern", ragtimeMouseQuestions.filter((question) => question.conservativeWindow === "before-outer-continent")),
         ],
       },
       {
@@ -1164,7 +1155,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "lindblum-first-visit-pickup-check",
             kind: "pickup",
             text: "Before exiting to the world map, verify the first-visit collection sweep: the castle Glass Armlet and Ether; Inn 163 Gil; Hi-Potion, Echo Screen, Church Tent and Leather Plate; Silver Gloves; Industrial Leather Wrist, Bronze Vest, Mimic Card and Steepled Hat; Theater 127 Gil and Ore; Hideout 282, 68, and 97 Gil plus Mini-Burmecia; Wyerd Card and Base Level Tent. The Autograph and Moogle Suit, Kupo Nut, festival prize, and Mognet letters have their own checks above.",
-            detail: "Use this objective as your complete first-visit Lindblum pickup sweep before advancing to the Festival of the Hunt; inspect the Treasures & Field Pickups directory in Reference for every modeled pickup.",
+            detail: "Confirm every district pickup listed above before advancing to the Festival of the Hunt; each chest, hidden item, and Gil stash is checked off inline on its district step.",
             objectiveIds: ["disc-1.lindblum.first-visit-pickups"],
           },
         ],
@@ -1221,13 +1212,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "explore-blue-magic-plateau",
             kind: "optional",
             text: "From Lindblum, leave through the Business District Hunter's Gate. With Quina active, use Eat on weakened enemies to learn Mustard Bomb from Bomb, Limit Glove from Axe Beak or Mandragora, and LV3 Def-less from Carve Spider. In the Lindblum basin, the other listed sources are Serpion for Mighty Guard, Ironite for Angel's Snack, Vice for Vanish, and Hedgehog Pie or Ladybird for Pumpkin Head.",
-            detail: "Ladybird is called Ladybug in non-PAL releases. Eat works only after the target is sufficiently weakened; you can also pick up Goblin Punch from Goblins on the surrounding Mist Continent plains if sweeping early Blue Magic. Verify the learned list for all nine current-area skills before checking the collection objective.",
+            detail: "Ladybird is called Ladybug in non-PAL releases. Together with Aqua Breath (Axolotl) and Frog Drop (Gigan Toad) from Qu's Marsh, that completes all nine Blue Magic skills learnable around Lindblum on Disc I. Goblin Punch cannot be learned from Mist Continent Goblins—it first becomes available on Disc II from Goblin Mages on the Outer Continent.",
             objectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"],
           },
           {
             id: "explore-lindblum-field-loot",
             kind: "optional",
-            text: "If you want extra supplies from the Plateau, Lindblum lowlands, or first Qu's Marsh encounters, use Steal before ending a battle and finish by normal KO if you are trying for a drop. The item reference lists each enemy's separate loot slots.",
+            text: "If you want extra supplies from the Plateau, Lindblum lowlands, or first Qu's Marsh encounters, use Steal before ending a battle and finish by normal KO if you are trying for a drop. Check the inline encounter roster above for each enemy's steals and drops.",
             detail: "Steal attempts and non-Always drops are chance-based; status victories do not award drops. Several drop slots can succeed on one KO, but no fixed yield or encounter rate is promised. The encounter pools differ by terrain, so use the named area for each listed enemy.",
           },
           {
@@ -1457,14 +1448,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "journey-quina-night",
             kind: "optional",
-            text: "With Quina in the party, use Eat on a weakened Nymph in the basin to learn Night. Check Quina's Blue Magic list before leaving the area.",
-            detail: "Eat succeeds when the target is at or below 25% of its maximum HP. Nymph is one of the Daines-horse Basin encounters. GameFAQs also groups Lizard Man, Nymph, Sand Scorpion, Skeleton, and Yeti in the surrounding Burmecia/Cleyra world-map region; this is separate from Burmecia's Basilisk/Ironite/Magic Vice city pool, and no encounter rates or exact formations are published. Do not climb the Grotto vine for White Wind on this route, because Popos Heights contains a dangerous Grand Dragon encounter.",
+            text: "With Quina in the party, head west from Daines-horse Basin through the mountain crevasse onto the green grass patches bordering Vube Desert and Eesistern Coast (near Cleyra's Trunk and the Chocobo tracks), then use Eat on a weakened hostile Nymph to learn Night.",
+            detail: "Eat succeeds when the target is at or below 25% of its maximum HP. Hostile Nymphs spawn on the green grass patches bordering Vube Desert and Eesistern Coast (not inside Daines-horse Basin itself). Lizard Man, Sand Scorpion, Skeleton, and Yeti roam the surrounding Burmecia/Cleyra region, separate from Burmecia city's Basilisk, Ironite, and Magic Vice encounters. Do not climb the Grotto vine for White Wind yet, because Popos Heights contains dangerous Grand Dragon encounters.",
             objectiveIds: ["disc-1.journey-to-burmecia.blue-magic-night"],
           },
           {
             id: "journey-burmecia-region-enemy-loot",
             kind: "optional",
-            text: "If you want battle items, use the linked bestiary and item routes for Lizard Man, Nymph, Sand Scorpion, Skeleton, and Yeti when you meet them in the surrounding Burmecia/Cleyra world-map region. Try any desired steals before ending the battle; KO enemies if pursuing drops.",
+            text: "If you want battle items from Lizard Man, Nymph, Sand Scorpion, Skeleton, or Yeti in the Burmecia/Cleyra world-map region, check the inline regional encounter roster above for each enemy's steals and drops. Attempt steals before ending the battle, and finish with a normal KO for drops.",
             detail: "GameFAQs lists Lizard Man, Nymph, Sand Scorpion, and Yeti under Burmecia Area Enemies and separately says Skeletons also occur in that region; the routes do not map every species to an exact world-map tile or formation. The PAL [Mst1] table catalogs 18 named Disc I/II Mist Continent areas with terrain-specific hostile formations and separate Friendly Creature forms; this is a reference list, not a route or access guarantee. Only an enemy's Always item drop is guaranteed on a KO victory; steals must succeed and other drops are conditional. This regional pool is distinct from Burmecia city's Basilisk, Ironite, and Magic Vice encounters. These optional loot chances are not completion objectives.",
           },
         ],
@@ -1501,7 +1492,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             kind: "pickup",
             text: "On the first street, search behind the overturned cart/wooden box for the Cancer Stellazzio. If Quina is in the party, use Eat on weakened Ironites for Angel's Snack. Weaken a Magic Vice to Eat range, then try Eat promptly for Magic Hammer; Magic Vices have low HP and may flee.",
             detail: "Cancer can be recovered later through the Stellazzio quest, so this is a completion pickup rather than a permanent-loss warning. Sources place the cart on the first street using slightly different left/right descriptions; inspect behind the overturned object before leaving. The city random pool is Basilisk, Ironite, and Magic Vice; Type A is the scripted pair on the next screen, and the three Mimics are optional chest fights. Magic Vice has low HP and can flee after Mugging an item; its first steal slot is disputed, so the bestiary follows the GameFAQs table and leaves the alternate claim visible.",
-            objectiveIds: ["disc-1.burmecia.cancer-stellazzio", "disc-1.burmecia.blue-magic"],
+            objectiveIds: ["disc-1.burmecia.cancer-stellazzio", "disc-1.burmecia.blue-magic", "blue-magic-mastery.quina.magic-hammer"],
           },
           {
             id: "burmecia-city-regular-enemy-loot",

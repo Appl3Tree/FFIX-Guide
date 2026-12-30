@@ -1,4 +1,4 @@
-import { ChevronDown, Search } from "lucide-react";
+import { Check, ChevronDown, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { arcs, guideAreas } from "../data/guide";
 import { synthesisReferenceRecords, type SynthesisReferenceRecord } from "../data/synthesisReferenceIndex";
@@ -7,7 +7,7 @@ import { formatPlayerLabel, formatPlayerText } from "../lib/playerCopy";
 const PLAYER_SYNTHESIS_TIPS: Record<string, string> = {
   "game-item.pumice": "Teaches Dagger her ultimate summon, Ark.",
   "game-item.pumice-piece": "Warning: consumes Queen Stella's unique Hammer and Pumice — mutually exclusive with keeping Hammer for the bonus ending scene and Pumice for teaching Dagger Ark.",
-  "game-item.save-the-queen": "Creates a usable copy for Steiner (teaches no abilities, though keeping it unlocks an extra scene in the ending if Hammer is also kept).",
+  "game-item.save-the-queen": "Crafts a collector's inventory copy of Beatrix's signature sword (requires retaining a Disc I Javelin and Disc I/II Silver Gloves; cannot be equipped by permanent party members, can only be Thrown, and does not affect the ending).",
 };
 const areaById = new globalThis.Map(guideAreas.map((area) => [area.id, area] as const));
 const arcById = new globalThis.Map(arcs.map((arc) => [arc.id, arc] as const));
@@ -18,7 +18,7 @@ const availabilityLabels: Record<string, string> = {
   "limited-window": "limited window",
   conditional: "conditional",
   repeatable: "repeatable",
-  "window-unverified": "check shop stock",
+  "window-unverified": "stock may vary",
 };
 
 const shopHubOptions = [
@@ -35,7 +35,7 @@ type ShopHubFilter = (typeof shopHubOptions)[number]["id"];
 
 function chapterScopeLabel(chapterId: string) {
   const area = areaById.get(chapterId);
-  if (!area) return chapterId;
+  if (!area) return "World Map / Multiple";
   const arc = arcById.get(area.arcId);
   return `${arc?.label ?? "Story"} · ${area.title}`;
 }
@@ -47,18 +47,21 @@ function recipeMatchesHub(record: SynthesisReferenceRecord, hub: ShopHubFilter) 
   return haystacks.includes(hub);
 }
 
-export function SynthesisReference({ onOpenChapter, initialQuery, queryNonce }: {
+export function SynthesisReference({ onOpenChapter, isMarked, onToggleMark, initialQuery, queryNonce }: {
   onOpenChapter: (chapterId: string) => void;
+  isMarked?: (id: string) => boolean;
+  onToggleMark?: (id: string) => void;
   initialQuery?: string;
   queryNonce?: number;
 }) {
   const [query, setQuery] = useState(initialQuery ?? "");
   const [prevNonce, setPrevNonce] = useState(queryNonce);
-  if (queryNonce && queryNonce !== prevNonce) {
+  const [shopHub, setShopHub] = useState<ShopHubFilter>("all");
+  if (queryNonce !== undefined && queryNonce !== prevNonce) {
     setPrevNonce(queryNonce);
     setQuery(initialQuery ?? "");
+    setShopHub("all");
   }
-  const [shopHub, setShopHub] = useState<ShopHubFilter>("all");
 
   const filteredRecipes = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -78,7 +81,9 @@ export function SynthesisReference({ onOpenChapter, initialQuery, queryNonce }: 
     });
   }, [query, shopHub]);
 
-  const hasFilters = query.trim().length > 0 || shopHub !== "all";
+  const normalizedQuery = query.trim().toLowerCase();
+  const deepLinkQuery = queryNonce !== undefined && normalizedQuery === initialQuery?.trim().toLowerCase() ? normalizedQuery : "";
+  const hasFilters = Boolean(normalizedQuery) || shopHub !== "all";
 
   return (
     <section className="synthesis-reference" aria-labelledby="synthesis-reference-heading">
@@ -117,9 +122,11 @@ export function SynthesisReference({ onOpenChapter, initialQuery, queryNonce }: 
       <ol className="synthesis-reference-list">
         {filteredRecipes.map((record) => {
           const formula = record.ingredients.map((ingredient) => `${ingredient.quantity > 1 ? `${ingredient.quantity}× ` : ""}${ingredient.name}`).join(" + ");
+          const openOnNavigation = Boolean(deepLinkQuery) && (filteredRecipes.length === 1 || record.resultName.toLowerCase() === deepLinkQuery);
+          const markId = `kit.synth:${record.id}`;
           return (
             <li className="synthesis-recipe-entry" key={record.id}>
-              <details>
+              <details key={openOnNavigation ? queryNonce : undefined} open={openOnNavigation || undefined}>
                 <summary>
                   <span className="synthesis-recipe-name">
                     <strong>{record.resultName}</strong>
@@ -128,6 +135,11 @@ export function SynthesisReference({ onOpenChapter, initialQuery, queryNonce }: 
                   <ChevronDown className="enemy-record-chevron" size={16} aria-hidden="true" />
                 </summary>
                 <div className="synthesis-recipe-body">
+                  {onToggleMark && <label className="chapter-objective ref-progress-check">
+                    <input type="checkbox" aria-label={`Crafted ${record.resultName}`} checked={isMarked?.(markId) ?? false} onChange={() => onToggleMark(markId)} />
+                    <span className="custom-check" aria-hidden="true"><Check size={12} /></span>
+                    <span>Crafted</span>
+                  </label>}
                   <p className="synthesis-recipe-formula"><strong>Formula:</strong> {formula} + {record.cost.amount.toLocaleString()} Gil → <strong>{record.resultName}</strong> ({record.resultCategory})</p>
                   {PLAYER_SYNTHESIS_TIPS[record.resultItemId] && <p className="synthesis-recipe-note">{PLAYER_SYNTHESIS_TIPS[record.resultItemId]}</p>}
                   {record.windows.length > 0 && (

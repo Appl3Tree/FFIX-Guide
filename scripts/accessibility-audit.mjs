@@ -32,7 +32,7 @@ try {
   const baseUrl = server.resolvedUrls?.local?.[0];
   if (!baseUrl) throw new Error("Vite did not provide a local preview URL.");
 
-  browser = await chromium.launch({ headless: true });
+  browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined });
   const context = await browser.newContext({ reducedMotion: "reduce" });
   let failureCount = 0;
 
@@ -261,7 +261,7 @@ try {
           const learned = page.getByRole("button", { name: "Mark Carbuncle as learned for Eiko" });
           await learned.click();
           const learnedPressed = await page.getByRole("button", { name: "Mark Carbuncle as not learned for Eiko" }).getAttribute("aria-pressed");
-          const learnedCount = await summonIndex.locator(".summon-reference-heading p").textContent() ?? "";
+          const learnedCount = await summonIndex.locator(".summon-reference-heading p").first().textContent() ?? "";
           await page.getByRole("button", { name: "Mark Carbuncle as not learned for Eiko" }).click();
           const restoredPressed = await page.getByRole("button", { name: "Mark Carbuncle as learned for Eiko" }).getAttribute("aria-pressed");
           const rubyRoutes = carbuncle.locator(".summon-acquisition-details").first();
@@ -1209,7 +1209,7 @@ try {
   await darkAndPolishPage.locator(".gsearch-result-row").first().waitFor({ state: "visible" });
   const darkSearchAxe = await new AxeBuilder({ page: darkAndPolishPage }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
   const darkPolishPass = overviewGridAboveSetup && darkThemeApplied && advanceChapterWorked && bestiaryCountIs200 && refTabBarSingleRow &&
-    collectionTabCount === 5 && collectionFirstChecked &&
+    collectionTabCount === 8 && collectionFirstChecked &&
     darkOverviewAxe.violations.length === 0 && darkWalkthroughAxe.violations.length === 0 &&
     darkReferenceAxe.violations.length === 0 && darkSearchAxe.violations.length === 0;
   if (!darkPolishPass) failureCount += 1;

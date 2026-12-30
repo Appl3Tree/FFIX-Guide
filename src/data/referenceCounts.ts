@@ -3,6 +3,7 @@ export const REFERENCE_COUNTS = {
   enemies: 200,
   items: 341,
   itemRoutes: 2497,
+  shops: 65,
   synthesis: 64,
   treasures: 270,
 } as const;

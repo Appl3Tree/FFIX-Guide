@@ -1,3 +1,4 @@
+import type { KeyboardEvent } from "react";
 import {
   AlertTriangle,
   ArrowRight,
@@ -41,6 +42,20 @@ export function PlaystyleModeBar({
   compact?: boolean;
 }) {
   const activeMeta = PLAYSTYLE_OPTIONS.find((option) => option.id === playstyle) ?? PLAYSTYLE_OPTIONS[2];
+  const handleRadioKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const idx = PLAYSTYLE_OPTIONS.findIndex((option) => option.id === playstyle);
+    const nextIdx = event.key === "ArrowRight" || event.key === "ArrowDown"
+      ? (idx + 1) % PLAYSTYLE_OPTIONS.length
+      : event.key === "ArrowLeft" || event.key === "ArrowUp"
+        ? (idx - 1 + PLAYSTYLE_OPTIONS.length) % PLAYSTYLE_OPTIONS.length
+        : event.key === "Home" ? 0
+          : event.key === "End" ? PLAYSTYLE_OPTIONS.length - 1
+            : null;
+    if (nextIdx === null) return;
+    event.preventDefault();
+    onSelectPlaystyle(PLAYSTYLE_OPTIONS[nextIdx].id);
+    event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="radio"]')[nextIdx]?.focus();
+  };
   return (
     <div className={`companion-playstyle-bar${compact ? " is-compact" : ""}`} role="region" aria-label="Playstyle mode selector">
       <div className="companion-playstyle-head">
@@ -54,7 +69,7 @@ export function PlaystyleModeBar({
           </span>
         </span>
       </div>
-      <div className="companion-playstyle-pills" role="radiogroup" aria-label="Choose completion playstyle">
+      <div className="companion-playstyle-pills" role="radiogroup" aria-label="Choose completion playstyle" onKeyDown={handleRadioKeyDown}>
         {PLAYSTYLE_OPTIONS.map((option) => {
           const selected = playstyle === option.id;
           return (
@@ -63,6 +78,7 @@ export function PlaystyleModeBar({
               type="button"
               role="radio"
               aria-checked={selected}
+              tabIndex={selected ? 0 : -1}
               className={`companion-playstyle-pill${selected ? " is-active" : ""}`}
               title={option.description}
               onClick={() => onSelectPlaystyle(option.id)}
@@ -195,11 +211,13 @@ export function PreCutoffGateBanner({
   playstyle,
   onToggleItem,
   onJumpToStep,
+  onOpenReference,
 }: {
   gate: ChapterCutoffGate;
   playstyle: PlaystyleMode;
   onToggleItem: (id: string) => void;
   onJumpToStep: (stepId: string) => void;
+  onOpenReference?: (section: "cards") => void;
 }) {
   if (gate.totalCount === 0) return null;
   const headline = CHAPTER_CUTOFF_HEADLINES[gate.chapterId];
@@ -237,37 +255,65 @@ export function PreCutoffGateBanner({
 
       {gate.remainingItems.length > 0 ? (
         <ul className="wt-precutoff-list" aria-label="Remaining unchecked items before leaving this chapter">
-          {gate.remainingItems.map((item) => (
-            <li className="wt-precutoff-row" key={item.id}>
-              <label className="wt-precutoff-check">
-                <input
-                  type="checkbox"
-                  checked={false}
-                  onChange={() => onToggleItem(item.id)}
-                />
-                <span className="custom-check" aria-hidden="true"><Check size={12} /></span>
-                <span className="wt-precutoff-copy">
-                  <span className="wt-precutoff-row-top">
-                    <strong>{item.label}</strong>
-                    <span className="wt-badge">{GATE_KIND_LABELS[item.kind]}</span>
-                    <span className={`wt-badge ${item.recoveryStatus === "permanent" ? "wt-badge-permanent" : "wt-badge-recoverable"}`}>
-                      {item.recoveryStatus === "permanent" ? "Permanent — Gone Forever" : "Disc 4 / Recoverable Later"}
+          {gate.remainingItems.map((item) => {
+            const refSection = "reference" in item && item.reference === "cards" ? "cards" : null;
+            return (
+              <li className="wt-precutoff-row" key={item.id}>
+                {refSection ? (
+                  <div className="wt-precutoff-summary">
+                    <span className="wt-precutoff-copy">
+                      <span className="wt-precutoff-row-top">
+                        <strong>{item.label}</strong>
+                        <span className="wt-badge">{GATE_KIND_LABELS[item.kind]}</span>
+                        <span className={`wt-badge ${item.recoveryStatus === "permanent" ? "wt-badge-permanent" : "wt-badge-recoverable"}`}>
+                          {item.recoveryStatus === "permanent" ? "Permanent — Gone Forever" : "Disc 4 / Recoverable Later"}
+                        </span>
+                      </span>
+                      {item.detail ? <small>{item.detail}</small> : null}
                     </span>
-                  </span>
-                  {item.detail ? <small>{item.detail}</small> : null}
-                </span>
-              </label>
-              {item.stepId ? (
-                <button
-                  type="button"
-                  className="wt-precutoff-jump"
-                  onClick={() => onJumpToStep(item.stepId!)}
-                >
-                  Step
-                </button>
-              ) : null}
-            </li>
-          ))}
+                  </div>
+                ) : (
+                  <label className="wt-precutoff-check">
+                    <input
+                      type="checkbox"
+                      checked={false}
+                      onChange={() => onToggleItem(item.id)}
+                    />
+                    <span className="custom-check" aria-hidden="true"><Check size={12} /></span>
+                    <span className="wt-precutoff-copy">
+                      <span className="wt-precutoff-row-top">
+                        <strong>{item.label}</strong>
+                        <span className="wt-badge">{GATE_KIND_LABELS[item.kind]}</span>
+                        <span className={`wt-badge ${item.recoveryStatus === "permanent" ? "wt-badge-permanent" : "wt-badge-recoverable"}`}>
+                          {item.recoveryStatus === "permanent" ? "Permanent — Gone Forever" : "Disc 4 / Recoverable Later"}
+                        </span>
+                      </span>
+                      {item.detail ? <small>{item.detail}</small> : null}
+                    </span>
+                  </label>
+                )}
+                {refSection ? (
+                  onOpenReference ? (
+                    <button
+                      type="button"
+                      className="wt-precutoff-jump"
+                      onClick={() => onOpenReference(refSection)}
+                    >
+                      Reference → Cards
+                    </button>
+                  ) : null
+                ) : item.stepId ? (
+                  <button
+                    type="button"
+                    className="wt-precutoff-jump"
+                    onClick={() => onJumpToStep(item.stepId!)}
+                  >
+                    Step
+                  </button>
+                ) : null}
+              </li>
+            );
+          })}
         </ul>
       ) : (
         <p className="wt-precutoff-clear-note">
@@ -279,24 +325,57 @@ export function PreCutoffGateBanner({
         <details className="wt-gate-done-disclosure">
           <summary>Already checked ({gate.completedItems.length})</summary>
           <ul className="wt-precutoff-list is-done">
-            {gate.completedItems.map((item) => (
-              <li className="wt-precutoff-row is-done" key={item.id}>
-                <label className="wt-precutoff-check">
-                  <input
-                    type="checkbox"
-                    checked={true}
-                    onChange={() => onToggleItem(item.id)}
-                  />
-                  <span className="custom-check" aria-hidden="true"><Check size={12} /></span>
-                  <span className="wt-precutoff-copy">
-                    <span className="wt-precutoff-row-top">
-                      <strong>{item.label}</strong>
-                      <span className="wt-badge">{GATE_KIND_LABELS[item.kind]}</span>
-                    </span>
-                  </span>
-                </label>
-              </li>
-            ))}
+            {gate.completedItems.map((item) => {
+              const refSection = "reference" in item && item.reference === "cards" ? "cards" : null;
+              return (
+                <li className="wt-precutoff-row is-done" key={item.id}>
+                  {refSection ? (
+                    <div className="wt-precutoff-summary">
+                      <span className="wt-precutoff-copy">
+                        <span className="wt-precutoff-row-top">
+                          <strong>{item.label}</strong>
+                          <span className="wt-badge">{GATE_KIND_LABELS[item.kind]}</span>
+                        </span>
+                      </span>
+                    </div>
+                  ) : (
+                    <label className="wt-precutoff-check">
+                      <input
+                        type="checkbox"
+                        checked={true}
+                        onChange={() => onToggleItem(item.id)}
+                      />
+                      <span className="custom-check" aria-hidden="true"><Check size={12} /></span>
+                      <span className="wt-precutoff-copy">
+                        <span className="wt-precutoff-row-top">
+                          <strong>{item.label}</strong>
+                          <span className="wt-badge">{GATE_KIND_LABELS[item.kind]}</span>
+                        </span>
+                      </span>
+                    </label>
+                  )}
+                  {refSection ? (
+                    onOpenReference ? (
+                      <button
+                        type="button"
+                        className="wt-precutoff-jump"
+                        onClick={() => onOpenReference(refSection)}
+                      >
+                        Reference → Cards
+                      </button>
+                    ) : null
+                  ) : item.stepId ? (
+                    <button
+                      type="button"
+                      className="wt-precutoff-jump"
+                      onClick={() => onJumpToStep(item.stepId!)}
+                    >
+                      Step
+                    </button>
+                  ) : null}
+                </li>
+              );
+            })}
           </ul>
         </details>
       ) : null}

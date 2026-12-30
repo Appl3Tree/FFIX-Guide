@@ -49,10 +49,10 @@ test("story Key Item routes are tracked at their matching walkthrough checkpoint
   assert.ok(gameItems.find((item) => item.id === "game-item.falcon-claw")?.sourceIds.includes("drslice-ff9-key-items"));
 
   const jumpRopeObjectiveId = "disc-1.alexandria.jump-rope-king";
-  const jumpRopeRetry = step("disc-3.the-home-front", "home-front-jump-rope-recovery");
+  const jumpRopeRetry = step("disc-3.on-the-high-seas", "high-seas-alexandria-jump-rope-steeple");
   assert.equal(jumpRopeRetry?.kind, "optional");
   assert.ok(jumpRopeRetry?.objectiveIds?.includes(jumpRopeObjectiveId));
-  assert.ok(objectiveById.get(jumpRopeObjectiveId)?.chapterIds?.includes("disc-3.the-home-front"));
+  assert.ok(objectiveById.get(jumpRopeObjectiveId)?.chapterIds?.includes("disc-3.on-the-high-seas"));
   assert.ok(objectiveById.get(jumpRopeObjectiveId)?.profileIds?.includes("achievements"));
   assert.ok(pathById.get("item-path.disc-3.the-home-front.king-of-jump-rope-return")?.walkthroughObjectiveIds?.includes(jumpRopeObjectiveId));
 

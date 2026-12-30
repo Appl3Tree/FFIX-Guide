@@ -23,7 +23,7 @@ const methodLabels: Record<ItemAcquisitionPath["method"], string> = {
   "fixed-pickup": "Pickup",
   "moogle-shop": "Moogle shop",
   shop: "Shop",
-  "shop-candidate": "Shop candidate",
+  "shop-candidate": "Shop",
   mogshop: "Mogshop",
   "mognet-reward": "Mognet reward",
   "quest-reward": "Quest reward",
@@ -45,7 +45,7 @@ const availabilityLabels: Record<ItemAcquisitionPath["availability"], string> = 
   "limited-window": "limited window",
   conditional: "conditional source",
   repeatable: "repeatable source",
-  "window-unverified": "check shop stock",
+  "window-unverified": "stock may vary",
 };
 
 type SummonCharacterEntry = {
@@ -142,7 +142,7 @@ function SummonLearningSource({ entry, profile, onToggleObjective, onOpenChapter
               <strong>{acquisitionTitle(path)}</strong>
               {chapter && <button type="button" className="inline-link" onClick={() => onOpenChapter(chapter.id)}>Open {chapter.title}</button>}
             </div>
-            <p className="summon-route-meta">{arcLabel ? `${arcLabel} · ` : ""}{chapter?.title ?? path.chapterId} · {methodLabels[path.method]} · {availabilityLabels[path.availability]} · {path.quantity}×{path.cost ? ` · ${path.cost.amount.toLocaleString()} Gil` : ""}</p>
+            <p className="summon-route-meta">{arcLabel ? `${arcLabel} · ` : ""}{chapter?.title ?? "World Map / Multiple"} · {methodLabels[path.method]} · {availabilityLabels[path.availability]} · {path.quantity}×{path.cost ? ` · ${path.cost.amount.toLocaleString()} Gil` : ""}</p>
             {conditionText && <p>{conditionText}</p>}
           </li>;
 
@@ -161,7 +161,7 @@ export function SummonReference({ profile, onToggleObjective, onOpenChapter, ini
 }) {
   const [query, setQuery] = useState(initialQuery ?? "");
   const [prevNonce, setPrevNonce] = useState(queryNonce);
-  if (queryNonce && queryNonce !== prevNonce) {
+  if (queryNonce !== undefined && queryNonce !== prevNonce) {
     setPrevNonce(queryNonce);
     setQuery(initialQuery ?? "");
   }
@@ -170,6 +170,8 @@ export function SummonReference({ profile, onToggleObjective, onOpenChapter, ini
     if (!normalizedQuery) return summonRecords;
     return summonRecords.filter((summon) => summon.searchText.includes(normalizedQuery));
   }, [query]);
+  const normalizedQuery = query.trim().toLowerCase();
+  const deepLinkQuery = queryNonce !== undefined && normalizedQuery === initialQuery?.trim().toLowerCase() ? normalizedQuery : "";
   const masteryCount = summonRecords.reduce((count, summon) => count + summon.characters.length, 0);
   const learnedCount = summonRecords.reduce((count, summon) => count + summon.characters.filter(({ mastery }) => profile.marks[mastery.id]?.complete === true).length, 0);
 
@@ -178,7 +180,8 @@ export function SummonReference({ profile, onToggleObjective, onOpenChapter, ini
       <div>
         <div className="eyebrow">12 EIDOLONS · LEARNING ITEMS · MASTERY</div>
         <h2 id="summon-reference-heading">Summon index</h2>
-        <p>{learnedCount} of {masteryCount} character summon entries marked learned. Progress syncs with the Ability reference.</p>
+        <p>{learnedCount} of {masteryCount} summons learned across Dagger and Eiko.</p>
+        <p>Dagger’s early summons cost more MP. After her Disc III story event at the Iifa Tree, their costs drop to the amounts shown here.</p>
       </div>
     </div>
 
@@ -192,8 +195,9 @@ export function SummonReference({ profile, onToggleObjective, onOpenChapter, ini
     <ol className="summon-list">
       {filteredSummons.map((summon) => {
         const learned = summon.characters.filter(({ mastery }) => profile.marks[mastery.id]?.complete === true).length;
+        const openOnNavigation = Boolean(deepLinkQuery) && (filteredSummons.length === 1 || summon.name.toLowerCase() === deepLinkQuery);
         return <li className="summon-entry" key={summon.name}>
-          <details>
+          <details key={openOnNavigation ? queryNonce : undefined} open={openOnNavigation || undefined}>
             <summary>
               <span className="summon-name"><strong>{summon.name}</strong><small>{summon.characters.map(({ mastery }) => `${mastery.character} · ${mastery.apToMaster} AP · ${mastery.mpCost} MP`).join("; ")} · {learned}/{summon.characters.length} learned</small></span>
               <ChevronDown className="enemy-record-chevron" size={16} aria-hidden="true" />
@@ -206,6 +210,5 @@ export function SummonReference({ profile, onToggleObjective, onOpenChapter, ini
       })}
     </ol>
     {filteredSummons.length === 0 && <p className="empty-state">No summons match that search.</p>}
-    <p className="summon-reference-note">The ability values and listed learning items follow the cited PlayStation ability references; Dagger’s displayed MP costs are endgame figures and differ earlier. Item routes link to the guide chapters that model their sources. This is a source index, not direct gameplay or release-by-release verification.</p>
   </section>;
 }

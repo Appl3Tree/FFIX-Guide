@@ -35,7 +35,7 @@ For local integration checks, `.env.emulator` contains only fake `demo-ffix-guid
 Use one document per Firebase user and guide:
 
 ```text
-users/{uid}/guides/FFIX-Guide
+users/{uid}/guides/ff9
 ```
 
 The initial document envelope is:
@@ -43,6 +43,7 @@ The initial document envelope is:
 ```ts
 type CloudProgressV1 = {
   syncSchemaVersion: 1;
+  guideSlug: "ff9";
   revision: number;             // starts at 1; incremented in a transaction
   updatedAt: Timestamp;         // server timestamp
   writerDeviceId: string;       // local library's stable device ID
@@ -50,14 +51,14 @@ type CloudProgressV1 = {
 };
 ```
 
-This path matches the guide-scoped ownership pattern used by the other local Final Fantasy guides, but fixes the guide slug to `FFIX-Guide`. No collection query or composite index is needed. A transaction reads the current revision before writing; if the revision differs from the revision the client reviewed, it must fetch and re-run reconciliation instead of overwriting newer state.
+This path matches the guide-scoped ownership pattern used across the shared Final Fantasy guides suite, fixing the FFIX guide slug to `ff9`. No collection query or composite index is needed. A transaction reads the current revision before writing; if the revision differs from the revision the client reviewed, it must fetch and re-run reconciliation instead of overwriting newer state.
 
 Keep this single document only while its UTF-8 JSON representation is below 400 KiB. This provides headroom under Firestore's 1 MiB document limit. If the client exceeds the cap, retain local progress, show that this library is too large to sync, and do not truncate it. A future chunked schema requires a new sync schema version and migration plan.
 
 `firestore.rules` must:
 
 - deny all access by default;
-- allow reads and writes only when `request.auth != null`, `request.auth.uid == userId`, and `guideSlug == 'FFIX-Guide'`;
+- allow reads and writes only when `request.auth != null`, `request.auth.uid == userId`, and `guideSlug` is a valid lowercase slug (`ff9` for FFIX, requiring `data.guideSlug == 'ff9'` on FFIX writes);
 - allow only the exact envelope keys and types for schema version 1;
 - bound profile count and string fields that Rules can inspect; reject unknown top-level fields, unsupported schema versions, and invalid revisions;
 - rely on the client's 400 KiB serialized-size cap plus Firestore's document limit; Rules cannot iterate arbitrary profile arrays or dynamic mark maps, so the app must validate every nested field before upload and after download;
@@ -87,16 +88,17 @@ Each UID-scoped local sync record stores the last common library snapshot (`base
 4. If both changed the same field to different values, stop automatic writes and require an explicit choice for that conflict.
 5. A mark's user decision is `complete`. `complete: false` is a retained uncheck, not absence. If both devices changed the same mark to the same boolean, keep the cloud mark metadata; if they changed it to different booleans, surface one atomic mark conflict. Never merge a set of checked IDs by union.
 6. Apply the same three-way rule to profile name, goal, route, platform, current area, playtime, checkpoint times, warning acknowledgements, and profile presence/removal. Concurrent profile deletion versus edit is a conflict.
-7. A first-time sign-in without a same-UID base is not a three-way merge. If local and cloud differ, show explicit choices to use this browser, use cloud, or review a per-field merge. Do not infer ownership of a browser library from the currently signed-in account.
-8. After a user resolves conflicts, validate the result, save locally first, then transactionally write the resolved full library. Only after the server acknowledges that revision may the client advance its saved base.
+7. A first-time sign-in without a same-UID base is not a three-way merge. If local and cloud differ, show explicit choices to use this browser, use cloud, or review a per-field merge. Do not infer ownership of a browser library from the currently signed-in account. An owned local save without a baseline (for example after restoring a backup, including a default/empty backup) always requires explicit review rather than auto-adopting cloud progress.
+8. Before writing conflict choices or initial sync selections, compare against the latest local library and remote revision; if either changed after the review snapshot, reload/rebuild the comparison instead of blindly adopting stale marks. After a transactionally written full library is acknowledged, rebase any local edits made during the awaited write onto the acknowledged snapshot and only advance the durable saved base once the active local copy is durably persisted.
 
 The conflict UI must show the affected profile/objective and the local/cloud values; it must not preselect a destructive choice. “Merge non-conflicting changes” is acceptable only if every same-field disagreement remains individually reviewable. Profile `updatedAt` is summary metadata and may take the maximum value when both devices changed different fields; `createdAt` may take the earliest timestamp when the same stable profile ID was created on both devices. A failed/offline transaction retains the local copy and unresolved queue; it never falls back to a blind `setDoc` overwrite.
 
 ## Offline and account-switch behavior
 
-- Every local edit is persisted to `FFIX-Guide.progress` immediately, whether signed out or online.
+- `useCloudSync` owns `FFIX-Guide.progress` hydration and guarded persistence, keeping existing storage keys. When Firebase is enabled, local save access (`canUseLocalSave`) and shared companion telemetry (`canPublishTelemetry`) stay gated until Firebase Auth's `onAuthStateChanged` observer confirms the active UID (including offline reloads via `browserLocalPersistence`). The shared `ff-guides:sso` signal is a refresh hint only; Firebase Auth's observer remains authoritative.
+- Every local edit is persisted immediately once `canUseLocalSave` is true, whether signed out or offline.
 - When signed in, use the UID-specific base/revision to create a pending reconciliation. Do not enqueue a Firebase write while offline; recompute it against the latest server state after reconnect.
-- On sign-out, keep the browser library and pending work. On a different UID, do not reuse the previous UID's base or upload the previous account's library automatically; require the first-connection choice from the reconciliation section.
+- On explicit sign-out, flush pending cloud sync when online; fail closed (keep the user signed in and prompt them to sync or export a backup) if an owned save has unconfirmed edits that could not be saved to the cloud. Once cloud sync is confirmed for a save owned by the signing-out UID, reset the browser library to a clean guest default and clear `ff-guides:companion:ff9`, `FFIX-Guide.sync.v1.<uid>`, `FFIX-Guide.pending.v1.<uid>`, and `FFIX-Guide.localOwnerUid` so one account's progress never leaks to another user. On external logout (another suite tab signing out) or account switch, quarantine any unconfirmed edits privately under `FFIX-Guide.pending.v1.<uid>` (restored automatically on next sign-in by that UID) and immediately expose a clean guest or target-account session. If quarantining fails (for example due to storage quota or a conflicting pending copy), keep the foreign owner's `FFIX-Guide.progress` and `FFIX-Guide.localOwnerUid` protected in place, suppress shared companion telemetry writes, and route the active session to its scoped fallback (`FFIX-Guide.pending.v1.<uid>`, `FFIX-Guide.progress:guest`, or memory) so foreign progress is neither lost nor offered to another account. Un-adopted guest saves are preserved (stashed to `FFIX-Guide.progress:guest` if a returning account claims the shared slot for its own private pending save), and a different UID never reuses another UID's base or uploads another account's library automatically.
 - Authentication state, sync state, and sync errors are visible and accessible. Distinguish local-only, signed out, connecting, syncing, offline/pending, conflict, too large, and error states.
 - If localStorage is unavailable or full, keep the app usable in memory, surface the storage issue, and retain export as the recovery route where possible.
 

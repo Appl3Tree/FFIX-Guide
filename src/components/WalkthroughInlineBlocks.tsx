@@ -1,4 +1,4 @@
-import { useState, type MouseEvent } from "react";
+import { useState, type MouseEvent, type ReactNode } from "react";
 import { Award, Search } from "lucide-react";
 import type {
   InlineAreaEnemyPool,
@@ -9,6 +9,7 @@ import type {
   InlineSynthesisGroup,
   InlineTreasureEntry,
 } from "../data/chapterInlineTypes";
+import { guideChapterSequence } from "../data/progression";
 import { formatPlayerLabel, formatPlayerText } from "../lib/playerCopy";
 import {
   consolidateStepBossEncounters,
@@ -34,12 +35,28 @@ const treasureMethodLabels: Record<string, string> = {
   reward: "Reward",
 };
 
-const stealSlotRates: Record<string, { label: string; rate: string; masterThiefRate?: string }> = {
-  common: { label: "Common", rate: "100%" },
-  uncommon: { label: "Uncommon", rate: "25%" },
-  "semi-rare": { label: "Semi-rare", rate: "6.25%", masterThiefRate: "12.5%" },
-  rare: { label: "Rare", rate: "0.39%", masterThiefRate: "12.5%" },
+const stealSlotRates: Record<string, { label: string; roll: string; boosted?: boolean }> = {
+  common: { label: "Common", roll: "256/256" },
+  uncommon: { label: "Uncommon 25%", roll: "64/256" },
+  "semi-rare": { label: "Semi-rare 6.25%", roll: "16/256", boosted: true },
+  rare: { label: "Rare 0.39%", roll: "1/256", boosted: true },
 };
+const banditChapterIndex = guideChapterSequence.indexOf("disc-1.village-of-dali");
+const masterThiefChapterIndex = guideChapterSequence.indexOf("disc-3.on-the-high-seas");
+const limitedTreasureWindows: Record<string, true> = { "one-time": true, "single-use": true, "one-time-encounter": true, "limited-window": true };
+
+type BlueMagicEntry = string | { abilityName: string; markId: string };
+type InlineEnemy = InlineAreaEnemyPool["enemies"][number];
+type InlineSteal = InlineEnemy["steals"][number];
+
+function blueMagicName(spell: BlueMagicEntry) {
+  return typeof spell === "string" ? spell : spell.abilityName;
+}
+
+function stealAbilitiesForChapter(chapterId?: string) {
+  const chapterIndex = chapterId ? guideChapterSequence.indexOf(chapterId) : -1;
+  return { bandit: chapterIndex >= banditChapterIndex, masterThief: chapterIndex >= masterThiefChapterIndex };
+}
 
 const SUPPLEMENTAL_BOSS_KILL_MOVES: Record<string, readonly { name: string; note?: string }[]> = {
   "enemy.beatrix-alexandria": [
@@ -78,6 +95,59 @@ function ItemNameTrigger({ name, suffix, onPeekItem }: { name: string; suffix?: 
     >
       {name}{suffix ?? ""}
     </button>
+  );
+}
+
+function BlueMagicPill({ spell, isMarked, onToggleMark }: {
+  spell: BlueMagicEntry;
+  isMarked: (id: string) => boolean;
+  onToggleMark: (id: string) => void;
+}) {
+  const abilityName = blueMagicName(spell);
+  const markId = typeof spell === "string"
+    ? `blue-magic-mastery.quina.${spell.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`
+    : spell.markId;
+  const learned = isMarked(markId);
+  return (
+    <div
+      className={learned ? "wt-blue-magic-pill done" : "wt-blue-magic-pill"}
+      onClick={(event) => { event.stopPropagation(); handleChecklistCardClick(event, markId, onToggleMark); }}
+    >
+      <input type="checkbox" checked={learned} aria-label={`Learned ${abilityName}`} onChange={() => onToggleMark(markId)} />
+      <span>Eat: {abilityName}</span>
+    </div>
+  );
+}
+
+function StealPill({ steal, enemyName, stolen, masterThief, onToggleMark, onPeekItem }: {
+  steal: InlineSteal;
+  enemyName: string;
+  stolen: boolean;
+  masterThief: boolean;
+  onToggleMark: (id: string) => void;
+  onPeekItem?: (itemName: string) => void;
+}) {
+  const slot = stealSlotRates[steal.slot];
+  return (
+    <div
+      className={stolen ? "wt-steal-pill done" : "wt-steal-pill"}
+      onClick={(event) => { event.stopPropagation(); handleChecklistCardClick(event, steal.markId, onToggleMark); }}
+    >
+      <input type="checkbox" checked={stolen} aria-label={`Mark ${steal.itemName} stolen from ${enemyName}`} onChange={() => onToggleMark(steal.markId)} />
+      <ItemNameTrigger name={steal.itemName} onPeekItem={onPeekItem} />
+      <small title={slot ? `${slot.roll} on this roll, if the earlier rolls fail` : undefined}>{slot?.label ?? steal.slot}</small>
+      {masterThief && slot?.boosted && <small className="wt-steal-boost" title="With Master Thief equipped, this roll is 32/256">MT 12.5%</small>}
+    </div>
+  );
+}
+
+function StealOddsNote({ bandit, masterThief }: { bandit: boolean; masterThief: boolean }) {
+  return (
+    <span className="wt-master-thief-note">
+      After the initial Steal check, items roll from rarest to most common. Rates are per roll, not per attempt.
+      {bandit ? " Bandit skips the initial check." : ""}
+      {masterThief ? " Master Thief → 12.5% on Semi-rare and Rare rolls." : ""}
+    </span>
   );
 }
 
@@ -200,8 +270,9 @@ function coalesceIdenticalPools(pools: InlineAreaEnemyPool[]): CoalescedEnemyPoo
   return result;
 }
 
-export function InlineAreaEnemiesBlock({ pools, isMarked, onToggleMark, onPeekItem }: {
+export function InlineAreaEnemiesBlock({ pools, chapterId, isMarked, onToggleMark, onPeekItem }: {
   pools: InlineAreaEnemyPool[];
+  chapterId?: string;
   isMarked: (markId: string) => boolean;
   onToggleMark: (markId: string) => void;
   onPeekItem?: (itemName: string) => void;
@@ -226,6 +297,9 @@ export function InlineAreaEnemiesBlock({ pools, isMarked, onToggleMark, onPeekIt
   const previewNames = uniqueEnemies.slice(0, 6).map((enemy) => enemy.name).join(", ");
   const extraCount = uniqueEnemies.length > 6 ? ` +${uniqueEnemies.length - 6} more` : "";
   const markedCount = uniqueEnemies.filter((enemy) => isMarked(enemy.markId)).length;
+  const stealAbilities = stealAbilitiesForChapter(chapterId);
+  const hasSteals = uniqueEnemies.some((enemy) => enemy.steals.length > 0);
+  const hasBoostedSteals = stealAbilities.masterThief && uniqueEnemies.some((enemy) => enemy.steals.some((steal) => stealSlotRates[steal.slot]?.boosted));
   const normalizedQuery = poolQuery.trim().toLowerCase();
 
   const filteredPools = activePools.length > 1 && normalizedQuery
@@ -234,7 +308,7 @@ export function InlineAreaEnemiesBlock({ pools, isMarked, onToggleMark, onPeekIt
         if (pool.location?.toLowerCase().includes(normalizedQuery)) return true;
         return pool.enemies.some((enemy) => {
           if (enemy.name.toLowerCase().includes(normalizedQuery)) return true;
-          if (enemy.blueMagic.some((spell) => spell.toLowerCase().includes(normalizedQuery))) return true;
+          if (enemy.blueMagic.some((spell) => blueMagicName(spell).toLowerCase().includes(normalizedQuery))) return true;
           if (enemy.weaknesses.some((weak) => weak.toLowerCase().includes(normalizedQuery))) return true;
           return enemy.steals.some((steal) => steal.itemName.toLowerCase().includes(normalizedQuery));
         });
@@ -272,7 +346,7 @@ export function InlineAreaEnemiesBlock({ pools, isMarked, onToggleMark, onPeekIt
             {enemy.weaknesses.length > 0 ? <span className="wt-stat-chip wt-stat-weak">Weak: {enemy.weaknesses.slice(0, 3).join(", ")}</span> : null}
             {enemy.absorbs && enemy.absorbs.length > 0 ? <span className="wt-stat-chip wt-stat-absorb">Absorbs: {enemy.absorbs.join(", ")}</span> : null}
             {enemy.immunities && enemy.immunities.length > 0 ? <span className="wt-stat-chip wt-stat-absorb">Null: {enemy.immunities.join(", ")}</span> : null}
-            {enemy.blueMagic.length > 0 ? <span className="wt-stat-chip wt-stat-blue">Eat: {enemy.blueMagic.join(", ")}</span> : null}
+            {enemy.blueMagic.map((spell: BlueMagicEntry) => <BlueMagicPill key={blueMagicName(spell)} spell={spell} isMarked={isMarked} onToggleMark={onToggleMark} />)}
           </div>
         </div>
         {enemy.steals.length > 0 || enemy.drops.length > 0 ? (
@@ -280,24 +354,7 @@ export function InlineAreaEnemiesBlock({ pools, isMarked, onToggleMark, onPeekIt
             {enemy.steals.length > 0 ? (
               <div className="wt-inline-steals">
                 <span className="wt-loot-label">Steal:</span>
-                {enemy.steals.map((steal) => {
-                  const stolen = isMarked(steal.markId);
-                  return (
-                    <div
-                      className={stolen ? "wt-steal-pill done" : "wt-steal-pill"}
-                      key={steal.markId}
-                      onClick={(event) => handleChecklistCardClick(event, steal.markId, onToggleMark)}
-                    >
-                      <input
-                        type="checkbox"
-                        checked={stolen}
-                        aria-label={`Mark ${steal.itemName} stolen from ${enemy.name}`}
-                        onChange={() => onToggleMark(steal.markId)}
-                      />
-                      <ItemNameTrigger name={steal.itemName} onPeekItem={onPeekItem} />
-                    </div>
-                  );
-                })}
+                {enemy.steals.map((steal) => <StealPill key={steal.markId} steal={steal} enemyName={enemy.name} stolen={isMarked(steal.markId)} masterThief={stealAbilities.masterThief} onToggleMark={onToggleMark} onPeekItem={onPeekItem} />)}
               </div>
             ) : null}
             {enemy.drops.length > 0 ? (
@@ -332,6 +389,7 @@ export function InlineAreaEnemiesBlock({ pools, isMarked, onToggleMark, onPeekIt
         )}
         <span className="wt-inline-count">{markedCount}/{uniqueEnemies.length} seen</span>
       </summary>
+      {hasSteals && <div className="wt-area-steal-odds"><StealOddsNote bandit={stealAbilities.bandit} masterThief={hasBoostedSteals} /></div>}
       {coalescedPools.length === 1 && activePools.length === 1 ? (
         <div className="wt-inline-enemy-table" role="list" aria-label="Area random enemies">
           {coalescedPools[0].enemies.map((enemy) => renderEnemyRow(enemy, coalescedPools[0].key))}
@@ -423,7 +481,7 @@ export function InlineTreasuresBlock({ treasures, isMarked, onToggleMark, onPeek
                       <ItemNameTrigger name={entry.itemName} suffix={qtySuffix} onPeekItem={entry.itemId ? onPeekItem : undefined} />
                     </strong>
                     <span className="wt-badge">{treasureMethodLabels[entry.method] ?? entry.method}</span>
-                    {entry.availability === "one-time" || entry.availability === "limited-window" ? (
+                    {Object.hasOwn(limitedTreasureWindows, entry.availability) ? (
                       <span className={`wt-badge ${entry.recoveryStatus === "recoverable" ? "wt-badge-recoverable" : "wt-badge-permanent"}`}>
                         {entry.recoveryStatus === "recoverable" ? "Disc 4 / Recoverable Later" : "Permanent — Gone Forever"}
                       </span>
@@ -503,14 +561,16 @@ export function InlineAtesBlock({ ates, isMarked, onToggleMark, compact = false 
   );
 }
 
-export function InlineBossBlock({ encounters, stepProse = "", isMarked, onToggleMark, onPeekItem }: {
+export function InlineBossBlock({ encounters, chapterId, stepProse = "", isMarked, onToggleMark, onPeekItem }: {
   encounters: InlineBossEncounter[];
+  chapterId?: string;
   stepProse?: string;
   isMarked: (markId: string) => boolean;
   onToggleMark: (markId: string) => void;
   onPeekItem?: (itemName: string) => void;
 }) {
   if (encounters.length === 0) return null;
+  const stealAbilities = stealAbilitiesForChapter(chapterId);
   const consolidated = consolidateStepBossEncounters(encounters);
   return (
     <div className="wt-boss-stack">
@@ -553,7 +613,7 @@ export function InlineBossBlock({ encounters, stepProse = "", isMarked, onToggle
                   ? enemy.killMoves
                   : (SUPPLEMENTAL_BOSS_KILL_MOVES[enemy.enemyId] ?? []);
                 const statusVulns = enemy.statusVulnerabilities ?? [];
-                const hasRareSteal = enemy.steals.some((steal) => steal.slot === "semi-rare" || steal.slot === "rare");
+                const hasBoostedSteals = stealAbilities.masterThief && enemy.steals.some((steal) => stealSlotRates[steal.slot]?.boosted);
                 const showQuickCard = !captive && (
                   encounter.kind === "boss"
                   || statusVulns.length > 0
@@ -590,7 +650,7 @@ export function InlineBossBlock({ encounters, stepProse = "", isMarked, onToggle
                       {enemy.ap ? <span className="wt-stat-chip">AP {enemy.ap}</span> : null}
                       {enemy.gil ? <span className="wt-stat-chip">Gil {enemy.gil}</span> : null}
                       {enemy.exp ? <span className="wt-stat-chip">EXP {enemy.exp}</span> : null}
-                      {enemy.blueMagic.length > 0 ? <span className="wt-stat-chip wt-stat-blue">Quina Eat: {enemy.blueMagic.join(", ")}</span> : null}
+                      {enemy.blueMagic.map((spell: BlueMagicEntry) => <BlueMagicPill key={blueMagicName(spell)} spell={spell} isMarked={isMarked} onToggleMark={onToggleMark} />)}
                     </div>
                     {showQuickCard ? (
                       <div className="wt-boss-quickcard" aria-label={`${enemy.name} mid-combat quick-card`}>
@@ -631,36 +691,10 @@ export function InlineBossBlock({ encounters, stepProse = "", isMarked, onToggle
                       <div className="wt-boss-steals">
                         <div className="wt-boss-steals-head">
                           <span className="wt-loot-label">Must-Steal ({stealsDone}/{enemy.steals.length}):</span>
-                          {hasRareSteal ? (
-                            <span className="wt-master-thief-note">
-                              Master Thief → 12.5% (32/256) on Semi-Rare/Rare · Bandit = 100% hit
-                            </span>
-                          ) : null}
+                          <StealOddsNote bandit={stealAbilities.bandit} masterThief={hasBoostedSteals} />
                         </div>
                         <div className="wt-boss-steal-pills">
-                          {enemy.steals.map((steal) => {
-                            const stolen = isMarked(steal.markId);
-                            const slotMeta = stealSlotRates[steal.slot];
-                            const slotBadge = slotMeta
-                              ? `${slotMeta.label} ${slotMeta.rate}${slotMeta.masterThiefRate ? ` · MT ${slotMeta.masterThiefRate}` : ""}`
-                              : steal.slot;
-                            return (
-                              <div
-                                className={stolen ? "wt-steal-pill done" : "wt-steal-pill"}
-                                key={steal.markId}
-                                onClick={(event) => handleChecklistCardClick(event, steal.markId, onToggleMark)}
-                              >
-                                <input
-                                  type="checkbox"
-                                  checked={stolen}
-                                  aria-label={`Mark ${steal.itemName} stolen from ${enemy.name}`}
-                                  onChange={() => onToggleMark(steal.markId)}
-                                />
-                                <ItemNameTrigger name={steal.itemName} onPeekItem={onPeekItem} />
-                                <small>{slotBadge}</small>
-                              </div>
-                            );
-                          })}
+                          {enemy.steals.map((steal) => <StealPill key={steal.markId} steal={steal} enemyName={enemy.name} stolen={isMarked(steal.markId)} masterThief={stealAbilities.masterThief} onToggleMark={onToggleMark} onPeekItem={onPeekItem} />)}
                         </div>
                       </div>
                     ) : null}
@@ -709,6 +743,28 @@ export function InlineBossBlock({ encounters, stepProse = "", isMarked, onToggle
   );
 }
 
+function StockDisclosure({ kind, seller, count, cutoff, initiallyOpen, children }: {
+  kind: string;
+  seller: string;
+  count: string;
+  cutoff?: string;
+  initiallyOpen: boolean;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useState(initiallyOpen);
+  return (
+    <details className={`wt-inline-collapsible ${kind === "Synthesis" ? "wt-inline-synth" : "wt-inline-shop"}`} open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
+      <summary className="wt-inline-collapsible-summary">
+        <span className="wt-inline-kicker">{kind}</span>
+        <span className="wt-inline-preview">{formatPlayerLabel(seller)}</span>
+        {cutoff && <span className="wt-badge wt-badge-cutoff">{cutoff}</span>}
+        <span className="wt-inline-count">{count}</span>
+      </summary>
+      {children}
+    </details>
+  );
+}
+
 export function InlineShopsAndSynthesisBlock({ shops, synthesis, isMarked, onToggleMark, onPeekItem }: {
   shops: InlineShopGroup[];
   synthesis: InlineSynthesisGroup[];
@@ -721,26 +777,24 @@ export function InlineShopsAndSynthesisBlock({ shops, synthesis, isMarked, onTog
     <div className="wt-shop-stack">
       {shops.map((shop) => {
         const newCount = shop.items.filter((item) => item.isFirstAppearance).length;
-        const cutoffCount = shop.items.filter((item) => item.isFinalShop).length;
         const checkedCount = shop.items.filter((item) => isMarked(item.markId)).length;
+        const hasFinalWindow = shop.items.some((item) => item.isFinalShop);
+        const hasMissable = shop.items.some((item) => item.recoveryStatus === "permanent");
         return (
-          <details className="wt-inline-collapsible wt-inline-shop" key={shop.id}>
-            <summary className="wt-inline-collapsible-summary">
-              <span className="wt-inline-kicker">{shopKindLabels[shop.kind] ?? "Shop"}</span>
-              <span className="wt-inline-preview">{formatPlayerLabel(shop.shopName)}</span>
-              <span className="wt-inline-count">
-                {shop.items.length} item{shop.items.length === 1 ? "" : "s"}
-                {cutoffCount > 0 ? ` · ${cutoffCount} final cutoff` : ""}
-                {newCount > 0 ? ` · ${newCount} new` : ""}
-                {checkedCount > 0 ? ` · ${checkedCount} checked` : ""}
-              </span>
-            </summary>
+          <StockDisclosure
+            key={shop.id}
+            kind={shopKindLabels[shop.kind] ?? "Shop"}
+            seller={shop.shopName}
+            count={`${shop.items.length} ${shop.items.length === 1 ? "item" : "items"}${newCount > 0 ? ` · ${newCount} new` : ""}${checkedCount > 0 ? ` · ${checkedCount} checked` : ""}`}
+            cutoff={hasFinalWindow ? "Final window" : hasMissable ? "Missable" : undefined}
+            initiallyOpen={shop.items.some((item) => (item.isFinalShop || item.recoveryStatus === "permanent") && !isMarked(item.markId))}
+          >
             <div className="wt-shop-grid">
               {shop.items.map((item) => {
                 const done = isMarked(item.markId);
                 return (
                   <div
-                    className={`${done ? "wt-shop-item done" : "wt-shop-item"}${item.isFinalShop ? " is-cutoff" : ""}`}
+                    className={`${done ? "wt-shop-item done" : "wt-shop-item"}${item.isFinalShop || item.recoveryStatus === "permanent" ? " is-cutoff" : ""}`}
                     key={item.pathId}
                     onClick={(event) => handleChecklistCardClick(event, item.markId, onToggleMark)}
                   >
@@ -761,12 +815,12 @@ export function InlineShopsAndSynthesisBlock({ shops, synthesis, isMarked, onTog
                         <span className="wt-shop-badges">
                           {item.isFinalShop ? (
                             <span className="wt-badge wt-badge-cutoff">
-                              Final Shop{item.cutoffLabel ? ` · ${item.cutoffLabel}` : ""}
+                              Final window{item.cutoffLabel ? ` · ${item.cutoffLabel}` : ""}
                             </span>
                           ) : null}
                           {item.recoveryStatus && (item.isFinalShop || item.recoveryStatus === "permanent") ? (
                             <span className={`wt-badge ${item.recoveryStatus === "permanent" ? "wt-badge-permanent" : "wt-badge-recoverable"}`}>
-                              {item.recoveryStatus === "permanent" ? "Permanent — Gone Forever" : "Disc 4 / Recoverable Later"}
+                              {item.recoveryStatus === "permanent" ? "Missable" : "Disc IV / Recoverable later"}
                             </span>
                           ) : null}
                           {item.teachesUnique && item.teachesUnique.length > 0 ? (
@@ -783,25 +837,22 @@ export function InlineShopsAndSynthesisBlock({ shops, synthesis, isMarked, onTog
                 );
               })}
             </div>
-          </details>
+          </StockDisclosure>
         );
       })}
       {synthesis.map((hub) => {
         const newCount = hub.recipes.filter((recipe) => recipe.isFirstAppearance).length;
-        const synthLockedCount = hub.recipes.filter((recipe) => recipe.isSynthLocked).length;
+        const hasMissable = hub.recipes.some((recipe) => recipe.isSynthLocked);
         const checkedCount = hub.recipes.filter((recipe) => isMarked(recipe.markId)).length;
         return (
-          <details className="wt-inline-collapsible wt-inline-synth" key={hub.id}>
-            <summary className="wt-inline-collapsible-summary">
-              <span className="wt-inline-kicker">Synthesis</span>
-              <span className="wt-inline-preview">{formatPlayerLabel(hub.shopName)}</span>
-              <span className="wt-inline-count">
-                {hub.recipes.length} recipe{hub.recipes.length === 1 ? "" : "s"}
-                {synthLockedCount > 0 ? ` · ${synthLockedCount} synth-locked` : ""}
-                {newCount > 0 ? ` · ${newCount} new` : ""}
-                {checkedCount > 0 ? ` · ${checkedCount} crafted` : ""}
-              </span>
-            </summary>
+          <StockDisclosure
+            key={hub.id}
+            kind="Synthesis"
+            seller={hub.shopName}
+            count={`${hub.recipes.length} ${hub.recipes.length === 1 ? "recipe" : "recipes"}${newCount > 0 ? ` · ${newCount} new` : ""}${checkedCount > 0 ? ` · ${checkedCount} crafted` : ""}`}
+            cutoff={hasMissable ? "Missable" : undefined}
+            initiallyOpen={hub.recipes.some((recipe) => recipe.isSynthLocked && !isMarked(recipe.markId))}
+          >
             <div className="wt-synth-grid">
               {hub.recipes.map((recipe) => {
                 const done = isMarked(recipe.markId);
@@ -824,7 +875,7 @@ export function InlineShopsAndSynthesisBlock({ shops, synthesis, isMarked, onTog
                         </strong>
                         {recipe.isSynthLocked ? (
                           <span className="wt-badge wt-badge-synth-lock">
-                            Synth-Locked{recipe.synthLockNote && recipe.synthLockNote !== "Synth-exclusive" ? ` · ${recipe.synthLockNote}` : ""}
+                            Synthesis only{recipe.synthLockNote && recipe.synthLockNote !== "Synth-exclusive" ? ` · ${formatPlayerLabel(recipe.synthLockNote)}` : ""}
                           </span>
                         ) : null}
                         {recipe.recoveryStatus ? (
@@ -841,7 +892,7 @@ export function InlineShopsAndSynthesisBlock({ shops, synthesis, isMarked, onTog
                 );
               })}
             </div>
-          </details>
+          </StockDisclosure>
         );
       })}
     </div>
@@ -975,6 +1026,7 @@ export function WalkthroughStepAttachments({
   synthesis,
   achievements,
   achievementPlatform,
+  chapterId,
   stepProse = "",
   isMarked,
   onToggleMark,
@@ -987,6 +1039,7 @@ export function WalkthroughStepAttachments({
   synthesis: InlineSynthesisGroup[];
   achievements?: InlineChapterAchievement[];
   achievementPlatform?: ActiveAchievementPlatform | null;
+  chapterId?: string;
   stepProse?: string;
   isMarked: (markId: string) => boolean;
   onToggleMark: (markId: string) => void;
@@ -1010,7 +1063,7 @@ export function WalkthroughStepAttachments({
     <div className="wt-step-attachments">
       <InlineAtesBlock ates={ates} isMarked={isMarked} onToggleMark={onToggleMark} compact />
       <InlineTreasuresBlock treasures={treasures} isMarked={isMarked} onToggleMark={onToggleMark} onPeekItem={onPeekItem} compact />
-      <InlineBossBlock encounters={bossEncounters} stepProse={stepProse} isMarked={isMarked} onToggleMark={onToggleMark} onPeekItem={onPeekItem} />
+      <InlineBossBlock encounters={bossEncounters} chapterId={chapterId} stepProse={stepProse} isMarked={isMarked} onToggleMark={onToggleMark} onPeekItem={onPeekItem} />
       <InlineShopsAndSynthesisBlock shops={shops} synthesis={synthesis} isMarked={isMarked} onToggleMark={onToggleMark} onPeekItem={onPeekItem} />
       <InlineAchievementsBlock achievements={achievements ?? []} platform={achievementPlatform ?? null} isMarked={isMarked} onToggleMark={onToggleMark} compact />
     </div>

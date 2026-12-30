@@ -71,7 +71,7 @@ const chaptersByDisc = {
   ],
 };
 const referenceTabs = [
-  { id: "collections", label: "Quests & Collections", subs: ["Iconic Quest Trackers (5)", "Full Side-Content Index"] },
+  { id: "collections", label: "Quests & Collections", subs: ["Iconic Quest Trackers (8)", "Full Side-Content Index"] },
   { id: "enemies", label: "Bestiary", subs: [] },
   { id: "items", label: "Items & Gear", subs: [] },
   { id: "abilities", label: "Abilities", subs: ["Support, Action & Blue Magic", "Summons / Eidolons", "Character Commands & Trance"] },

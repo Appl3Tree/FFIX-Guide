@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useState, type KeyboardEvent } from "react";
 import { Archive, ArrowDownToLine, ArrowUpFromLine, ChevronDown } from "lucide-react";
 import { PageHeading } from "./PageHeading";
-import { CollectionsTracker } from "./CollectionsTracker";
+import { COLLECTION_TAB_COUNT, CollectionsTracker } from "./CollectionsTracker";
 import { characterCommandReference } from "../data/characterCommands";
 import type { ReferenceSectionKey } from "../data/globalSearchTypes";
 import { sideContentInventory } from "../data/guide";
@@ -30,11 +30,11 @@ type CollectionsSubTab = "trackers" | "sidecontent";
 type MinigamesSubTab = "ragtime" | "chocographs" | "frogs" | "cards";
 
 const REFERENCE_TABS: Array<{ id: ReferenceTabId; label: string; count: string }> = [
-  { id: "collections", label: "Quests & Collections", count: "5" },
+  { id: "collections", label: "Quests & Collections", count: String(COLLECTION_TAB_COUNT) },
   { id: "enemies", label: "Bestiary", count: String(REFERENCE_COUNTS.enemies) },
   { id: "items", label: "Items & Gear", count: String(REFERENCE_COUNTS.items) },
   { id: "abilities", label: "Abilities", count: "99+" },
-  { id: "shops", label: "Shops & Synth", count: String(REFERENCE_COUNTS.synthesis) },
+  { id: "shops", label: "Shops & Synth", count: "100+" },
   { id: "treasures", label: "Treasures", count: String(REFERENCE_COUNTS.treasures) },
   { id: "minigames", label: "Minigames & Cards", count: "4" },
 ];
@@ -71,7 +71,7 @@ function tabForDeepLink(section?: ReferenceSectionKey): ReferenceTabId {
   }
 }
 
-export function ReferenceView({ profile, profileCount, profileMessage, deepLink, onExport, onImport, onToggleObjective, onOpenChapter, onNavigate, isObjectiveComplete }: {
+export function ReferenceView({ profile, profileCount, profileMessage, deepLink, onExport, onImport, onToggleObjective, onOpenChapter, onNavigate, isObjectiveComplete, isMarked, onToggleMark }: {
   profile: PlaythroughProfile;
   profileCount: number;
   profileMessage: string;
@@ -82,7 +82,11 @@ export function ReferenceView({ profile, profileCount, profileMessage, deepLink,
   onOpenChapter: (id: string) => void;
   onNavigate: (view: AppView, query?: string) => void;
   isObjectiveComplete: (objectiveId: string) => boolean;
+  isMarked?: (id: string) => boolean;
+  onToggleMark?: (id: string) => void;
 }) {
+  const resolveMarked = isMarked ?? ((id: string) => profile.marks[id]?.complete === true);
+  const resolveToggleMark = onToggleMark ?? onToggleObjective;
   const [activeTab, setActiveTab] = useState<ReferenceTabId>(() => tabForDeepLink(deepLink?.section));
   const [abilitiesSub, setAbilitiesSub] = useState<AbilitiesSubTab>(() =>
     deepLink?.section === "summons" || deepLink?.section === "commands" ? deepLink.section : "abilities",
@@ -170,7 +174,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, deepLink,
         {activeTab === "enemies" && (
           <div className="ref-card-shell">
             <Suspense fallback={<p className="reference-loading" role="status">Loading enemy and encounter records…</p>}>
-              <LazyEnemyReference profile={profile} onToggleObjective={onToggleObjective} onOpenChapter={onOpenChapter} onNavigate={onNavigate} isObjectiveComplete={isObjectiveComplete} initialQuery={queryFor("enemies")} queryNonce={nonceFor("enemies")} />
+              <LazyEnemyReference profile={profile} onToggleObjective={onToggleObjective} onOpenChapter={onOpenChapter} onNavigate={onNavigate} isObjectiveComplete={isObjectiveComplete} isMarked={resolveMarked} onToggleMark={resolveToggleMark} initialQuery={queryFor("enemies")} queryNonce={nonceFor("enemies")} />
             </Suspense>
           </div>
         )}
@@ -235,8 +239,16 @@ export function ReferenceView({ profile, profileCount, profileMessage, deepLink,
                   <p>Battle commands and Trance effects for all {characterCommandReference.length} permanent party members, including Zidane’s eight Dyne techniques.</p>
                 </div>
                 <div className="character-command-index-list">
-                  {characterCommandReference.map((entry) => (
-                    <details className="character-command-entry" key={entry.id} open={queryFor("commands")?.toLowerCase() === entry.character.toLowerCase()}>
+                  {characterCommandReference.map((entry) => {
+                    const commandQuery = queryFor("commands")?.trim().toLowerCase() ?? "";
+                    const commandNonce = nonceFor("commands");
+                    const openOnNavigation = Boolean(commandQuery) && (
+                      entry.character.toLowerCase() === commandQuery
+                      || entry.commands.some((cmd) => cmd.toLowerCase() === commandQuery)
+                      || entry.trance.name.toLowerCase() === commandQuery
+                    );
+                    return (
+                    <details className="character-command-entry" key={openOnNavigation ? `${entry.id}:${commandNonce}` : entry.id} open={openOnNavigation || undefined}>
                       <summary>
                         <span className="character-command-name"><strong>{entry.character}</strong><small>{entry.commands.join(" · ")} · Trance: {entry.trance.name}</small></span>
                         <ChevronDown className="enemy-record-chevron" size={16} aria-hidden="true" />
@@ -259,7 +271,8 @@ export function ReferenceView({ profile, profileCount, profileMessage, deepLink,
                         </table></div>}
                       </div>
                     </details>
-                  ))}
+                    );
+                  })}
                 </div>
               </section>
             )}
@@ -299,7 +312,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, deepLink,
                   <p>Search every synthesis formula by crafted item, ingredient, Gil fee, or shop hub.</p>
                 </div>
                 <Suspense fallback={<p className="reference-loading" role="status">Loading synthesis recipes…</p>}>
-                  <LazySynthesisReference onOpenChapter={onOpenChapter} initialQuery={queryFor("synthesis")} queryNonce={nonceFor("synthesis")} />
+                  <LazySynthesisReference onOpenChapter={onOpenChapter} isMarked={resolveMarked} onToggleMark={resolveToggleMark} initialQuery={queryFor("synthesis")} queryNonce={nonceFor("synthesis")} />
                 </Suspense>
               </>
             )}
@@ -314,7 +327,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, deepLink,
               <p>Browse every treasure chest, visible pickup, and hidden exclamation-mark field item by chapter and disc.</p>
             </div>
             <Suspense fallback={<p className="reference-loading" role="status">Loading treasure &amp; pickup directory…</p>}>
-              <LazyTreasureReference onOpenChapter={onOpenChapter} initialQuery={queryFor("treasures")} queryNonce={nonceFor("treasures")} />
+              <LazyTreasureReference onOpenChapter={onOpenChapter} isMarked={resolveMarked} onToggleMark={resolveToggleMark} initialQuery={queryFor("treasures")} queryNonce={nonceFor("treasures")} />
             </Suspense>
           </div>
         )}
@@ -327,7 +340,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, deepLink,
               aria-label="Quests and collections views"
               onKeyDown={(event) => handleTablistKeyDown(event, ["trackers", "sidecontent"] as const, collectionsSub, setCollectionsSub)}
             >
-              <button type="button" role="tab" aria-selected={collectionsSub === "trackers"} tabIndex={collectionsSub === "trackers" ? 0 : -1} className={`ref-subtab-pill${collectionsSub === "trackers" ? " is-active" : ""}`} onClick={() => setCollectionsSub("trackers")}>Iconic Quest Trackers (5)</button>
+              <button type="button" role="tab" aria-selected={collectionsSub === "trackers"} tabIndex={collectionsSub === "trackers" ? 0 : -1} className={`ref-subtab-pill${collectionsSub === "trackers" ? " is-active" : ""}`} onClick={() => setCollectionsSub("trackers")}>Iconic Quest Trackers ({COLLECTION_TAB_COUNT})</button>
               <button type="button" role="tab" aria-selected={collectionsSub === "sidecontent"} tabIndex={collectionsSub === "sidecontent" ? 0 : -1} className={`ref-subtab-pill${collectionsSub === "sidecontent" ? " is-active" : ""}`} onClick={() => setCollectionsSub("sidecontent")}>Full Side-Content Index ({sideContentInventory.length})</button>
             </div>
 
@@ -336,7 +349,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, deepLink,
                 <div className="ref-panel-head">
                   <div className="eyebrow">LONG-RUNNING QUESTS · SYNCED WITH WALKTHROUGH</div>
                   <h2>Iconic FFIX Collections</h2>
-                  <p>Dedicated checklists for Stellazzio Coins, Friendly Creatures, Stiltzkin’s Bundles, Morrid’s Coffees, and Mognet Central.</p>
+                  <p>Dedicated checklists for Stellazzio Coins, Friendly Creatures, Stiltzkin’s Bundles, Morrid’s Coffees, Mognet Central, Blue Magic, Nero Family, and Chocobo Beaches.</p>
                 </div>
                 <CollectionsTracker
                   profile={profile}
@@ -386,7 +399,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, deepLink,
                   <p>Instant True (O) / False (X) lookup and live profile tracking across all 16 quiz statements.</p>
                 </div>
                 <Suspense fallback={<p className="reference-loading" role="status">Loading Ragtime Mouse quiz key…</p>}>
-                  <LazyRagtimeReference onToggleObjective={onToggleObjective} isObjectiveComplete={isObjectiveComplete} initialQuery={queryFor("ragtime")} queryNonce={nonceFor("ragtime")} />
+                  <LazyRagtimeReference onToggleObjective={onToggleObjective} isObjectiveComplete={isObjectiveComplete} chapterId={profile.currentAreaId ?? undefined} initialQuery={queryFor("ragtime")} queryNonce={nonceFor("ragtime")} />
                 </Suspense>
               </>
             )}

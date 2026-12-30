@@ -1,4 +1,4 @@
-import { ChevronDown, Search } from "lucide-react";
+import { Check, ChevronDown, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { arcs, guideAreas } from "../data/guide";
 import { treasureReferenceGroups } from "../data/treasureReferenceIndex";
@@ -18,29 +18,33 @@ const availabilityLabels: Record<string, string> = {
   conditional: "conditional",
   repeatable: "repeatable",
   "one-time-encounter": "one-time",
-  "window-unverified": "check availability",
+  "window-unverified": "timing may vary",
 };
 
 function chapterScopeLabel(chapterId: string) {
   const area = areaById.get(chapterId);
-  if (!area) return chapterId;
+  if (!area) return "World Map / Multiple";
   const arc = arcById.get(area.arcId);
   return `${arc?.label ?? "Story"} · ${area.title}`;
 }
 
-export function TreasureReference({ onOpenChapter, initialQuery, queryNonce }: {
+export function TreasureReference({ onOpenChapter, isMarked, onToggleMark, initialQuery, queryNonce }: {
   onOpenChapter: (chapterId: string) => void;
+  isMarked?: (id: string) => boolean;
+  onToggleMark?: (id: string) => void;
   initialQuery?: string;
   queryNonce?: number;
 }) {
   const [query, setQuery] = useState(initialQuery ?? "");
   const [prevNonce, setPrevNonce] = useState(queryNonce);
-  if (queryNonce && queryNonce !== prevNonce) {
-    setPrevNonce(queryNonce);
-    setQuery(initialQuery ?? "");
-  }
   const [discFilter, setDiscFilter] = useState<string>("all");
   const [methodFilter, setMethodFilter] = useState<"all" | "chest" | "fixed-pickup" | "hidden-pickup">("all");
+  if (queryNonce !== undefined && queryNonce !== prevNonce) {
+    setPrevNonce(queryNonce);
+    setQuery(initialQuery ?? "");
+    setDiscFilter("all");
+    setMethodFilter("all");
+  }
 
   const totalPickups = useMemo(() => treasureReferenceGroups.reduce((sum, group) => sum + group.entries.length, 0), []);
 
@@ -64,7 +68,9 @@ export function TreasureReference({ onOpenChapter, initialQuery, queryNonce }: {
   }, [discFilter, methodFilter, query]);
 
   const visiblePickups = useMemo(() => filteredGroups.reduce((sum, group) => sum + group.entries.length, 0), [filteredGroups]);
-  const hasFilters = query.trim().length > 0 || discFilter !== "all" || methodFilter !== "all";
+  const normalizedQuery = query.trim().toLowerCase();
+  const deepLinkQuery = queryNonce !== undefined && normalizedQuery === initialQuery?.trim().toLowerCase() ? normalizedQuery : "";
+  const hasFilters = Boolean(normalizedQuery) || discFilter !== "all" || methodFilter !== "all";
 
   return (
     <section className="synthesis-reference" aria-labelledby="treasure-reference-heading">
@@ -111,9 +117,13 @@ export function TreasureReference({ onOpenChapter, initialQuery, queryNonce }: {
       </div>
 
       <ol className="directory-group-list">
-        {filteredGroups.map((group) => (
-          <li className="synthesis-recipe-entry" key={group.chapterId}>
-            <details>
+        {filteredGroups.map((group) => {
+          const openOnNavigation = Boolean(deepLinkQuery) && (filteredGroups.length === 1
+            || areaById.get(group.chapterId)?.title.toLowerCase() === deepLinkQuery
+            || chapterScopeLabel(group.chapterId).toLowerCase() === deepLinkQuery
+            || group.entries.some((entry) => entry.itemName.toLowerCase() === deepLinkQuery));
+          return <li className="synthesis-recipe-entry" key={group.chapterId}>
+            <details key={openOnNavigation ? queryNonce : undefined} open={openOnNavigation || undefined}>
               <summary>
                 <span className="synthesis-recipe-name">
                   <strong>{chapterScopeLabel(group.chapterId)}</strong>
@@ -131,6 +141,7 @@ export function TreasureReference({ onOpenChapter, initialQuery, queryNonce }: {
                   {group.entries.map((entry) => {
                     const locationText = formatPlayerText(entry.location);
                     const conditionText = formatPlayerText(entry.conditions);
+                    const markId = "markId" in entry && typeof entry.markId === "string" ? entry.markId : `kit.treasure:${entry.pathId}`;
                     return (
                       <li key={entry.pathId}>
                         <div className="synthesis-window-top">
@@ -140,6 +151,11 @@ export function TreasureReference({ onOpenChapter, initialQuery, queryNonce }: {
                         <p className="synthesis-window-meta">{entry.itemCategory} · {availabilityLabels[entry.availability] ?? entry.availability}</p>
                         {locationText && <p>{locationText}</p>}
                         {conditionText && <p>{conditionText}</p>}
+                        {onToggleMark && <label className="chapter-objective ref-progress-check">
+                          <input type="checkbox" aria-label={`Collected ${entry.itemName}${locationText ? ` at ${locationText}` : ""}`} checked={isMarked?.(markId) ?? false} onChange={() => onToggleMark(markId)} />
+                          <span className="custom-check" aria-hidden="true"><Check size={12} /></span>
+                          <span>Collected</span>
+                        </label>}
                       </li>
                     );
 
@@ -147,8 +163,8 @@ export function TreasureReference({ onOpenChapter, initialQuery, queryNonce }: {
                 </ul>
               </div>
             </details>
-          </li>
-        ))}
+          </li>;
+        })}
       </ol>
 
       {filteredGroups.length === 0 && <div className="empty-state">No treasure chests or pickups match those filters.</div>}

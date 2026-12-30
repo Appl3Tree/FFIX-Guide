@@ -34,7 +34,7 @@ export type InlineEnemyEntry = {
   immunities: string[];
   steals: { markId: string; slot: string; itemName: string }[];
   drops: { slot: string; itemName: string }[];
-  blueMagic: string[];
+  blueMagic: { abilityName: string; markId: string }[];
   statusVulnerabilities?: string[];
   killMoves?: { name: string; note?: string }[];
   tactics?: { title: string; detail: string }[];

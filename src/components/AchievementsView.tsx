@@ -166,7 +166,22 @@ export function AchievementsView({ profile, platform, onPlatformChange, onToggle
                         const controlId = `${activeCatalog.id}-status-${item.id}`;
                         return <li className={checked ? "achievement-status-done" : ""} key={item.id}>
                           <label htmlFor={controlId}>
-                            <input id={controlId} type="checkbox" checked={checked} onChange={() => onToggle(item.id)} />
+                            <input
+                              id={controlId}
+                              type="checkbox"
+                              checked={checked}
+                              onChange={() => {
+                                onToggle(item.id);
+                                if (
+                                  achievement.id === "a-clean-bill-of-health"
+                                  && !checked
+                                  && !done
+                                  && statusChecklist.every((entry) => entry.id === item.id || profile.marks[entry.id]?.complete === true)
+                                ) {
+                                  onToggle(achievement.objectiveId);
+                                }
+                              }}
+                            />
                             <span><strong>{item.status}</strong>{item.confidence === "candidate-status" && <em>Optional</em>}<small>{formatPlayerText(item.method)}</small>{formatPlayerText(item.note) && <small className="achievement-status-note">{formatPlayerText(item.note)}</small>}</span>
                           </label>
                         </li>;

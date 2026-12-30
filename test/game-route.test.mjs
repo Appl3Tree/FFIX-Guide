@@ -254,7 +254,8 @@ test("Terra entry preparation keeps party advice separate from the Excalibur II 
   assert.match(guidance.optionalGrinding, /three random encounters.*zero-encounter Pandemonium segments/i);
   assert.match(guidance.optionalGrinding, /Excalibur II/i);
   assert.match(guidance.setupAdvice, /three characters alongside Zidane/i);
-  assert.match(guidance.setupAdvice, /Dagger and Steiner leave after Bran Bal/i);
+  assert.match(guidance.setupAdvice, /Dagger and Steiner temporarily step out after Bran Bal/i);
+  assert.match(guidance.setupAdvice, /Magic Hammer/i);
   assert.ok(guidance.sourceIds.every((sourceId) => section.sourceIds.includes(sourceId)));
   assert.ok(section.steps.some((step) => step.id === "portal-to-terra-entry" && step.objectiveIds?.includes("disc-3.portal-to-another-world.party-and-gate")));
 });
@@ -273,7 +274,7 @@ test("the Iifa Tree return checkpoint preserves party setup and disputed Mistodo
   assert.match(guidance.optionalGrinding, /GameFAQs suggests.*EliteGrindLab says.*Direct repeatability is unverified/i);
   assert.match(guidance.optionalGrinding, /PlayStation Excalibur II route.*timer plan/i);
   assert.match(guidance.setupAdvice, /Dagger leaves during the sequence.*Insomniac/i);
-  assert.match(guidance.setupAdvice, /Angel's Snack.*Quina.*Mistodon \[A\]/i);
+  assert.match(guidance.setupAdvice, /Quina is absent/i);
   assert.ok(guidance.sourceIds.includes("gamefaqs-wrapping-up-disc-2-79143"));
   assert.ok(guidance.sourceIds.every((sourceId) => section.sourceIds.includes(sourceId)));
 });

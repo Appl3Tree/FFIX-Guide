@@ -1,4 +1,4 @@
-import { LIBRARY_SCHEMA_VERSION, normalizeLibrary, type ProgressLibrary } from "./progress.ts";
+import { isSafeRecordKey, LIBRARY_SCHEMA_VERSION, normalizeLibrary, type PlaythroughProfile, type ProgressLibrary } from "./progress.ts";
 
 type BranchValue = {
   exists: boolean;
@@ -27,6 +27,14 @@ export function progressConflictKey(path: string[]) {
 const MISSING = Symbol("missing");
 type MergeValue = unknown | typeof MISSING;
 
+function keyProfiles(profiles: ProgressLibrary["profiles"]): Record<string, PlaythroughProfile> {
+  const result: Record<string, PlaythroughProfile> = Object.create(null);
+  for (const profile of profiles) {
+    if (isSafeRecordKey(profile.id)) result[profile.id] = profile;
+  }
+  return result;
+}
+
 /**
  * Reconcile a local library against the last common snapshot and latest cloud
  * copy. Conflicts use the local value only as a non-uploadable preview; callers
@@ -41,7 +49,7 @@ export function reconcileLibraries(
   const keyedProfiles = (library: ProgressLibrary) => ({
     ...library,
     deviceId: local.deviceId,
-    profiles: Object.fromEntries(library.profiles.map((profile) => [profile.id, profile])),
+    profiles: keyProfiles(library.profiles),
   });
   const merged = mergeValue(keyedProfiles(base), keyedProfiles(local), keyedProfiles(cloud), [], conflicts);
   const mergedProfiles = isRecord(merged) && isRecord(merged.profiles)
@@ -59,33 +67,44 @@ export function resolveProgressConflicts(
   conflicts: ProgressSyncConflict[],
   choices: Record<string, ProgressConflictChoice>,
 ): ProgressLibrary {
-  const root: Record<string, unknown> = {
-    ...preview,
-    profiles: Object.fromEntries(preview.profiles.map((profile) => [profile.id, profile])),
-  };
+  const profilesById = keyProfiles(preview.profiles);
+  const root: Record<string, unknown> = { ...preview, profiles: profilesById };
+  const writable = new WeakSet<object>([root, profilesById]);
 
   for (const conflict of conflicts) {
     const choice = choices[progressConflictKey(conflict.path)];
-    if (!choice) throw new Error("Resolve every progress conflict before continuing.");
+    if (choice !== "local" && choice !== "cloud") throw new Error("Resolve every progress conflict before continuing.");
     const selected = choice === "local" ? conflict.local : conflict.cloud;
-    setPathValue(root, conflict.path, selected);
+    setPathValue(root, conflict.path, selected, writable);
   }
 
   const profiles = isRecord(root.profiles) ? Object.values(root.profiles) as ProgressLibrary["profiles"] : [];
   return normalizeLibrary({ ...root, profiles });
 }
 
-function setPathValue(root: Record<string, unknown>, path: string[], branch: BranchValue) {
-  if (path.length === 0) throw new Error("A progress conflict must include a field path.");
+function setPathValue(root: Record<string, unknown>, path: string[], branch: BranchValue, writable: WeakSet<object>) {
+  if (path.length === 0 || path.some((segment) => !isSafeRecordKey(segment))) {
+    throw new Error("A progress conflict must include a safe field path.");
+  }
   let parent = root;
-  for (const segment of path.slice(0, -1)) {
-    const current = parent[segment];
-    if (!isRecord(current)) parent[segment] = {};
-    parent = parent[segment] as Record<string, unknown>;
+  for (let index = 0; index < path.length - 1; index += 1) {
+    const segment = path[index];
+    const current = Object.hasOwn(parent, segment) ? parent[segment] : undefined;
+    if (isRecord(current) && writable.has(current)) {
+      parent = current;
+    } else {
+      const next: Record<string, unknown> = isRecord(current) ? { ...current } : Object.create(null);
+      Object.defineProperty(parent, segment, { value: next, enumerable: true, configurable: true, writable: true });
+      writable.add(next);
+      parent = next;
+    }
   }
   const key = path[path.length - 1];
-  if (!branch.exists) delete parent[key];
-  else parent[key] = cloneValue(branch.value);
+  if (!branch.exists) {
+    if (Object.hasOwn(parent, key)) delete parent[key];
+  } else {
+    Object.defineProperty(parent, key, { value: cloneValue(branch.value), enumerable: true, configurable: true, writable: true });
+  }
 }
 
 function mergeValue(
@@ -123,13 +142,14 @@ function mergeValue(
   const allRecords = baseRecord !== null && localRecord !== null && cloudRecord !== null;
 
   if (bothAddedRecords || allRecords) {
-    const result: Record<string, unknown> = {};
+    const result: Record<string, unknown> = Object.create(null);
     const keys = new Set([
       ...Object.keys(baseRecord ?? {}),
       ...Object.keys(localRecord ?? {}),
       ...Object.keys(cloudRecord ?? {}),
     ]);
     for (const key of keys) {
+      if (!isSafeRecordKey(key)) continue;
       const value = mergeValue(
         getValue(baseRecord, key),
         getValue(localRecord, key),
@@ -137,7 +157,7 @@ function mergeValue(
         [...path, key],
         conflicts,
       );
-      if (value !== MISSING) result[key] = value;
+      if (value !== MISSING) Object.defineProperty(result, key, { value, enumerable: true, configurable: true, writable: true });
     }
     return result;
   }
@@ -157,7 +177,7 @@ function branch(value: MergeValue): BranchValue {
 function cloneValue(value: MergeValue): MergeValue {
   if (value === MISSING || value === null || typeof value !== "object") return value;
   if (Array.isArray(value)) return value.map((item) => cloneValue(item));
-  return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, cloneValue(item)]));
+  return Object.fromEntries(Object.entries(value).flatMap(([key, item]) => isSafeRecordKey(key) ? [[key, cloneValue(item)]] : []));
 }
 
 function equalValue(a: MergeValue, b: MergeValue): boolean {

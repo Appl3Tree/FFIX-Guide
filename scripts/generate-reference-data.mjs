@@ -1,7 +1,8 @@
 import { writeFile } from "node:fs/promises";
 import { enemyCatalogCoverage, enemyEncounters, enemyRecords } from "../src/data/enemies.ts";
 import { actionAbilityMastery, supportAbilityMastery } from "../src/data/abilityMastery.ts";
-import { chocographMaps } from "../src/data/chocobo.ts";
+import { blueMagicMasteryObjectiveId } from "../src/data/blueMagicMastery.ts";
+import { chocographMapObjectiveId, chocographMaps } from "../src/data/chocobo.ts";
 import { characterCommandReference } from "../src/data/characterCommands.ts";
 import { missables } from "../src/data/missables.ts";
 import { ragtimeMouseQuestions } from "../src/data/ragtimeMouse.ts";
@@ -56,22 +57,76 @@ const itemEnemyEncounters = enemyEncounters.map(({ id, chapterId, location, sour
   })),
 }));
 
+// Chapters where Quina is not recruited or is absent from the active party.
+// Never emit inline Eat checkboxes on enemies in these chapters, and route
+// Blue Magic teacher index links to the earliest chapter where Quina can encounter them.
+const NON_QUINA_CHAPTER_IDS = new Set([
+  "disc-1.alexandria",
+  "disc-1.evil-forest",
+  "disc-1.ice-cavern",
+  "disc-1.village-of-dali",
+  "disc-1.cargo-ship",
+  "disc-1.lindblum",
+  "disc-2.journey-to-treno",
+  "disc-2.treno",
+  "disc-2.return-to-alexandria",
+  "disc-2.pinnacle-rocks",
+  "disc-2.return-to-lindblum",
+  "disc-2.conde-petie-mountain-path",
+  "disc-2.madain-sari",
+  "disc-2.journey-to-iifa-tree",
+  "disc-2.iifa-tree",
+  "disc-2.return-to-madain-sari",
+  "disc-2.battle-of-iifa-tree",
+  "disc-3.the-home-front",
+  "disc-3.card-tournament",
+  "disc-3.trouble-on-the-home-front",
+]);
+
+const QUINA_EARLIEST_TEACHER_CHAPTER_BY_ENEMY_ID = {
+  "enemy.carve-spider": "disc-1.exploring-lindblum-kingdom",
+  "enemy.vice": "disc-1.exploring-lindblum-kingdom",
+  "enemy.skeleton": "disc-1.journey-to-burmecia",
+  "enemy.seeker-bat": "disc-2.journey-to-outer-continent",
+  "enemy.goblin": "disc-3.on-the-high-seas",
+  "enemy.mu": "disc-3.on-the-high-seas",
+  "enemy.python": "disc-3.on-the-high-seas",
+  "enemy.ghost": "disc-3.on-the-high-seas",
+  "enemy.trick-sparrow": "disc-3.on-the-high-seas",
+  "enemy.blazer-beetle": "disc-3.on-the-high-seas",
+  "enemy.ochu": "disc-3.on-the-high-seas",
+  "enemy.gnoll": "disc-3.on-the-high-seas",
+  "enemy.troll": "disc-3.on-the-high-seas",
+  "enemy.dracozombie": "disc-3.on-the-high-seas",
+  "enemy.stroper": "disc-3.on-the-high-seas",
+  "enemy.zombie": "disc-3.on-the-high-seas",
+};
+
 const blueMagicTeachersByAbility = new Map();
 for (const enemy of enemyRecords) {
   for (const skill of enemy.blueMagic) {
     if (skill.command !== "Eat") continue;
     const teachers = blueMagicTeachersByAbility.get(skill.name) ?? [];
+    const primaryChapterId = NON_QUINA_CHAPTER_IDS.has(enemy.chapterId)
+      ? (QUINA_EARLIEST_TEACHER_CHAPTER_BY_ENEMY_ID[enemy.id] ?? enemy.chapterId)
+      : enemy.chapterId;
     const locations = [
-      { chapterId: enemy.chapterId, objectiveIds: skill.objectiveIds, sourceIds: skill.sourceIds },
-      ...(skill.additionalTeacherLocations ?? []),
+      { chapterId: primaryChapterId, objectiveIds: skill.objectiveIds, sourceIds: skill.sourceIds },
+      ...(skill.additionalTeacherLocations ?? []).map((loc) => ({
+        ...loc,
+        chapterId: NON_QUINA_CHAPTER_IDS.has(loc.chapterId)
+          ? (QUINA_EARLIEST_TEACHER_CHAPTER_BY_ENEMY_ID[enemy.id] ?? loc.chapterId)
+          : loc.chapterId,
+      })),
     ];
     for (const location of locations) {
-      const existing = teachers.find((teacher) => teacher.enemyName === enemy.name && teacher.chapterId === location.chapterId);
+      const existing = teachers.find((teacher) => teacher.enemyId === enemy.id && teacher.chapterId === location.chapterId);
       if (existing) {
         existing.objectiveIds = [...new Set([...existing.objectiveIds, ...location.objectiveIds])];
         existing.sourceIds = [...new Set([...existing.sourceIds, ...location.sourceIds])];
       } else {
         teachers.push({
+          enemyId: enemy.id,
           enemyName: enemy.name,
           chapterId: location.chapterId,
           objectiveIds: [...location.objectiveIds],
@@ -289,14 +344,15 @@ const shopMethods = new Set(["shop", "shop-candidate", "mogshop", "moogle-shop",
 const shopGroupsByKey = new Map();
 for (const path of itemAcquisitionPaths) {
   if (!shopMethods.has(path.method)) continue;
-  const rawShopName = path.shopName ?? (path.method === "auction" ? "Treno Auction House" : path.method === "mogshop" || path.method === "moogle-shop" ? "Moogle Shop" : "Shop");
-  const shopName = formatPlayerLabel(rawShopName) || rawShopName;
-  const key = `${path.chapterId}::${rawShopName}`;
+  const kind = path.method === "auction" ? "auction" : path.method === "mogshop" || path.method === "moogle-shop" ? "mogshop" : "shop";
+  const rawShopName = path.shopName ?? (kind === "auction" ? "Treno Auction House" : kind === "mogshop" ? "Moogle Shop" : "Shop");
+  const shopName = normalizeWalkthroughShopName(formatPlayerLabel(rawShopName) || rawShopName, kind, path.chapterId);
+  const key = `${path.chapterId}::${shopName}`;
   const group = shopGroupsByKey.get(key) ?? {
     id: key,
     chapterId: path.chapterId,
     shopName,
-    kind: path.method === "auction" ? "auction" : path.method === "mogshop" || path.method === "moogle-shop" ? "mogshop" : "shop",
+    kind,
     entries: [],
   };
   const item = itemById.get(path.itemId);
@@ -339,6 +395,26 @@ await writeFile(
   `// Generated from items.ts and progression.ts. Run npm run generate:reference-data after changing shop or auction paths.\nimport type { ShopReferenceGroup } from "./shopReferencePart1.ts";\n\nexport const shopReferenceGroupsPart2: ShopReferenceGroup[] = ${JSON.stringify(shopReferenceGroupsPart2)};\n`,
 );
 
+const DISC4_STELLAZZIO_RECOVERY_MARK_OVERRIDES = {
+  "item-path.disc-4.return-to-gaia.dali-aries-stellazzio": "kit.treasure:item-path.disc-1.village-of-dali.aries-stellazzio",
+  "item-path.disc-4.return-to-gaia.burmecia-cancer-stellazzio": "kit.treasure:item-path.burmecia.cancer",
+  "item-path.disc-4.return-to-gaia.quans-dwelling-scorpio-stellazzio": "kit.treasure:item-path.disc-2.journey-to-treno.scorpio-stellazzio",
+  "item-path.disc-4.return-to-gaia.treno-gemini-stellazzio": "kit.treasure:item-path.disc-2.treno.gemini-stellazzio",
+  "item-path.disc-4.return-to-gaia.treno-taurus-stellazzio": "kit.treasure:item-path.disc-2.treno.taurus-stellazzio",
+  "item-path.disc-4.return-to-gaia.black-mage-village-virgo-stellazzio": "kit.treasure:item-path.disc-2.magdalene-forest.virgo-stellazzio",
+  "item-path.disc-4.return-to-gaia.madain-sari-libra-stellazzio": "kit.treasure:item-path.disc-2.madain-sari.libra-stellazzio",
+  "item-path.disc-4.return-to-gaia.alexandria-leo-stellazzio": "kit.treasure:item-path.disc-3.home-front.leo-stellazzio",
+  "item-path.disc-4.return-to-gaia.lindblum-sagittarius-stellazzio": "kit.treasure:item-path.disc-3.the-aftermath.sagittarius-stellazzio",
+  "item-path.disc-4.return-to-gaia.daguerreo-capricorn-stellazzio": "kit.treasure:item-path.disc-3.aerial-exploration.capricorn-stellazzio",
+  "item-path.disc-4.return-to-gaia.ipsens-castle-aquarius-stellazzio": "kit.treasure:item-path.disc-3.ipsens-castle.aquarius-stellazzio",
+};
+
+const isOneTimeAvailability = (availability) =>
+  availability === "one-time" ||
+  availability === "single-use" ||
+  availability === "one-time-encounter" ||
+  availability === "limited-window";
+
 const treasureMethods = new Set(["chest", "fixed-pickup", "hidden-pickup"]);
 const treasureGroupsByChapter = new Map();
 for (const path of itemAcquisitionPaths) {
@@ -348,10 +424,10 @@ for (const path of itemAcquisitionPaths) {
     entries: [],
   };
   const item = itemById.get(path.itemId);
-  const cleanLocation = cleanConditionText(path.location);
   const cleanConditions = cleanConditionText(path.conditions);
   const cleanNotes = cleanOptionalText(path.notes);
   group.entries.push({
+    markId: DISC4_STELLAZZIO_RECOVERY_MARK_OVERRIDES[path.id] ?? `kit.treasure:${path.id}`,
     pathId: path.id,
     itemId: path.itemId,
     itemName: item?.name ?? path.itemId,
@@ -359,7 +435,6 @@ for (const path of itemAcquisitionPaths) {
     method: path.method,
     availability: path.availability,
     ...(path.quantity !== undefined ? { quantity: path.quantity } : {}),
-    ...(cleanLocation ? { location: cleanLocation } : {}),
     ...(cleanConditions ? { conditions: cleanConditions } : {}),
     ...(cleanNotes ? { notes: cleanNotes } : {}),
     sourceIds: path.sourceIds,
@@ -372,16 +447,19 @@ const treasureReferenceGroups = [...treasureGroupsByChapter.values()]
     entries: group.entries.sort((left, right) => left.itemName.localeCompare(right.itemName)),
   }))
   .sort((left, right) => (chapterOrderIndex.get(left.chapterId) ?? 999) - (chapterOrderIndex.get(right.chapterId) ?? 999));
-const treasureReferenceIndexSource = `// Generated from items.ts and progression.ts. Run npm run generate:reference-data after changing chest or field pickup paths.\nimport type { ItemAcquisitionAvailability, ItemAcquisitionMethod } from "./items.ts";\n\nexport type TreasureReferenceEntry = {\n  pathId: string;\n  itemId: string;\n  itemName: string;\n  itemCategory: string;\n  method: ItemAcquisitionMethod;\n  availability: ItemAcquisitionAvailability;\n  quantity?: number;\n  location?: string;\n  conditions?: string;\n  notes?: string;\n  sourceIds: string[];\n};\n\nexport type TreasureReferenceGroup = {\n  chapterId: string;\n  entries: TreasureReferenceEntry[];\n};\n\nexport const treasureReferenceGroups: TreasureReferenceGroup[] = ${JSON.stringify(treasureReferenceGroups)};\n`;
+const treasureReferenceIndexSource = `// Generated from items.ts and progression.ts. Run npm run generate:reference-data after changing chest or field pickup paths.\nimport type { ItemAcquisitionAvailability, ItemAcquisitionMethod } from "./items.ts";\n\nexport type TreasureReferenceEntry = {\n  markId: string;\n  pathId: string;\n  itemId: string;\n  itemName: string;\n  itemCategory: string;\n  method: ItemAcquisitionMethod;\n  availability: ItemAcquisitionAvailability;\n  quantity?: number;\n  location?: string;\n  conditions?: string;\n  notes?: string;\n  sourceIds: string[];\n};\n\nexport type TreasureReferenceGroup = {\n  chapterId: string;\n  entries: TreasureReferenceEntry[];\n};\n\nexport const treasureReferenceGroups: TreasureReferenceGroup[] = ${JSON.stringify(treasureReferenceGroups)};\n`;
 await writeFile(new URL("../src/data/treasureReferenceIndex.ts", import.meta.url), treasureReferenceIndexSource);
 
 const enemyById = new Map(enemyRecords.map((enemy) => [enemy.id, enemy]));
 const blueMagicByEnemyId = new Map();
-for (const [spellName, teachers] of blueMagicTeachersByAbility.entries()) {
-  for (const teacher of teachers) {
-    const list = blueMagicByEnemyId.get(teacher.enemyId) ?? [];
-    if (!list.includes(spellName)) list.push(spellName);
-    blueMagicByEnemyId.set(teacher.enemyId, list);
+for (const enemy of enemyRecords) {
+  const skills = [];
+  for (const skill of enemy.blueMagic) {
+    if (skill.command !== "Eat") continue;
+    if (!skills.includes(skill.name)) skills.push(skill.name);
+  }
+  if (skills.length > 0) {
+    blueMagicByEnemyId.set(enemy.id, skills.sort((a, b) => a.localeCompare(b)));
   }
 }
 
@@ -418,7 +496,7 @@ for (const path of itemAcquisitionPaths) {
   const openOnDisc4 =
     path.chapterId.startsWith("disc-4.") ||
     path.method === "chocograph" ||
-    (path.method === "auction" && path.availability !== "limited-window" && path.availability !== "one-time");
+    (path.method === "auction" && !isOneTimeAvailability(path.availability));
   if (openOnDisc4) {
     hasDisc4RecoveryPathByItemId.add(path.itemId);
   }
@@ -672,7 +750,12 @@ function buildInlineEnemy(enemy, chapterId, includeTactics) {
       slot: slot.slot,
       itemName: itemById.get(slot.itemId)?.name ?? slot.itemId,
     }));
-  const blueMagic = (blueMagicByEnemyId.get(enemy.id) ?? []).slice().sort();
+  const blueMagic = NON_QUINA_CHAPTER_IDS.has(chapterId)
+    ? []
+    : (blueMagicByEnemyId.get(enemy.id) ?? []).map((abilityName) => ({
+        abilityName,
+        markId: blueMagicMasteryObjectiveId(abilityName),
+      }));
   const base = {
     enemyId: enemy.id,
     markId: `kit.enemy:${enemy.id}`,
@@ -852,14 +935,14 @@ for (const chapterId of guideChapterSequence) {
         stepId: placement.stepId,
         order: placement.order,
         record: {
-          markId: `kit.treasure:${entry.pathId}`,
+          markId: entry.markId ?? `kit.treasure:${entry.pathId}`,
           pathId: entry.pathId,
           stepId: placement.stepId,
           itemId: entry.itemId,
           itemName: entry.itemName,
           method: entry.method,
           availability: entry.availability,
-          ...(entry.availability === "one-time" || entry.availability === "limited-window"
+          ...(isOneTimeAvailability(entry.availability)
             ? { recoveryStatus: hasDisc4RecoveryPathByItemId.has(entry.itemId) ? "recoverable" : "permanent" }
             : {}),
           ...(entry.quantity !== undefined ? { quantity: entry.quantity } : {}),
@@ -882,7 +965,7 @@ for (const chapterId of guideChapterSequence) {
           itemName: pickup.itemName,
           method: pickup.method,
           availability: pickup.availability,
-          ...(pickup.availability === "one-time" || pickup.availability === "limited-window"
+          ...(isOneTimeAvailability(pickup.availability)
             ? {
                 recoveryStatus:
                   pickup.method === "gil"
@@ -907,8 +990,15 @@ for (const chapterId of guideChapterSequence) {
     sections[sectionId].treasures.push(record);
   }
 
+  // Encounters kept in Bestiary/enemyEncounters but rendered via dedicated inline walkthrough
+  // widgets (such as RagtimeInlineTracker) instead of combat boss cards.
+  const INLINE_EXCLUDED_ENCOUNTER_IDS = new Set([
+    "encounter.ragtime-mouse.world-map-forest-quiz",
+  ]);
+
   // 2. Boss/fixed encounters & area random pools in canonical encounter order
   const chapterEncounters = enemyEncounters
+    .filter((encounter) => !INLINE_EXCLUDED_ENCOUNTER_IDS.has(encounter.id))
     .filter((encounter) => (encounterSectionMap[encounter.id]?.chapterId ?? encounter.chapterId) === chapterId)
     .map((encounter) => {
       const placement = encounterSectionMap[encounter.id];
@@ -922,8 +1012,8 @@ for (const chapterId of guideChapterSequence) {
   // Only genuinely optional / avoidable bosses and fixed ambushes show a Defeated checkbox in the
   // Walkthrough. Mandatory linear story battles keep their stats, tactics, and optional Steal
   // checkboxes without requiring players to check off unavoidable story fights.
+  // Friendly Yan is a non-hostile Diamond gift encounter (not a defeat battle).
   const OPTIONAL_INLINE_BOSS_ENCOUNTER_IDS = {
-    "encounter.ragtime-mouse.world-map-forest-quiz": true,
     "encounter.burmecia.suburb.mimic-chest-1": true,
     "encounter.burmecia.suburb.mimic-chest-2": true,
     "encounter.burmecia.uptown.mimic-chest": true,
@@ -933,7 +1023,6 @@ for (const chapterId of guideChapterSequence) {
     "encounter.tantarian.disc-3-library": true,
     "encounter.picking-up-trail.antlion-wrong-sandpit": true,
     "encounter.mount-gulug.red-dragon-mineshaft": true,
-    "encounter.aerial-exploration.vile-island-friendly-yan": true,
     "encounter.treno.amdusias-challenge": true,
     "encounter.qus-marsh.quale-99-frogs": true,
     "encounter.treno.behemoth-challenge": true,
@@ -1029,7 +1118,7 @@ for (const chapterId of guideChapterSequence) {
       const existing = target.itemsById.get(entry.itemId);
       const priceText = formatCostSummary(entry.cost);
       if (!existing || (!existing.price && priceText)) {
-        const isLimited = entry.availability === "limited-window" || entry.availability === "one-time";
+        const isLimited = isOneTimeAvailability(entry.availability);
         const lastConfirmed = confirmedLastShopChapterByItemId.get(entry.itemId)?.chapterId;
         const hasDisc4Recovery = hasDisc4RecoveryPathByItemId.has(entry.itemId);
         const isSharedShimmeringCutoff =
@@ -1043,7 +1132,7 @@ for (const chapterId of guideChapterSequence) {
         const synthUsedIn = NOTABLE_SHOP_SYNTH_BASE_IDS.has(entry.itemId)
           ? (synthRecipesUsingItemId.get(entry.itemId) ?? []).slice(0, 2)
           : undefined;
-        const recoveryStatus = isFinalShop || isLimited
+        const recoveryStatus = entry.method !== "shop-candidate" && (isFinalShop || isLimited)
           ? (hasDisc4Recovery ? "recoverable" : "permanent")
           : undefined;
         target.itemsById.set(entry.itemId, {
@@ -1217,7 +1306,7 @@ export type InlineEnemyEntry = {
   immunities: string[];
   steals: { markId: string; slot: string; itemName: string }[];
   drops: { slot: string; itemName: string }[];
-  blueMagic: string[];
+  blueMagic: { abilityName: string; markId: string }[];
   statusVulnerabilities?: string[];
   killMoves?: { name: string; note?: string }[];
   tactics?: { title: string; detail: string }[];
@@ -1431,20 +1520,12 @@ const bossDefeatObjectiveToEnemyId = {
   "disc-2.treno.griffin-challenge": "enemy.griffin-treno-arena",
   "disc-2.return-to-alexandria.tantarian": "enemy.tantarian",
   "disc-3.card-tournament.catoblepas": "enemy.catoblepas-treno-arena",
-  "disc-3.desert-palace.valia-pira": "enemy.valia-pira",
+  "disc-3.aerial-exploration.treno-return": "enemy.amdusias-treno-arena",
   "disc-4.return-to-gaia.frog-catching.reward-99-gastro-fork": "enemy.quale",
   "disc-4.return-to-gaia.behemoth": "enemy.behemoth-treno-arena",
   "disc-4.memoria.hades": "enemy.hades",
-  "disc-4.memoria.maliris-achievement": "enemy.maliris",
-  "disc-4.memoria.tiamat-achievement": "enemy.tiamat-memoria",
-  "disc-4.memoria.kraken-achievement": "enemy.kraken-memoria",
-  "disc-4.memoria.lich-achievement": "enemy.lich-memoria",
-  "disc-4.memoria.deathguise": "enemy.deathguise",
   "disc-4.final-preparations.ozma-defeated": "enemy.ozma",
   "disc-4.final-preparations.ozma-achievement": "enemy.ozma",
-  "disc-4.the-final-battle.trance-kuja": "enemy.trance-kuja",
-  "disc-4.the-final-battle.necron": "enemy.necron",
-  "disc-4.the-final-battle.complete-game": "enemy.necron",
 };
 
 // Exact pickup objectives (single-step, multi-step, or chapter-wide sweeps) matched to their
@@ -1476,8 +1557,9 @@ const treasureObjectiveRules = [
   { objectiveId: "disc-3.card-tournament.dali-detour", stepId: "card-tournament-dali-mayor-key" },
   { objectiveId: "disc-3.the-aftermath.pickups", chapterId: "disc-3.the-aftermath" },
   { objectiveId: "disc-3.on-the-high-seas.alexandria-ruins", stepIds: ["high-seas-alexandria-harbor", "high-seas-alexandria-square", "high-seas-alexandria-streets-letter"] },
-  { objectiveId: "disc-3.on-the-high-seas.dive-spots", stepIds: ["high-seas-dive-spots", "gaia-return-dive-spot-five"] },
+  { objectiveId: "disc-3.on-the-high-seas.dive-spots", stepId: "high-seas-dive-spots" },
   { objectiveId: "disc-3.on-the-high-seas.south-gates", stepId: "high-seas-south-gates" },
+  { objectiveId: "disc-3.forgotten-continent.mountain-cracks", stepId: "forgotten-continent-mountain-cracks" },
   { objectiveId: "disc-3.forgotten-continent.oeilvert-treasures", chapterId: "disc-3.forgotten-continent", excludeStepIds: ["forgotten-continent-mountain-cracks"] },
   { objectiveId: "disc-3.lost-continent.mount-gulug-sweep", chapterId: "disc-3.lost-continent", excludeStepIds: ["lost-continent-esto-gaza-wing-edge"] },
   { objectiveId: "disc-3.aerial-exploration.airship-pickups", stepIds: ["aerial-ship-elixir", "aerial-ship-tent"] },
@@ -1577,6 +1659,7 @@ const objectiveToAchievementParityId = {
   "disc-3.the-home-front.found-in-the-shuffle": "found-in-the-shuffle",
   "disc-3.aerial-exploration.take-to-the-skies": "take-to-the-skies",
   "disc-3.aerial-exploration.all-chocograph-treasures": "diggin-it",
+  "disc-3.aerial-exploration.treasure-hunter-rank-s": "another-mans-treasure",
   "disc-3.preparing-to-leave.morrid-coffees": "my-little-airship",
   "disc-4.return-to-gaia.frog-catching": "frog-wrangler",
   "disc-4.return-to-gaia.frog-catching.reward-99-gastro-fork": "the-ultimate-fork",
@@ -1685,6 +1768,7 @@ const canonicalChapterOverrides = {
   "disc-3.desert-palace.blue-magic": "disc-3.desert-palace",
   "disc-3.aerial-exploration.ragtime-mouse": "disc-3.aerial-exploration",
   "disc-4.return-to-gaia.nero-family-checkpoints": "disc-4.memoria",
+  "disc-4.memoria.fixed-weapons": "disc-4.memoria",
 };
 const objectiveCanonicalChapter = { ...canonicalChapterOverrides };
 for (const chapter of walkthroughChapters) {
@@ -2013,14 +2097,15 @@ for (const q of ragtimeMouseQuestions) {
     title: q.statement,
     subtitle: `Answer: ${answerBadge} · Ragtime Mouse quiz`,
     keywords: `ragtime mouse quiz true false ${q.statement}`.toLowerCase(),
-    target: { view: "reference", refSection: "ragtime", query: q.statement.slice(0, 28) },
+    target: { view: "reference", refSection: "ragtime", query: q.statement },
   });
 }
 for (const map of chocographMaps) {
-  const mapObjId = `disc-3.aerial-exploration.chocograph-map-${String(map.number).padStart(2, "0")}`;
+  const mapObjId = chocographMapObjectiveId(map.number);
+  const mapNumRe = new RegExp(`chocograph\\s*#?\\s*${map.number}\\b`, "i");
   const rewards = [...new Set(
     chocographRewardPaths
-      .filter((path) => path.objectiveIds?.includes(mapObjId) || path.conditions?.toLowerCase().includes(map.name.toLowerCase()))
+      .filter((path) => path.walkthroughObjectiveIds?.includes(mapObjId) || mapNumRe.test(`${path.id} ${path.conditions ?? ""}`))
       .map((path) => itemNameById.get(path.itemId))
       .filter(Boolean),
   )];
@@ -2067,7 +2152,7 @@ for (const char of characterCommandReference) {
     title: `${char.character} — Commands & Trance`,
     subtitle: `${char.commands.join(" · ")} · Trance: ${char.trance.name}`,
     keywords: `${char.character} ${char.commands.join(" ")} ${char.trance.name} ${dyneNames.join(" ")} trance dyne`.toLowerCase(),
-    target: { view: "reference", refSection: "commands" },
+    target: { view: "reference", refSection: "commands", query: char.character },
   });
 }
 
@@ -2083,7 +2168,7 @@ for (const [partNum, entries] of [[1, searchPart1], [2, searchPart2], [3, search
   await writeFile(new URL(`../src/data/globalSearchPart${partNum}.ts`, import.meta.url), partSource);
 }
 
-const referenceCountsSource = `// Generated by scripts/generate-reference-data.mjs. Do not edit by hand.\nexport const REFERENCE_COUNTS = {\n  enemies: ${enemyRecords.length},\n  items: ${gameItems.length},\n  itemRoutes: ${itemAcquisitionPaths.length},\n  synthesis: ${synthesisRecipes.length},\n  treasures: ${treasureReferenceGroups.reduce((sum, group) => sum + group.entries.length, 0)},\n} as const;\n`;
+const referenceCountsSource = `// Generated by scripts/generate-reference-data.mjs. Do not edit by hand.\nexport const REFERENCE_COUNTS = {\n  enemies: ${enemyRecords.length},\n  items: ${gameItems.length},\n  itemRoutes: ${itemAcquisitionPaths.length},\n  shops: ${shopReferenceGroups.length},\n  synthesis: ${synthesisRecipes.length},\n  treasures: ${treasureReferenceGroups.reduce((sum, group) => sum + group.entries.length, 0)},\n} as const;\n`;
 await writeFile(new URL("../src/data/referenceCounts.ts", import.meta.url), referenceCountsSource);
 console.log(
   `Generated item enemy index (${itemEnemyRecords.length} enemies, ${itemEnemyEncounters.length} encounters), Blue Magic teacher index (${blueMagicTeachersByAbility.size} spells), and ability equipment index (${abilityEquipmentClaimRecords.length} claims, ${abilityEquipmentItems.length} items, ${actionAbilityRouteSummaries.length} route summaries).`,

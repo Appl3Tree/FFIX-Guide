@@ -43,8 +43,10 @@ test("every walkthrough treasure, encounter, shop, synthesis hub, and ATE maps e
     assert.ok(chapter?.sections.some((section) => section.id === placement.sectionId), `Invalid section ${placement.sectionId} for ${path.id}`);
   }
 
-  assert.equal(Object.keys(encounterSectionMap).length, enemyEncounters.length);
-  for (const encounter of enemyEncounters) {
+  const inlineExcludedEncounterIds = new Set(["encounter.ragtime-mouse.world-map-forest-quiz"]);
+  const inlineEncounters = enemyEncounters.filter((encounter) => !inlineExcludedEncounterIds.has(encounter.id));
+  assert.equal(Object.keys(encounterSectionMap).length, inlineEncounters.length);
+  for (const encounter of inlineEncounters) {
     const placement = encounterSectionMap[encounter.id];
     assert.ok(placement, `Missing encounter section placement for ${encounter.id}`);
     const targetChapterId = placement.chapterId ?? encounter.chapterId;
@@ -190,7 +192,7 @@ test("key Disc I–IV combat maps surface their area enemy pools on their entry 
   assert.ok(sectionEnemyIds("disc-3.ipsens-castle", "ipsens-stairwell-and-fresco").has("enemy.tonberry"));
   const aerialRagtime = allInlineBundles["disc-3.aerial-exploration"].sections["aerial-ragtime-mouse"];
   assert.deepEqual(aerialRagtime.areaPools, []);
-  assert.ok(allInlineBundles["disc-1.ice-cavern"].sections["ice-ragtime-mouse-early-window"].bossEncounters.some((entry) => entry.encounterId === "encounter.ragtime-mouse.world-map-forest-quiz"));
+  assert.equal(allInlineBundles["disc-1.ice-cavern"].sections["ice-ragtime-mouse-early-window"].bossEncounters.length, 0);
   const aerialGrotto = allInlineBundles["disc-3.aerial-exploration"].sections["aerial-grotto-and-ponds"];
   assert.ok(aerialGrotto.areaPools.length >= 20);
   const terra = sectionEnemyIds("disc-3.portal-to-another-world", "portal-terra-route");
@@ -298,11 +300,11 @@ test("every treasure, boss/fixed encounter, shop, synthesis hub, and ATE binds t
     .find((enemy) => enemy.enemyId === "enemy.necron");
   assert.deepEqual(necron?.weaknesses, ["Wind and Holy"]);
   assert.deepEqual(necron?.immunities, ["Earth"]);
-  assert.equal(bossCount, 90);
+  assert.equal(bossCount, 89);
   const optionalBossEncounters = Object.values(allInlineBundles)
     .flatMap((bundle) => Object.values(bundle.sections).flatMap((section) => section.bossEncounters))
     .filter((encounter) => encounter.optional === true);
-  assert.equal(optionalBossEncounters.length, 19);
+  assert.equal(optionalBossEncounters.length, 17);
   const maskedManInline = allInlineBundles["disc-1.alexandria"].sections["tantalus-opening"].bossEncounters
     .find((encounter) => encounter.encounterId === "encounter.alexandria.masked-man-opening");
   assert.equal(maskedManInline?.optional, undefined);

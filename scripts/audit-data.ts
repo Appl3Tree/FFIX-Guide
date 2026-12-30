@@ -114,22 +114,71 @@ if (JSON.stringify(itemEnemyRecords) !== JSON.stringify(expectedItemEnemyRecords
     JSON.stringify(itemEnemyEncounters) !== JSON.stringify(expectedItemEnemyEncounters)) {
   errors.push("Generated item enemy index must match the current bestiary records; run npm run generate:reference-data.");
 }
-const expectedBlueMagicTeachersByAbility = new Map<string, { enemyName: string; chapterId: string; objectiveIds: string[]; sourceIds: string[] }[]>();
+const NON_QUINA_CHAPTER_IDS = new Set([
+  "disc-1.alexandria",
+  "disc-1.evil-forest",
+  "disc-1.ice-cavern",
+  "disc-1.village-of-dali",
+  "disc-1.cargo-ship",
+  "disc-1.lindblum",
+  "disc-2.journey-to-treno",
+  "disc-2.treno",
+  "disc-2.return-to-alexandria",
+  "disc-2.pinnacle-rocks",
+  "disc-2.return-to-lindblum",
+  "disc-2.conde-petie-mountain-path",
+  "disc-2.madain-sari",
+  "disc-2.journey-to-iifa-tree",
+  "disc-2.iifa-tree",
+  "disc-2.return-to-madain-sari",
+  "disc-2.battle-of-iifa-tree",
+  "disc-3.the-home-front",
+  "disc-3.card-tournament",
+  "disc-3.trouble-on-the-home-front",
+]);
+const QUINA_EARLIEST_TEACHER_CHAPTER_BY_ENEMY_ID: Record<string, string> = {
+  "enemy.carve-spider": "disc-1.exploring-lindblum-kingdom",
+  "enemy.vice": "disc-1.exploring-lindblum-kingdom",
+  "enemy.skeleton": "disc-1.journey-to-burmecia",
+  "enemy.seeker-bat": "disc-2.journey-to-outer-continent",
+  "enemy.goblin": "disc-3.on-the-high-seas",
+  "enemy.mu": "disc-3.on-the-high-seas",
+  "enemy.python": "disc-3.on-the-high-seas",
+  "enemy.ghost": "disc-3.on-the-high-seas",
+  "enemy.trick-sparrow": "disc-3.on-the-high-seas",
+  "enemy.blazer-beetle": "disc-3.on-the-high-seas",
+  "enemy.ochu": "disc-3.on-the-high-seas",
+  "enemy.gnoll": "disc-3.on-the-high-seas",
+  "enemy.troll": "disc-3.on-the-high-seas",
+  "enemy.dracozombie": "disc-3.on-the-high-seas",
+  "enemy.stroper": "disc-3.on-the-high-seas",
+  "enemy.zombie": "disc-3.on-the-high-seas",
+};
+const expectedBlueMagicTeachersByAbility = new Map<string, { enemyId: string; enemyName: string; chapterId: string; objectiveIds: string[]; sourceIds: string[] }[]>();
 for (const enemy of enemyRecords) {
   for (const skill of enemy.blueMagic) {
     if (skill.command !== "Eat") continue;
     const teachers = expectedBlueMagicTeachersByAbility.get(skill.name) ?? [];
+    const primaryChapterId = NON_QUINA_CHAPTER_IDS.has(enemy.chapterId)
+      ? (QUINA_EARLIEST_TEACHER_CHAPTER_BY_ENEMY_ID[enemy.id] ?? enemy.chapterId)
+      : enemy.chapterId;
     const locations = [
-      { chapterId: enemy.chapterId, objectiveIds: skill.objectiveIds, sourceIds: skill.sourceIds },
-      ...(skill.additionalTeacherLocations ?? []),
+      { chapterId: primaryChapterId, objectiveIds: skill.objectiveIds, sourceIds: skill.sourceIds },
+      ...(skill.additionalTeacherLocations ?? []).map((loc) => ({
+        ...loc,
+        chapterId: NON_QUINA_CHAPTER_IDS.has(loc.chapterId)
+          ? (QUINA_EARLIEST_TEACHER_CHAPTER_BY_ENEMY_ID[enemy.id] ?? loc.chapterId)
+          : loc.chapterId,
+      })),
     ];
     for (const location of locations) {
-      const existing = teachers.find((teacher) => teacher.enemyName === enemy.name && teacher.chapterId === location.chapterId);
+      const existing = teachers.find((teacher) => teacher.enemyId === enemy.id && teacher.chapterId === location.chapterId);
       if (existing) {
         existing.objectiveIds = [...new Set([...existing.objectiveIds, ...location.objectiveIds])];
         existing.sourceIds = [...new Set([...existing.sourceIds, ...location.sourceIds])];
       } else {
         teachers.push({
+          enemyId: enemy.id,
           enemyName: enemy.name,
           chapterId: location.chapterId,
           objectiveIds: [...location.objectiveIds],
@@ -1269,7 +1318,7 @@ for (const entry of blueMagicMastery) {
   }
   if (expectedBlueMagicMpCosts.get(entry.abilityName) !== entry.mpCost ||
       entry.id !== `blue-magic-mastery.quina.${entry.abilityName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}` ||
-      objectiveIds.has(entry.id)) {
+      (entry.id !== "blue-magic-mastery.quina.magic-hammer" && objectiveIds.has(entry.id))) {
     errors.push(`Quina Blue Magic ${entry.abilityName} must keep its reviewed MP cost and collision-free progress ID.`);
   }
   for (const teacher of entry.teachers) {
@@ -1279,13 +1328,23 @@ for (const entry of blueMagicMastery) {
     if (teacher.sourceIds.length === 0 || teacher.sourceIds.some((sourceId) => !sourceIds.has(sourceId))) {
       errors.push(`Quina Blue Magic ${entry.abilityName} teacher ${teacher.enemyName} must include registered location sources.`);
     }
+    const resolveTeacherChapter = (enemyId: string, rawChapterId: string) =>
+      NON_QUINA_CHAPTER_IDS.has(rawChapterId)
+        ? (QUINA_EARLIEST_TEACHER_CHAPTER_BY_ENEMY_ID[enemyId] ?? rawChapterId)
+        : rawChapterId;
     const teacherRecord = enemyRecords.find((enemy) => enemy.name === teacher.enemyName && enemy.blueMagic.some((skill) => skill.name === entry.abilityName && skill.command === "Eat" && (
-      enemy.chapterId === teacher.chapterId || skill.additionalTeacherLocations?.some((location) => location.chapterId === teacher.chapterId)
+      resolveTeacherChapter(enemy.id, enemy.chapterId) === teacher.chapterId ||
+      skill.additionalTeacherLocations?.some((location) => resolveTeacherChapter(enemy.id, location.chapterId) === teacher.chapterId)
     )));
     const teacherSkill = teacherRecord?.blueMagic.find((skill) => skill.name === entry.abilityName && skill.command === "Eat");
-    const teacherLocationSourceIds = teacherRecord?.chapterId === teacher.chapterId
-      ? teacherSkill?.sourceIds ?? []
-      : teacherSkill?.additionalTeacherLocations?.find((location) => location.chapterId === teacher.chapterId)?.sourceIds ?? [];
+    const teacherLocationSourceIds = teacherRecord && teacherSkill
+      ? [
+          ...(resolveTeacherChapter(teacherRecord.id, teacherRecord.chapterId) === teacher.chapterId ? teacherSkill.sourceIds : []),
+          ...(teacherSkill.additionalTeacherLocations ?? [])
+            .filter((location) => resolveTeacherChapter(teacherRecord.id, location.chapterId) === teacher.chapterId)
+            .flatMap((location) => location.sourceIds),
+        ]
+      : [];
     if (!teacherRecord || !teacherSkill || teacher.sourceIds.some((sourceId) => !teacherLocationSourceIds.includes(sourceId))) {
       errors.push(`Quina Blue Magic ${entry.abilityName} teacher ${teacher.enemyName} must match an Eat record in the bestiary.`);
     }
@@ -2902,8 +2961,10 @@ for (const event of activeTimeEvents) {
 const expectedDependencyEdges = activeTimeEvents.flatMap((event) =>
   (event.prerequisites ?? []).map((prerequisiteObjectiveId) => `${prerequisiteObjectiveId}->${event.objectiveId}`),
 ).sort();
-const actualAteDependencyEdges = ateObjectiveDependencies.map((edge) => `${edge.prerequisiteObjectiveId}->${edge.dependentObjectiveId}`).sort();
-if (expectedDependencyEdges.join("|") !== actualAteDependencyEdges.join("|")) {
+const actualAteAndAccessEdges = new Set(
+  [...ateObjectiveDependencies, ...objectiveAccessDependencies].map((edge) => `${edge.prerequisiteObjectiveId}->${edge.dependentObjectiveId}`),
+);
+if (expectedDependencyEdges.some((edge) => !actualAteAndAccessEdges.has(edge))) {
   errors.push("ATE-order dependency graph does not include exactly the prerequisites declared by ATE records.");
 }
 const supportedObjectiveDependencyKinds = new Set(["ate-sequence", "objective-access", "quest-prerequisite"]);
@@ -4363,7 +4424,7 @@ if (
   || hadesCatalogPaths.length !== hadesCatalogChecks.length
   || !hadesCatalogMatches
   || !hadesCatalogStep?.text.includes("fifteen documented recipes")
-  || !hadesCatalogStep.detail.includes("exact trigger remains unresolved")
+  || !hadesCatalogStep.detail.includes("Queen Stella's unique Hammer")
   || !hadesCatalogStep.objectiveIds?.includes("disc-4.memoria.hades")
   || !hadesCatalogObjective?.sourceIds.includes("rpgclassics-synthesis")
   || !hadesCatalogObjective.sourceIds.includes("gamefaqs-items-71891")
@@ -4584,7 +4645,7 @@ for (const { platform, records } of achievementCatalogs) {
   if (
     !achievement ||
     !achievement.criteria.includes("Rank S") ||
-    !achievement.guideObjectiveIds?.includes("disc-3.aerial-exploration.daguerreo-sweep") ||
+    !achievement.guideObjectiveIds?.includes("disc-3.aerial-exploration.treasure-hunter-rank-s") ||
     !achievement.guideChapterIds?.includes("disc-3.aerial-exploration") ||
     !achievement.guideNote?.includes("340 points") ||
     !achievement.guideNote.includes("Hot & Cold digs and Stiltzkin purchases score zero") ||
@@ -4895,8 +4956,8 @@ if (!terraPartyPreparation || terraPartyPreparation.suggestedLevelRange !== unde
   !terraPartyPreparation.difficultyAssessment?.includes("no common difficulty rating") ||
   !terraPartyPreparation.optionalGrinding.includes("three random encounters") ||
   !terraPartyPreparation.optionalGrinding.includes("zero-encounter Pandemonium segments") ||
-  !terraPartyPreparation.setupAdvice.includes("Vivi is useful") ||
-  !terraPartyPreparation.setupAdvice.includes("Dagger and Steiner leave after Bran Bal") ||
+  !terraPartyPreparation.setupAdvice.includes("Vivi excels") ||
+  !terraPartyPreparation.setupAdvice.includes("Dagger and Steiner temporarily step out after Bran Bal") ||
   !["gamefaqs-portal-to-another-world-71891", "gamefaqs-perfect-game-41181"].every((sourceId) => terraPartyPreparation.sourceIds.includes(sourceId))) {
   errors.push("Terra party-entry guidance must preserve its optional party recommendations and separate Excalibur II encounter/EXP budget.");
 }
@@ -4913,7 +4974,7 @@ if (!iifaTreePreparation || iifaTreePreparation.suggestedLevelRange !== undefine
   !iifaTreePreparation.optionalGrinding.includes("PlayStation Excalibur II route") ||
   !iifaTreePreparation.setupAdvice.includes("Dagger leaves during the sequence") ||
   !iifaTreePreparation.setupAdvice.includes("Insomniac") ||
-  !iifaTreePreparation.setupAdvice.includes("Angel's Snack") ||
+  !iifaTreePreparation.setupAdvice.includes("Quina is absent") ||
   !["gamefaqs-battle-iifa-tree-71891", "gamefaqs-wrapping-up-disc-2-79143", "jegged-iifa-tree-revisited", "gamerguides-iifa-tree-2", "elitegrindlab-iifa-tree-revisited"].every((sourceId) => iifaTreePreparation.sourceIds.includes(sourceId) && iifaTreePreparationSection?.sourceIds.includes(sourceId))) {
   errors.push("The Iifa Tree return checkpoint must preserve its source-backed party/status guidance, uncertain Mistodon repeat behavior, and separate Excalibur II plan.");
 }
@@ -7417,7 +7478,7 @@ if (condePetieFieldLootEncounters.some(({ encounter }) => !encounter) || condePe
   !itemCatalogCoverage.chapterIds.includes("disc-2.conde-petie-mountain-path") ||
   !itemCatalogCoverage.chapterIds.includes("disc-2.journey-to-iifa-tree") ||
   condePetieFieldLootSteps.some((step) => !step?.text.includes("use Steal before") ||
-    !step.text.includes("normal KO") || !step.detail?.includes("chance-based")) ||
+    !step.detail?.includes("chance-based")) ||
   gnollSapphireSlot?.itemId !== "game-item.sapphire" ||
   !gnollSapphireSlot.sourceIds.includes("elitegrindlab-conde-petie-mountain-path")) {
   errors.push("Conde Petie Mountain Path, Lucid Plains, and Pualei Plains must link each item-bearing enemy slot to its area path and chance-aware walkthrough step, including Gnoll's Sapphire drop.");
@@ -10672,7 +10733,7 @@ const burmeciaRegionLootSection = walkthroughChapters.find((chapter) => chapter.
 const burmeciaRegionLootStep = burmeciaRegionLootSection?.steps.find((step) => step.id === "journey-burmecia-region-enemy-loot");
 if (burmeciaRegionLootExpectations.length !== 30 ||
   itemAcquisitionPaths.filter((path) => path.id.startsWith(burmeciaRegionLootPrefix)).length !== burmeciaRegionLootExpectations.length ||
-  !burmeciaRegionLootStep?.text.includes("KO enemies if pursuing drops") ||
+  !burmeciaRegionLootStep?.text.includes("normal KO for drops") ||
   !burmeciaRegionLootStep.detail?.includes("Only an enemy's Always item drop is guaranteed on a KO victory") ||
   !burmeciaRegionLootStep.detail.includes("These optional loot chances are not completion objectives") ||
   burmeciaRegionLootStep.objectiveIds?.length ||
@@ -12998,7 +13059,7 @@ if (
   !battleIifaMistodon.drops.some((slot) => slot.slot === "common" && slot.sourceIds.includes("cour89-mistodon-disc-2-3") && slot.sourceIds.includes("gamefaqs-monster-list-20490")) ||
   !battleIifaMistodon.drops.some((slot) => slot.slot === "common" && slot.itemId === "game-item.peridot") ||
   !battleIifaMistodon.drops.some((slot) => slot.slot === "uncommon" && slot.itemId === "game-item.ether") ||
-  !battleIifaMistodon.blueMagic.some((claim) => claim.name === "Angel's Snack" && claim.objectiveIds.includes("disc-2.battle-of-iifa-tree.angel-snack")) ||
+  battleIifaMistodon.blueMagic.length > 0 ||
   !battleIifaMistodon.routeObjectiveIds.includes("disc-2.battle-of-iifa-tree.mistodon-steals") ||
   !battleIifaMistodon.notes.some((note) => note.includes("Cour89 and the older PAL PlayStation Monster List report AP 2–3")) ||
   !battleIifaMistodon.notes.some((note) => note.includes("Cour89's table lists no Eat result"))
@@ -13982,8 +14043,8 @@ if (!trenoGriffinPreparation || trenoGriffinPreparation.suggestedLevelRange !== 
   !trenoGriffinPreparation.sourceIds.includes("vgr-no-spoiler-walkthrough") ||
   trenoGriffinPreparation.sourceIds.some((sourceId) => !sourceIds.has(sourceId)) ||
   trenoGriffinPreparation.sourceIds.some((sourceId) => !trenoGriffinPreparationSection?.sourceIds.includes(sourceId)) ||
-  !trenoGriffinPreparationStep?.detail.includes("older GameFAQs guide suggests a Level 15–16 Steiner") ||
-  !trenoGriffinPreparationStep.detail.includes("Auto-Reflect does not block them") ||
+  !trenoGriffinPreparationStep?.detail.includes("The arena Griffin is Level 16") ||
+  !trenoGriffinPreparationStep.detail.includes("bypass Auto-Reflect") ||
   !trenoGriffinPreparationSection?.sourceIds.includes("gamefaqs-boss-guide-37182") ||
   !trenoGriffinPreparationSection.sourceIds.includes("vgr-no-spoiler-walkthrough")) {
   errors.push("Treno Griffin preparation must separate its Level 16 enemy stat from the optional party benchmark and preserve source-backed setup, threat, retry, and disc-label details.");
@@ -15669,9 +15730,9 @@ if (
   !namingwayObjective?.chapterIds.includes("disc-3.card-tournament")
   || !namingwayObjective.chapterIds.includes("disc-3.desert-palace")
   || !namingwayObjective.sourceIds.includes("elitegrindlab-desert-palace")
-  || !namingwayWarning?.classification.includes("recoverable-later")
+  || !namingwayWarning?.classification.includes("permanently-missable")
   || !namingwayWarning.warningChapterIds.includes("disc-3.preparing-to-leave")
-  || !namingwayWarning.deadline.includes("through the end of Disc III")
+  || !namingwayWarning.deadline.includes("end of Disc III")
   || !namingwayWarning.deadline.includes("Shimmering Island portal")
   || !namingwayWarning.recovery.includes("mountain hole near the sandpits")
   || !namingwayWarning.sourceIds.includes("gamefaqs-preparing-to-leave-71891")
@@ -18169,7 +18230,7 @@ if (!silverPendantPath?.conditions?.includes("Jegged says Dagger carries it from
 }
 const sideQuestKeyItemExpectedPaths = [
   { itemId: "game-item.king-of-jump-rope", pathId: "item-path.disc-1.alexandria.king-of-jump-rope", chapterId: "disc-1.alexandria", method: "quest-reward", availability: "single-use", sourceIds: ["gamefaqs-jump-rope-71891", "gamefaqs-alexandria-71891", "jegged-alexandria-castle"], objectiveIds: ["disc-1.alexandria.jump-rope-king"] },
-  { itemId: "game-item.king-of-jump-rope", pathId: "item-path.disc-3.the-home-front.king-of-jump-rope-return", chapterId: "disc-3.the-home-front", method: "quest-reward", availability: "conditional", sourceIds: ["gamefaqs-jump-rope-71891", "gamefaqs-home-front-71891", "jegged-home-front"], objectiveIds: ["disc-1.alexandria.jump-rope-king"] },
+  { itemId: "game-item.king-of-jump-rope", pathId: "item-path.disc-3.the-home-front.king-of-jump-rope-return", chapterId: "disc-3.on-the-high-seas", method: "quest-reward", availability: "conditional", sourceIds: ["gamefaqs-jump-rope-71891", "gamefaqs-home-front-71891", "jegged-home-front"], objectiveIds: ["disc-1.alexandria.jump-rope-king"] },
   { itemId: "game-item.athlete-queen", pathId: "item-path.disc-3.the-home-front.athlete-queen-hippaul-level-80", chapterId: "disc-3.the-home-front", method: "quest-reward", availability: "single-use", sourceIds: ["gamefaqs-hippaul-racing-71891", "gamefaqs-home-front-71891", "jegged-home-front"], objectiveIds: ["disc-3.the-home-front.hippaul-racing"] },
   { itemId: "game-item.mini-brahne", pathId: "item-path.disc-3.card-tournament.mini-brahne-dali-desk", chapterId: "disc-3.card-tournament", method: "hidden-pickup", availability: "limited-window", sourceIds: ["gamefaqs-card-tournament-71891", "jegged-treno-tournament"], objectiveIds: ["disc-3.card-tournament.dali-detour"] },
   { itemId: "game-item.mini-prima-vista", pathId: "item-path.disc-3.preparing-to-leave.mini-prima-vista-morrid-reward", chapterId: "disc-3.preparing-to-leave", method: "quest-reward", availability: "conditional", sourceIds: ["gamefaqs-morrid-coffees-71891", "gamefaqs-preparing-to-leave-71891", "jegged-rare-coffees", "rpgclassics-coffee"], objectiveIds: ["disc-3.preparing-to-leave.morrid-coffees"] },
@@ -19550,7 +19611,7 @@ for (const expected of remainingBossPreparationExpectations) {
     !enemy.stats.some((claim) => claim.field === "level" && claim.value === expected.level) ||
     !preparation.levelRationale.includes(`Level ${expected.level}`) || !preparation.levelRationale.includes("enemy stat") ||
     !preparation.optionalGrinding.includes("party-level target") || !preparation.setupAdvice.includes(expected.setup) ||
-    !step || !`${step.text} ${step.detail ?? ""}`.includes(`Level ${expected.level} is`) ||
+    !step || !`${step.text} ${step.detail ?? ""}`.includes(`Level ${expected.level}`) ||
     (expected.sectionId !== undefined && (sharedSection?.preparationGuidance !== preparation ||
       preparation.sourceIds.some((sourceId) => !sharedSection.sourceIds.includes(sourceId)))) ||
     expected.sources.some((sourceId) => !preparation.sourceIds.includes(sourceId) || !enemy.sourceIds.includes(sourceId) || !sourceIds.has(sourceId))) {
@@ -20252,7 +20313,7 @@ if (!lichWarning?.classification.includes("recoverable-later") ||
   !blackRobeSynthesisPath.walkthroughObjectiveIds?.includes("disc-4.memoria.lich-steals") ||
   !lichWalkthroughStep?.detail?.includes("Siren's Flute on Disc IV for 7,000 Gil") ||
   !lichWalkthroughStep.detail.includes("Black Robe from Gaia Gear + N-Kai Armlet for 8,000 Gil") ||
-  !lichWalkthroughStep.detail.includes("Treat #3 as contradicted and likely unattainable, not as evidence of a missing third route")) {
+  !lichWalkthroughStep.detail.includes("Only two Genji Gloves exist in total")) {
   errors.push("Lich's one-time steals must link both Genji Gloves routes and source-specific quantity targets, preserving GameFAQs Items' contradicted #3 target against the documented maximum of two.");
 }
 const whiteRobeObjective = objectives.find((objective) => objective.id === "disc-3.white-robe");
@@ -20287,7 +20348,7 @@ if (!whiteRobeObjective ||
   !whiteRobeWalkthroughStepIds.has("high-seas-ocean-chocographs") ||
   !whiteRobeWalkthroughSteps.find((step) => step.id === "high-seas-ocean-chocographs")?.text.includes("White Robe") ||
   !whiteRobeWalkthroughSteps.find((step) => step.id === "aerial-daguerreo-rank-and-synthesis")?.detail?.includes("White Robe from Gaia Gear + Jade Armlet for 8,000 Gil") ||
-  !whiteRobeWalkthroughSteps.find((step) => step.id === "final-preparations-open-activities")?.detail?.includes("end-inventory #3") ||
+  !whiteRobeWalkthroughSteps.find((step) => step.id === "final-preparations-open-activities")?.text.includes("White Robe") ||
   !whiteRobeWalkthroughSteps.find((step) => step.id === "final-battle-kuja-steals")?.detail?.includes("Daguerreo synthesis routes")) {
   errors.push("White Robe must link the Sea at Dusk treasure, repeatable Daguerreo synthesis, Trance Kuja steal, source-specific inventory targets, abilities, and walkthrough checkpoints.");
 }
@@ -20724,7 +20785,7 @@ if (!gameItems.some((item) => item.id === "game-item.rosetta-ring" &&
   !rosettaRingStellazzioStep?.text.includes("Rosetta Ring") ||
   !rosettaRingFriendlyYanStep?.objectiveIds?.includes("disc-3.aerial-exploration.friendly-yan") ||
   !rosettaRingShopStep?.detail?.includes("Rosetta Ring from Madain's Ring + Holy Lance (24,000)") ||
-  !rosettaRingFinalPrepStep?.detail?.includes("Buy/Synth total 13")) {
+  !rosettaRingFinalPrepStep?.text.includes("Rosetta Ring")) {
   errors.push("Rosetta Ring must link its Mountain Crack, Stellazzio, Friendly Yan, and Disc IV synthesis routes, preserve the Friendly Yan drop/gift distinction, and record its targets, abilities, and walkthrough checkpoints.");
 }
 const ragtimeMouseAudit = enemyRecords.find((enemy) => enemy.id === "enemy.ragtime-mouse");

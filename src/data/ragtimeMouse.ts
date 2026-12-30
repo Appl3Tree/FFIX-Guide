@@ -1,5 +1,41 @@
 export type RagtimeQuestionWindow = "before-outer-continent" | "outer-continent" | "after-mount-gulug";
 
+export type RagtimeStepWindow = {
+  window: RagtimeQuestionWindow | "all";
+  availableCount: 4 | 10 | 16;
+  title: string;
+  summary: string;
+};
+
+export const RAGTIME_STEP_WINDOW_BY_STEP_ID: Readonly<Partial<Record<string, RagtimeStepWindow>>> = {
+  "ice-ragtime-mouse-safety": {
+    window: "before-outer-continent",
+    availableCount: 4,
+    title: "Ragtime Mouse — first four questions",
+    summary: "You can answer up to four questions after leaving Evil Forest. Anything you skip now can still be answered later.",
+  },
+  "outer-continent-ragtime-window": {
+    window: "outer-continent",
+    availableCount: 10,
+    title: "Ragtime Mouse — ten questions available",
+    summary: "Six more questions join the first four. Check the statement that appears in your game; the order can vary.",
+  },
+  "aerial-ragtime-count": {
+    window: "after-mount-gulug",
+    availableCount: 16,
+    title: "Ragtime Mouse — all sixteen questions",
+    summary: "After Mount Gulug, the full quiz is available. Meet Ragtime Mouse once more after the last answer to collect your reward.",
+  },
+  "final-preparations-ragtime-mouse": {
+    window: "all",
+    availableCount: 16,
+    title: "Ragtime Mouse — finish the quiz",
+    summary: "Check any questions you still need and meet Ragtime Mouse once more for the result before the final battle.",
+  },
+};
+
+export const RAGTIME_STEP_IDS: ReadonlySet<string> = new Set(Object.keys(RAGTIME_STEP_WINDOW_BY_STEP_ID));
+
 export type RagtimeMouseQuestion = {
   id: string;
   objectiveId: string;
@@ -72,4 +108,5 @@ export const ragtimeMouseQuestions: RagtimeMouseQuestion[] = [
   question("defeat-ragtimer", "disc-3.aerial-exploration.ragtime-defeat-ragtimer", "You can defeat Ragtime Mouse.", true, "after-mount-gulug"),
 ];
 
+export const ragtimeMouseQuestionObjectiveIds = ragtimeMouseQuestions.map(({ objectiveId }) => objectiveId);
 export const ragtimeMouseFinalRewardObjectiveId = "disc-3.aerial-exploration.ragtime-mouse";

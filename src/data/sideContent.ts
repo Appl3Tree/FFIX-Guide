@@ -48,9 +48,9 @@ export const sideContentRecords: SideContentRecord[] = [
     id: "side-content.jump-rope",
     name: "Jump Rope",
     kind: "minigame",
-    window: "Disc I Alexandria (and Disc III/IV returns with Vivi or Eiko)",
-    summary: "Reach 51 jumps early for Kupo's Jump Rope Mognet letter and 1,000 consecutive jumps for the King of Jump Rope key item and Hail to the King achievement on supported catalogs. Return-window availability for the letter remains partially disputed across published guides.",
-    chapterIds: ["disc-1.alexandria", "disc-3.the-home-front"],
+    window: "Disc I Alexandria (and Alexandria Steeple from Disc III On the High Seas through Disc IV Return to Gaia with Vivi or Eiko)",
+    summary: "Reach 51 jumps early for Kupo's Jump Rope Mognet letter and 1,000 consecutive jumps for the King of Jump Rope key item and Hail to the King achievement on supported catalogs. After Alexandria is damaged, Jump Rope reopens inside the Alexandria Steeple with Vivi or Eiko.",
+    chapterIds: ["disc-1.alexandria", "disc-3.on-the-high-seas", "disc-4.return-to-gaia"],
     objectiveIds: [
       "disc-1.alexandria.jump-rope-mognet-letter",
       "disc-1.alexandria.jump-rope-king",

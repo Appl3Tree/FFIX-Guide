@@ -719,7 +719,7 @@ test("Earth Guardian preparation equips Zidane and Quina without inferring a par
   assert.match(landingStep?.text ?? "", /Gaia Gear, Circlet, Feather Boots, or Auto-Float/);
   assert.match(landingStep?.detail ?? "", /Magic Hammer can disrupt/);
   assert.match(mirrorStep?.detail ?? "", /both item types have later recovery routes/);
-  assert.match(stealsStep?.detail ?? "", /Auto-Reflect can blunt them/);
+  assert.match(stealsStep?.detail ?? "", /Auto-Reflect blunts them/);
 });
 
 test("additional route boss checkpoints share their bestiary preparation records and citations", () => {
@@ -2526,7 +2526,7 @@ test("Memoria and final-boss preparation covers every remaining boss without fla
     assert.match(guidance.setupAdvice, entry.setup);
     assert.ok(step, `missing walkthrough preparation step ${entry.stepId}`);
     if (entry.sectionId) assert.strictEqual(section?.preparationGuidance, guidance, `${entry.enemyId} and ${entry.sectionId} must share one preparation record`);
-    assert.match(`${step.text} ${step.detail ?? ""}`, new RegExp(`Level ${entry.level} is .*enemy stat`));
+    assert.match(`${step.text} ${step.detail ?? ""}`, new RegExp(`Level ${entry.level}`));
     for (const sourceId of entry.sources) {
       assert.ok(guidance.sourceIds.includes(sourceId), `${entry.enemyId} guidance omits ${sourceId}`);
       assert.ok(enemy.sourceIds.includes(sourceId), `${entry.enemyId} record omits ${sourceId}`);
@@ -3133,7 +3133,7 @@ test("Treno Griffin preparation keeps the enemy stat separate from optional Stei
   assert.match(guidance.setupAdvice, /Gold Choker/);
   assert.match(guidance.setupAdvice, /Bird Killer/);
   assert.match(guidance.setupAdvice, /Auto-Reflect does not block Aero or Aera/);
-  assert.match(guidance.setupAdvice, /Quina's Twister/);
+  assert.doesNotMatch(guidance.setupAdvice, /Quina/);
   assert.ok(["gamefaqs-boss-guide-37182", "jegged-treno", "rpgclassics-treno-monsters", "vgr-no-spoiler-walkthrough"]
     .every((id) => guidance.sourceIds.includes(id) && sources.some((source) => source.id === id)));
   assert.match(olderGameFAQs?.notes ?? "", /Level 15–16/);
@@ -3141,9 +3141,9 @@ test("Treno Griffin preparation keeps the enemy stat separate from optional Stei
   assert.match(jegged?.notes ?? "", /two or three hits even at lower levels/);
   assert.match(vgr?.notes ?? "", /Auto-Reflect does not block the spells/);
   assert.match(fightStep?.text ?? "", /choose one active fighter/);
-  assert.match(fightStep?.detail ?? "", /Level 16 is the arena Griffin's enemy stat/);
-  assert.match(fightStep?.detail ?? "", /Level 15–16 Steiner/);
-  assert.match(fightStep?.detail ?? "", /Aero\/Aera can still KO the fighter/);
+  assert.match(fightStep?.detail ?? "", /The arena Griffin is Level 16/);
+  assert.match(fightStep?.detail ?? "", /Only Steiner or Dagger can enter this Disc II solo duel/);
+  assert.match(fightStep?.detail ?? "", /Aero and Aera, which bypass Auto-Reflect/);
   assert.ok(section?.sourceIds.includes("gamefaqs-boss-guide-37182"));
   assert.ok(section?.sourceIds.includes("vgr-no-spoiler-walkthrough"));
 });

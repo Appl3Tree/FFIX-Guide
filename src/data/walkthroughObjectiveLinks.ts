@@ -210,8 +210,8 @@ export const objectiveToInlineMarks: Record<string, readonly string[]> = {
   "disc-3.card-tournament.catoblepas": [
     "kit.enemy:enemy.catoblepas-treno-arena"
   ],
-  "disc-3.desert-palace.valia-pira": [
-    "kit.enemy:enemy.valia-pira"
+  "disc-3.aerial-exploration.treno-return": [
+    "kit.enemy:enemy.amdusias-treno-arena"
   ],
   "disc-4.return-to-gaia.frog-catching.reward-99-gastro-fork": [
     "kit.enemy:enemy.quale"
@@ -222,35 +222,11 @@ export const objectiveToInlineMarks: Record<string, readonly string[]> = {
   "disc-4.memoria.hades": [
     "kit.enemy:enemy.hades"
   ],
-  "disc-4.memoria.maliris-achievement": [
-    "kit.enemy:enemy.maliris"
-  ],
-  "disc-4.memoria.tiamat-achievement": [
-    "kit.enemy:enemy.tiamat-memoria"
-  ],
-  "disc-4.memoria.kraken-achievement": [
-    "kit.enemy:enemy.kraken-memoria"
-  ],
-  "disc-4.memoria.lich-achievement": [
-    "kit.enemy:enemy.lich-memoria"
-  ],
-  "disc-4.memoria.deathguise": [
-    "kit.enemy:enemy.deathguise"
-  ],
   "disc-4.final-preparations.ozma-defeated": [
     "kit.enemy:enemy.ozma"
   ],
   "disc-4.final-preparations.ozma-achievement": [
     "kit.enemy:enemy.ozma"
-  ],
-  "disc-4.the-final-battle.trance-kuja": [
-    "kit.enemy:enemy.trance-kuja"
-  ],
-  "disc-4.the-final-battle.necron": [
-    "kit.enemy:enemy.necron"
-  ],
-  "disc-4.the-final-battle.complete-game": [
-    "kit.enemy:enemy.necron"
   ],
   "disc-1.alexandria.optional-town-cards": [
     "kit.pickup:disc-1.alexandria.toms-bomb-card",
@@ -527,11 +503,7 @@ export const objectiveToInlineMarks: Record<string, readonly string[]> = {
     "kit.treasure:item-path.disc-3.on-the-high-seas.straw-hat-dive-spot-three",
     "kit.treasure:item-path.disc-3.on-the-high-seas.pearl-armlet-dive-spot-three",
     "kit.treasure:item-path.disc-3.on-the-high-seas.aloha-t-shirt-dive-spot-three",
-    "kit.treasure:item-path.disc-3.on-the-high-seas.sandals-dive-spot-three",
-    "kit.treasure:item-path.disc-4.return-to-gaia.aquamarines-dive-spot-five",
-    "kit.treasure:item-path.disc-4.return-to-gaia.ultima-weapon-dive-spot-five",
-    "kit.treasure:item-path.disc-4.return-to-gaia.maximillian-dive-spot-five",
-    "kit.pickup:disc-4.return-to-gaia.dive-spot-5-invincible-card"
+    "kit.treasure:item-path.disc-3.on-the-high-seas.sandals-dive-spot-three"
   ],
   "disc-3.on-the-high-seas.south-gates": [
     "kit.treasure:item-path.disc-3.on-the-high-seas.bohden-gate-multina-racket-recovery",
@@ -539,6 +511,11 @@ export const objectiveToInlineMarks: Record<string, readonly string[]> = {
     "kit.treasure:item-path.disc-3.on-the-high-seas.treno-arch-elixir-front",
     "kit.treasure:item-path.disc-3.on-the-high-seas.treno-arch-elixir-rear",
     "kit.pickup:disc-3.on-the-high-seas.treno-arch-3206-gil"
+  ],
+  "disc-3.forgotten-continent.mountain-cracks": [
+    "kit.treasure:item-path.disc-3.aerial-exploration.genji-helmet-mountain-crack-3",
+    "kit.treasure:item-path.disc-3.forgotten-continent.maiden-prayer-mountain-crack",
+    "kit.treasure:item-path.disc-3.forgotten-continent.dragons-hair-mountain-crack-2"
   ],
   "disc-3.forgotten-continent.oeilvert-treasures": [
     "kit.treasure:item-path.disc-3.forgotten-continent.oeilvert-gaia-gear",
@@ -931,6 +908,7 @@ export const objectiveToAchievementParityId: Record<string, string> = {
   "disc-3.the-home-front.found-in-the-shuffle": "found-in-the-shuffle",
   "disc-3.aerial-exploration.take-to-the-skies": "take-to-the-skies",
   "disc-3.aerial-exploration.all-chocograph-treasures": "diggin-it",
+  "disc-3.aerial-exploration.treasure-hunter-rank-s": "another-mans-treasure",
   "disc-3.preparing-to-leave.morrid-coffees": "my-little-airship",
   "disc-4.return-to-gaia.frog-catching": "frog-wrangler",
   "disc-4.return-to-gaia.frog-catching.reward-99-gastro-fork": "the-ultimate-fork",
@@ -1046,6 +1024,13 @@ export const objectiveToAchievementObjectiveIds: Record<string, readonly string[
     "achievement.xbox.diggin-it",
     "achievement.ios.diggin-it",
     "achievement.android.diggin-it"
+  ],
+  "disc-3.aerial-exploration.treasure-hunter-rank-s": [
+    "achievement.steam.another-mans-treasure",
+    "achievement.ps4.another-mans-treasure",
+    "achievement.xbox.another-mans-treasure",
+    "achievement.ios.another-mans-treasure",
+    "achievement.android.another-mans-treasure"
   ],
   "disc-3.preparing-to-leave.morrid-coffees": [
     "achievement.steam.my-little-airship",
@@ -1196,6 +1181,7 @@ export const objectiveCanonicalChapter: Record<string, string> = {
   "disc-3.desert-palace.blue-magic": "disc-3.desert-palace",
   "disc-3.aerial-exploration.ragtime-mouse": "disc-3.aerial-exploration",
   "disc-4.return-to-gaia.nero-family-checkpoints": "disc-4.memoria",
+  "disc-4.memoria.fixed-weapons": "disc-4.memoria",
   "disc-1.alexandria.masked-man-steals": "disc-1.alexandria",
   "disc-1.alexandria.town-collectibles": "disc-1.alexandria",
   "disc-1.alexandria.jump-rope-king": "disc-1.alexandria",
@@ -1286,6 +1272,7 @@ export const objectiveCanonicalChapter: Record<string, string> = {
   "disc-1.journey-to-burmecia.blue-magic-night": "disc-1.journey-to-burmecia",
   "disc-1.burmecia.cancer-stellazzio": "disc-1.burmecia",
   "disc-1.burmecia.blue-magic": "disc-1.burmecia",
+  "blue-magic-mastery.quina.magic-hammer": "disc-1.burmecia",
   "disc-1.burmecia.treasure-sweep": "disc-1.burmecia",
   "disc-1.burmecia.germinas-boots": "disc-1.burmecia",
   "disc-1.burmecia.wei-kal-ate-prerequisite": "disc-1.burmecia",
@@ -1550,6 +1537,7 @@ export const objectiveCanonicalChapter: Record<string, string> = {
   "disc-3.aerial-exploration.rosetta-ring-stellazzio": "disc-3.aerial-exploration",
   "disc-3.aerial-exploration.daguerreo-sweep": "disc-3.aerial-exploration",
   "disc-3.aerial-exploration.capricorn-stellazzio": "disc-3.aerial-exploration",
+  "disc-3.aerial-exploration.treasure-hunter-rank-s": "disc-3.aerial-exploration",
   "disc-3.aerial-exploration.daguerreo-stock": "disc-3.aerial-exploration",
   "disc-3.aerial-exploration.diamond-armor": "disc-3.aerial-exploration",
   "disc-3.aerial-exploration.daguerreo-unique-abilities": "disc-3.aerial-exploration",
@@ -1678,7 +1666,6 @@ export const objectiveCanonicalChapter: Record<string, string> = {
   "disc-4.memoria.deathguise": "disc-4.memoria",
   "disc-4.memoria.nero-checkpoint-18": "disc-4.memoria",
   "disc-4.final-preparations.final-audit": "disc-4.final-preparations",
-  "disc-4.memoria.fixed-weapons": "disc-4.final-preparations",
   "disc-4.final-preparations.level-ap-gil": "disc-4.final-preparations",
   "disc-4.final-preparations.ozma-steals": "disc-4.final-preparations",
   "disc-4.final-preparations.ozma-defeated": "disc-4.final-preparations",

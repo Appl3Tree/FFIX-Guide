@@ -5,8 +5,8 @@
   "license": "ISC",
   "type": "module",
   "scripts": {
-    "dev": "vite --configLoader native",
-    "dev:emulator": "vite --configLoader native --mode emulator",
+    "dev": "vite",
+    "dev:emulator": "vite --mode emulator",
     "typecheck": "tsc -b",
     "lint": "eslint .",
     "test": "node --experimental-strip-types --test test/*.test.mjs",
@@ -17,12 +17,12 @@
     "test:rules": "firebase emulators:exec --only firestore --project demo-ffix-guide \"node --experimental-strip-types --test test/firestore.rules.mjs\"",
     "audit:data": "node --experimental-strip-types scripts/audit-data.ts",
     "generate:reference-data": "node --experimental-strip-types scripts/generate-reference-data.mjs",
-    "build": "npm run typecheck && npm run audit:data && vite build --configLoader native",
-    "preview": "vite preview --configLoader native",
+    "build": "npm run typecheck && npm run audit:data && vite build",
+    "preview": "vite preview",
     "postbuild": "node scripts/check-bundle-cycles.mjs && shx cp dist/index.html dist/404.html"
   },
   "dependencies": {
-    "firebase": "^12.16.0",
+    "firebase": "^13.5.1",
     "lucide-react": "^0.548.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
@@ -30,7 +30,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",
     "@eslint/js": "^9.36.0",
-    "@firebase/rules-unit-testing": "^5.0.2",
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@fontsource-variable/inter": "^5.2.8",
     "@fontsource-variable/jetbrains-mono": "^5.2.8",
     "@tailwindcss/postcss": "^4.1.16",
@@ -46,7 +46,7 @@
     "eslint-plugin-react-refresh": "^0.4.22",
     "firebase-tools": "^15.30.2",
     "globals": "^16.4.0",
-    "playwright": "1.63.0",
+    "playwright": "^1.63.0",
     "postcss": "^8.5.6",
     "shx": "^0.4.0",
     "tailwindcss": "^4.1.16",
