@@ -121,14 +121,14 @@ try {
     const signInBtn = page.locator('.cloud-sync-button[aria-label*="Sign in"]');
     if (await signInBtn.count() > 0) {
       await signInBtn.tap();
-      await page.locator("dialog.auth-dialog[open]").waitFor({ state: "visible" });
+      await page.locator('.auth-dialog[role="dialog"]').waitFor({ state: "visible" });
       const authFits = await page.evaluate(() => {
-        const d = document.querySelector("dialog.auth-dialog[open]");
+        const d = document.querySelector('.auth-dialog[role="dialog"]');
         const r = d.getBoundingClientRect();
         return r.left >= 0 && r.right <= window.innerWidth && r.top >= 0 && r.bottom <= window.innerHeight;
       });
       if (!authFits) failures.push(`${vp.width}x${vp.height}: auth-dialog overflowed viewport`);
-      await page.locator('dialog.auth-dialog[open] button[aria-label*="Close" i]').first().tap();
+      await page.locator('.auth-dialog[role="dialog"] button[aria-label*="Close" i]').first().tap();
       cloudSyncChecked = true;
     }
 

@@ -75,7 +75,7 @@ export function GlobalSearchModal({
     if (!open) return;
     const onWindowKeyDown = (event: globalThis.KeyboardEvent) => {
       if (event.key !== "Escape" || event.isComposing) return;
-      if (document.querySelector(".qpeek-dialog") || document.querySelector("dialog[open]")) return;
+      if (document.querySelector(".qpeek-dialog") || document.querySelector('dialog[open], .auth-dialog[role="dialog"]')) return;
       event.preventDefault();
       event.stopPropagation();
       onClose();

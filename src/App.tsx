@@ -421,7 +421,7 @@ function App() {
 
   useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
-      const hasOpenNativeDialog = Boolean(document.querySelector("dialog[open]"));
+      const hasOpenNativeDialog = Boolean(document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]'));
       if (hasOpenNativeDialog || mobileNavOpen) return;
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();

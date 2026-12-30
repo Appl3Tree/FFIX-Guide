@@ -116,8 +116,10 @@ a { color: inherit; }
 .sync-icon-button { width: 30px; padding: 0; }
 .sync-spinner { color: #a17f3d !important; animation: sync-spin .8s linear infinite; }
 @keyframes sync-spin { to { transform: rotate(360deg); } }
+.sync-dialog-backdrop { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 15px; background: rgba(19,35,45,.46); backdrop-filter: blur(2px); }
+:root[data-theme="dark"] .sync-dialog-backdrop { background: rgba(4,10,14,.76); }
 .sync-dialog { width: min(650px, calc(100vw - 30px)); max-height: min(78vh, 720px); overflow: auto; padding: 0; color: var(--ink); border: 1px solid #d7d6cc; border-radius: 5px; background: #fbfaf6; box-shadow: 0 24px 70px rgba(13,27,31,.25); }
-.sync-dialog[open] { animation: sync-reveal .14s ease-out; }
+.sync-dialog[open], .sync-dialog-backdrop .auth-dialog { animation: sync-reveal .14s ease-out; }
 .sync-dialog::backdrop { background: rgba(19,35,45,.46); backdrop-filter: blur(2px); }
 @keyframes sync-reveal { from { opacity: 0; transform: translateY(6px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
 .sync-dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px 23px 10px; }
@@ -2527,7 +2529,7 @@ button.ragtime-tracker-pill[aria-pressed="true"] { background: var(--teal); bord
 @media (prefers-reduced-motion: reduce) {
   .cloud-sync-button { transition: none; }
   .sync-spinner { animation: none; }
-  .sync-dialog[open] { animation: none; }
+  .sync-dialog[open], .sync-dialog-backdrop .auth-dialog { animation: none; }
 }
 
 /* ── Phase 5 Companion, Playstyle Selector, Focus Mode, Pre-Cutoff Gates & Boss Quick-Cards ── */

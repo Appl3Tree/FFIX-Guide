@@ -761,12 +761,12 @@ async function runAudit() {
           return;
         }
         await signInButton.click();
-        await page.locator(".auth-dialog[open]").waitFor({ state: "visible", timeout: 10_000 });
+        await page.locator('.auth-dialog[role="dialog"]').waitFor({ state: "visible", timeout: 10_000 });
       }, async () => {
         await softRestoreRoute("overview");
         const signInButton = page.locator('.cloud-sync-button[aria-label*="Sign in"]');
         if (await signInButton.count() === 0) return;
-        const openDialog = page.locator(".auth-dialog[open]");
+        const openDialog = page.locator('.auth-dialog[role="dialog"]');
         if (await openDialog.count() === 0) {
           await signInButton.click();
           await openDialog.waitFor({ state: "visible", timeout: 10_000 });
@@ -952,7 +952,7 @@ async function runAudit() {
               }
             }
             if (state.name !== "cloud-sync-dialog" && afterSnap.dialogs > beforeSnap.dialogs) {
-              const authDialog = page.locator("dialog.auth-dialog[open]");
+              const authDialog = page.locator('.auth-dialog[role="dialog"]');
               if (await authDialog.isVisible().catch(() => false)) {
                 await authDialog.locator(".sync-dialog-close, button[aria-label*='Close' i]").first().click().catch(async () => {
                   await page.keyboard.press("Escape");

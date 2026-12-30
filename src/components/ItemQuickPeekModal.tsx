@@ -30,7 +30,7 @@ export function ItemQuickPeekModal({
     });
     closeButtonRef.current?.focus();
     const onWindowEscape = (event: globalThis.KeyboardEvent) => {
-      if (event.key !== "Escape" || document.querySelector("dialog[open]")) return;
+      if (event.key !== "Escape" || document.querySelector('dialog[open], .auth-dialog[role="dialog"]')) return;
       event.preventDefault();
       event.stopImmediatePropagation();
       event.stopPropagation();

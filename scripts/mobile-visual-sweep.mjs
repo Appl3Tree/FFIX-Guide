@@ -153,7 +153,7 @@ async function waitForReferencePanel(page, tabId, subLabel = "") {
 }
 
 async function dismissOpenOverlays(page) {
-  const openCount = await page.locator("dialog[open], .gsearch-dialog, .qpeek-dialog, .sidebar.is-open").count();
+  const openCount = await page.locator('dialog[open], .auth-dialog[role="dialog"], .gsearch-dialog, .qpeek-dialog, .sidebar.is-open').count();
   if (openCount === 0) return;
 
   if (await page.locator(".qpeek-dialog").count() > 0) {
@@ -165,6 +165,12 @@ async function dismissOpenOverlays(page) {
   if (await page.locator(".gsearch-dialog").count() > 0) {
     await page.keyboard.press("Escape");
     await page.locator(".gsearch-dialog").waitFor({ state: "detached", timeout: 5000 }).catch(() => {});
+  }
+  if (await page.locator('.auth-dialog[role="dialog"]').count() > 0) {
+    const closeBtn = page.locator('.auth-dialog[role="dialog"] .sync-dialog-close, .auth-dialog[role="dialog"] button[aria-label*="Close" i]');
+    if (await closeBtn.count() > 0) await closeBtn.first().click();
+    else await page.keyboard.press("Escape");
+    await page.locator('.auth-dialog[role="dialog"]').waitFor({ state: "detached", timeout: 5000 }).catch(() => {});
   }
   if (await page.locator("dialog[open]").count() > 0) {
     const closeBtn = page.locator("dialog[open] .sync-dialog-close, dialog[open] .secondary-button, dialog[open] button[aria-label*='Close' i]");
@@ -515,7 +521,7 @@ async function observeState(page, width, state, screenshotBudget) {
       || state.category === "quick-peek"
       || state.category === "mobile-drawer"
       || state.category === "dark-dialog"
-      || (state.category === "cloud-sync" && await page.locator("dialog.auth-dialog[open]").count() > 0);
+      || (state.category === "cloud-sync" && await page.locator('.auth-dialog[role="dialog"]').count() > 0);
     if (viewportContainedOverlay) break;
 
     const scrollLocked = guard > 0 && scrollY === previousScrollY;
@@ -750,7 +756,7 @@ try {
       const signIn = page.locator(".cloud-sync-button").filter({ hasText: "Sign in" });
       if (await signIn.count() && !(await signIn.isDisabled().catch(() => true))) {
         await signIn.click();
-        await page.locator("dialog.auth-dialog[open]").waitFor({ state: "visible", timeout: 15000 });
+        await page.locator('.auth-dialog[role="dialog"]').waitFor({ state: "visible", timeout: 15000 });
         state.interactions.push("Opened Cloud Sync sign-in dialog; credential submission skipped as documented external control.");
       } else {
         state.interactions.push("Observed Cloud Sync local/config-incomplete status; external authentication entry point unavailable.");

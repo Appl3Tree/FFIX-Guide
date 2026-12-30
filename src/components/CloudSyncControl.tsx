@@ -1,5 +1,15 @@
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
+import { createPortal } from "react-dom";
 import { AlertCircle, Check, Cloud, CloudOff, LoaderCircle, LogIn, LogOut, Mail, RefreshCw, X } from "lucide-react";
+
+const AUTH_FOCUSABLE_SELECTOR = [
+  "a[href]:not([tabindex='-1'])",
+  "button:not([disabled]):not([tabindex='-1'])",
+  "input:not([disabled]):not([type='hidden']):not([tabindex='-1'])",
+  "select:not([disabled]):not([tabindex='-1'])",
+  "textarea:not([disabled]):not([tabindex='-1'])",
+  "[tabindex]:not([tabindex='-1'])",
+].join(", ");
 import { guideAreas, missables, objectives } from "../data/guide.ts";
 import { progressConflictKey, type ProgressConflictChoice, type ProgressSyncConflict } from "../domain/sync.ts";
 import { firebaseEnabled } from "../lib/firebaseConfig.ts";
@@ -52,8 +62,9 @@ function restoreFocus(ref: { current: HTMLElement | null }) {
 
 export function CloudSyncControl({ sync }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const authDialogRef = useRef<HTMLDialogElement>(null);
+  const authDialogRef = useRef<HTMLDivElement>(null);
   const authPreviousFocusRef = useRef<HTMLElement | null>(null);
+  const authPointerDownOnBackdropRef = useRef(false);
   const syncPreviousFocusRef = useRef<HTMLElement | null>(null);
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState<"signin" | "create">("signin");
@@ -64,6 +75,9 @@ export function CloudSyncControl({ sync }: Props) {
   const [authError, setAuthError] = useState<string | null>(null);
   const [authNotice, setAuthNotice] = useState<string | null>(null);
   const [choices, setChoices] = useState<Record<string, ProgressConflictChoice>>({});
+  const authModalVisible = authOpen && !sync.user;
+  const authBusyRef = useRef(authBusy);
+  authBusyRef.current = authBusy;
   const dialogOpen = Boolean(sync.initialSync || sync.conflict);
   const busy = sync.status === "checking" || sync.status === "syncing";
   const actionBusy = busy || syncActionBusy;
@@ -89,15 +103,69 @@ export function CloudSyncControl({ sync }: Props) {
     }
   }, [authOpen]);
 
+  // Body-portaled role="dialog" overlay instead of <dialog>.showModal() so browser password-manager
+  // popups (e.g. iCloud Passwords) injected onto <body>/<html> stay interactive above the modal.
   useEffect(() => {
-    const dialog = authDialogRef.current;
-    if (!dialog) return;
-    if (authOpen && !sync.user && !dialog.open) {
-      authPreviousFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      dialog.showModal();
+    if (!authModalVisible) return;
+    authPreviousFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    authPointerDownOnBackdropRef.current = false;
+
+    const appRoot = document.getElementById("root") as (HTMLElement & { inert?: boolean }) | null;
+    const prevRootInert = appRoot?.inert ?? false;
+    const prevRootAriaHidden = appRoot?.getAttribute("aria-hidden") ?? null;
+    if (appRoot) {
+      appRoot.inert = true;
+      appRoot.setAttribute("aria-hidden", "true");
     }
-    if ((!authOpen || sync.user) && dialog.open) dialog.close();
-  }, [authOpen, sync.user]);
+
+    const dialog = authDialogRef.current;
+    if (dialog) {
+      const firstFocusable = dialog.querySelector<HTMLElement>(AUTH_FOCUSABLE_SELECTOR);
+      (firstFocusable ?? dialog).focus({ preventScroll: true });
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        if (!authBusyRef.current) {
+          event.preventDefault();
+          setAuthOpen(false);
+        }
+        return;
+      }
+      if (event.key !== "Tab" || !dialog) return;
+      const focusables = [...dialog.querySelectorAll<HTMLElement>(AUTH_FOCUSABLE_SELECTOR)]
+        .filter((el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden");
+      if (focusables.length === 0) {
+        event.preventDefault();
+        dialog.focus();
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if (!dialog.contains(active) || active === dialog) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      if (appRoot) {
+        appRoot.inert = prevRootInert;
+        if (prevRootAriaHidden === null) appRoot.removeAttribute("aria-hidden");
+        else appRoot.setAttribute("aria-hidden", prevRootAriaHidden);
+      }
+      restoreFocus(authPreviousFocusRef);
+    };
+  }, [authModalVisible]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -219,23 +287,29 @@ export function CloudSyncControl({ sync }: Props) {
       </button> : <span className="sr-only">Local-only mode. Progress is saved on this device.</span>}
       <span className="sr-only" aria-live="polite">{sync.message}</span>
 
-      <dialog
-        ref={authDialogRef}
-        className="sync-dialog auth-dialog"
-        aria-labelledby="auth-dialog-title"
-        onCancel={(event) => {
-          event.preventDefault();
-          if (!authBusy) setAuthOpen(false);
-        }}
-        onClick={(event) => {
-          if (!authBusy && isBackdropClick(event)) setAuthOpen(false);
-        }}
-        onClose={() => {
-          setAuthOpen(false);
-          clearAuthSecrets();
-          restoreFocus(authPreviousFocusRef);
-        }}
-      >
+      {authModalVisible && createPortal(
+        <div
+          className="sync-dialog-backdrop"
+          onPointerDown={(event) => {
+            authPointerDownOnBackdropRef.current = event.target === event.currentTarget;
+          }}
+          onPointerCancel={() => {
+            authPointerDownOnBackdropRef.current = false;
+          }}
+          onClick={(event) => {
+            const shouldClose = !authBusy && authPointerDownOnBackdropRef.current && event.target === event.currentTarget;
+            authPointerDownOnBackdropRef.current = false;
+            if (shouldClose) setAuthOpen(false);
+          }}
+        >
+          <div
+            ref={authDialogRef}
+            role="dialog"
+            aria-modal="true"
+            tabIndex={-1}
+            className="sync-dialog auth-dialog"
+            aria-labelledby="auth-dialog-title"
+          >
         <div className="sync-dialog-head">
           <div>
             <div className="eyebrow"><span className="eyebrow-line" /> ACCOUNT SYNC</div>
@@ -280,7 +354,10 @@ export function CloudSyncControl({ sync }: Props) {
             <span className="auth-privacy-note">Stored privately under your account</span>
           </div>
         </form>
-      </dialog>
+          </div>
+        </div>,
+        document.body,
+      )}
 
       <dialog
         ref={dialogRef}
