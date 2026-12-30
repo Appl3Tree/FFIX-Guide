@@ -332,8 +332,9 @@ function App() {
   const [referenceDeepLink, setReferenceDeepLink] = useState<ReferenceDeepLink | null>(null);
   const [missablesFilterRequest, setMissablesFilterRequest] = useState<{ query: string; nonce: number } | null>(null);
   const [achievementsFilterRequest, setAchievementsFilterRequest] = useState<{ query: string; nonce: number } | null>(null);
-  const [pendingGateReview, setPendingGateReview] = useState<{ profileId: string; targetAreaId: string; records: MissableRecord[]; openOnConfirm?: boolean } | null>(null);
-  const [pendingAteChoice, setPendingAteChoice] = useState<{ groupObjectiveId: string; events: typeof activeTimeEvents } | null>(null);
+  const [pendingGateReview, setPendingGateReview] = useState<{ sessionUid: string | null; profileId: string; targetAreaId: string; records: MissableRecord[]; openOnConfirm?: boolean } | null>(null);
+  const [pendingAteChoice, setPendingAteChoice] = useState<{ sessionUid: string | null; groupObjectiveId: string; events: typeof activeTimeEvents } | null>(null);
+  const currentSessionUid = sync.user?.uid ?? null;
   const importInput = useRef<HTMLInputElement>(null);
   const searchTriggerRef = useRef<HTMLButtonElement>(null);
   const searchShortcut = useMemo(() => getSearchShortcutDisplay(), []);
@@ -352,6 +353,12 @@ function App() {
     () => findNextMissableCutoff(activeProfile, telemetryChapterId, (id) => objectiveIsComplete(activeProfile, id)),
     [activeProfile, telemetryChapterId],
   );
+
+  useEffect(() => {
+    setPendingGateReview(null);
+    setPendingAteChoice(null);
+    setProfileMessage("");
+  }, [currentSessionUid]);
 
   useEffect(() => {
     if (!canPublishTelemetry()) return;
@@ -592,7 +599,7 @@ function App() {
           )),
         }));
       }
-      setPendingGateReview({ profileId: activeProfile.id, targetAreaId, records: gateRecords, openOnConfirm: options?.openOnAdvance });
+      setPendingGateReview({ sessionUid: currentSessionUid, profileId: activeProfile.id, targetAreaId, records: gateRecords, openOnConfirm: options?.openOnAdvance });
     } else {
       commitProfileWithArea(targetAreaId);
       if (options?.openOnAdvance) openChapter(targetAreaId);
@@ -610,6 +617,10 @@ function App() {
 
   const acknowledgeGateAndContinue = () => {
     if (!pendingGateReview) return;
+    if (pendingGateReview.sessionUid !== currentSessionUid) {
+      setPendingGateReview(null);
+      return;
+    }
     const { profileId, targetAreaId, records, openOnConfirm } = pendingGateReview;
     const now = Date.now();
     setLibrary((current) => ({
@@ -697,7 +708,7 @@ function App() {
       const choiceEvents = groupedEvents.filter((candidate) => candidate.exclusiveGroupId);
       const selectedChoice = choiceEvents.find((candidate) => activeProfile.marks[candidate.objectiveId]?.complete === true);
       if (choiceEvents.length > 0 && !selectedChoice) {
-        setPendingAteChoice({ groupObjectiveId: id, events: choiceEvents });
+        setPendingAteChoice({ sessionUid: currentSessionUid, groupObjectiveId: id, events: choiceEvents });
         return;
       }
     }
@@ -747,7 +758,7 @@ function App() {
         return markIds.includes(event.objectiveId) || markIds.includes(event.groupObjectiveId);
       });
       if (choiceEvents.length > 0) {
-        setPendingAteChoice({ groupObjectiveId: choiceEvents[0].groupObjectiveId, events: choiceEvents });
+        setPendingAteChoice({ sessionUid: currentSessionUid, groupObjectiveId: choiceEvents[0].groupObjectiveId, events: choiceEvents });
         return;
       }
     }
@@ -763,6 +774,10 @@ function App() {
   };
 
   const completeAteGroup = (groupObjectiveId: string, selectedBranchObjectiveId: string) => {
+    if (!pendingAteChoice || pendingAteChoice.sessionUid !== currentSessionUid) {
+      setPendingAteChoice(null);
+      return;
+    }
     const groupEvents = activeTimeEvents.filter((event) => event.groupObjectiveId === groupObjectiveId);
     const branchGroupId = groupEvents.find((event) => event.objectiveId === selectedBranchObjectiveId)?.exclusiveGroupId;
     if (!branchGroupId) return;
