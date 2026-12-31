@@ -250,14 +250,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "card-tournament-round-two-namingway",
             kind: "required",
-            text: "Win round two. If Vivi stayed in Treno and you watched Hippo's Prize, your round-two opponent is Mario—win his Namingway Card here if you want the early copy. If Vivi went home, you face the alternate opponent (Joe) and can still pick up the Namingway Card later on the table in Kuja's Desert Palace quarters. Do NOT start the Round 3 Final Match against Champion Sailor Erin until after finishing the Dali Burman Coffee detour below.",
-            detail: "Because the Desert Palace table supplies a guaranteed Namingway Card later in Disc III, sending Vivi home does not lock you out of the card type. Save after round two before starting the Dali detour.",
+            text: "Win round two, then exit and watch Hallucination immediately before shopping, saving, or leaving for Dali. If Vivi stayed and you watched Hippo's Prize, the round-two opponent Mario has the Namingway Card. If Vivi went home, you face Joe; the same card type is on a table in the Desert Palace later.",
+            detail: "Sending Vivi home does not lock you out of Namingway. Finish both post-match ATEs before taking any detour or starting the final match.",
             objectiveIds: ["disc-3.card-tournament.namingway-card"],
           },
           {
             id: "card-tournament-after-round-two-ates",
             kind: "cutoff",
-            text: "When you exit after the second win, watch Hallucination before changing screens or re-entering the Stadium. Then move to the next screen and watch Premonition. Keep these, the first-round scenes, and the branch ATE in view before you start the final match.",
+            text: "Round 2 win → Hallucination immediately outside the Stadium → Premonition on the next screen → Dali for Mayor's Key and Burman Coffee → optional Treno errands → Round 3. Do not change screens or re-enter the Stadium before Hallucination. Save or leave for Dali only after both scenes.",
             detail: "Jegged warns that leaving the post-match screen closes Hallucination and also removes the later Something Washed Ashore ATE from Lindblum. This is the narrowest ATE window in the chapter.",
             objectiveIds: ["disc-3.card-tournament.ates"],
           },
@@ -278,7 +278,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "card-tournament-dali-mayor-key",
             kind: "cutoff",
-            text: "At Dali's Weapon Shop, restock up to 99 Wrists if you're using the Cotton Robe synthesis Gil trick (plus Rubber Helm for 250 Gil or Bronze Gloves for 480 Gil if needed). In the Mayor's House, search the desk for Mini-Brahne, keep inspecting the desk until the Mayor's son falls asleep, then examine the heater for the Mayor's Key. In the windmill, climb the ladder for Cachusha and Elixir, unlock the back room, and open the chest beside the chocobo pen for 30,000 Gil and Burman Coffee.",
+            text: "At Dali's Weapon Shop, restock up to 99 Wrists if you're using the Cotton Robe synthesis Gil trick (plus Rubber Helm for 250 Gil or Bronze Gloves for 480 Gil if needed). In the Mayor's House, search the desk for Mini-Brahne, keep inspecting it until the Mayor's son falls asleep, then examine the heater for the Mayor's Key. In the windmill, climb the ladder for Cachusha and Elixir, unlock the back room, and open the chest beside the chocobo pen for 30,000 Gil. Inspect the chest again and reach underneath for Burman Coffee.",
             detail: "GameFAQs' PlayStation Equipment List and Jinsoku's headgear guide date Dali's Rubber Helm sale to Discs I–IV; Jinsoku explains its disc notation refers to the original PlayStation. Cour89's cross-platform item page lists Dali for 250 Gil without disc timing; it does not establish Disc III stock in modern releases. GameFAQs' list also dates Bronze Gloves to Discs I–IV. Caves of Narshe's search-indexed Disc III map independently lists both in Dali equipment stock, though direct page retrieval returned 403. GameFAQs Shops lists Dali's opening inventory but has no later Dali stock table; that omission does not contradict the disc-scoped equipment lists. These sources support the Disc III PlayStation purchases; modern-release menu stock remains unverified. GameFAQs routes this return after the tournament's second match. Inspect the 30,000-Gil chest a second time and choose to reach underneath it for Burman Coffee. GameFAQs' Morrid's Coffees guide says the coffee remains obtainable any time after collecting Mayor's Key; several other guides describe the pickup as tournament-only. Collect it now as the safe documented route, because later Dali access has not been independently verified.",
             objectiveIds: ["disc-3.card-tournament.dali-detour"],
           },
@@ -307,7 +307,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "card-tournament-treno-weapon-shop-stock",
             kind: "optional",
-            text: "Check Treno's updated Weapon & Armor Shop for newly added Disc III gear — including Coral Sword, Healing Rod, and Ritual Hat (1,000 Gil).",
+            text: "Confirm the displayed menu for Treno's Disc III gear, including Coral Sword, Healing Rod, and Ritual Hat (1,000 Gil). If you want Glass Armlet, buy it here only if listed. Disc II was the safe Treno window; if it is absent now, check the Black Mage Village Weapon Shop during Disc III.",
             detail: "GameFAQs Items dates Treno's Ritual Hat sale to Discs III–IV, and GameFAQs Shops and RPGClassics list the same item and price in their later Treno weapon inventories. Confirm the displayed stock and price in your release.",
             objectiveIds: ["disc-3.card-tournament.treno-weapon-shop-stock"],
           },
@@ -350,7 +350,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "card-tournament-rune-tooth-stock-check",
             kind: "optional",
-            text: "If you want to synthesize Rune Tooth, check Treno's later menu for the two Mythril Daggers recipe and confirm its price before paying.",
+            text: "Confirm the displayed fee for Rune Tooth at Treno before paying for the two-Mythril-Dagger recipe. If you skip it here, the Black Cat Synthesis Shop in Black Mage Village is another option.",
             detail: "GameFAQs Shops lists 1,000 Gil, while RPGClassics and Gorilla Wiki list 2,000 Gil at the later Treno Synthesis Shop. The catalog keeps 2,000 Gil provisionally; these published tables do not verify the live menu or release behavior.",
             objectiveIds: ["disc-3.card-tournament.rune-tooth-stock-check"],
           },
@@ -521,7 +521,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-3.the-aftermath",
     overview: "Return to Lindblum after Alexander's defense. Sweep the castle and rebuilt districts, deliver Mogki's letter, collect Sagittarius and the three potions for Cid, then board the Blue Narciss. The eight ATE slots have prior-scene conditions, and Give Me My Money requires fewer than 50 Gil.",
-    timedRouteNote: "The EII D3-04 route collects the potion quest items from Tantalus, Artist Michael, and Alice, then uses the Cotton Robe/Desert Boots shop loop before boarding the Blue Narciss; it reaches Treno at 07:47:47. It delays Mogki's letter delivery and does not budget this chapter's complete ATE route or the under-50-Gil condition. For the comprehensive route, complete the local ATE sequence, keep fewer than 50 Gil when returning the potions to Cid, and leave the three Tantalus Gil chests closed until Give Me My Money triggers aboard the ship.",
+    timedRouteNote: "The Excalibur II D3-04 route collects the three potions, uses the Cotton Robe and Desert Boots shop loop, boards the Blue Narciss, and targets a return to Treno at 07:47:47. It delays Mogki's letter and does not budget all of the local ATEs. Spend down below 50 Gil and defer the Tantalus chests only if adding the Give Me My Money ATE.",
     sections: [
       {
         id: "aftermath-castle-arrival",
@@ -610,30 +610,30 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "aftermath-unusual-potion-gil",
             kind: "required",
-            text: "Go down the stairs toward the Tantalus Hideout and speak with Cinna to receive the Unusual Potion. Leave the three Gil chests closed until Give Me My Money has triggered aboard the Blue Narciss; return afterward for 1,273 Gil, 970 Gil, and 4,826 Gil.",
-            detail: "The three chests contain 7,069 Gil in total, so opening them before the ATE can undo the under-50-Gil setup. GameFAQs explicitly places their collection after the ATE; a return to the hideout remains available during the ship's open-world chapter.",
+            text: "Go down the stairs toward Tantalus Hideout and speak with Cinna for the Unusual Potion. If you are going for Give Me My Money, leave the three Gil chests shut until after the ATE aboard the Blue Narciss. Otherwise open them now for 1,273 Gil, 970 Gil, and 4,826 Gil.",
+            detail: "Opening the chests awards 7,069 Gil, enough to undo the low-Gil setup. You can return to the hideout for them once you have the Blue Narciss.",
             objectiveIds: ["disc-3.the-aftermath.potions"],
           },
         ],
       },
       {
         id: "aftermath-cid-and-ate-budget",
-        title: "Lindblum Castle — deliver the potions and keep the ATE window",
-        summary: "Reduce Gil below 50 after the city sweep, then bring all three potions to Cid and watch No Free Lunch.",
+        title: "Lindblum Castle — potion handoff and optional low-Gil ATE",
+        summary: "For Give Me My Money (Movie Critic) only, get below 50 Gil before the potion handoff. You do not need to spend down to advance the story.",
         sourceIds: ["gamefaqs-the-aftermath-71891", "jegged-the-aftermath", "gamerguides-the-aftermath"],
         steps: [
           {
             id: "aftermath-under-50-gil",
             kind: "cutoff",
-            text: "Before returning to Regent Cid, spend or sell down to fewer than 50 Gil. Buying equipment or supplies and later selling them is one documented way to reach the threshold.",
-            detail: "Keep the three Tantalus hideout Gil chests closed until Give Me My Money has played aboard the Blue Narciss. They are worth 7,069 Gil together. Avoid gaining 50 Gil or more before the ATE chain finishes.",
+            text: "GIVE ME MY MONEY ONLY: Before taking the potions to Cid, get below 50 Gil by buying supplies or buying and reselling at a loss. Keep your balance below 50 through the Quina scene and boarding. Skip this spending step if you don't want the ATE.",
+            detail: "For that ATE, leave the three Tantalus Hideout Gil chests unopened until the scene has played aboard the Blue Narciss.",
             objectiveIds: ["disc-3.the-aftermath.ates"],
           },
           {
             id: "aftermath-deliver-potions",
             kind: "required",
             text: "Return to the Royal Chamber with the Beautiful, Strange, and Unusual Potions. Watch Doctor Tot's scene with Cid, then leave the Royal Chamber for No Free Lunch if Something Washed Ashore was viewed earlier.",
-            detail: "The potions are found at Alice's shop plaza, Michael's studio, and Cinna in the Tantalus Hideout. GameFAQs explicitly lists Something Washed Ashore as a condition for No Free Lunch. Something Washed Ashore itself requires Hallucination in Treno, so this is a two-step prior-scene gate; keep fewer than 50 Gil through the potion handoff.",
+            detail: "Find the potions at Alice's shop plaza, Michael's studio, and with Cinna at Tantalus Hideout. Hallucination in Treno unlocks Something Washed Ashore, which in turn is needed for No Free Lunch. The low-Gil condition is for Give Me My Money, not for the potion delivery.",
             objectiveIds: ["disc-3.the-aftermath.potions", "disc-3.the-aftermath.ates"],
           },
         ],
@@ -641,21 +641,21 @@ export const walkthroughChapters: WalkthroughChapter[] = [
       {
         id: "aftermath-blue-narciss",
         title: "Quina and the Blue Narciss — close the Lindblum visit",
-        summary: "Visit Quina after No Free Lunch, then board the ship for Give Me My Money and the next story transition.",
+        summary: "If pursuing Give Me My Money, visit Quina after No Free Lunch and before boarding. Otherwise go straight to the ship to continue the story.",
         sourceIds: ["gamefaqs-the-aftermath-71891", "jegged-the-aftermath", "gamerguides-the-aftermath", "flactem-disc-3-lindblum"],
         steps: [
           {
             id: "aftermath-quina-gil-scene",
             kind: "optional",
-            text: "With fewer than 50 Gil, return to the Business District and visit the pickle seller in the town square. Quina rejoins the party during the scene; preserve the low Gil total until boarding the ship.",
+            text: "For Give Me My Money, return to the Business District after No Free Lunch and trigger the Quina scene at the town square's pickle seller. Keep fewer than 50 Gil until you board the ship.",
             detail: "This town-square scene precedes the ATE and is part of the setup for the under-50-Gil event. The route sources place Give Me My Money aboard the Blue Narciss, not at the pickle cart.",
             objectiveIds: ["disc-3.the-aftermath.ates"],
           },
           {
             id: "aftermath-board-blue-narciss",
             kind: "required",
-            text: "Return to Lindblum Castle, ride the elevator down to the Base Level, and take the trolley to Serpent's Gate. Walk out to the dock and board the Blue Narciss; watch Give Me My Money when it triggers, then form the party and set sail.",
-            detail: "The ATE requires fewer than 50 Gil and is the final Lindblum event in this route. Boarding starts the next chapter and opens broad optional exploration with the ship.",
+            text: "Return to Lindblum Castle, ride the elevator to the Base Level, and take the trolley to Serpent's Gate. Board the Blue Narciss at the dock. If you set up Give Me My Money, it plays aboard; either way, form the party and set sail.",
+            detail: "You can board at any Gil balance. Only the optional Give Me My Money ATE requires fewer than 50 Gil.",
             objectiveIds: ["disc-3.the-aftermath.ates"],
           },
         ],
@@ -1235,8 +1235,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "oeilvert-lower-room-chests",
             kind: "pickup",
-            text: "In the lower room, collect the Power Vest and Feather Boots chests. Then activate the upper-left light, the upper-right light beside the Feather Boots chest, the lower-right light, and finally the lower-left light.",
-            detail: "Touch the four lights in that order to open the way onward. The chest Power Vest is a guaranteed copy even if you do not steal one from Ark.",
+            text: "Collect the Power Vest and Feather Boots chests in the lower room. Touch the lights in order: upper-left → upper-right (by Feather Boots) → lower-right → lower-left. Then take the upper exit toward the large orb.",
+            detail: "If the route doesn't advance, check all four lights again in that order before backtracking. If none respond, return to the upper room off the entrance hall and check that you turned the blue orb red. The chest Power Vest is a guaranteed copy even if you don't steal one from Ark.",
           },
           {
             id: "oeilvert-face-room-cutscene",
@@ -1360,7 +1360,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "desert-palace-promist-ring",
             kind: "pickup",
             text: "Leave Mojito's room, cross the cell area, and go west through the passage and up the stairs into the palace. In the lobby, light the candle on the left side of the walkway, then inspect the glowing bloodstone on the right for the Promist Ring.",
-            detail: "This first stone removes Valia Pira's elemental-resistance enhancement and gives the Promist Ring. Check each glowing bloodstone after lighting a candle; the items are fixed rewards rather than random drops.",
+            detail: "Bloodstone 1 of 6 — Promist Ring: inspect the stone to remove Valia Pira's elemental nullification. Lighting the candle alone does not claim the stone's offering.",
           },
           {
             id: "desert-palace-fairy-earrings",
@@ -1381,13 +1381,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "desert-palace-fire-chamber-anklet",
             kind: "pickup",
             text: "Enter the Fire Chamber and light the three braziers by the entrance to open the first passage. Loop to the far side and light only the lower-left brazier there; return across the cleared statue gap and light the two central braziers. Then light the other two on the right side and the final brazier at the bottom of the red stairs. Inspect the revealed bloodstone for an Anklet.",
-            detail: "The stone removes Valia Pira's magic-power enhancement. Follow the order so the statue walls open in sequence; the lower-left brazier is the one to light before returning to the center.",
+            detail: "Bloodstone 2 of 6 — Anklet: inspect the stone to remove Valia Pira's Magic Power boost. On the far side, light only the lower-left brazier before returning to the center.",
           },
           {
             id: "desert-palace-hallway-shield-armor",
             kind: "pickup",
             text: "Exit through the new right-side doorway. In the next hallway, light the single unlit candle near the inactive bloodstone and inspect it for Shield Armor. Follow the path around and up the stairs, then light the candle on the upper level by the camera turn before entering the library.",
-            detail: "The Shield Armor stone removes Valia Pira's defense enhancement. The upper candle opens the stained-glass route needed for the later library puzzle.",
+            detail: "Bloodstone 3 of 6 — Shield Armor: inspect the stone to remove Valia Pira's Defense boost. The upper candle opens the stained-glass route needed for the later library puzzle.",
           },
         ],
       },
@@ -1401,7 +1401,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "desert-palace-n-kai-armlet",
             kind: "pickup",
             text: "In the library, light the candle at the back-left corner to raise a staircase. Climb it and light the candle on the top platform to move the bookshelf. Enter the new passage into the stairwell and inspect the bloodstone for an N-Kai Armlet.",
-            detail: "This stone removes Valia Pira's evasion enhancement. The N-Kai Armlet teaches Water to Vivi if he is in the active party and has not learned it elsewhere.",
+            detail: "Bloodstone 4 of 6 — N-Kai Armlet: inspect the stone to remove Valia Pira's Evasion boost. The armlet teaches Water to Vivi if he has not learned it elsewhere.",
             objectiveIds: ["disc-3.desert-palace.bloodstones"],
           },
           {
@@ -1428,8 +1428,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "desert-palace-shadow-chamber-bloodstones",
             kind: "pickup",
-            text: "From Mogsam, go left to the Shadow Chamber. Light both candles in front of the gargoyle statue and inspect its bloodstone for a Black Hood. If Vivi has not learned Death, keep the hood and equip it on him until he learns the spell; a retained copy can still teach it after the Shimmering Island transition. Extinguish the candle on the statue's left, pass through the opened doorway, and follow the balcony to the opposite side. Light both candles before the winged statue and inspect its stone for a Venetia Shield.",
-            detail: "The Black Hood stone removes Valia Pira's magic-defense enhancement; the Venetia Shield stone removes its magic-evasion enhancement. After collecting the second item, extinguish the candle on the left of the statue to form the light staircase. These complete the six bloodstones: Promist Ring, Anklet, Shield Armor, N-Kai Armlet, Black Hood, and Venetia Shield. GameFAQs lists Death on Black Hood, and RPGClassics explains that abilities continue learning from equipped gear through AP.",
+            text: "From Mogsam, go left to the Shadow Chamber. Light both candles at the gargoyle and inspect its bloodstone for Black Hood. Put out the gargoyle's left candle, go through the doorway, and follow the balcony around. At the winged statue, light the two candles beside it, leaving the wall candle unlit, then inspect the bloodstone for Venetia Shield.",
+            detail: "After taking Venetia Shield, light the candle by the wall, then extinguish the middle candle to create the light staircase. Bloodstones 5 and 6 finish the set: Black Hood removes Valia Pira's Magic Defense boost and Venetia Shield removes its Magic Evasion boost. Keep Black Hood equipped on Vivi until he learns Death through AP, even if that is after Shimmering Island. GameFAQs lists Death on Black Hood, and RPGClassics explains learning abilities from equipped gear through AP.",
             objectiveIds: ["disc-3.desert-palace.bloodstones", "disc-3.desert-palace.black-hood-death"],
           },
           {
@@ -1457,7 +1457,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "desert-palace-valia-pira-preparation",
             kind: "optional",
-            text: "Before lighting the final candle, confirm all six bloodstones (Promist Ring, Anklet, Shield Armor, N-Kai Armlet, Black Hood, Venetia Shield), equip Body Temp if available, and use Reflect or Eiko's Carbuncle to bounce Valia Pira's magic-only offense.",
+            text: "Before lighting the lone candle at the top of the stairs, confirm all six bloodstones. Each prevents one Valia Pira enhancement: Promist Ring — elemental nullification; Anklet — Magic Power; Shield Armor — Defense; N-Kai Armlet — Evasion; Black Hood — Magic Defense; Venetia Shield — Magic Evasion. Equip Body Temp if available; use Reflect or Eiko's Carbuncle in battle.",
             detail: "Each bloodstone removes one opening enhancement, including the boss's elemental nullification. Zidane remains at Oeilvert, and Valia Pira's steal table lists only Nothing, so skip steal planning. The sources give no party-level target; Level 36 is the boss's stat, and the Medium label comes from one subjective PlayStation guide.",
           },
           {
@@ -2174,7 +2174,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "ipsens-fresco-and-barette",
             kind: "pickup",
-            text: "At the fresco, select Examine, Push, Pound, Think, Push, Pound, Try Something Drastic, and Rest. Go through the opened passage and take the Barette chest on the balcony before returning to the elevator room.",
+            text: "Fresco commands: Examine → Push → Pound → Think → Push → Pound → Try Something Drastic → Rest. Go through the opened passage for the Barette chest on the balcony, then return to the elevator room.",
             detail: "The examined GameFAQs, Jegged, and Flactem routes agree on the second Pound. One Steam checklist transcribes that choice differently; use the sequence above, which is independently corroborated by the room walkthroughs.",
             objectiveIds: ["disc-3.ipsens-castle.fresco-puzzle", "disc-3.ipsens-castle.pickups"],
           },
@@ -2343,7 +2343,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "breaking-seal-earth-guardian-steals",
             kind: "combat",
-            text: "Have Zidane finish stealing Avenger and Rubber Suit FIRST—before Quina uses Eat or deals the killing blow. Quina can open with Bad Breath (for Darkness, Mini, and Slow) or Night with Insomniac equipped so Zidane can steal safely.",
+            text: "STEAL BEFORE EAT: Have Zidane take Avenger and Rubber Suit before Quina uses Eat or deals the killing blow. Quina can open with Bad Breath (for Darkness, Mini, and Slow) or Night with Insomniac equipped so Zidane can steal safely.",
             detail: "The boss's -ga spells are single-target; Auto-Reflect blunts them, or drain its MP with Magic Hammer. Protect both characters against Earth for Earthquake. Complete both steals before Quina uses Eat, because Eat ends the battle immediately.",
             objectiveIds: ["disc-3.breaking-the-seal.earth-guardian-steals"],
           },
@@ -2493,22 +2493,22 @@ export const walkthroughChapters: WalkthroughChapter[] = [
       {
         id: "portal-to-terra-party",
         title: "Shimmering Island passage — choose the party for Terra",
-        summary: "The airship enters the passage after the Disc III cutoff review. Zidane is fixed in the party, while the other three slots are selected during the transition.",
+        summary: "Magic Hammer cutoff: bring Quina into Terra if the spell is still missing. Zidane is fixed; choose the other three party members at the portal.",
         sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-four-shrines-terra", "gamerguides-four-shrines-terra", "gamefaqs-perfect-game-41181"],
         preparationGuidance: {
           levelRationale: "The reviewed story route gives no numeric party-level target for entering Terra; its character advice depends on learned abilities and how well each character is trained.",
           difficultyAssessment: "The sources publish no common difficulty rating. GameFAQs recommends a party based on Terra's elemental weaknesses, available summons, and character development rather than a fixed level.",
           optionalGrinding: "No extra party-level grind is specified. The separate PlayStation Excalibur II route budgets three random encounters from the portal through Bran Bal, then keeps its later zero-encounter Pandemonium segments separate; follow that route's own EXP and timer plan.",
-          setupAdvice: "At the prompt, choose three characters alongside Zidane. CRITICAL: Bring Quina into Terra if Magic Hammer was NOT already learned from Magic Vice in Burmecia—Ring Leader on Terra is the final chance to learn the only permanently missable Blue Magic spell in FFIX! Vivi excels against Terra's elemental weaknesses, and Dagger can summon Bahamut if learned. Dagger and Steiner temporarily step out after Bran Bal, so keep backup healing and offense ready.",
+          setupAdvice: "At the prompt, choose three characters alongside Zidane. CRITICAL: Bring Quina into Terra if Magic Hammer was not already learned from Magic Vice in Burmecia. Eat Ring Leader before climbing the final stairs into Bran Bal rather than counting on a later party change. Vivi excels against Terra's elemental weaknesses, and Dagger can summon Bahamut if learned. Dagger and Steiner temporarily step out after Bran Bal's entrance scene, so keep backup healing and offense ready.",
           confidence: "partial",
           sourceIds: ["gamefaqs-portal-to-another-world-71891", "gamefaqs-perfect-game-41181"],
         },
         steps: [
           {
             id: "portal-to-terra-entry",
-            kind: "required",
-            text: "After saving and finishing the chosen Gaia-side checks, fly the Hilda Garde 3 to Shimmering Island and enter the portal. When prompted, choose three characters alongside Zidane—INCLUDE QUINA if Magic Hammer has not yet been learned from Magic Vice in Burmecia!",
-            detail: "Magic Hammer is the ONLY permanently missable Blue Magic spell in Final Fantasy IX. Ring Leader on Terra is its second and final teacher, and you cannot swap Quina into the party until reaching Bran Bal—at which point Terra's path closes permanently.",
+            kind: "cutoff",
+            text: "MAGIC HAMMER CUTOFF: If Magic Hammer is missing, put Quina in the party when choosing who enters Terra. Save and finish your Gaia-side checks before entering the Shimmering Island portal. Zidane is fixed; choose the other three when prompted.",
+            detail: "Ring Leader is the final teacher for Magic Hammer, the only permanently missable Blue Magic spell. Taking Quina now lets you learn it on the Terra route before Bran Bal's party changes.",
             objectiveIds: ["disc-3.portal-to-another-world.party-and-gate"],
           },
         ],
@@ -2543,8 +2543,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "portal-terra-magic-hammer-cutoff",
             kind: "cutoff",
-            text: "PERMANENT MISSABLE — Before finishing the final stairs into Bran Bal and Pandemonium, if Quina still does not know Magic Hammer, encounter a Ring Leader on Terra, weaken it to 25% HP or below, and use Eat to learn Magic Hammer.",
-            detail: "Magic Hammer is the ONLY permanently missable Blue Magic spell in Final Fantasy IX. Its only two teachers are Magic Vice (Burmecia) and Ring Leader (Terra). Once you advance into Bran Bal and Pandemonium, Terra closes permanently and Magic Hammer can never be learned on this save.",
+            text: "LAST CHANCE FOR MAGIC HAMMER: Before climbing the final stairs into Bran Bal, find a random Ring Leader with Quina in the party. Weaken it to 25% HP or below and use Eat. Do not advance until Quina learns Magic Hammer if you want every Blue Magic spell.",
+            detail: "The only teachers are Magic Vice in Burmecia and Ring Leader on Terra. Use this safe checkpoint before the Bran Bal scenes split the party and cut off the Terra route. Once the route closes, there is no later Magic Hammer teacher.",
             objectiveIds: [blueMagicMasteryObjectiveId("Magic Hammer")],
           },
           {
@@ -2674,14 +2674,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "portal-pandemonium-abadon",
             kind: "combat",
-            text: "Steiner and Quina begin the Abadon fight. Defend and heal through the opening two turns; Zidane joins after Abadon's second turn. Then attack while Quina supports with learned Blue Magic if needed. A normal KO guarantees Ether.",
+            text: "Steiner and Quina begin against the fixed story Abadon. This is not a Twister Eat target. Defend and heal until Zidane joins after Abadon's second turn, then attack while Quina supports with learned Blue Magic. A normal KO guarantees Ether.",
             detail: "High Wind hits the whole party hard; Coral Rings can absorb Thundaga if equipped. White Wind or Mighty Guard can help if Quina has learned them. For the original PlayStation Excalibur II EXP plan, Zidane absorbs this battle's EXP on Paths A/B/Level 1; Quina absorbs it on Paths C/Combined. GameFAQs lists Vaccine (Common) and Ether (Uncommon) steals, but warns against risking Quina for them; each attempt can fail. The scripted form cannot be eaten for Twister; random Abadon or Red Dragon are the listed opportunities. GameFAQs and Jegged/EliteGrindLab print different level/HP figures, and the latter match the separate random Abadon entry. No party-level target is inferred; Shell Dragon follows immediately.",
             objectiveIds: ["disc-3.portal-to-another-world.pandemonium-climax", "disc-3.portal-to-another-world.pandemonium-blue-magic"],
           },
           {
             id: "portal-pandemonium-shell-dragon",
             kind: "combat",
-            text: "Zidane begins alone against Shell Dragon, then Dagger joins. If you want its fixed-fight loot, attempt Steal for the Common Phoenix Down and Uncommon Elixir before defeating it; a KO victory also checks the listed drop slots.",
+            text: "Zidane starts alone against the fixed story Shell Dragon, then Dagger joins. Quina is not in this fight; save Earth Shake learning for the random Shell Dragon later. Try Steal for Phoenix Down and Elixir if desired, then finish with a normal KO for the drop slots.",
             detail: "For the original PlayStation Excalibur II EXP plan, Garnet (Dagger) absorbs this battle's EXP on Paths A/B/C/Combined; Zidane absorbs it on Level 1. Use Float against Earth Shake, heal promptly after Smash leaves a character at 1 HP, and finish the battle safely. GameFAQs 71891 lists Always Elixir, Common Hi-Potion, and Uncommon Vaccine drops; Jegged assigns different tiers to the drops. Andrew_Testa lists different steal items, and RPGClassics gives an un-tiered list. The guide keeps these source-specific reports separate and infers no rates. Quina is not in this fixed fight's Zidane-and-Dagger roster, so she cannot Eat this Shell Dragon; learn Earth Shake from the repeatable random Shell Dragon [B] after the party regroups.",
             objectiveIds: ["disc-3.portal-to-another-world.pandemonium-climax"],
           },
@@ -2739,21 +2739,21 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "portal-pandemonium-battle-boots",
             kind: "pickup",
-            text: "Use the red pad to return to the previous platform and take the lower, southern route. At the fork, follow the south branch through the next teleport pad to the Battle Boots chest.",
-            detail: "Return to the fork after opening the chest; the north branch leads toward Mozme and the next story section.",
+            text: "Use the red pad to go down a floor, then take the teleport pad on the lower route back up. At the fork, follow the south branch to the lower blue pad and continue through the next pad to the Battle Boots chest.",
+            detail: "Return to the fork after Battle Boots. Take the remaining story path toward Mozme (east from the fork), not the south branch you used for Battle Boots.",
             objectiveIds: ["disc-3.portal-to-another-world.pandemonium-treasures"],
           },
           {
             id: "portal-pandemonium-mozme-letter",
             kind: "optional",
-            text: "Back at the fork, take the north route to Mozme. Save, choose Mognet, and deliver Moorock's #21 letter before continuing through the Maze; if the earlier Kupo Nut handoff was completed, check for the conditional Kupo Nut reward.",
+            text: "Return to the fork after Battle Boots, then follow the remaining story path and its blue teleport pad toward Mozme, not the south Battle Boots branch. Save with Mozme and deliver Moorock's #21 letter via Mognet before continuing through the Maze. If the earlier Kupo Nut handoff was completed, check whether you receive another nut.",
             detail: "If the letter was skipped in Bran Bal, receive it from Moorock in the Hall after the three forced fights. Cour89 says both receipt and delivery become unavailable after passing through the Maze. This optional delivery is not required for the Mognet Central repair, which uses deliveries 22–27; verify the Kupo Nut against your inventory because it depends on earlier Mognet progress.",
             objectiveIds: ["disc-3.portal-to-another-world.moorock-mognet-letter", "disc-3.portal-to-another-world.mozme-letter"],
           },
           {
             id: "portal-pandemonium-blue-magic",
             kind: "optional",
-            text: "If Quina is in the active party and any skill is missing, use Eat on Malboro for Bad Breath, Abadon for Twister, or a random Shell Dragon [B] for Earth Shake when the enemy is weak enough.",
+            text: "After the party regroups, bring Quina and use Eat on weakened random Malboro for Bad Breath, random Abadon for Twister, and random Shell Dragon [B] for Earth Shake. The fixed story Abadon and Shell Dragon fights do not teach these spells.",
             detail: "These are repeatable or area encounters after the party regroups. The fixed Abadon and fixed Shell Dragon story fights are not the listed Eat opportunities. Availability and alternate later teachers are not fully audited for every skill, so treat these as convenient learning checks rather than permanent-loss warnings.",
             objectiveIds: ["disc-3.portal-to-another-world.pandemonium-blue-magic"],
           },

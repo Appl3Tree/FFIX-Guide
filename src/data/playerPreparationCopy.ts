@@ -162,7 +162,7 @@ export const PLAYER_PREPARATION_BY_SECTION: Record<string, PlayerPreparationCopy
   },
   "portal-to-terra-party": {
     profile: "Choose three companions alongside Zidane for Terra; Dagger and Steiner will temporarily leave after Bran Bal.",
-    setup: "PERMANENT MISSABLE CHECK: Include Quina in your Terra party if Magic Hammer was NOT learned from Magic Vice in Burmecia—Ring Leader on Terra is the last chance in the entire game to learn Magic Hammer (you cannot swap Quina in until Bran Bal, after Terra closes). Vivi excels against Terra's elemental weaknesses and Dagger's Bahamut hits hard if learned. Because Dagger and Steiner step out after Bran Bal, keep backup healing and offense ready.",
+    setup: "MAGIC HAMMER CUTOFF: If it was not learned from Magic Vice in Burmecia, bring Quina into Terra and Eat a weakened Ring Leader before the final stairs into Bran Bal. Do not count on adding Quina later. Vivi excels against Terra's elemental weaknesses and Dagger's Bahamut hits hard if learned. Dagger and Steiner step out at Bran Bal, so keep backup healing and offense ready.",
   },
   "portal-pandemonium-mind-control": {
     profile: "Three mandatory boss battles (Amdusias, Abadon, Shell Dragon) trigger back-to-back with no pause to swap equipment.",

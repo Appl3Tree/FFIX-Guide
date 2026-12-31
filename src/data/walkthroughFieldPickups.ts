@@ -597,7 +597,7 @@ export const walkthroughFieldPickups: WalkthroughFieldPickup[] = [
     itemName: "900 Gil",
     method: "gil",
     availability: "one-time",
-    location: "Quicksand whirlpool room chest in Cleyra's Trunk.",
+    location: "Upper-left ledge chest in Cleyra's Trunk quicksand whirlpool room (hop from the lower-left pit, or collect safely when dormant after Antlion).",
   },
   {
     id: "disc-2.cleyra.lower-settlement-970-gil",

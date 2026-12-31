@@ -1015,7 +1015,7 @@ export const gameRouteEdges: GameRouteEdge[] = [
     fromChapterId: "disc-1.burmecia",
     toChapterId: "disc-2.magdalene-forest",
     relationship: "optional-return",
-    summary: "After delivering letter #22 to Atla in Burmecia and receiving #23, travel to Black Mage Village's windmill and deliver it to Mogryo. He gives you letter #24 for Kumool at Ipsen's Castle. This is a specific Mognet route stop, not a claim that every old Burmecia pickup room is open.",
+    summary: "Deliver Kupo's letter #22 to Atla in Burmecia and accept #23. Take it to Mogryo by the Black Mage Village Chocobo Stable, then accept his letter #24 for Kumool at Ipsen's Castle. This stop does not require clearing the old Burmecia pickup rooms.",
     sourceIds: ["gamefaqs-return-to-gaia-71891", "jegged-mognet-central", "cour89-mognet-letters", "flactem-disc-4-invincible"],
   },
   {
@@ -1377,7 +1377,7 @@ export const gameRouteCutoffs: GameRouteCutoff[] = [
     edgeId: "story.cleyra-to-return-to-alexandria",
     title: "Recover missed Cleyra Trunk chests before the bridge",
     certainty: "source-supported",
-    trigger: "On the required return through Cleyra's Trunk after Freya rejoins the party, collect any chest copies missed on the first pass before crossing the bridge into the Settlement. GameFAQs explicitly directs this cleanup before continuing across the bridge.",
+    trigger: "On the required return through Cleyra's Trunk after Freya rejoins the party, collect any missed chests reachable on the upper Trunk return path (including the now-dormant quicksand room) before crossing the bridge, which triggers the automatic return to town. Do not leave lower Trunk chests south of the bridge for this return.",
     missableIds: ["missable.disc-2.cleyra.treasures"],
     sourceIds: ["gamefaqs-cleyra-71891", "jegged-cleyra", "gamerguides-cleyra", "elitegrindlab-cleyra"],
   },

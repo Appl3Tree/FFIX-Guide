@@ -29,7 +29,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "masked-man-steals",
             kind: "optional",
-            text: "In the opening fight against the Masked Man, use the party's Steal commands to take a Potion, Wrist, and Mage Masher before ending the battle. Prioritize Mage Masher because it is an early weapon upgrade for Zidane; all four characters can attempt steals.",
+            text: "Against the Masked Man, all four characters can attempt steals. Prioritize the Mage Masher for Zidane, then try for Wrist and Potion if the party is still safe. If the Masked Man's hits put the party in danger, stop stealing and finish the fight with regular attacks.",
             detail: "These are useful copies, not all permanently unique items: a Wrist is found in the later Prima Vista wreckage, and the Mage Masher is available from a later shop. Steal odds vary by item and attempts; this guide does not promise a fixed number of turns.",
             objectiveIds: ["disc-1.alexandria.masked-man-steals"],
           },
@@ -225,18 +225,18 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "steiner-first-fight",
             kind: "combat",
-            text: "In the first Steiner fight, steal both the Leather Hat and Silk Shirt if you want these copies, then use regular attacks to end the scripted battle. The equipment has later shop sources, so the steal is useful but not a permanent-loss warning.",
+            text: "In the engine-room fight against Steiner, try Steal for Leather Hat and Silk Shirt while the party can safely take his hits. If HP is getting low, stop stealing and use regular attacks to end the fight. Both pieces can be bought later.",
             detail: "The guides disagree on published steal odds and some enemy data. The walkthrough uses the verified item names and avoids quoting a disputed probability. Mage Masher is the relevant preparation; extra grinding is not called for.",
           },
           {
             id: "steiner-stage-fight",
             kind: "combat",
-            text: "In the stage rematch, Vivi and Garnet join. Use Fire for damage and Cure if needed; defeat the two accompanying Knights, then focus on Steiner.",
+            text: "Skip steals in the stage rematch: use Fire and regular attacks to defeat the two Knights, then focus on Steiner. Use Garnet's Cure if the party is taking damage.",
           },
           {
             id: "steiner-bomb-fight",
             kind: "combat",
-            text: "In the final escape fight, concentrate attacks on Steiner. The Bomb is part of the scripted scene. Afterward the Prima Vista crashes in the Evil Forest, which begins the next chapter.",
+            text: "Skip steals in the final escape fight and keep the party alive until the Bomb grows and ends the encounter. If you attack, target Steiner. The crash in the Evil Forest begins the next chapter.",
           },
         ],
       },
@@ -269,14 +269,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "prison-cage-garnet",
             kind: "combat",
-            text: "In the first Prison Cage battle, keep an eye on Garnet's HP: Absorb drains her, and her KO causes a Game Over. Have Steiner use a Potion on her if her health gets low. Zidane enters Trance automatically; use Free Energy and avoid Tidal Flame, which also hits Garnet.",
+            text: "There is nothing to steal from Garnet's Prison Cage. Use Steiner's Potion on Garnet after two Absorbs or sooner if her HP is low; her KO causes a Game Over. Use Zidane's automatic Trance for Free Energy and avoid Tidal Flame, which also hits Garnet.",
             detail: "Level 2 is the enemy stat; the sources give no party-level target. Prison Cage has nothing to steal and is weak to Fire. Use a Potion after two Absorbs, before Garnet can be KO'd. Trance does not carry into the next fight, so use Free Energy now. On Steam, entering Trance here triggers Getting Emotional automatically.",
             objectiveIds: ["disc-1.evil-forest.getting-emotional"],
           },
           {
             id: "prison-cage-vivi",
             kind: "combat",
-            text: "The second Prison Cage immediately captures Vivi; there is no preparation pause. With Zidane, try the Common Broadsword and Uncommon Leather Wrist steals while Vivi is safe, then focus attacks on the cage. Vivi casts Fire automatically. Use a Potion after two Absorbs, or stop stealing and finish the fight if Vivi is in danger.",
+            text: "The second Prison Cage captures Vivi with no preparation pause. Have Zidane try Steal for Broadsword and Leather Wrist only while Vivi is safe. Stop stealing and use a Potion on Vivi after two Absorbs, or sooner if his HP is low. Then finish the cage; Vivi casts Fire automatically.",
             detail: "Level 2 is the enemy stat; no party target is given. GameFAQs reports 533 HP, while Jegged lists 513. Jegged reports 70%/23% per connected steal attempt for Broadsword/Leather Wrist; Opa-Til lists 100%/25%. These source-specific values are not reconciled. The cage drops Eye Drops and may drop a Phoenix Down or Goblin Card in some lists; these are separate from the fixed crash-site pickup. If either steal is missed, the item type remains recoverable later.",
             objectiveIds: ["disc-1.evil-forest.prison-cage-steals"],
           },
@@ -310,7 +310,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "baku-wreckage-fight",
             kind: "combat",
-            text: "This is Zidane's solo fight and a one-time steal window: try for the Hi-Potion and Iron Sword before defeating Baku. The Iron Sword is a useful early option for Steiner; winning ends this encounter's steal opportunity.",
+            text: "Baku is Zidane's solo fight and a one-time steal window. Prioritize the Iron Sword for Steiner, then try for the Hi-Potion. If Zidane can't safely take another hit, use a Potion or finish the fight instead of stealing. Remember that winning ends this encounter's steal opportunity.",
             objectiveIds: ["disc-1.evil-forest.baku-steals"],
           },
           {
@@ -396,7 +396,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "plant-brain-steal-window",
             kind: "cutoff",
-            text: "Before defeating Plant Brain, steal both Eye Drops and Iron Helm. Zidane can keep trying, and Blank joins during the fight so he can help if an item is still missing. Finish the boss only after deciding whether you want these one-time steals.",
+            text: "Try to steal Eye Drops and Iron Helm from Plant Brain while the party can safely take its attacks. Blank can help Zidane steal after he joins. If another Thunder could KO an ally, pause steals to heal and finish the fight if you cannot keep the party safe.",
             detail: "The boss encounter is unique, but the item types have other sources: Cinna sells Eye Drops, and Iron Helm appears in Dali Underground and later shops. GameFAQs and Gamer Guides label Iron Helm Uncommon; Jegged labels it Rare and reports 6% per connected attempt. Keep those claims source-specific; the guide does not assert a universal steal rate.",
             objectiveIds: ["disc-1.evil-forest.plant-brain-steals"],
           },
@@ -460,7 +460,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
   },
 {
     areaId: "disc-1.ice-cavern",
-    overview: "From Gunitas Basin, consider the optional North Gate/Melda Arch pickup stop before entering the Ice Cavern. Then cross the cavern room by room: collect its eight chests, use Vivi to open the ice paths, free Mois for the Mogster tutorial and Mognet letter, and prepare Zidane for the solo waterfall battle. The cavern can be revisited after the boss until the party leaves Dali, so that departure—not the cave exit—is the final treasure and letter cutoff.",
+    overview: "From Gunitas Basin, consider the optional North Gate/Melda Arch pickup stop before entering the Ice Cavern. Then cross the cavern room by room: collect its eight chests, use Vivi to open the ice paths, free Mois for the Mogster tutorial and Mognet letter (accept it before Sealion), and prepare Zidane for the solo waterfall battle. Unopened chests can still be collected by returning from the world map before boarding the Cargo Ship after Dali; do not rely on a return trip for Mois's letter.",
     timedRouteNote: "The original PlayStation NTSC Perfect Game source targets 01:02:14 after Black Waltz #1 and Sealion, with a 00:54:48 setup/save split at Mois. It takes the cave chests and Mois-to-Gumo letter, avoids the white-wind encounter, and uses extra screen changes to target zero random fights; Zidane must steal the Mythril Dagger and Ether from Sealion. These are source targets, not tested splits or modern-platform guidance.",
     sections: [
       {
@@ -573,8 +573,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
       },
       {
         id: "mois-and-mognet",
-        title: "Free Mois — Lesson 2, Mognet, and solo-boss preparation",
-        summary: "At the last fork before the waterfall, the left path leads to Mois. Free him before taking the right-hand route toward the boss.",
+        title: "Free Mois — accept his letter before Sealion",
+        summary: "Take the left path at the last fork before the waterfall. Free Mois, accept his letter for Gumo, and save before taking the right path to the boss.",
         sourceIds: ["gamefaqs-ice-cavern-71891", "gamefaqs-moogle-faq-23306", "jegged-ice-cavern", "rpgclassics-ice-cavern", "steam-missable-content-guide-2988011418", "gamefaqs-ice-cavern-79143", "kamigame-ice-cavern-boss", "gamerguides-ice-cavern"],
         preparationGuidance: iceCavernBossPreparationGuidance,
         steps: [
@@ -588,7 +588,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "ice-mois-letter",
             kind: "optional",
-            text: "Speak to Mois and choose Mognet to accept his letter for Gumo, who is in the Dali inn. Save with Mois before returning to the fork.",
+            text: "Accept Mois's letter before fighting Sealion. Choose Mognet after thawing Mois and take his letter for Gumo in the Dali inn. Save with Mois before returning to the fork.",
             detail: "The letter begins the next Mognet handoff. Collect it now. One Steam guide explicitly recommends returning after the boss if you missed it. Cour89 says the letter remains available during Disc I until Cargo Ship boarding, but does not explicitly describe accepting it on a post-boss return; treat that attempt as best effort, not guaranteed recovery.",
             objectiveIds: ["disc-1.ice-cavern.mois-letter"],
           },
@@ -643,7 +643,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "ice-cavern-final-return-window",
             kind: "cutoff",
-            text: "Before leaving Dali for the next story leg, return from the world map if any of the eight Ice Cavern chests remain unopened: Tent, Ether, two Potions, Mage Masher, Elixir, Phoenix Down, and Leather Wrist. Mois's letter is safest to collect on the first pass; if missed, try to accept it on a return and deliver it to Gumo.",
+            text: "Before boarding the Cargo Ship, return to Ice Cavern from the world map for any unopened chests: Tent, Ether, two Potions, Mage Masher, Elixir, Phoenix Down, and Leather Wrist. If you missed Mois's letter before Sealion, you can try Mognet with Mois on this return, but don't count on it. Deliver it to Gumo at the Dali inn if you get it.",
             detail: "The cave exit is not the point of no return for its chests. GameFAQs and the completionist area review place the cutoff at leaving Dali. One Steam guide recommends a post-boss letter return, but another publisher says it found no independent confirmation; treat this as a best-effort check, not a guaranteed recovery.",
             objectiveIds: ["disc-1.ice-cavern.treasure-sweep"],
           },
@@ -1316,20 +1316,20 @@ export const walkthroughChapters: WalkthroughChapter[] = [
       {
         id: "journey-grotto-bells",
         title: "Gizamaluke's Grotto — follow the bell route and search the hidden pickups",
-        summary: "Spend the bells in this order: left small door, far-right small door, then the large door. Search the room corners and bridge underside before leaving each path.",
+        summary: "Bell route: entrance soldier → first door → roaming Type A pair → left small door (Bronze Vest and soldier's bell) → far-right small door (Mythril Gloves and Magus Hat) → entrance corpse if short a bell → large door (Kupo Nut, then chest bell) → right door to Mogmi and Moguta → Holy Bell.",
         sourceIds: ["gamefaqs-journey-to-burmecia-71891", "jegged-gizamaluke", "gamefaqs-grotto-south-gate-79143", "opatil-gizamaluke-map", "gamefaqs-kupo-nuts-71891", "flactem-mognet", "elitegrindlab-gizamaluke", "gamefaqs-enemy-list-71891"],
         steps: [
           {
             id: "journey-grotto-type-a-and-bronze-vest",
             kind: "combat",
-            text: "After the first door, defeat the two Type A black mages. A second pair patrols this room and provides another bell. Take the central stairs and use a bell on the small door at the left before opening the large central door. Search the lower-left corner of the path for the hidden Bronze Vest, then speak to the soldier at the far end for another bell.",
+            text: "After the first door, defeat the scripted Type A pair, then the roaming pair for a bell. Spend it on the small door left of the large central door. Search the lower-left corner of the path for the hidden Bronze Vest and take another bell from the soldier at the far end.",
             detail: "The route intentionally avoids opening the large door first, so the side paths and their pickups are not skipped. Published guides count three, four, or five bells; the first soldier's body can supply another if you run short, so follow the door route and use the corpse as a refill rather than relying on a disputed total.",
             objectiveIds: ["disc-1.journey-to-burmecia.grotto-hidden-equipment", "disc-1.journey-to-burmecia.gizamaluke-bell-route"],
           },
           {
             id: "journey-grotto-mythril-magus-hat",
             kind: "pickup",
-            text: "Return to the lower room and use a bell on the small door at the far right. On the spiral stair, inspect the hidden field marker about a third of the way around for Mythril Gloves. Continue beneath the bridge and search the hidden marker for a Magus Hat. Return through the entrance and take another bell from the soldier's body if needed; use it on the large central door and collect the bell from the chest beneath the great bell.",
+            text: "Use your bell on the far-right small door. On the spiral stair, inspect the hidden field marker about a third of the way around for Mythril Gloves. Search beneath the bridge for the hidden Magus Hat. Retrace your steps to the entrance soldier's body if you need another bell, then spend a bell on the large central door.",
             detail: "The Magus Hat teaches Vivi Slow. Both gloves and hat are easy to walk past because their field markers are partially hidden. This route collects the extra Bronze Vest even if you already obtained Lindblum's copy.",
             objectiveIds: ["disc-1.journey-to-burmecia.grotto-hidden-equipment", "disc-1.journey-to-burmecia.gizamaluke-bell-route"],
           },
@@ -1342,7 +1342,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "journey-grotto-kupo-nut-and-holy-bell",
             kind: "required",
-            text: "Use the right-hand door beside the great bell to reach the moogles. When prompted, give them the Kupo Nut carried from Lindblum, then collect the final Gizamaluke Bell from the chest. In the moogle room, use Mogmi to save and heal. When you try to leave, Moguta supplies the Holy Bell needed for the remaining door.",
+            text: "Under the great bell, give the Kupo Nut from Lindblum when prompted. Open the chest for the final Gizamaluke Bell and use it on the right-hand door to the moogles' room. Rest and save with Mogmi, then try to leave. Moguta supplies the Holy Bell for the remaining door.",
             detail: "Route references differ on which moogle receives the Kupo Nut; follow the in-game prompt. The first Kupo Nut exchange on Disc I yields the Holy Bell, while repeat deliveries on that disc have different rewards. Only one Kupo Nut can be carried at a time. This story handoff is needed to open the boss route.",
             objectiveIds: ["disc-1.journey-to-burmecia.kupo-nut-holy-bell", "disc-1.journey-to-burmecia.gizamaluke-bell-route"],
           },
@@ -1523,15 +1523,15 @@ export const walkthroughChapters: WalkthroughChapter[] = [
       },
       {
         id: "burmecia-crumbling-balcony",
-        title: "The crumbling balcony — walk to the Germinas Boots chest",
-        summary: "The floor collapses if you run across the upper walkway. Walk to the chest first, then use the broken floor to reach the lower route.",
+        title: "DO NOT RUN — Germinas Boots on the crumbling balcony",
+        summary: "If you run before opening the chest, the floor collapses and you lose this balcony copy. Walk to the chest first; run only after collecting the boots.",
         sourceIds: ["gamefaqs-burmecia-71891", "jegged-burmecia", "gamerguides-burmecia", "elitegrindlab-burmecia"],
         steps: [
           {
             id: "burmecia-germinas-boots-trap",
             kind: "cutoff",
-            text: "From the upper floor, pass through the doorway onto the balcony. Walk across the crumbling section to the Germinas Boots chest before running anywhere on that floor. After taking the boots, run across the same section to drop the platform, then return to the ground-level house and climb back up through its lower entrance.",
-            detail: "If the floor gives way before the chest is opened, that Burmecia copy is unreachable for the rest of this visit. Germinas Boots can be found much later through Chocobo Hot & Cold, but that recovery takes longer. A nearby visible chest is another Mimic and can be left alone if you are avoiding optional fights.",
+            text: "DO NOT RUN on the upper walkway until you've opened the Germinas Boots chest. Walk from the doorway to the chest: collapsing the balcony early costs this copy. After taking the boots, run across the same section to drop the platform, then return to the house through its ground-level entrance and climb back up.",
+            detail: "Other pairs, such as the Streamside Chocograph rewards, do not restore this balcony chest. The nearby Mimic chest can be left alone if you are avoiding optional fights.",
             objectiveIds: ["disc-1.burmecia.treasure-sweep", "disc-1.burmecia.germinas-boots"],
           },
           {

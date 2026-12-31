@@ -297,7 +297,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "gaia-return-mognet-letter-23",
             kind: "optional",
-            text: "At the Black Mage Village windmill, deliver Atla's letter #23 to Mogryo and collect letter #24 for Kumool.",
+            text: "At the Black Mage Village Chocobo Stable, deliver Atla's letter #23 to Mogryo and collect letter #24 for Kumool.",
             objectiveIds: ["disc-4.return-to-gaia.mognet-letter-23"],
           },
           {
@@ -509,7 +509,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "memoria-kains-lance-and-phantom",
             kind: "pickup",
-            text: "From the save orb, follow the right wall into the off-screen nook and inspect the field icon for Kain's Lance. On the next screen, search to the left of the staircase for the Master Phantom and challenge it; then continue to Recollection and take The Tower from the small outcrop near the exit.",
+            text: "Before Maliris: 1) From the entrance save orb, hug the right wall into the off-screen nook for Kain's Lance. 2) On the next screen, use the card challenge button at the field icon left of the stairs for Master Phantom. 3) On the following stairway screen, step down onto the small ledge near the top and inspect it for The Tower before taking the exit.",
             detail: "Kain's Lance is Freya's weapon and awards Kain's Legacy on supported releases. The Tower is Zidane's weapon and awards Close But No Cigar. These pickups are revisitable during Final Preparations after Deathguise, before the final battle.",
             objectiveIds: ["disc-4.memoria.kains-lance", "disc-4.memoria.the-tower", "disc-4.memoria.phantom-players"],
           },
@@ -525,7 +525,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "memoria-maliris-steals",
             kind: "combat",
-            text: "Before starting the fight, equip Fire resistance and Body Temp. Steal Genji Armor, Ultima Sword, and Masamune with Zidane; Soul Blade with Ultima Weapon can put Maliris to Sleep. Maliris absorbs Fire and is weak to Ice.",
+            text: "Steal first: Have Zidane try for Genji Armor, Ultima Sword, and Masamune before dealing lethal damage to Maliris. Equip Fire resistance and Body Temp. Soul Blade with Ultima Weapon can put Maliris to Sleep while you steal. When ready to finish, use Ice rather than Fire.",
             detail: "Level 72 is Maliris's enemy stat; the 56,497/59,497 HP reports remain disputed, and reviewed routes set no party-level target. Maliris can use Firaga, physical sword attacks, Reflect, and Mustard Bomb, which causes Heat. Raining Swords hits the whole party as she is defeated, so heal before the final hit. The Phoenix Pinion is the listed guaranteed drop. If a steal is missed, Genji Armor also comes from Chocograph #21; Daguerreo sells Ultima Sword on Disc IV for 14,000 Gil; Black Cat synthesizes Masamune on Disc IV from Zorlin Shape + Orichalcon for 16,000 Gil. GameFAQs Items lists Genji Armor end-inventory #3 but a limited-quantity total of 2; its own definition and the Perfect Game guide identify 2 as the maximum from Maliris and Chocograph #21. Treat #3 as contradicted and likely unattainable, not as evidence of a missing third route; direct game and release verification remain open.",
             objectiveIds: ["disc-4.memoria.maliris-steals", "disc-4.memoria.maliris-achievement"],
           },
@@ -584,7 +584,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "memoria-tiamat-steals",
             kind: "combat",
-            text: "Before the Tiamat battle, bring Zidane and equip Wind resistance, Body Temp, and Loudmouth if available. Steal Blood Sword, Feather Boots, and Grand Helm; attack with Ice and use Sleep or Slow to control the fight.",
+            text: "Steal first: Have Zidane try for Blood Sword, Feather Boots, and Grand Helm before finishing Tiamat. Equip Wind resistance, Body Temp, and Loudmouth if available. Use Sleep or Slow while stealing, then attack with Ice.",
             detail: "Level 72 is Tiamat's enemy stat; the 56,497/59,494 HP reports remain disputed, and reviewed routes set no party-level target. Tiamat absorbs Wind and can use Float on the party, then counter Float with Snort to remove a character from battle. Do not attack while a character is floating. The boss can also drain stats and MP and use Fire damage that may inflict Heat. Wing Edge is the listed guaranteed drop. This is the last documented Grand Helm steal if the Disc IV recipe cannot be assembled: Black Cat needs Cross Helm + Power Belt, and making a missing Power Belt requires Glass Buckle + Chain Mail. Cross Helm is still sold at Ipsen, but Chain Mail's listed shops end in Disc II, so the fallback requires Chain Mail retained from earlier.",
             objectiveIds: ["disc-4.memoria.tiamat-steals", "disc-4.memoria.tiamat-achievement"],
           },
@@ -614,7 +614,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "memoria-hades",
             kind: "optional",
-            text: "In the underwater Birth room, search behind the large rock formation and keep pressing the interaction button until a voice answers. Save and heal nearby, prepare against Shadow damage and status effects, then agree to fight optional boss Hades.",
+            text: "In the underwater Birth room, search behind the large rock formation and keep pressing the interaction button until a voice answers. Save and heal nearby, prepare against Shadow damage and status effects, then agree to fight Hades. If you want Reflect Ring, Running Shoes, Battle Boots, or Robe of Lords, steal first with Zidane before finishing the fight.",
             detail: "There is no field icon. An optional Level 60–70 party benchmark is reported by Game8 Japan; Kamigame recommends average Level 60+ and Game Dog lists Level 60+, so the lower bound is cross-source while the upper end comes from Game8 alone. None establishes a requirement or proven minimum. Game8 says abilities can offset lower levels; Game Dog emphasizes countermeasure equipment over level. Icksmehl says Hades calls for a reasonably well-trained group but gives no numeric target; its nearby Level 60 warning refers to Yadis (Ozma), not Hades. These sources do not establish an applicable platform/build. Level 92 is Hades's enemy stat across GameFAQs, Caves of Narshe, and Final Fantasy Online, not a party-level target; published HP figures conflict between 55,535 (GameFAQs and Final Fantasy Online) and 65,535 (Caves of Narshe). Hades absorbs Shadow and nullifies Earth; use Holy attacks and Slow. Clear Headed, Body Temp, Auto-Haste, Auto-Regen, Auto-Life, and other status protection help. He steals Reflect Ring, Running Shoes, Battle Boots, and Robe of Lords, and drops Wing Edge. GameFAQs says the synthesis shop opens after victory and remains accessible at the same spot; RPGClassics describes a two-Pumice-Piece handoff before access, so verify the interaction in-game. GameFAQs calls Hades the last Running Shoes copy, but its Items and Shops tables list a later Disc IV Black Mage Village recipe: Battle Boots + Emerald for 12,000 Gil. Jegged and EliteGrindLab corroborate the recipe. Treat Hades as the final direct steal opportunity; the item type is recoverable only if the recipe materials remain, and an Emerald may still be needed for Friendly Jabberwock. If you skip the fight now, it remains available during Final Preparations before Kuja.",
             objectiveIds: ["disc-4.memoria.hades", "disc-4.memoria.hades-steals", "disc-2.reflect-ring"],
           },
@@ -644,7 +644,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "memoria-kraken-steals",
             kind: "combat",
-            text: "Equip Water protection and Body Temp, bring Zidane, and steal Genji Helmet, Wizard Rod, and Glutton's Robe. Kraken is weak to Lightning and absorbs Water; Slow works.",
+            text: "Steal first: Have Zidane try for Genji Helmet, Wizard Rod, and Glutton's Robe before finishing Kraken's body. Equip Water protection and Body Temp. Slow can buy time; use Lightning on the body rather than Water when ready to finish.",
             detail: "Level 72 is Kraken's enemy stat; the 55,536/59,496 HP reports remain disputed, and reviewed routes set no party-level target. Kraken has two separately targetable tentacles. Removing them changes its attack options, but Lightning that hits the body and both tentacles can trigger a Waterga counter. GameFAQs lists a Common Elixir steal for each tentacle; its older monster list and RPGClassics instead list Wing Edge for the Right Tentacle. GameFAQs reports 10,001 HP per tentacle while RPGClassics lists 18,169/18,168. The guides also reverse which side uses Water-gun and Ink, so treat those component details as source-disputed. Phoenix Pinion is the body's listed guaranteed drop. GameFAQs Items lists Genji Helm at end-inventory #2 / Buy 2, matching the Perfect Game guide's two-copy maximum from Kraken and Mountain Crack #3; direct game and release verification remain open. Wizard Rod can be bought later at Black Mage Village's Disc IV Weapon Shop for 3,990 Gil. If Glutton's Robe is missed, Quale can yield it after the 99-frog milestone or Daguerreo can synthesize it for 6,000 Gil; GameFAQs Items' 8,000-Gil field is Glutton's Robe's Sell Value, not its synthesis fee; its Shops table and independent synthesis references list 6,000 Gil.",
             objectiveIds: ["disc-4.memoria.kraken-steals", "disc-4.memoria.kraken-achievement"],
           },
@@ -682,7 +682,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
       {
         id: "memoria-gate-to-space-and-lich",
         title: "Gate to Space — Lich and Excalibur II",
-        summary: "Register checkpoint 14 if needed, prepare for Lich, and collect Excalibur II if the save timer is below twelve hours.",
+        summary: "Excalibur II cutoff: the total save timer must be below 12:00:00 when you claim it after Lich. Time spent in Memoria alone does not count. Register Nero Family checkpoint 14 before advancing if needed.",
         sourceIds: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "rpgclassics-memoria", "gamefaqs-nero-brothers-71891", "gamefaqs-perfect-game-41181", "gamefaqs-memoria-79143", "gamefaqs-achievements-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "rpgclassics-synthesis"],
         preparationGuidance: lichMemoriaPreparationGuidance,
         steps: [
@@ -703,15 +703,15 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "memoria-lich-steals",
             kind: "combat",
-            text: "Before Lich, bring Zidane, remove anyone whose level is divisible by five if possible, and equip Earth protection, Antibody, Locomotion, and Devil Killer. Steal Genji Gloves, Siren's Flute, and Black Robe; attack with Fire, Wind, or Holy and apply Slow.",
+            text: "Steal first: Have Zidane try for Genji Gloves, Siren's Flute, and Black Robe before finishing Lich. Avoid bringing characters whose levels are divisible by five if possible, and equip Earth protection, Antibody, Locomotion, and Devil Killer. Apply Slow, then use Fire, Wind, or Holy when ready to finish.",
             detail: "Lich is Level 71, absorbs Earth, and halves Shadow damage. LV5 Death KOs characters whose levels are multiples of five; other threats include Death, Stop, Doom, Venom, and Earth attacks. Avoid casting Doomsday—Lich halves Shadow damage while hitting unprotected allies, so use Fire, Wind, or Holy instead. Phoenix Pinion is a guaranteed drop. If you miss a steal, Dead Pepper Dive Spot #1 yields Genji Gloves and Black Robe, Black Mage Village sells Siren's Flute on Disc IV for 7,000 Gil, and Daguerreo synthesizes Black Robe from Gaia Gear + N-Kai Armlet for 8,000 Gil. Only two Genji Gloves exist in total (from Lich and Dive Spot #1), so missing Lich's steal cannot be made up later.",
             objectiveIds: ["disc-4.memoria.lich-steals", "disc-4.memoria.lich-achievement"],
           },
           {
             id: "memoria-lich-reward-checkpoints",
             kind: "pickup",
-            text: "After Lich, use the hidden save point to the left of the doorway. Register checkpoint 15 if needed. If the total game timer is below 12:00:00, inspect the area to the right of the doorway for Excalibur II before continuing.",
-            detail: "The Excalibur II is conditional on the total save timer, not time spent in Memoria. The 12-hour route must be planned before starting a new game. After the next 'beginning' scene, register checkpoint 16 if you still need it.",
+            text: "EXCALIBUR II — BELOW 12:00:00 TOTAL SAVE TIME: After defeating Lich, inspect the broken pillar to the right of the doorway before the game clock reaches twelve hours. This is your total play time from the start of the save, not a Memoria timer.",
+            detail: "The hidden save point is left of the doorway. Register Nero Family checkpoint 15 here if needed, and checkpoint 16 after the next 'beginning' scene.",
             objectiveIds: ["disc-4.memoria.nero-checkpoint-15", "disc-4.memoria.nero-checkpoint-16", "advanced.excalibur-ii.acquire"],
           },
         ],
