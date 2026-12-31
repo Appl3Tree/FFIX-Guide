@@ -1854,7 +1854,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "aerial-ragtime-count",
             kind: "optional",
             text: "After Mount Gulug and obtaining Hilda Garde III, revisit world-map forests and answer any remaining Ragtime Mouse statements (all 16 are now available). The prompt order varies, except “You can defeat Ragtime Mouse” is always #16 and its answer is TRUE.",
-            detail: "Save before entering a forest and wait at least 20 seconds after a battle or entering the world map between attempts. Search the inline Ragtime Mouse quiz tracker on this step for the prompt that appears, then strike ONLY the red O for TRUE or the blue X for FALSE—never hit Ragtime Mouse itself or let the timer run out. Statements you answered in earlier chapters remain checked.",
+            detail: "Save before entering a forest and wait at least 20 seconds after a battle or entering the world map between attempts. Search the inline Ragtime Mouse quiz tracker on this step for the prompt that appears, then strike ONLY the red O for TRUE or the blue X for FALSE—attacking Ragtime Mouse (or hitting all targets with a group attack) makes him flee immediately without a Gil or HP penalty, whereas a wrong answer or timeout records as wrong and ends that encounter. Statements you answered in earlier chapters remain checked.",
             objectiveIds: [...ragtimeMouseQuestionObjectiveIds],
           },
           {
@@ -2668,7 +2668,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "portal-pandemonium-amdusias",
             kind: "combat",
             text: "After the cutscenes, fight Amdusias with Zidane alone. Defend or heal until Freya and Amarant join; then use Freya's Jump, Zidane's attacks, and Amarant's support or attacks. A normal KO yields its guaranteed Ether drop.",
-            detail: "Amdusias is weak to Wind and nullifies Earth. For an Excalibur II EXP plan, let Freya absorb this battle's EXP on Paths A, B, C, or Combined, or let Zidane absorb it on a Level 1 run. Stealing Tent and Ether is optional and attempts can fail. The next encounter begins immediately afterward.",
+            detail: "Amdusias has 20,926 max HP (his battle script adjusts remaining HP around the 10,000-HP scripted-boss boundary as Freya and Amarant join) and is weak to Wind while nullifying Earth. For an Excalibur II EXP plan, let Freya absorb this battle's EXP on Paths A, B, C, or Combined, or let Zidane absorb it on a Level 1 run. Stealing Tent and Ether is optional and attempts can fail. The next encounter begins immediately afterward.",
             objectiveIds: ["disc-3.portal-to-another-world.pandemonium-climax"],
           },
           {
@@ -2802,7 +2802,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "portal-pandemonium-kuja",
             kind: "combat",
             text: "Use Shell against Kuja's magic and attempt the Ether, Carabini Mail, and Light Robe steals. Do not use Reflect/Carbuncle or reduce his MP to zero; either can provoke repeated Flare Star.",
-            detail: "Kuja has roughly 42,382–52,382 HP and is vulnerable to Slow. When his HP reaches zero, a scripted Ultima reduces the party to 1 HP and ends the encounter; continue through the scenes afterward.",
+            detail: "Kuja has 42,382 max HP and is vulnerable to Slow; his transformation triggers below 10,000 HP (after 32,383 damage), when a scripted Ultima reduces the party to 1 HP and ends the encounter.",
             objectiveIds: ["disc-3.portal-to-another-world.pandemonium-boss-steals", "disc-3.portal-to-another-world.pandemonium-climax"],
           },
         ],

@@ -1129,7 +1129,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "outer-continent-ragtime-window",
             kind: "optional",
             text: "Before looping up to Conde Petie, you can detour through a world-map forest to progress Ragtime Mouse. Up to 10 of the 16 True/False questions are now available (4 early + 6 Outer Continent).",
-            detail: "Save before entering a forest and wait at least 20 seconds after a battle or entering the world map between attempts. Use the inline Ragtime Mouse quiz tracker on this step to search the statement that appears, then attack ONLY the red O for TRUE or the blue X for FALSE—never strike Ragtime Mouse itself or let the timer expire, because a wrong answer or timeout advances permanently. You can also postpone any remaining questions until Hilda Garde III after Mount Gulug.",
+            detail: "Save before entering a forest and wait at least 20 seconds after a battle or entering the world map between attempts. Use the inline Ragtime Mouse quiz tracker on this step to search the statement that appears, then attack ONLY the red O for TRUE or the blue X for FALSE—attacking Ragtime Mouse (or hitting all targets with a group attack) makes him flee immediately without a Gil or HP penalty, whereas a wrong True/False answer or timeout records as wrong and costs the all-correct bonus. You can also postpone any remaining questions until Hilda Garde III after Mount Gulug.",
             objectiveIds: [...ragtimeMouseQuestionObjectiveIds.slice(0, 10), "disc-3.aerial-exploration.ragtime-mouse"],
           },
           {
@@ -2031,7 +2031,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "return-madain-scarlet-steals",
             kind: "cutoff",
             text: "During the fight, try to steal the Ether (Common) and Poison Knuckles (Uncommon) before defeating Scarlet Hair. His evasion increases while he jumps and moves around the arena; attacks can still connect during his movement, and his “Here I go” cue marks a useful opening to strike.",
-            detail: "Defeating Scarlet Hair awards the Tent listed in his Always drop slot. Poison Knuckles can be purchased from Morrison for 5,000 Gil, and Ether has other sources, so missing either steal is a lost encounter opportunity, not permanent item loss. Published HP values disagree, and steal-rate conventions vary; no exact HP or turn count is given here.",
+            detail: "Defeating Scarlet Hair awards the Tent listed in his Always drop slot. Poison Knuckles can be purchased from Morrison for 5,000 Gil, and Ether has other sources, so missing either steal is a lost encounter opportunity, not permanent item loss. Scarlet Hair takes 8,985 damage to end the scripted fight (18,985 internal max HP, ending below 10,000 HP).",
             objectiveIds: ["disc-2.return-to-madain-sari.scarlet-hair-steals"],
           },
           {

@@ -7,7 +7,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-1.alexandria",
     overview: "Open aboard the Prima Vista as Zidane, then switch to Vivi in Alexandria. Sweep the town, clear its optional events, follow the performance into the castle, and escape aboard the airship. The chapter ends at the Evil Forest crash site.",
-    timedRouteNote: "Target 00:08:25 at the Alexandria Steeple and 00:17:32 at the castle Guardhouse, with 100/100 applause for the first Moonstone. Budgeting Jump Rope early adds roughly +1:30 for 50 jumps or +8:00 for 1,000 jumps (projecting 11:21:07 at Excalibur II with no other detours). On a Combined Excalibur II run, only 7:08 of buffer remains after other detours, so doing 1,000 jumps early exceeds that margin by 0:52 unless at least 52 seconds are saved elsewhere. Instead, reach 51 jumps for Kupo's letter now and return for the 1,000-jump key item after Excalibur II. Skip Ruby's optional three-minute secret scene and defer recoverable pickups; adjust pacing as needed on PAL or modern releases.",
+    timedRouteNote: "Target 00:08:25 at the Alexandria Steeple and 00:17:32 at the castle Guardhouse, with 100/100 applause for the first Moonstone. Budgeting Jump Rope early adds roughly +1:30 for 50 jumps or +8:00 for 1,000 jumps (projecting 11:21:07 at Excalibur II with no other detours). On a Combined Excalibur II run, only 7:08 of buffer remains after other detours, so doing 1,000 jumps early exceeds that margin by 0:52 unless at least 52 seconds are saved elsewhere. Instead, reach 50 consecutive jumps for Kupo's letter now (a 51st jump is not needed) and return for the 1,000-jump key item after Excalibur II. Skip Ruby's optional three-minute secret scene and defer recoverable pickups; adjust pacing as needed on PAL or modern releases.",
     sections: [
       {
         id: "tantalus-opening",
@@ -88,14 +88,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
       {
         id: "alexandria-side-activities",
         title: "Optional town activity — Jump Rope",
-        summary: "Jump Rope is right beside the Ticket Booth in the Square. You can play now (51+ jumps unlocks a bonus Mognet letter at the castle) or return later on Disc III.",
+        summary: "Jump Rope is right beside the Ticket Booth in the Square. You can play now (50 consecutive jumps unlocks a bonus Mognet letter at the castle) or return later on Disc III.",
         sourceIds: ["gamefaqs-alexandria-71891", "gamefaqs-story-minigames-71891", "gamefaqs-achievements-71891", "gamefaqs-perfect-game-41181", "gamefaqs-jump-rope-71891", "game8-jump-rope", "jegged-alexandria", "vgkami-alexandria", "steam-achievements", "playstationtrophies-FFIX-list", "xboxachievements-final-fantasy-ix", "xboxachievements-FFIX-list", "ios-game-center-achievements", "android-google-play-achievements"],
         steps: [
           {
             id: "jump-rope",
             kind: "optional",
             text: "Talk to the three girls beside the Ticket Booth to play Jump Rope. Rewards: 10 Gil (20 jumps), Cactuar Card (50), Genji Card (100), Alexandria Card (200), Tiger Racket Card (300), and the King of Jump Rope key item (1,000 consecutive jumps).",
-            detail: "Reaching 100 jumps unlocks Skip to My Lou and 1,000 unlocks Hail to the King. Reaching at least 51 jumps on Disc I also unlocks Kupo's bonus Jump Rope letter in Alexandria Castle. You can come back for 1,000 jumps later on Disc III if you prefer.",
+            detail: "Reaching 100 jumps unlocks Skip to My Lou and 1,000 unlocks Hail to the King. Reaching 50 consecutive jumps on Disc I also unlocks Kupo's bonus Jump Rope letter in Alexandria Castle (you do not need a 51st jump). You can come back for 1,000 jumps later on Disc III if you prefer.",
             objectiveIds: ["disc-1.alexandria.jump-rope-king"],
           },
         ],
@@ -194,7 +194,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "guardhouse-pickup-mognet",
             kind: "save",
-            text: "Go back to the guardhouse where Zidane and Blank started. Pick up the Phoenix Down in the lower-left corner and save with Mosh. If you jumped rope 51 times in a row, choose Mognet to read Kupo’s letter. If you miss it now, check with Mosh when you return to Alexandria on Disc II. This letter is just for reading; it isn’t one of the 27 letters you deliver.",
+            text: "Go back to the guardhouse where Zidane and Blank started. Pick up the Phoenix Down in the lower-left corner and save with Mosh. If you jumped rope 50 times in a row, choose Mognet to read Kupo’s letter. If you miss it now, check with Mosh when you return to Alexandria on Disc II. This letter is just for reading; it isn’t one of the 27 letters you deliver.",
             objectiveIds: ["disc-1.alexandria.jump-rope-mognet-letter"],
           },
           {
@@ -502,7 +502,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "ice-ragtime-mouse-safety",
             kind: "optional",
-            text: "In the forests on the world map, Ragtime Mouse may challenge you to a true-or-false quiz. Attack the red O for true or the blue X for false, and never hit Ragtime Mouse itself.",
+            text: "In the forests on the world map, Ragtime Mouse may challenge you to a true-or-false quiz. Attack the red O for true or the blue X for false. Attacking Ragtime Mouse (or hitting all targets with a group attack) makes him flee immediately with no Gil or HP penalty.",
             detail: "Save before looking for the quiz. Wait at least 20 seconds after a battle or entering the world map, then walk in a forest. Up to 4 of the 16 statements can appear now. Use the quiz answers on this page; a wrong answer or timeout moves on to the next statement and costs you Beating the Ragtime Blues. You can leave all 16 until later without missing any.",
             objectiveIds: [...ragtimeMouseQuestionObjectiveIds.slice(0, 4), "disc-3.aerial-exploration.ragtime-mouse"],
           },
@@ -1613,7 +1613,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "burmecia-beatrix-steals",
             kind: "combat",
             text: "In the Beatrix battle, have Vivi try Slow if available, keep the party alive, and use Zidane to attempt the Common Phoenix Down and Uncommon Chain Plate steals first; either chance-based attempt can fail. Try for the Rare Mythril Sword only if the early copy matters; that attempt can fail too, and later shops provide the weapon. Heal or revive with other characters and stop stealing if the party is in danger. The battle ends after Beatrix takes her tenth turn or her HP reaches zero; her finisher leaves the party at 1 HP.",
-            detail: "Her scripted finisher is Stock Break (or Climhazzard); Mythril Sword has a very low steal rate and later shop sources.",
+            detail: "Beatrix has 3,630 HP in Burmecia and ends the fight with her scripted finisher (Stock Break or Climhazzard) after the HP condition or ten turns; Mythril Sword has a very low steal rate and later shop sources.",
             objectiveIds: ["disc-1.burmecia.beatrix-steals"],
           },
           {

@@ -317,7 +317,7 @@ const objectiveRecords: GameObjective[] = [
   },
   {
     id: "disc-1.alexandria.jump-rope-mognet-letter",
-    title: "Read Kupo's Jump Rope letter from Mosh (51-jump Disc I safe target)",
+    title: "Read Kupo's Jump Rope letter from Mosh (50-jump Disc I target)",
     category: "side-content",
     sourceIds: ["gamefaqs-jump-rope-71891", "vgr-no-spoiler-walkthrough", "gamefaqs-jump-rope-board-60852153", "game8-jump-rope", "gamefaqs-moogle-faq-23306", "gamefaqs-perfect-game-41181", "steam-missable-content-guide-2988011418", "elitegrindlab-prima-vista", "jegged-alexandria-castle", "jegged-return-to-alexandria-castle", "gamerguides-alexandria", "cour89-mognet-letters", "flactem-disc-3-treno"],
     chapterIds: ["disc-1.alexandria", "disc-2.return-to-alexandria", "disc-3.trouble-on-the-home-front"],

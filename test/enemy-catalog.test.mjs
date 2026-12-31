@@ -3196,7 +3196,7 @@ test("Scarlet Hair preparation keeps Zidane's level open and preserves the movem
   assert.match(jegged?.notes ?? "", /Zidane can still hit it/);
   assert.match(gamerGuides?.notes ?? "", /waiting for “Here I go”/);
   assert.match(fightStep?.text ?? "", /while Jegged says attacks can still hit/);
-  assert.match(fightStep?.detail ?? "", /no exact HP or turn count/);
+  assert.match(fightStep?.detail ?? "", /8,985 damage.*18,985 internal max HP/);
 });
 
 test("Quale preparation keeps the 99-frog trigger optional and records sourced countermeasures", () => {

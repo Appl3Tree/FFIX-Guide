@@ -48,7 +48,7 @@ const blueMagicRows: BlueMagicRow[] = [
   { abilityName: "Mustard Bomb", mpCost: 10, effect: "Attempts to inflict Heat on one enemy (30% base accuracy).", sourceIds: blueMagicSources },
   {
     abilityName: "Magic Hammer", mpCost: 2,
-    effect: "Damages one enemy's MP by a random amount.", sourceIds: blueMagicSources,
+    effect: "Removes a uniformly random amount of MP from 0 up to the target's current MP.", sourceIds: blueMagicSources,
   },
   { abilityName: "Auto-Life", mpCost: 14, effect: "Applies Auto-Life to one target.", sourceIds: blueMagicSources },
 ];

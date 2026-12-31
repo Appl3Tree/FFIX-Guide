@@ -319,7 +319,6 @@ const zidaneActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] 
     equipmentNames: ["Gladius", "Sargatanas"],
     apSourceIds: ["piggyback-ffix-sample-pages", "rpgclassics-abilities"],
     detailSourceIds: ["rpgclassics-abilities", "cavesofnarshe-ff9-thief-skills", "gamefaqs-abilities-71891"],
-    mpDisputed: true,
   },
   {
     abilityName: "Sacrifice",
@@ -338,7 +337,6 @@ const zidaneActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] 
     equipmentNames: ["Gladius", "Exploda", "Rune Tooth", "The Tower", "Thief Hat"],
     apSourceIds: ["piggyback-ffix-sample-pages", "rpgclassics-abilities", "almar-ffix-abilities"],
     detailSourceIds: ["gamefaqs-abilities-71891", "rpgclassics-abilities"],
-    apDisputed: true,
   },
   {
     abilityName: "Thievery",
@@ -728,7 +726,7 @@ const steinerActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[]
     effect: "Intended to deal heavy Thunder-elemental damage to one enemy.",
     equipmentNames: ["Defender", "Ragnarok"],
     apSourceIds: steinerActionApSources, detailSourceIds: steinerActionDetailSources,
-    versionTip: "On the original PlayStation, Thunder Slash often misses. When it connects, it deals 19% of the target’s maximum HP.",
+    versionTip: "An accuracy bug from the original PlayStation remains in modern ports and remasters, so player and guest Thunder Slash nearly always misses (19% max HP Thunder damage if it lands). Boss Beatrix uses a separate working version.",
   },
   {
     abilityName: "Stock Break", apToMaster: 35, mpCost: 26,
@@ -748,7 +746,6 @@ const steinerActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[]
     effect: "Deals extreme physical damage to one enemy using the equipped weapon's element.",
     equipmentNames: ["Ragnarok"],
     apSourceIds: steinerActionApSources, detailSourceIds: steinerActionDetailSources,
-    mpDisputed: true,
   },
 ];
 
@@ -1009,10 +1006,9 @@ const amarantActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[]
   },
   {
     abilityName: "Spare Change", apToMaster: 90, mpCost: null,
-    effect: "Throws Gil at one enemy; the damage and Gil spent depend on Amarant's level and Spirit.",
+    effect: "Throws Gil (Amarant's level × 101) at one enemy; damage scales with Gil spent, Spirit, and Gil owned.",
     equipmentNames: ["Poison Knuckles", "Rune Claws"],
     apSourceIds: amarantActionApSources, detailSourceIds: amarantActionDetailSources,
-    apDisputed: true,
   },
 ];
 

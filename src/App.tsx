@@ -1626,7 +1626,7 @@ function ExcaliburTimer({ profile, onRecordCheckpoint }: {
         <strong>{remainingSeconds === null ? "—" : remainingSeconds <= 0 ? "Cutoff reached" : formatClock(remainingSeconds)}</strong>
         <small>{remainingSeconds === null ? "Enter your save-file clock above." : remainingSeconds <= 0 ? "Reach Memoria's Gate to Space with under 12:00:00 on the clock to collect Excalibur II." : "Save with less than 12 hours on the game clock to collect the weapon."}</small>
       </div>
-      <p className="checkpoint-source-note">These target times are for Paths A, B, and Level 1 on the original North American PlayStation version. Check the time on your save, not a stopwatch, especially if you use a speed boost.</p>
+      <p className="checkpoint-source-note">These target times are for Paths A, B, and Level 1 on the original North American PlayStation version. In modern Remastered releases, High Speed Mode speeds up gameplay without speeding up the in-game clock — always check the time on your save file rather than a stopwatch.</p>
       <details className="checkpoint-timer-evidence">
         <summary>Timer rules and version differences</summary>
         <ul>

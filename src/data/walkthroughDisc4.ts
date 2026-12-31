@@ -526,7 +526,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "memoria-maliris-steals",
             kind: "combat",
             text: "Steal first: Have Zidane try for Genji Armor, Ultima Sword, and Masamune before dealing lethal damage to Maliris. Equip Fire resistance and Body Temp. Soul Blade with Ultima Weapon can put Maliris to Sleep while you steal. When ready to finish, use Ice rather than Fire.",
-            detail: "Maliris (Level 72, 56,497–59,497 HP) uses Firaga, physical sword attacks, Reflect, and Mustard Bomb (which inflicts Heat). She also casts Raining Swords on the entire party as she falls, so heal up before delivering the final hit. Defeating her drops a Phoenix Pinion. If you miss her steals, a second Genji Armor comes from Chocograph #21 (two is the maximum total), Ultima Sword can be bought in Daguerreo on Disc IV for 14,000 Gil, and Masamune can be synthesized at Black Cat on Disc IV from Zorlin Shape + Orichalcon for 16,000 Gil.",
+            detail: "Maliris (Level 72; 59,497 HP) uses Firaga, physical sword attacks, Reflect, and Mustard Bomb (which inflicts Heat). She also casts Raining Swords on the entire party as she falls, so heal up before delivering the final hit. Defeating her drops a Phoenix Pinion. If you miss her steals, a second Genji Armor comes from Chocograph #21 (two is the maximum total), Ultima Sword can be bought in Daguerreo on Disc IV for 14,000 Gil, and Masamune can be synthesized at Black Cat on Disc IV from Zorlin Shape + Orichalcon for 16,000 Gil.",
             objectiveIds: ["disc-4.memoria.maliris-steals", "disc-4.memoria.maliris-achievement"],
           },
           {
@@ -585,7 +585,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "memoria-tiamat-steals",
             kind: "combat",
             text: "Steal first: Have Zidane try for Blood Sword, Feather Boots, and Grand Helm before finishing Tiamat. Equip Wind resistance, Body Temp, and Loudmouth if available. Use Sleep or Slow while stealing, then attack with Ice.",
-            detail: "Tiamat (Level 72, 56,497–59,494 HP) absorbs Wind and can cast Float on your party, then follow up with Snort to remove floating characters from battle—avoid attacking while anyone is floating. Tiamat can also drain stats and MP and deal Fire damage that may inflict Heat, and drops a Wing Edge upon defeat. This is your last chance to steal a Grand Helm unless you can synthesize one at Black Cat on Disc IV from Cross Helm + Power Belt (synthesizing a Power Belt requires Glass Buckle + Chain Mail; Cross Helm is still sold at Ipsen's Castle, while Chain Mail is no longer sold after Disc II).",
+            detail: "Tiamat (Level 72; 59,494 HP) absorbs Wind and can cast Float on your party, then follow up with Snort to remove floating characters from battle—avoid attacking while anyone is floating. Tiamat can also drain stats and MP and deal Fire damage that may inflict Heat, and drops a Wing Edge upon defeat. This is your last chance to steal a Grand Helm unless you can synthesize one at Black Cat on Disc IV from Cross Helm + Power Belt (synthesizing a Power Belt requires Glass Buckle + Chain Mail; Cross Helm is still sold at Ipsen's Castle, while Chain Mail is no longer sold after Disc II).",
             objectiveIds: ["disc-4.memoria.tiamat-steals", "disc-4.memoria.tiamat-achievement"],
           },
           {
@@ -615,7 +615,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "memoria-hades",
             kind: "optional",
             text: "In the underwater Birth room, search behind the large rock formation and keep pressing the interaction button until a voice answers. Save and heal nearby, prepare against Shadow damage and status effects, then agree to fight Hades. If you want Reflect Ring, Running Shoes, Battle Boots, or Robe of Lords, steal first with Zidane before finishing the fight.",
-            detail: "There is no field icon for this hidden encounter. Aim for around Level 60–70, though strong abilities and status-counter equipment matter more than level. Hades (Level 92, 55,535–65,535 HP) absorbs Shadow and nullifies Earth, so rely on Holy attacks and Slow. Equip Clear Headed, Body Temp, Auto-Haste, Auto-Regen, Auto-Life, and other status protections. You can steal Reflect Ring, Running Shoes, Battle Boots, and Robe of Lords, and he drops a Wing Edge. Hades is your last steal opportunity for Running Shoes, though you can still synthesize a pair at Black Mage Village on Disc IV from Battle Boots + Emerald for 12,000 Gil (remember that the Friendly Jabberwock also wants an Emerald). Defeating Hades immediately opens his synthesis shop at this same spot. If you skip this fight now, you can still come back for it before challenging Kuja.",
+            detail: "There is no field icon for this hidden encounter. Aim for around Level 60–70, though strong abilities and status-counter equipment matter more than level. Hades (Level 92; 65,535 max HP — ends at 10,000 HP after 55,535 damage) absorbs Shadow and nullifies Earth, so rely on Holy attacks and Slow. Equip Clear Headed, Body Temp, Auto-Haste, Auto-Regen, Auto-Life, and other status protections. You can steal Reflect Ring, Running Shoes, Battle Boots, and Robe of Lords, and he drops a Wing Edge. Hades is your last steal opportunity for Running Shoes, though you can still synthesize a pair at Black Mage Village on Disc IV from Battle Boots + Emerald for 12,000 Gil (remember that the Friendly Jabberwock also wants an Emerald). Defeating Hades immediately opens his synthesis shop at this same spot. If you skip this fight now, you can still come back for it before challenging Kuja.",
             objectiveIds: ["disc-4.memoria.hades", "disc-4.memoria.hades-steals", "disc-2.reflect-ring"],
           },
           {
@@ -645,7 +645,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "memoria-kraken-steals",
             kind: "combat",
             text: "Steal first: Have Zidane try for Genji Helmet, Wizard Rod, and Glutton's Robe before finishing Kraken's body. Equip Water protection and Body Temp. Slow can buy time; use Lightning on the body rather than Water when ready to finish.",
-            detail: "Kraken (Level 72, 55,536–59,496 HP) has two separately targetable tentacles (roughly 10,001–18,169 HP each) that use Water-gun and Ink. Taking out the tentacles reduces its attack options, though hitting the body and both tentacles at once with Lightning can trigger a Waterga counter. You can steal Elixir (or potentially Wing Edge from the Right Tentacle) from the tentacles, and the body drops a Phoenix Pinion. If you miss Kraken's steals, Mountain Crack #3 provides the only other Genji Helm (two maximum total), Wizard Rod is sold at Black Mage Village's Disc IV Weapon Shop for 3,990 Gil, and Glutton's Robe can be obtained from Quale after catching 99 frogs or synthesized in Daguerreo for 6,000 Gil.",
+            detail: "Kraken (Level 72; 59,496 max HP — ends after 55,536 damage, leaving 3,960 HP at its death transition) has two separately targetable tentacles (roughly 10,001–18,169 HP each) that use Water-gun and Ink. Taking out the tentacles reduces its attack options, though hitting the body and both tentacles at once with Lightning can trigger a Waterga counter. You can steal Elixir (or potentially Wing Edge from the Right Tentacle) from the tentacles, and the body drops a Phoenix Pinion. If you miss Kraken's steals, Mountain Crack #3 provides the only other Genji Helm (two maximum total), Wizard Rod is sold at Black Mage Village's Disc IV Weapon Shop for 3,990 Gil, and Glutton's Robe can be obtained from Quale after catching 99 frogs or synthesized in Daguerreo for 6,000 Gil.",
             objectiveIds: ["disc-4.memoria.kraken-steals", "disc-4.memoria.kraken-achievement"],
           },
           {
@@ -782,7 +782,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "final-preparations-ragtime-mouse",
             kind: "optional",
             text: "Before approaching Kuja, finish any remaining Ragtime Mouse statements in a world-map forest, then meet it once more after question 16 to claim the final reward. The quiz remains available on Disc IV.",
-            detail: "Save before entering a forest and use the inline Ragtime Mouse quiz tracker right on this step to search each statement. Attack ONLY the red O for TRUE or the blue X for FALSE—never hit Ragtime Mouse itself or let the timer expire, because a wrong answer or timeout advances past that statement permanently. Even if you missed a question earlier, 13+ correct answers still earn the Protect Ring; all 16 correct earn Beating the Ragtime Blues.",
+            detail: "Save before entering a forest and use the inline Ragtime Mouse quiz tracker right on this step to search each statement. Attack ONLY the red O for TRUE or the blue X for FALSE—attacking Ragtime Mouse (or hitting all targets with a group attack) makes him flee immediately without a Gil or HP penalty, whereas a wrong True/False answer or timeout records as wrong and ends that encounter. Even if you missed a question earlier, 13+ correct answers still earn the Protect Ring; all 16 correct earn Beating the Ragtime Blues.",
             objectiveIds: [...ragtimeMouseQuestionObjectiveIds, "disc-3.aerial-exploration.ragtime-mouse"],
           },
           {
@@ -898,7 +898,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "final-battle-final-save",
             kind: "save",
             text: "Save at the Crystal World orb, heal, and confirm the final party. If you are collecting Trance Kuja's steal table, include Zidane. Remove Auto-Reflect; protect against Holy, and protect against Shadow only if you plan to use Doomsday.",
-            detail: "Level 76 is Trance Kuja's enemy stat, not a party target; HP reports differ by one point. A well-prepared offensive group such as Zidane, Dagger, Vivi, and Steiner is one option. Man Eater can boost damage against Kuja. Once you run toward him, the final sequence begins; there is no return to the save point after the boss battles.",
+            detail: "Trance Kuja is Level 76 with 55,535 max HP; he casts Ultima and ends the fight below 10,000 HP (after 45,536 damage). A well-prepared offensive group such as Zidane, Dagger, Vivi, and Steiner is one option. Man Eater can boost damage against Kuja. Once you run toward him, the final sequence begins; there is no return to the save point after the boss battles.",
             objectiveIds: ["disc-4.final-preparations.final-audit", "disc-4.final-preparations.hammer-ending"],
           },
         ],
@@ -920,7 +920,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "final-battle-kuja-fight",
             kind: "combat",
             text: "Use strong physical or magical attacks and keep the party healed. Slow can help. Avoid Reflect and Carbuncle's Reflect effect, and be ready for Flare Star if Kuja retaliates near defeat.",
-            detail: "Kuja uses Flare and Holy, can heal himself with Curaga, and counters Reflect with Flare Star. Published HP values conflict, so none is used here. When his HP is depleted, a scripted Ultima ends the fight and starts the next scene; continue rather than reloading unless you need to retry the steal table.",
+            detail: "Kuja uses Flare and Holy, can heal himself with Curaga, and counters Reflect with Flare Star. Trance Kuja has 55,535 max HP and casts Ultima to end the fight once his HP drops below 10,000 (45,536 damage); continue rather than reloading unless you need to retry the steal table.",
             objectiveIds: ["disc-4.the-final-battle.trance-kuja"],
           },
         ],

@@ -56,7 +56,7 @@ export const excalibur2CollectionCompatibility: ExcaliburCollectionCompatibility
   {
     id: "combined-jump-rope",
     label: "Combined timer budget and Jump Rope",
-    detail: "The Combined route leaves 7:08 to spare. Plan around 1:30 for 50 jumps or 8:00 for 1,000, which would put you 0:52 behind if you keep the same pace elsewhere. Go for 51 jumps on Disc I to get Kupo’s letter, then come back on Disc III or later for 1,000 jumps after picking up Excalibur II.",
+    detail: "The Combined route leaves 7:08 to spare. Plan around 1:30 for 50 jumps or 8:00 for 1,000, which would put you 0:52 behind if you keep the same pace elsewhere. Go for 50 consecutive jumps on Disc I to unlock Kupo’s letter (a 51st jump is not required), then come back on Disc III or later for 1,000 jumps after picking up Excalibur II.",
     sourceIds: ["gamefaqs-perfect-game-41181", "gamefaqs-jump-rope-71891"],
     sourceLinks: [
       {
@@ -136,7 +136,7 @@ export const excalibur2TimerEvidence: ExcaliburTimerEvidence[] = [
   {
     id: "retail-high-speed",
     label: "Retail remaster high-speed mode",
-    detail: "Modern releases include a High Speed Mode booster that speeds up gameplay; monitor your in-game save clock while using it, as timer behavior during fast-forward may affect your 12-hour pace.",
+    detail: "In modern Remastered releases, High Speed Mode speeds up gameplay without speeding up the in-game clock, saving real-world time without burning your under-12-hour Excalibur II budget. Always track your save-file clock rather than a real-world stopwatch.",
     sourceIds: ["steam-pc-manual", "nintendo-switch-store", "squareenix-ps4-faq"],
   },
   {

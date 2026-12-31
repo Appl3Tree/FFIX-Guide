@@ -49,7 +49,7 @@ export const sideContentRecords: SideContentRecord[] = [
     name: "Jump Rope",
     kind: "minigame",
     window: "Disc I Alexandria (and Alexandria Steeple from Disc III On the High Seas through Disc IV Return to Gaia with Vivi or Eiko)",
-    summary: "Reach 51 jumps early for Kupo's Jump Rope Mognet letter and 1,000 consecutive jumps for the King of Jump Rope key item and Hail to the King achievement on supported catalogs. After Alexandria is damaged, Jump Rope reopens inside the Alexandria Steeple with Vivi or Eiko.",
+    summary: "Reach 50 consecutive jumps early for Kupo's Jump Rope Mognet letter (a 51st jump is not required) and 1,000 consecutive jumps for the King of Jump Rope key item and Hail to the King achievement on supported catalogs. After Alexandria is damaged, Jump Rope reopens inside the Alexandria Steeple with Vivi or Eiko.",
     chapterIds: ["disc-1.alexandria", "disc-3.on-the-high-seas", "disc-4.return-to-gaia"],
     objectiveIds: [
       "disc-1.alexandria.jump-rope-mognet-letter",
@@ -467,7 +467,7 @@ export const sideContentRecords: SideContentRecord[] = [
     name: "The Master Synthesist",
     kind: "optional-boss",
     window: "Disc IV Memoria (The Place of Memory; before final commit)",
-    summary: "Find and defeat the hidden boss Hades behind the coral ledge in Memoria to steal his one-time gear and unlock his exclusive Legendary Synthesis Shop (including Pumice, Save the Queen, Robe of Lords, and Tin Armor). Published HP values conflict (55,535 vs. 65,535).",
+    summary: "Find and defeat the hidden boss Hades behind the coral ledge in Memoria (65,535 max HP; battle ends at 10,000 HP after 55,535 damage) to steal his one-time gear and unlock his exclusive Legendary Synthesis Shop (including Pumice, Save the Queen, Robe of Lords, and Tin Armor).",
     chapterIds: ["disc-4.memoria", "disc-4.final-preparations"],
     objectiveIds: [
       "disc-4.memoria.hades-steals",

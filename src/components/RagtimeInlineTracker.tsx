@@ -85,7 +85,7 @@ export function RagtimeInlineTracker({ mode, onToggleObjective, isObjectiveCompl
   const body = (
     <div className="ragtime-tracker-body">
       <p className="ragtime-rules">
-        Attack <strong>red O (True)</strong> or <strong>blue X (False)</strong> — never hit Ragtime Mouse or time out.
+        Attack <strong>red O (True)</strong> or <strong>blue X (False)</strong>. Hitting Ragtime Mouse (or using a group attack) makes him flee with no Gil or HP penalty; wrong answers or timeouts count as wrong.
         Save before hunting forests! <strong>13+ correct = Protect Ring; 16/16 = Beating the Ragtime Blues + max Gil.</strong>
       </p>
       <label className="synthesis-reference-search ragtime-tracker-search">

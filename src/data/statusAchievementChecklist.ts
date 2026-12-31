@@ -40,8 +40,8 @@ const entries: Omit<AchievementStatusChecklistItem, "id">[] = [
   { status: "Stop", group: "detrimental", method: "Cast Stop with Vivi.", confidence: "sourced-route", sourceIds: [trophyRoute, xboxRoute, statusIndexSourceId] },
   { status: "Venom", group: "detrimental", method: "Let a Venom attack land from Whale Zombie, Grand Dragon, or Chimera.", confidence: "sourced-route", sourceIds: [trophyRoute, xboxRoute, statusIndexSourceId] },
   { status: "Doom / Death Sentence", group: "detrimental", method: "Let Ash's Doom attack land in Memoria, or take Doom from Tantarian.", confidence: "sourced-route", note: "This status is also labeled Death Sentence in some versions.", sourceIds: [trophyRoute, xboxRoute, statusIndexSourceId, pcManual] },
-  { status: "Critical HP", group: "detrimental", method: "Lower the tracked character's HP until the in-game status display shows Critical HP.", confidence: "candidate-status", note: "", sourceIds: [statusIndexSourceId, pcManual] },
-  { status: "KO", group: "detrimental", method: "Allow the tracked character to reach 0 HP, then revive them before leaving battle.", confidence: "candidate-status", note: "", sourceIds: [statusIndexSourceId, pcManual] },
+  { status: "Critical HP", group: "detrimental", method: "Lower the tracked character's HP until the in-game status display shows Critical HP.", confidence: "candidate-status", note: "Derived HP state rather than an independently stackable status flag — do not rely on it alone for the achievement.", sourceIds: [statusIndexSourceId, pcManual] },
+  { status: "KO", group: "detrimental", method: "Allow the tracked character to reach 0 HP, then revive them before leaving battle.", confidence: "candidate-status", note: "Derived HP state rather than an independently stackable status flag — do not rely on it alone for the achievement.", sourceIds: [statusIndexSourceId, pcManual] },
 ];
 
 export const aCleanBillStatusChecklist: AchievementStatusChecklistItem[] = entries.map((entry) => ({

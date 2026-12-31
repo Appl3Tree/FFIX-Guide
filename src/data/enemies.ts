@@ -4299,7 +4299,7 @@ const ragtimeMouseEncounters: EnemyEncounter[] = [
     objectiveIds: [ragtimeMouseObjectiveId],
     missableIds: [ragtimeMouseMissableId],
     cutoffIds: ["cutoff.ragtime-mouse.first-quiz-window", "cutoff.ragtime-mouse.before-final-battle"],
-    notes: ["This formation is a quiz interface, not ordinary combat. Attack only the red True or blue False target; striking Ragtime Mouse, timing out, or group-casting can invalidate or lose the response according to caveats. Encounter windows are cumulative and all questions remain available after Hilda Garde III."],
+    notes: ["This formation is a quiz interface, not ordinary combat. Attack only the red True or blue False target; attacking Ragtime Mouse or hitting all targets with a group attack makes him flee immediately with no Gil or HP penalty, while a wrong answer or timeout records as wrong and ends that encounter. Encounter windows are cumulative and all questions remain available after Hilda Garde III."],
   },
 ];
 
@@ -4948,7 +4948,7 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
       sourcedFact("attack", "Ultima", ["gamefaqs-portal-to-another-world-71891", "ffsky-monster-encyclopedia-k"], "A scripted attack follows the battle and reduces the party to 1 HP."),
     ],
     blueMagic: [],
-    strategies: [{ title: "Use Shell and avoid provoking Flare Star", detail: "Shell helps against Kuja's magic. Do not cast Reflect or use Carbuncle's Reflect effect; reducing his MP to zero provokes repeated Flare Star. Attempt to steal Ether, Carabini Mail, and Light Robe before victory.", sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium"] }],
+    strategies: [{ title: "Use Shell and avoid provoking Flare Star", detail: "Kuja has 42,382 max HP and transforms below 10,000 HP (32,383 damage). Shell helps against his magic. Do not cast Reflect or use Carbuncle's Reflect effect; reducing his MP to zero provokes repeated Flare Star. Attempt to steal Ether, Carabini Mail, and Light Robe before victory.", sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium"] }],
     preparationGuidance: {
       levelRationale: "Level 64 as Kuja's enemy stat; neither sets a party-level target.",
       difficultyAssessment: "Kuja is the last fight in Pandemonium's consecutive boss sequence and relies on magic such as Demi and Thundaga. Reflect or reducing his MP to zero can provoke repeated Flare Star; a scripted Ultima follows his defeat.",
@@ -5187,7 +5187,7 @@ const returnMadainSariEnemyRecords: EnemyRecord[] = [
     ],
     blueMagic: [],
     strategies: [
-      { title: "Attempt both steals before winning", detail: "Ether is in the Common slot and Poison Knuckles in the Uncommon slot. The encounter is one-time, but both item types are obtainable from other sources; no steal odds or number of attempts is promised here.", sourceIds: scarletHairSources },
+      { title: "Attempt both steals before winning", detail: "Scarlet Hair ends the scripted fight after 8,985 damage (18,985 internal max HP, ending below 10,000 HP). Ether is in the Common slot and Poison Knuckles in the Uncommon slot. The encounter is one-time, but both item types are obtainable from other sources; no steal odds or number of attempts is promised here.", sourceIds: scarletHairSources },
       { title: "Time attacks for the return cue", detail: "Scarlet Hair spends time jumping around with higher evasion. Use the spoken “Here I go” cue as an opening to attack or try another steal, and keep Zidane healed during the solo fight.", sourceIds: ["gamefaqs-return-to-madain-sari-71891", "jegged-return-to-madain-sari", "gamerguides-revisiting-madain-sari"] },
     ],
     preparationGuidance: scarletHairPreparationGuidance,
@@ -5559,7 +5559,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     ],
     blueMagic: [],
     strategies: [
-      { title: "Nullify or absorb Shadow", detail: "Doomsday deals heavy Shadow damage and can heal Hades. Use equipment that nullifies or absorbs Shadow; halving Shadow damage is not enough.", sourceIds: ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades-guide"] },
+      { title: "Nullify or absorb Shadow", detail: "Hades has 65,535 max HP and ends the fight at 10,000 HP (55,535 damage). Doomsday deals heavy Shadow damage and can heal Hades. Use equipment that nullifies or absorbs Shadow; halving Shadow damage is not enough.", sourceIds: ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades-guide"] },
       { title: "Steal before finishing the fight", detail: "The four equipment steals are available only during this optional one-time encounter. Slow can help control Hades while Zidane attempts the selected steals; protect against Heat and status effects.", sourceIds: hadesEncounterSources },
     ],
     preparationGuidance: hadesPreparationGuidance,
@@ -5606,7 +5606,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     ],
     blueMagic: [],
     strategies: [
-      { title: "Protect against Fire and Heat", detail: "Use Fire-resistant or absorbing equipment and Body Temp. Keep the party's HP high before finishing the fight because Raining Swords follows the defeat.", sourceIds: memoriaEnemySources },
+      { title: "Protect against Fire and Heat", detail: "Maliris has 59,497 HP. Use Fire-resistant or absorbing equipment and Body Temp. Keep the party's HP high before finishing the fight because Raining Swords follows the defeat.", sourceIds: memoriaEnemySources },
       { title: "Sleep while Zidane steals", detail: "Ultima Weapon's Soul Blade can inflict Sleep. Attempt the three equipment steals before using Ice attacks to finish Maliris.", sourceIds: memoriaEnemySources },
     ],
     preparationGuidance: malirisMemoriaPreparationGuidance,
@@ -5654,7 +5654,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     ],
     blueMagic: [],
     strategies: [
-      { title: "Sleep the guardian during the steal attempt", detail: "Sleep can suppress Tiamat while Zidane works through the one-fight steal table. Keep Body Temp equipped for Jet Fire's Heat effect.", sourceIds: memoriaEnemySources },
+      { title: "Sleep the guardian during the steal attempt", detail: "Tiamat has 59,494 HP. Sleep can suppress Tiamat while Zidane works through the one-fight steal table. Keep Body Temp equipped for Jet Fire's Heat effect.", sourceIds: memoriaEnemySources },
       { title: "Avoid the Snort counter", detail: "Do not attack Tiamat while a party member is floating. Wait for Float to expire or use Dispel before attacking; prepare Wind and Fire protection.", sourceIds: memoriaEnemySources },
     ],
     preparationGuidance: tiamatMemoriaPreparationGuidance,
@@ -5701,7 +5701,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     ],
     blueMagic: [],
     strategies: [
-      { title: "Equip Water protection and Body Temp", detail: "Water resistance or absorption sharply reduces Kraken's main damage. Body Temp prevents Freeze; Bright Eyes helps with Ink's Darkness.", sourceIds: memoriaEnemySources },
+      { title: "Equip Water protection and Body Temp", detail: "Kraken has 59,496 max HP and dies after 55,536 damage (leaving 3,960 HP at its death transition). Water resistance or absorption sharply reduces Kraken's main damage. Body Temp prevents Freeze; Bright Eyes helps with Ink's Darkness.", sourceIds: memoriaEnemySources },
       { title: "Use Lightning after Zidane finishes stealing", detail: "Lightning exploits Kraken's weakness. The two tentacles enable Water-gun and Ink; each can be targeted separately. Their individual stats and loot appear in the component records.", sourceIds: memoriaEnemySources },
     ],
     preparationGuidance: krakenMemoriaPreparationGuidance,
@@ -5919,7 +5919,7 @@ const finalBattleEnemyRecords: EnemyRecord[] = [
     ],
     blueMagic: [],
     strategies: [
-      { title: "Attempt selected steals before dealing damage", detail: "Trance Kuja's one-fight table includes Ether, White Robe, and Rebirth Ring. No return to the save point is possible after this encounter, so complete selected steals before finishing him.", sourceIds: ["gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown"] },
+      { title: "Attempt selected steals before dealing damage", detail: "Trance Kuja has 55,535 max HP and casts Ultima to end the fight below 10,000 HP (45,536 damage). His one-fight table includes Ether, White Robe, and Rebirth Ring. No return to the save point is possible after this encounter, so complete selected steals before finishing him.", sourceIds: ["gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown"] },
       { title: "Keep the party healed near the end", detail: "Flare Star can punish the party near Kuja's defeat. Keep HP high and avoid Auto-Reflect to avoid a dangerous counter.", sourceIds: ["gamefaqs-the-final-battle-71891", "ffonline-final-battle"] },
     ],
     preparationGuidance: tranceKujaPreparationGuidance,
@@ -9330,7 +9330,7 @@ const targetEnemyRecords: EnemyRecord[] = [
         sourcedFact("attack", "Give me an item, Escape, and BAAAHHH!!!", ["ffwiki-yan", "ffsky-monster-encyclopedia-y"]),
       ],
       blueMagic: [],
-      strategies: [{ title: "Give the Diamond for the Friendly Creatures reward", detail: "After the other eight Friendly Creatures, give Friendly Yan the Diamond on Vile Island for the Rosetta Ring and 50 AP reward.", sourceIds: ["gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters", "ffwiki-yan"] }],
+      strategies: [{ title: "Give the Diamond for the Friendly Creatures reward", detail: "Friendly Yan has 65,535 HP (normal hostile Yan has 19,465 HP). After the other eight Friendly Creatures, give Friendly Yan the Diamond on Vile Island for the Rosetta Ring and 50 AP reward.", sourceIds: ["gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters", "ffwiki-yan"] }],
       routeObjectiveIds: ["disc-3.aerial-exploration.friendly-yan"],
       notes: ["Friendly Yan remains a non-hostile quest form with no hostile loot slots. The Rosetta Ring gift path is not conflated with a KO drop."],
     }, aerialExplorationChapterId, ["gamefaqs-friendly-creatures-71891", "gamefaqs-aerial-exploration-71891", "jegged-friendly-monsters", "cour89-friendly-yan", "jinsoku-friendly-yan", "ffwiki-yan", "opatil-friendly-creature-stats", "drslice-friendly-yan"]),
@@ -9389,7 +9389,7 @@ const ragtimeMouseEnemyRecords: EnemyRecord[] = [
       sourcedFact("attack", "Read Quiz, Escape, Wrong!!!, and Correct!!!", ["ffwiki-ragtime-mouse"], "The encounter ends after the response, timeout, invalid group-cast, or an attack on Ragtime Mouse."),
     ],
     blueMagic: [],
-    strategies: [{ title: "Attack only the correct answer target", detail: "Save beforehand and attack red for True or blue for False. Never hit Ragtime Mouse directly or use multi-target attacks.", sourceIds: ragtimeMouseSources }],
+    strategies: [{ title: "Attack only the correct answer target", detail: "Save beforehand and attack red for True or blue for False. Attacking Ragtime Mouse or hitting all targets with a group attack makes him flee immediately without a Gil or HP penalty, while a wrong answer or timeout counts as wrong.", sourceIds: ragtimeMouseSources }],
     routeObjectiveIds: [ragtimeMouseObjectiveId],
     notes: ["HP: 3,584, 60,000, and 0. AP stays unmodeled because the reviewed templates disagree on whether it is a quiz-entity scalar. The EXP and Gil fields are final-completion values, not promised on every quiz encounter."],
   }, iceCavernChapterId, [...ragtimeMouseSources, "cour89-ragtime-mouse", "cavesofnarshe-ragtime-mouse", "jinsoku-ragtime-mouse", "opatil-friendly-creature-stats"]),
