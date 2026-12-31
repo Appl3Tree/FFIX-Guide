@@ -60,7 +60,7 @@ export function PlaystyleModeBar({
     <div className={`companion-playstyle-bar${compact ? " is-compact" : ""}`} role="region" aria-label="Playstyle mode selector">
       <div className="companion-playstyle-head">
         <span className="companion-kicker">
-          <Compass size={13} aria-hidden="true" /> PLAYSTYLE MODE
+          <Compass size={13} aria-hidden="true" /> Playstyle mode
         </span>
         <span className="companion-playstyle-stat" aria-live="polite">
           <strong>{progress.percent}%</strong>
@@ -174,7 +174,7 @@ export function WalkthroughCompanionStrip({
             <div className="wt-next-cutoff-topline">
               <span className="wt-next-cutoff-kicker">
                 <ShieldAlert size={14} aria-hidden="true" />
-                {nextCutoff.isCurrentChapter ? "ACTIVE CUTOFF IN THIS CHAPTER" : "NEXT MISSABLE CUTOFF"}
+                {nextCutoff.isCurrentChapter ? "Active cutoff in this chapter" : "Next missable cutoff"}
               </span>
               <span className={`wt-badge ${nextCutoff.recoveryStatus === "permanent" ? "wt-badge-permanent" : "wt-badge-recoverable"}`}>
                 {nextCutoff.recoveryStatus === "permanent" ? "Permanent — Gone Forever" : "Disc 4 / Recoverable Later"}
@@ -197,7 +197,7 @@ export function WalkthroughCompanionStrip({
         <div className="wt-next-cutoff-banner is-clear" role="status">
           <div className="wt-next-cutoff-copy">
             <span className="wt-next-cutoff-kicker">
-              <ShieldCheck size={14} aria-hidden="true" /> ALL TRACKED CUTOFFS RESOLVED
+              <ShieldCheck size={14} aria-hidden="true" /> All tracked cutoffs resolved
             </span>
           </div>
         </div>
@@ -233,7 +233,7 @@ export function PreCutoffGateBanner({
         <div className="wt-precutoff-title-wrap">
           <span className="wt-precutoff-kicker">
             {gate.safeToAdvance ? <CheckCircle2 size={15} aria-hidden="true" /> : <AlertTriangle size={15} aria-hidden="true" />}
-            BEFORE YOU LEAVE · SAFE TO ADVANCE?
+            Before you leave · Safe to advance?
           </span>
           <h3 id={`gate-heading-${gate.chapterId}`}>
             {headline ?? `Checklist before leaving ${gate.chapterTitle}`}
