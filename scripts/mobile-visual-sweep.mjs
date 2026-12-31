@@ -11,7 +11,7 @@ const routeLabels = {
   overview: "Overview",
   route: "Route Map",
   walkthrough: "Walkthrough",
-  ates: "ATE Tracker",
+  ates: "Active Time Events",
   missables: "Missables",
   achievements: "Achievements",
   reference: "Reference",

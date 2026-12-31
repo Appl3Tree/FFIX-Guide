@@ -644,8 +644,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "ice-cavern-final-return-window",
             kind: "cutoff",
-            text: "Before boarding the Cargo Ship, return to Ice Cavern from the world map for any unopened chests: Tent, Ether, two Potions, Mage Masher, Elixir, Phoenix Down, and Leather Wrist. If you missed Mois's letter before Sealion, you can try Mognet with Mois on this return, but don't count on it. Deliver it to Gumo at the Dali inn if you get it.",
-            detail: "The cave exit is not the point of no return for its chests. Treat this as a best-effort check, not a guaranteed recovery.",
+            text: "Accept Mois's letter before fighting Sealion. Before boarding the Cargo Ship, you can return from Dali for any of the eight missed chests (Tent, Ether, two Potions, Mage Masher, Elixir, Phoenix Down, and Leather Wrist). If you missed the letter, try asking Mois on that return, but don't count on him offering it. Deliver it to Gumo at the inn before boarding.",
+            detail: "The cave exit is not the point of no return for the eight chests, which remain reliably accessible before boarding the Cargo Ship. Only Mois's letter is a best-effort retry if missed before Sealion.",
             objectiveIds: ["disc-1.ice-cavern.treasure-sweep"],
           },
           {
@@ -890,8 +890,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "dali-final-ice-cavern-check",
             kind: "cutoff",
-            text: "Before boarding, make sure you opened all eight chests in the Ice Cavern and delivered Mois's letter to Gumo. If you missed anything, walk back across the world map to collect the chests or deliver the letter before advancing the story.",
-            detail: "Collect it now for convenience; if missed, use the Disc IV return step. The one-time underground factory has already sealed after its crate sequence; Dali's upper windmill rooms and Mayor's Key rewards are deferred to the later return route.",
+            text: "Accept Mois's letter before fighting Sealion. Before boarding the Cargo Ship, you can return from Dali for missed chests. If you missed the letter, try asking Mois on that return, but don't count on him offering it. Deliver it to Gumo at the inn before boarding.",
+            detail: "Grab Aries Stellazzio now for convenience (it remains available on Disc IV if missed). The underground factory has already sealed after the crate sequence; Dali's upper windmill rooms and Mayor's Key rewards open on a later visit.",
             objectiveIds: ["disc-1.ice-cavern.treasure-sweep", "disc-1.ice-cavern.mois-letter", "disc-1.village-of-dali.mois-letter-delivery", "disc-1.village-of-dali.aries-stellazzio"],
           },
           {

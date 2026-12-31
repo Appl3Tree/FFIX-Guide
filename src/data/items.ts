@@ -23426,7 +23426,7 @@ const itemInventoryTargetDrafts: ItemInventoryTargetDraft[] = [
     itemId: "game-item.duel-claws",
     chapterId: "disc-4.final-preparations",
     targetQuantity: 1,
-    interpretation: "Optional perfect-inventory target: keep 1 Duel Claws by the end of the game (including equipped copies); none are bought or synthesized.",
+    interpretation: "Optional perfect-inventory target: keep 1 Duel Claws by the end of the game (stolen from Deathguise or synthesized on Disc IV from Tiger Fangs + Dragon's Claws for 16,000 Gil).",
     sourceIds: ["gamefaqs-items-71891"],
   },
   {

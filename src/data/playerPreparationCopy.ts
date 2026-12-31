@@ -16,7 +16,7 @@ export const PLAYER_PREPARATION_BY_SECTION: Record<string, PlayerPreparationCopy
   },
   "crash-site-and-prison-cages": {
     profile: "Two back-to-back scripted rescue battles with no pause between them. If either captive is KO'd, it's Game Over.",
-    setup: "Keep some Potions ready. Use one on Garnet after two Absorbs in the first fight. In the second fight Vivi casts Fire while trapped; have Zidane steal only while Vivi is safe, and heal after two Absorbs or sooner if his HP gets low.",
+    setup: "In the first fight, use Zidane’s Free Energy. Don’t use Tidal Flame: it hits Garnet too. Use a Potion on her after two Absorbs, or earlier if her HP gets low. In the second fight Vivi casts Fire while trapped. Try to steal the Broadsword and Leather Wrist only while Vivi is safe; heal him after two Absorbs or sooner if his HP gets low.",
   },
   "prima-vista-wreckage": {
     profile: "A straightforward solo duel for Zidane against Baku's weak physical attacks and occasional missed turns.",

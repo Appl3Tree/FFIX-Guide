@@ -233,9 +233,9 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "treno-crime-and-punishment-ate",
             kind: "cutoff",
-            text: "After Doctor Tot opens the hatch, step outside the tower into Treno before entering Gargan Roo to safely trigger the Crime and Punishment ATE. Watch the ATE if prompted before continuing. If you have already gone down into Gargan Roo, climb back up to the Corridor and exit the tower before boarding a Gargant—just be sure to confirm the ATE before riding the first Gargant, as boarding it locks out the scene.",
+            text: "After Doctor Tot opens the hatch, leave his tower into Treno before descending into Gargan Roo to safely trigger the Crime and Punishment ATE.",
             detailSummary: "ATE trigger & recovery notes",
-            detail: "",
+            detail: "If you already descended into Gargan Roo, try climbing back up to the Corridor and exiting the tower before riding the first Gargant, but do not assume the climb-back will trigger—reload a save from before descending if the scene does not play.",
             objectiveIds: ["disc-2.treno.ates"],
           },
         ],
@@ -1397,8 +1397,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "black-mage-village-shop-check",
             kind: "optional",
-            text: "The Item Shop adds Hi-Potions and Remedies to its regular stock.",
-            detail: "These two repeatable synthesis recipes are available in Black Mage Village during Discs II–III, and can also be crafted later in Alexandria, Treno, Lindblum, and Daguerreo. The Weapon Shop carries Bone Wrist, Stardust Rod, and Mythril Armlet on Discs II–III before its Disc IV inventory changes, so buy them by Disc III if you need them (Alexandria also stocks them later). Check the displayed Stardust Rod price, your ability-learning needs, and your components before spending Gil. Stiltzkin does not sell a bundle here; his next offer is on the Conde Petie Mountain Path for 666 Gil.",
+            text: "At Black Cat's Synthesis Shop, check Madain's Ring (Bone Wrist + Stardust Rod, 3,000 Gil) and Reflect Ring (Anklet + Madain's Ring, 7,000 Gil). The Item Shop also adds Hi-Potions and Remedies to its regular stock.",
+            detail: "Both repeatable recipes stay available in Black Mage Village during Discs II–III and can also be synthesized later in Alexandria, Treno, Lindblum, and Daguerreo. The Weapon Shop carries Bone Wrist, Stardust Rod, and Mythril Armlet on Discs II–III before its Disc IV inventory changes (Alexandria also stocks them later). Check the displayed Stardust Rod price and your components before spending Gil. Stiltzkin does not sell a bundle here; his next offer is on the Conde Petie Mountain Path for 666 Gil.",
             objectiveIds: ["disc-2.outer-continent.black-mage-village-bone-wrist-stock", "disc-2.reflect-ring", "disc-2.madain-ring"],
           },
         ],
@@ -1553,8 +1553,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "mountain-path-encounters-and-boss-prep",
             kind: "optional",
-            text: "The path's listed field encounters are Gnoll, Ochu, and Troll. Heal the party and check Eiko's abilities before Hilgigars. Japanese guides suggest Lv. 21+ or Lv. 25–28 as optional benchmarks; neither is a required level.",
-            detail: "Aim for Lv. 21 or higher (Lv. 25–28 for an extra safety margin) against the Level 28 Hilgigars, which uses Hiphop/Knockdown, Earthquake, and Curaga. Extra encounters are optional—keep any Excalibur II or low-EXP run on its own timer and EXP plan. Mountain Path encounters include Gnoll, Ochu, and Troll, while Lucid Plains has Blazer Beetle, Goblin Mage, and Troll. Because Quina leaves as soon as this path begins, you cannot learn Gnoll's Vanish, Ochu's LV3 Def-less, Troll's Vanish, or Blazer Beetle's Limit Glove here on your first pass; learn those earlier from Hornet, Lamia, and Mandragora instead.",
+            text: "Heal the party and check Eiko's abilities before Hilgigars. Lv. 21 is an optional HP benchmark, not a requirement; focus on Float for Earthquake, Silence for Curaga, and steady healing.",
+            detail: "Extra encounters are optional—keep any Excalibur II or low-EXP run on its own timer and EXP plan. Mountain Path encounters include Gnoll, Ochu, and Troll, while Lucid Plains has Blazer Beetle, Goblin Mage, and Troll. Because Quina leaves as soon as this path begins, you cannot learn Gnoll's Vanish, Ochu's LV3 Def-less, Troll's Vanish, or Blazer Beetle's Limit Glove here on your first pass; learn those earlier from Hornet, Lamia, and Mandragora instead.",
           },
           {
             id: "mountain-path-field-loot",

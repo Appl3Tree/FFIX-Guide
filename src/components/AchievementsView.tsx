@@ -71,9 +71,9 @@ export function AchievementsView({ profile, platform, onPlatformChange, onToggle
           ? "83 Game Center achievements (omits Backstabber and Movie Critic compared to Steam and Android)."
           : "85 Google Play achievements matching the Steam achievement list.";
   const noCatalogNote = platform === "ps1"
-    ? "The original PlayStation release has no platform trophy or achievement list. Use the Walkthrough, Missables, and ATE Tracker to track 100% in-game completion."
+    ? "The original PlayStation release has no platform trophy or achievement list. Use the Walkthrough, Missables, and Active Time Events to track 100% in-game completion."
     : platform === "switch"
-      ? "Nintendo Switch has no platform trophy or achievement system. Use the Walkthrough, Missables, and ATE Tracker to track 100% in-game completion."
+      ? "Nintendo Switch has no platform trophy or achievement system. Use the Walkthrough, Missables, and Active Time Events to track 100% in-game completion."
       : "Choose your platform above to load its achievement or trophy checklist (Steam: 85 · PS4: 52 · Xbox: 51 · iOS: 83 · Android: 85; PS1 and Switch have no platform list).";
   const [query, setQuery] = useState(initialQuery ?? "");
   const [prevNonce, setPrevNonce] = useState(queryNonce);
@@ -152,7 +152,7 @@ export function AchievementsView({ profile, platform, onPlatformChange, onToggle
               {linkedAreas.length === 1 && <div className="achievement-guide-links">{chapterLink(linkedAreas[0])}</div>}
               {linkedAreas.length > 1 && <details className="achievement-guide-links"><summary>Guide sections · {linkedAreas.length}</summary><div>{linkedAreas.map(chapterLink)}</div></details>}
               {(achievement.guideNote || linkedMissables.length > 0 || isMovieCritic || statusChecklist.length > 0) && <div className="achievement-guide-context">
-                {isMovieCritic && <p className="achievement-ate-progress"><span><strong>ATE scenes marked:</strong> {Math.min(ateMarkedCount, movieCriticTarget)} / {movieCriticTarget}</span><button className="text-action" type="button" onClick={onOpenAteTracker}><Clapperboard size={12} aria-hidden="true" /> Open ATE Tracker</button></p>}
+                {isMovieCritic && <p className="achievement-ate-progress"><span><strong>ATE scenes marked:</strong> {Math.min(ateMarkedCount, movieCriticTarget)} / {movieCriticTarget}</span><button className="text-action" type="button" onClick={onOpenAteTracker}><Clapperboard size={12} aria-hidden="true" /> Open Active Time Events</button></p>}
                 {formatPlayerText(achievement.guideNote) && <p>{formatPlayerText(achievement.guideNote)}</p>}
                 {statusChecklist.length > 0 && <details className="achievement-status-checklist">
                   <summary>Status checklist · {markedStatusCount} / {statusChecklist.length} marked</summary>

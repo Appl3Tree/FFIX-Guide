@@ -2611,7 +2611,7 @@ test("Hilgigars preparation keeps Kamigame's optional level benchmark source-sco
   assert.ok(enemy.sourceIds.includes("kamigame-hilgigars"));
   assert.match(source?.notes ?? "", /platform or game build/);
   assert.ok(section?.sourceIds.includes("kamigame-hilgigars"));
-  assert.match(prepStep?.text ?? "", /Japanese guides suggest Lv\. 21\+ or Lv\. 25–28 as optional benchmarks/);
+  assert.match(prepStep?.text ?? "", /Lv\. 21 is an optional HP benchmark, not a requirement/);
   assert.match(prepStep?.detail ?? "", /Neither page identifies its platform\/build/);
   assert.match(prepStep?.detail ?? "", /Excalibur II or low-experience route/);
 });

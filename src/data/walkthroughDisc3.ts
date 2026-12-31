@@ -800,7 +800,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "high-seas-mythril-shop",
             kind: "cutoff",
             text: "During the initial Blue Narciss free-roam window, visit Esto Gaza and reach five total Mythril Swords if you are following the advanced inventory target. Count copies still held from Beatrix or Treno, then buy only the shortfall before advancing the plot toward the Desert Palace.",
-            detail: "Esto Gaza's initial shop inventory is your final chance to buy Mythril Sword and Mythril Dagger (950 Gil) before the stock changes later—check the displayed shop list before leaving for the Desert Palace. Collecting five copies of the Mythril Sword is strictly an optional perfect-inventory goal, not a story or achievement requirement. Other Mythril gear and Vaccines are also stocked here, so pick up whatever you need for your party.",
+            detail: "Esto Gaza's initial shop is your final chance to buy Mythril Sword before advancing to Desert Palace. Mythril Dagger (950 Gil) also leaves this counter later, but stays available elsewhere (including Morrison's shop and Alexandria). Collecting five copies of Mythril Sword is strictly an optional inventory goal, not a story or achievement requirement. Pick up any other Mythril gear or Vaccines you need.",
             objectiveIds: ["disc-3.on-the-high-seas.mythril-swords"],
           },
           {
@@ -825,8 +825,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "high-seas-alexandria-first-visit-card-players",
             kind: "cutoff",
-            text: "If you skip the entire Disc III Alexandria visit, try the Inn on Disc IV before leaving.",
-            detail: "Its male and female Red Mages and Kabao are limited to the first post-destruction visit, when Kabao's welcome event occurs. This optional match objective does not gate card types or an achievement.",
+            text: "Enter the Alexandria Inn on this first post-destruction Blue Narciss visit to challenge the male and female Red Mages and Kabao while Kabao's welcome scene is active.",
+            detail: "These optional card matches do not gate card types or an achievement. If you skip the entire Disc III visit, you can try the Inn on Disc IV and play whoever appears, but do not count on a fixed lineup or a repeat after entering on Disc III.",
             objectiveIds: ["disc-3.on-the-high-seas.alexandria-first-visit-card-players"],
           },
           {
@@ -1499,7 +1499,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-3.lost-continent",
     overview: "Return to the Lost Continent after the Desert Palace and follow Kuja's route through Esto Gaza to Mount Gulug. Check the friendly creature and Quina opportunities, use the restocked shop, deliver the Moogle letters, clear the volcano's one-pass treasure route, and prepare for the Red Dragons and Meltigemini. The chapter ends back in Lindblum after Dagger regains her abilities and the party receives the Hilda Garde 3.",
-    timedRouteNote: "On the Excalibur II route, start from Esto Gaza at 08:52:28 and aim for the Lindblum Castle Guest Room at 09:12:20 with 0 random encounters. Along the way, buy your planned equipment at Esto Gaza, clear Mount Gulug's missable pickups and Mognet letters, defeat the fixed Red Dragon battles and Meltigemini, and receive Eiko's automatic Ribbon reward. All Mount Gulug pickups, optional Mognet handoffs, the solo-dragon Elixir chest, and the fixed Red Dragon fights are permanently lost once the story moves on. Mount Gulug's Red Dragons are also the earliest and safest chance to learn Twister (otherwise only recoverable later from Tiamat in Memoria's Crystal World).",
+    timedRouteNote: "On the Excalibur II route, start from Esto Gaza at 08:52:28 and aim for the Lindblum Castle Guest Room at 09:12:20 with 0 random encounters. Along the way, buy your planned equipment at Esto Gaza, clear Mount Gulug's missable pickups and Mognet letters, defeat the fixed Red Dragon battles and Meltigemini, and receive Eiko's automatic Ribbon reward. All Mount Gulug pickups, optional Mognet handoffs, the solo-dragon Elixir chest, and the fixed Red Dragon fights are permanently lost once the story moves on. Mount Gulug's Red Dragons are also the earliest and safest chance to learn Twister (later backups are a weakened random Abadon in Pandemonium after the party regroups—not the fixed story Abadon—and revived Tiamat in Memoria's Crystal World).",
     sections: [
       {
         id: "lost-continent-party-and-field",

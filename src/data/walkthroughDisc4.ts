@@ -233,8 +233,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "gaia-return-alexandria-first-visit-card-players",
             kind: "cutoff",
-            text: "If you skipped the Alexandria Inn entirely during Disc III, enter it on Disc IV before leaving to see if Hippaul and two Red Mages appear in a one-time scene for card matches (they will not reappear if you already entered the Inn on Disc III). Play any matches available while you are there.",
-            detail: "On your first visit to the Inn after Alexandria's destruction, you can challenge the male and female Red Mages along with Hippaul (or Kabao) in optional Tetra Master matches. These games are strictly optional and are not required for card collection or achievement completion.",
+            text: "If you skipped the entire Disc III Alexandria visit, try entering the Inn on Disc IV and play whoever appears. Do not expect the same lineup or a repeat if you already entered the Inn on Disc III.",
+            detail: "The safest time for these optional Red Mage and Kabao matches is your first post-destruction Disc III visit. They are not required for card collection or achievements.",
             objectiveIds: ["disc-3.on-the-high-seas.alexandria-first-visit-card-players"],
           },
           {
@@ -284,7 +284,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "gaia-return-burmecia-old-pickups",
             kind: "optional",
             text: "On the way to Atla in Burmecia, collect Cancer, two Soft items, Ether, Phoenix Down, and Tent in the documented order: take Cancer from under the overturned cart, enter the next room's left door for a Soft, cross the balcony to the side room for Ether, return to the Cancer map and use its upper-right door for the chest concealed behind the stairs, then collect Phoenix Down and Tent in Uptown.",
-            detail: "The two Soft pickups here are standard Soft items. There are also three optional Mimic chests—one on the second floor of each side room and one in Uptown—which can be left unopened if you want to save those fights for Disc IV (or skipped entirely). Check for any uncollected treasures from earlier visits as well: a Potion in the left Residence, a Mythril Spear in the Armory, a Lightning Staff in the Vault, and Germinas Boots on the left Residence balcony.",
+            detail: "The two Soft pickups here are standard Soft items. Three optional Mimic chests—one on the second floor of each side room and one in Uptown—also remain if unopened earlier. Do not expect earlier Burmecia chests here; the armory Mythril Spear closes when you activate Cleyra's Trunk mechanism (collect it during the Disc II armory visit or buy it from a later shop).",
             objectiveIds: ["disc-4.return-to-gaia.burmecia-pickup-sweep"],
           },
           {

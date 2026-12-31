@@ -7,7 +7,7 @@ const ROUTE_LABELS = {
   overview: "Overview",
   route: "Route Map",
   walkthrough: "Walkthrough",
-  ates: "ATE Tracker",
+  ates: "Active Time Events",
   missables: "Missables",
   achievements: "Achievements",
   reference: "Reference",
@@ -326,10 +326,10 @@ function getSkipReason(control) {
   const nameLower = control.parts.name.toLowerCase();
   const classLower = control.parts.class.toLowerCase();
   if (control.parts.type === "file") return "import file picker is explicitly excluded";
-  if (control.parts.tag === "button" && /^restore(\s+backup)?$/.test(nameLower)) {
+  if (control.parts.tag === "button" && nameLower === "load backup file") {
     return "import file picker trigger is explicitly excluded";
   }
-  if (control.parts.tag === "button" && /^export(\s+all)?$/.test(nameLower)) {
+  if (control.parts.tag === "button" && nameLower === "save backup file") {
     return "download/export is explicitly excluded";
   }
   if (classLower.includes("delete-profile-button") || /^delete profile$/.test(nameLower)) {

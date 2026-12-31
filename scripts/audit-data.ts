@@ -10525,10 +10525,11 @@ if (!hilgigarsPreparation || hilgigarsPreparation.suggestedLevelRange !== undefi
   !hilgigarsPreparation.sourceIds.includes("gamefaqs-conde-petie-mountain-path-71891") ||
   !hilgigarsPrepSection?.sourceIds.includes("kamigame-hilgigars") ||
   !hilgigarsPrepSection.sourceIds.includes("game-dog-leveling-guide") ||
-  !hilgigarsPrepStep?.text.includes("Lv. 21+ or Lv. 25–28") ||
+  !hilgigarsPrepStep || !/Lv\. 21\b/.test(hilgigarsPrepStep.text) ||
+  /25–28/.test(hilgigarsPrepStep.text) ||
   !hilgigarsPrepStep.detail?.includes("not supported by the reviewed GameFAQs/Jegged move lists") ||
   !hilgigarsPrepStep.detail.includes("Excalibur II")) {
-  errors.push("Hilgigars preparation must preserve the disputed optional Lv. 21+ and Lv. 25–28 sources, distinguish them from its Level 28 enemy stat, flag the unsupported poison warning, and keep timed low-EXP routes separate.");
+  errors.push("Hilgigars research must preserve both level reports and the unsupported poison warning. Player guidance should use only the optional Lv. 21 benchmark and keep timed low-EXP routes separate.");
 }
 const burmeciaCityLootEncounterId = "encounter.burmecia.city-random-pool";
 const burmeciaCityPool = enemyEncounters.find((encounter) => encounter.id === burmeciaCityLootEncounterId);
