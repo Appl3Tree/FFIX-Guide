@@ -186,7 +186,6 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   ],
   "game-item.coronet": [
     "disc-3.aerial-exploration",
-    "disc-3.ipsens-castle",
     "disc-3.portal-to-another-world",
     "disc-4.return-to-gaia"
   ],
@@ -480,8 +479,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-2.iifa-tree",
     "disc-3.the-home-front",
     "disc-3.card-tournament",
-    "disc-3.aerial-exploration",
-    "disc-3.ipsens-castle"
+    "disc-3.aerial-exploration"
   ],
   "game-item.lamias-tiara": [
     "disc-2.journey-to-outer-continent",
@@ -654,8 +652,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-2.journey-to-treno",
     "disc-2.treno",
     "disc-2.cleyra",
-    "disc-3.lost-continent",
-    "disc-3.ipsens-castle"
+    "disc-3.lost-continent"
   ],
   "game-item.mythril-spear": [
     "disc-1.burmecia",
@@ -674,8 +671,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-1.lindblum",
     "disc-2.treno",
     "disc-2.journey-to-cleyra",
-    "disc-2.cleyra",
-    "disc-3.ipsens-castle"
+    "disc-2.cleyra"
   ],
   "game-item.oak-staff": [
     "disc-1.journey-to-burmecia",
@@ -684,8 +680,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-2.iifa-tree",
     "disc-3.the-home-front",
     "disc-3.card-tournament",
-    "disc-3.on-the-high-seas",
-    "disc-3.ipsens-castle"
+    "disc-3.on-the-high-seas"
   ],
   "game-item.obelisk": [
     "disc-3.aerial-exploration"

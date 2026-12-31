@@ -34,7 +34,7 @@ test("every walkthrough treasure, encounter, shop, synthesis hub, and ATE maps e
   const chapterMap = new Map(walkthroughChapters.map((chapter) => [chapter.areaId, chapter]));
   const treasureMethods = new Set(["chest", "fixed-pickup", "hidden-pickup"]);
 
-  const treasures = itemAcquisitionPaths.filter((path) => treasureMethods.has(path.method));
+  const treasures = itemAcquisitionPaths.filter((path) => !path.auditOnly && treasureMethods.has(path.method));
   assert.equal(Object.keys(treasureSectionMap).length, treasures.length);
   for (const path of treasures) {
     const placement = treasureSectionMap[path.id];
@@ -276,7 +276,22 @@ test("every treasure, boss/fixed encounter, shop, synthesis hub, and ATE binds t
       }
     }
   }
-  assert.equal(treasureCount, 263 + walkthroughFieldPickups.length);
+  const mandatoryStoryInlineTreasurePathIds = new Set([
+    "item-path.burmecia.protection-bell",
+    "item-path.disc-3.the-aftermath.strange-potion-michaels-studio",
+    "item-path.disc-3.forgotten-continent.gulug-stone-oeilvert",
+    "item-path.disc-3.ipsens-castle.fire-mirror",
+    "item-path.disc-3.ipsens-castle.wind-mirror",
+    "item-path.disc-3.ipsens-castle.earth-mirror",
+    "item-path.disc-3.ipsens-castle.water-mirror",
+  ]);
+  for (const pathId of mandatoryStoryInlineTreasurePathIds) {
+    assert.ok(pathId in treasureSectionMap, `Expected mandatory story path ${pathId} in treasureSectionMap`);
+  }
+  assert.equal(
+    treasureCount,
+    Object.keys(treasureSectionMap).length - mandatoryStoryInlineTreasurePathIds.size + walkthroughFieldPickups.length,
+  );
 
   // Elemental weaknesses, absorbs, and immunities must derive from elemental-weakness / elemental-resistance (never status-vulnerability)
   const bw3Rematch = chapterInlineDisc2["disc-2.journey-to-treno"].sections["journey-treno-black-waltz-3"].bossEncounters
@@ -317,9 +332,15 @@ test("every treasure, boss/fixed encounter, shop, synthesis hub, and ATE binds t
 
   // Key step-level anti-backtracking checks
   const alexTown = allInlineBundles["disc-1.alexandria"].sections["alexandria-town"].treasures;
-  assert.equal(alexTown.find((t) => t.pathId === "item-path.disc-1.alexandria.main-street-start-potion")?.stepId, "starting-street-potion");
   assert.equal(alexTown.find((t) => t.pathId === "item-path.disc-1.alexandria.memorial-square-potion")?.stepId, "memorial-square");
-  assert.equal(alexTown.find((t) => t.pathId === "item-path.disc-1.alexandria.north-street-awning-potion")?.stepId, "north-walkway");
+  assert.deepEqual(
+    alexTown.filter((t) => (t.stepId === "starting-street-potion" || t.stepId === "north-walkway") && t.itemId === "game-item.potion")
+      .map(({ stepId, pathId, quantity }) => [stepId, pathId, quantity]),
+    [
+      ["starting-street-potion", "item-path.disc-1.alexandria.main-street-start-potion", 1],
+      ["north-walkway", "item-path.disc-1.alexandria.north-street-barrel-potion", 1],
+    ],
+  );
   assert.equal(alexTown.find((t) => t.pathId === "item-path.disc-1.alexandria.sewing-residence-potion")?.stepId, "sewing-residence");
   assert.equal(alexTown.find((t) => t.pathId === "item-path.disc-1.alexandria.morning-star-bar-potion")?.stepId, "tavern-street");
   assert.equal(alexTown.find((t) => t.pathId === "item-path.disc-1.alexandria.synthesis-shop-ether")?.stepId, "town-square-items");

@@ -57,7 +57,7 @@ test("generated abilityEquipmentIndex matches canonical claims, items, chapters,
   assert.equal(actualSummaryKeys.size, actionAbilityRouteSummaries.length, "route summaries should be deduplicated");
 
   for (const path of itemAcquisitionPaths) {
-    if (!actionEquipmentIds.has(path.itemId)) continue;
+    if (path.auditOnly || !actionEquipmentIds.has(path.itemId)) continue;
     const chapters = equipmentAbilityChapterIds[path.itemId];
     if (!chapters || !chapters.includes(path.chapterId)) continue;
     const key = `${path.itemId}\0${path.chapterId}\0${path.method}\0${path.availability}`;

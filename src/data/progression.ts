@@ -1440,7 +1440,7 @@ export const gameRouteCutoffs: GameRouteCutoff[] = [
     edgeId: "story.journey-to-outer-continent-to-outer-continent",
     title: "Final Gargant and Fossil Roo exit",
     certainty: "source-supported",
-    trigger: "Finish any desired shop purchases (especially for Treasure Hunter) before flipping the final vine-chamber switch (No. 3) and taking the exit Gargant. Exiting is one-way and blocks return to the inner shop, so also complete any remaining Fossil Roo objectives before boarding this final ride.",
+    trigger: "Finish your shopping and pickups before flipping Switch 3 in the vine room. The final Gargant ride is one-way. You can’t get back to the inner rooms or the Treasure Hunter’s shop after taking it.",
     missableIds: ["missable.disc-2.journey-to-outer-continent.treasure-sweep", "missable.disc-2.journey-to-outer-continent.kuppo-letter", "missable.disc-2.journey-to-outer-continent.one-ring", "missable.disc-2.journey-to-outer-continent.peek-a-boo", "missable.disc-2.fossil-roo.stiltzkin-3"],
     sourceIds: ["gamefaqs-fossil-roo-reentry-qa", "gamefaqs-journey-to-outer-continent-71891", "gamefaqs-stiltzkin-shopping-71891", "jegged-fossil-roo", "gamerguides-fossil-roo", "rpgclassics-fossil-roo", "elitegrindlab-fossil-roo", "playstationtrophies-fossil-roo", "steam-achievements", "xboxachievements-final-fantasy-ix"],
   },

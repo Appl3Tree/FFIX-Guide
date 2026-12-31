@@ -158,6 +158,15 @@ test("backup parsing accepts current and supported legacy exports", () => {
   const source = createDefaultLibrary(10);
   assert.deepEqual(parseProgressBackup(source), source);
   assert.deepEqual(parseProgressBackup({ ...source, schemaVersion: 1 }), { ...source, schemaVersion: 4 });
+
+  const awningId = "kit.treasure:item-path.disc-1.alexandria.north-street-awning-potion";
+  const startingId = "kit.treasure:item-path.disc-1.alexandria.main-street-start-potion";
+  const oldProfile = setMark(source.profiles[0], awningId, true, source.deviceId, 11);
+  const [restored] = parseProgressBackup({ ...source, profiles: [oldProfile] }).profiles;
+  assert.equal(restored.marks[startingId]?.complete, true);
+  assert.deepEqual(restored.marks[awningId], oldProfile.marks[awningId]);
+  const unchecked = setMark(restored, startingId, false, source.deviceId, 12);
+  assert.equal(parseProgressBackup({ ...source, profiles: [unchecked] }).profiles[0].marks[startingId].complete, false);
 });
 
 test("backup parsing rejects malformed or unsupported files before restoration", () => {

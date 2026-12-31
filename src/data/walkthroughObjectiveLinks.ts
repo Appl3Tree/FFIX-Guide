@@ -242,7 +242,6 @@ export const objectiveToInlineMarks: Record<string, readonly string[]> = {
     "kit.pickup:disc-1.alexandria.item-shop-38-gil",
     "kit.treasure:item-path.disc-1.alexandria.memorial-square-potion",
     "kit.pickup:disc-1.alexandria.tavern-street-goblin-card",
-    "kit.treasure:item-path.disc-1.alexandria.north-street-awning-potion",
     "kit.pickup:disc-1.alexandria.memorial-square-lizard-man-card",
     "kit.pickup:disc-1.alexandria.sewing-residence-fang-card",
     "kit.pickup:disc-1.alexandria.tavern-27-gil",

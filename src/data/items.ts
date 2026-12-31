@@ -62,6 +62,8 @@ export type GameItem = {
 
 export type ItemAcquisitionPath = {
   id: string;
+  /** Keep the older listing for evidence review, not as an in-game acquisition route. */
+  auditOnly?: true;
   itemId: string;
   chapterId: string;
   method: ItemAcquisitionMethod;
@@ -120,16 +122,6 @@ const ipsensTaharkaStealPathSources = [
   "gamefaqs-items-71891",
   "ffwiki-taharka",
 ];
-const ipsensDisc3SupplyListedSlugs = new Set([
-  "hi-potion", "phoenix-down", "magic-tag", "remedy", "vaccine", "annoyntment", "tent",
-]);
-const ipsensDisc3SupplyOmittedSlugs = new Set([
-  "potion", "echo-screen", "soft", "antidote", "eye-drops",
-]);
-const ipsensMogshopDisc4SupplySlugs = new Set([
-  "potion", "hi-potion", "phoenix-down", "echo-screen", "soft", "antidote",
-  "eye-drops", "magic-tag", "vaccine", "annoyntment", "tent",
-]);
 const ozmaEncounterPathSources = [
   "gamefaqs-ultimate-monster-71891",
   "gamefaqs-items-71891",
@@ -1709,7 +1701,7 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopId: "treno.weapon-shop.disc-2",
     shopName: "Treno Weapon Shop (Disc II)",
     cost: { currency: "gil", amount: 250 },
-    conditions: "Buy Glass Armlet for 250 Gil at Treno's Weapons & Armor Shop on Disc II. Treat this as the safe purchase point if you need a copy, as later Treno stock may not carry it.",
+    conditions: "Treno's Weapons & Armor Shop sells Glass Armlet for 250 Gil on Disc II. Buy any you need now rather than counting on a later visit.",
     sourceIds: [...glassArmletReferenceSources, "drslice-treno-armory", "ffdq-glass-armlet", "neoseeker-treno-shops", "cour89-treno-shops", "opatil-treno-shops", "bradygames-ffix-official-guide"],
   },
   {
@@ -3482,7 +3474,7 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopId: "summit-station.weapon-shop",
     shopName: "Summit Station Shop (Disc II)",
     cost: { currency: "gil", amount: 560 },
-    conditions: "Summit Station lists Mythril Rod for 560 Gil during its one-time Disc II visit; later Treno, Cleyra, Esto Gaza, and Ipsen's Castle purchase sources.",
+    conditions: "Buy Mythril Rod for 560 Gil during your first visit to Summit Station. Treno and Cleyra also sell it on Disc II.",
     walkthroughObjectiveIds: ["disc-2.journey-to-treno.station-shop-stock", "disc-2.journey-to-treno.station-equipment-targets"],
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "jegged-summit-station", "gamefaqs-journey-to-treno-71891"],
   },
@@ -3497,7 +3489,7 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopId: "treno.weapon-shop.disc-2",
     shopName: "Treno Weapon Shop (Disc II)",
     cost: { currency: "gil", amount: 560 },
-    conditions: "Buy Mythril Rod for 560 Gil in Treno during Disc II before it leaves Treno's stock on Discs III–IV. Cleyra, Esto Gaza, and Kumool's Mogshop at Ipsen's Castle remain later sources.",
+    conditions: "Buy Mythril Rod for 560 Gil in Treno during Disc II before it leaves Treno's stock on Discs III–IV. You can also buy it in Cleyra or Esto Gaza.",
     walkthroughObjectiveIds: ["disc-2.treno.mogrich-letter", "disc-2.treno.shop-stock-window"],
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-treno-71891"],
   },
@@ -3511,12 +3503,13 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopId: "esto-gaza.weapon-shop.before-desert-palace",
     shopName: "Esto Gaza Weapon Shop (before Desert Palace)",
     cost: { currency: "gil", amount: 560 },
-    conditions: "Buy Mythril Rod for 560 Gil at Esto Gaza before visiting Desert Palace. If you miss this window, you can still buy it afterward at Kumool's Mogshop in Ipsen's Castle.",
+    conditions: "Buy Mythril Rod for 560 Gil at Esto Gaza before visiting Desert Palace. Do not count on buying it at Ipsen's Castle later.",
     walkthroughObjectiveIds: ["disc-3.lost-continent.esto-gaza-stock"],
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "jegged-esto-gaza", "rpgclassics-shops"],
   },
   {
     id: "item-path.disc-3.ipsens-castle.mythril-rod-kumool-mogshop",
+    auditOnly: true,
     itemId: "game-item.mythril-rod",
     chapterId: "disc-3.ipsens-castle",
     method: "mogshop",
@@ -3525,8 +3518,6 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopId: "ipsens-castle.kumool-mogshop",
     shopName: "Kumool's Mogshop (Ipsen's Castle)",
     cost: { currency: "gil", amount: 560 },
-    conditions: "Missing Esto Gaza stock therefore does not close later access.",
-    notes: "Its localized name is crosswalked by price and the item references.",
     walkthroughObjectiveIds: ["disc-3.ipsens-castle.mognet"],
     sourceIds: ["flactem-shops-disc-4", "gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-ipsens-castle-71891", "rpgclassics-shops", "icksmehl-shops-disc-4", "tozanarkand-ipsen-shops", "tozanarkand-weapons"],
   },
@@ -3945,11 +3936,11 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     chapterId: "disc-4.return-to-gaia",
     method: "mogshop",
     quantity: 1,
-    availability: "repeatable",
+    availability: "window-unverified",
     shopId: "ipsens-castle.kumool-mogshop",
     shopName: "Kumool's Mogshop (Ipsen's Castle)",
     cost: { currency: "gil", amount: 2200 },
-    conditions: "Buy Cross Helm from Kumool's Mogshop on Discs III–IV. This is a late source for the Cross Helm needed to synthesize Grand Helm.",
+    conditions: "Buy Cross Helm from Kumool on Disc III if you want to make a Grand Helm later. On Disc IV, check whether he still has it.",
     walkthroughObjectiveIds: ["disc-4.return-to-gaia.updated-shops"],
     sourceIds: ["flactem-shops-disc-4", "gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-ipsens-castle-71891"],
   },
@@ -5345,16 +5336,16 @@ const disc3ShopPaths: ItemAcquisitionPath[] = ([
   { id: "daguerreo.rising-sun", itemId: "game-item.rising-sun", chapterId: "disc-3.aerial-exploration", shopId: "daguerreo", shopName: "Daguerreo weapon shop", method: "shop", price: 500, availability: "repeatable", conditions: "Available in Daguerreo's weapon shop on Discs 3 and 4 for 500 Gil.", additionalSourceIds: ["drslice-daguerreo-armory", "rpgclassics-shops"] },
   { id: "daguerreo.mythril-armlet", itemId: "game-item.mythril-armlet", chapterId: "disc-3.aerial-exploration", shopId: "daguerreo", shopName: "Daguerreo weapon shop", method: "shop", price: 500, availability: "limited-window", conditions: "Available in Daguerreo's Disc 3 weapon shop for 500 Gil; removed from Daguerreo's stock on Disc 4, though other shops still sell it.", additionalSourceIds: ["drslice-daguerreo-armory", "rpgclassics-shops"] },
   { id: "daguerreo.egoists-armlet", itemId: "game-item.egoists-armlet", chapterId: "disc-3.aerial-exploration", shopId: "daguerreo", shopName: "Daguerreo weapon shop", method: "shop", price: 2000, availability: "repeatable", conditions: "Available in Daguerreo's weapon shop on Discs 3 and 4 for 2,000 Gil.", additionalSourceIds: ["drslice-daguerreo-armory", "rpgclassics-shops"] },
-  { id: "daguerreo.venetia-shield", itemId: "game-item.venetia-shield", chapterId: "disc-3.aerial-exploration", shopId: "daguerreo", shopName: "Daguerreo weapon shop", method: "shop", price: 2800, availability: "limited-window", conditions: "Available in Daguerreo's Disc 3 weapon shop for 2,800 Gil; removed from Daguerreo's stock on Disc 4, though Ipsen's Castle Mogshop still carries it.", additionalSourceIds: ["drslice-daguerreo-armory", "rpgclassics-shops"] },
+  { id: "daguerreo.venetia-shield", itemId: "game-item.venetia-shield", chapterId: "disc-3.aerial-exploration", shopId: "daguerreo", shopName: "Daguerreo weapon shop", method: "shop", price: 2800, availability: "limited-window", conditions: "Available in Daguerreo's Disc 3 weapon shop for 2,800 Gil; removed from Daguerreo's stock on Disc 4. Kumool also sells it on Disc III.", additionalSourceIds: ["drslice-daguerreo-armory", "rpgclassics-shops"] },
   { id: "daguerreo.defense-gloves", itemId: "game-item.defense-gloves", chapterId: "disc-3.aerial-exploration", shopId: "daguerreo", shopName: "Daguerreo weapon shop", method: "shop", price: 6000, availability: "repeatable", conditions: "Available in Daguerreo's weapon shop on Discs 3 and 4 for 6,000 Gil.", additionalSourceIds: ["drslice-daguerreo-armory", "rpgclassics-shops"] },
   { id: "daguerreo.lamias-tiara", itemId: "game-item.lamias-tiara", chapterId: "disc-3.aerial-exploration", shopId: "daguerreo", shopName: "Daguerreo weapon shop", method: "shop", price: 800, availability: "repeatable", conditions: "Available in Daguerreo's weapon shop on Discs 3 and 4 for 800 Gil.", additionalSourceIds: ["drslice-daguerreo-armory", "rpgclassics-shops"] },
   { id: "daguerreo.twist-headband", itemId: "game-item.twist-headband", chapterId: "disc-3.aerial-exploration", shopId: "daguerreo", shopName: "Daguerreo weapon shop", method: "shop", price: 1200, availability: "limited-window", conditions: "Available in Daguerreo's Disc 3 weapon shop for 1,200 Gil; removed from Daguerreo's stock on Disc 4, though Treno's Disc 4 shop still sells it.", additionalSourceIds: ["drslice-daguerreo-armory", "rpgclassics-shops"] },
   { id: "daguerreo.golden-hairpin", itemId: "game-item.golden-hairpin", chapterId: "disc-3.aerial-exploration", shopId: "daguerreo", shopName: "Daguerreo weapon shop", method: "shop", price: 3700, availability: "repeatable", conditions: "Available in Daguerreo's weapon shop on Discs 3 and 4 for 3,700 Gil.", additionalSourceIds: ["drslice-daguerreo-armory", "rpgclassics-shops"] },
   { id: "daguerreo.coronet", itemId: "game-item.coronet", chapterId: "disc-3.aerial-exploration", shopId: "daguerreo", shopName: "Daguerreo weapon shop", method: "shop", price: 4400, availability: "repeatable", conditions: "Available in Daguerreo's weapon shop on Discs 3 and 4 for 4,400 Gil.", additionalSourceIds: ["drslice-daguerreo-armory", "rpgclassics-shops"] },
-  { id: "daguerreo.diamond-helm", itemId: "game-item.diamond-helm", chapterId: "disc-3.aerial-exploration", shopId: "daguerreo", shopName: "Daguerreo weapon shop", method: "shop", price: 3000, availability: "limited-window", conditions: "Available in Daguerreo's Disc 3 weapon shop for 3,000 Gil; removed from Daguerreo's stock on Disc 4, though Ipsen's Castle Mogshop still carries it.", additionalSourceIds: ["drslice-daguerreo-armory", "rpgclassics-shops"] },
-  { id: "daguerreo.gaia-gear", itemId: "game-item.gaia-gear", chapterId: "disc-3.aerial-exploration", shopId: "daguerreo", shopName: "Daguerreo weapon shop", method: "shop", price: 8700, availability: "limited-window", conditions: "Available in Daguerreo's Disc 3 weapon shop for 8,000 or 8,700 Gil (check the displayed price); removed from Daguerreo's stock on Disc 4, though Ipsen's Castle Mogshop still carries it.", additionalSourceIds: ["drslice-daguerreo-armory", "rpgclassics-shops"] },
+  { id: "daguerreo.diamond-helm", itemId: "game-item.diamond-helm", chapterId: "disc-3.aerial-exploration", shopId: "daguerreo", shopName: "Daguerreo weapon shop", method: "shop", price: 3000, availability: "limited-window", conditions: "Available in Daguerreo's Disc 3 weapon shop for 3,000 Gil; removed from Daguerreo's stock on Disc 4. Kumool also sells it on Disc III.", additionalSourceIds: ["drslice-daguerreo-armory", "rpgclassics-shops"] },
+  { id: "daguerreo.gaia-gear", itemId: "game-item.gaia-gear", chapterId: "disc-3.aerial-exploration", shopId: "daguerreo", shopName: "Daguerreo weapon shop", method: "shop", price: 8700, availability: "limited-window", conditions: "Available in Daguerreo's Disc 3 weapon shop for 8,000 or 8,700 Gil (check the displayed price); removed from Daguerreo's stock on Disc 4. Kumool also sells it on Disc III.", additionalSourceIds: ["drslice-daguerreo-armory", "rpgclassics-shops"] },
   { id: "daguerreo.demons-vest", itemId: "game-item.demons-vest", chapterId: "disc-3.aerial-exploration", shopId: "daguerreo", shopName: "Daguerreo weapon shop", method: "shop", price: 10250, availability: "repeatable", conditions: "Available in Daguerreo's weapon shop on Discs 3 and 4 for 10,250 Gil.", additionalSourceIds: ["drslice-daguerreo-armory", "rpgclassics-shops"] },
-  { id: "daguerreo.demons-mail", itemId: "game-item.demons-mail", chapterId: "disc-3.aerial-exploration", shopId: "daguerreo", shopName: "Daguerreo weapon shop", method: "shop", price: 5900, availability: "limited-window", conditions: "Available in Daguerreo's Disc 3 weapon shop for 5,900 Gil; removed from Daguerreo's stock on Disc 4, though Ipsen's Castle Mogshop still carries it.", additionalSourceIds: ["drslice-daguerreo-armory", "rpgclassics-shops"] },
+  { id: "daguerreo.demons-mail", itemId: "game-item.demons-mail", chapterId: "disc-3.aerial-exploration", shopId: "daguerreo", shopName: "Daguerreo weapon shop", method: "shop", price: 5900, availability: "limited-window", conditions: "Available in Daguerreo's Disc 3 weapon shop for 5,900 Gil; removed from Daguerreo's stock on Disc 4. Kumool also sells it on Disc III.", additionalSourceIds: ["drslice-daguerreo-armory", "rpgclassics-shops"] },
   { id: "daguerreo.magic-armlet", itemId: "game-item.magic-armlet", chapterId: "disc-3.aerial-exploration", shopId: "daguerreo", shopName: "Daguerreo weapon shop", method: "shop", price: 1000, availability: "repeatable", conditions: "Available in Daguerreo's weapon shop on Discs 3 and 4 for 1,000 Gil.", additionalSourceIds: ["rpgclassics-shops"] },
   { id: "daguerreo.magic-racket", itemId: "game-item.magic-racket", chapterId: "disc-3.aerial-exploration", shopId: "daguerreo", shopName: "Daguerreo weapon shop", method: "shop", price: 1350, availability: "limited-window", conditions: "Available in Daguerreo's Disc 3 weapon shop for 1,350 Gil (check the displayed stock, as Mythril Racket may be stocked instead); removed from Daguerreo's stock on Disc 4.", notes: "Mythril Racket, not Magic Racket, in their Daguerreo Disc III armories.", additionalSourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383", "rapla-ff9-weapons"] },
 ] satisfies Disc3ShopPathInput[]).map((path) => ({
@@ -6162,6 +6153,7 @@ const dragonGateDisc1ShopPaths: ItemAcquisitionPath[] = dragonGateDisc1ShopInput
 
 const dragonGateDisc1HiPotionCandidate: ItemAcquisitionPath = {
   id: "item-path.disc-1.lindblum.dragon-gate-hi-potion-shop-candidate",
+  auditOnly: true,
   itemId: "game-item.hi-potion",
   chapterId: "disc-1.lindblum",
   method: "shop-candidate",
@@ -6169,7 +6161,6 @@ const dragonGateDisc1HiPotionCandidate: ItemAcquisitionPath = {
   availability: "window-unverified",
   shopId: "lindblum.dragons-gate-merchant",
   shopName: "Dragon's Gate Merchant",
-  conditions: "Hi-Potion is normally first sold at Black Mage Village for 200 Gil from Disc 2 onward (while Dragon's Gate sells Remedy for 300 Gil on Disc 2). Early availability at Lindblum's Dragon's Gate or Alice's Item Shop in the Business District during Disc 1 is uncertain, so check the displayed stock and price in-game rather than relying on buying it there.",
   walkthroughObjectiveIds: ["disc-1.lindblum.dragon-gate-shop-stock"],
   sourceIds: ["questcompendium-lindblum", "ffwiki-hi-potion", "ffdic-hi-potion", "questcompendium-dragons-gate", "gamefaqs-lindblum-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "icksmehl-shops-disc-1", "strategywiki-lindblum", "ffuniverse-ff9-guide", "neoseeker-lindblum-shops", "rpgclassics-shops", "rpgclassics-disc-2-walkthrough", "cavesofnarshe-ff9-disc-2-map", "ffwiki-shops", "ffonline-lindblum-dragons-gate", "game8-hi-potion", "jinsoku-consumables", "bradygames-ffix-official-guide", "neoseeker-item-locations-182566", "drslice-dragons-gate-disc2"],
 };
@@ -6260,6 +6251,7 @@ const cleyraLaterRecoveryPaths: ItemAcquisitionPath[] = [
   },
   {
     id: "item-path.disc-3.ipsens-castle.cleyra-recovery.needle-fork-mogshop",
+    auditOnly: true as const,
     itemId: "game-item.needle-fork",
     chapterId: "disc-3.ipsens-castle",
     method: "mogshop" as const,
@@ -6268,8 +6260,6 @@ const cleyraLaterRecoveryPaths: ItemAcquisitionPath[] = [
     shopId: "ipsens-castle.kumool-mogshop",
     shopName: "Kumool's Mogshop (Ipsen's Castle)",
     cost: { currency: "gil" as const, amount: 3100 },
-    conditions: "Needle Fork is sold at Kumool's Mogshop on Discs III and IV for 3,100 Gil (check the displayed stock and price).",
-    notes: "The item-name match is crosswalked by the Italian equipment reference and price.",
     sourceIds: ["flactem-shops-disc-4", "gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-ipsens-castle-71891", "rpgclassics-shops", "icksmehl-shops-disc-4", "tozanarkand-ipsen-shops", "tozanarkand-weapons"],
   },
 ];
@@ -6532,7 +6522,7 @@ const iifaTreeShopRecoveryInputs = ([
   ["item-path.disc-3.the-home-front.lamias-flute-alexandria-shop", "game-item.lamias-flute", "disc-3.the-home-front", "shop", "alexandria.weapon-shop.disc-3-4", "Alexandria Weapon Shop (Discs III–IV)", 3800, "repeatable", "Alexandria's later shop stock is a repeatable Lamia's Flute source.", "cavesofnarshe-ff9-flutes"],
   ["item-path.disc-3.card-tournament.lamias-flute-treno-shop", "game-item.lamias-flute", "disc-3.card-tournament", "shop", "treno.weapon-shop.disc-3-4", "Treno Weapon Shop (Discs III–IV)", 3800, "repeatable", "Treno lists Lamia's Flute in its Disc III–IV weapon stock.", "cavesofnarshe-ff9-flutes"],
   ["item-path.disc-3.aerial-exploration.lamias-flute-lindblum-shop", "game-item.lamias-flute", "disc-3.aerial-exploration", "shop", "lindblum.weapon-shop.disc-3-4", "Lindblum Weapon/Item Shop (Discs III–IV)", 3800, "repeatable", "Lindblum lists Lamia's Flute in its Disc III–IV weapon stock.", "cavesofnarshe-ff9-flutes"],
-  ["item-path.disc-3.ipsens-castle.lamias-flute-mogshop", "game-item.lamias-flute", "disc-3.ipsens-castle", "mogshop", "ipsens-castle.kumool-mogshop", "Kumool's Mogshop (Ipsen's Castle)", 3800, "repeatable", "Sold at Kumool's Mogshop for 3,800 Gil on Discs III–IV. Check the displayed stock.", "cavesofnarshe-ff9-flutes"],
+  ["item-path.disc-3.ipsens-castle.lamias-flute-mogshop", "game-item.lamias-flute", "disc-3.ipsens-castle", "mogshop", "ipsens-castle.kumool-mogshop", "Kumool's Mogshop (Ipsen's Castle)", 3800, "repeatable", "", "cavesofnarshe-ff9-flutes"],
   ["item-path.disc-3.the-home-front.brigandine-alexandria-shop", "game-item.brigandine", "disc-3.the-home-front", "shop", "alexandria.weapon-shop.disc-3-4", "Alexandria Weapon Shop (Discs III–IV)", 4300, "repeatable", "Sold in Alexandria on Discs III–IV for 4,300 Gil (or 4,380 Gil). Check the displayed stock and price.", "cavesofnarshe-ff9-brigandine"],
   ["item-path.disc-3.card-tournament.brigandine-treno-shop", "game-item.brigandine", "disc-3.card-tournament", "shop", "treno.weapon-shop.disc-3-4", "Treno Weapon Shop (Discs III–IV)", 4300, "repeatable", "Sold in Treno's weapon stock on Discs III–IV for 4,300 Gil. Check the displayed stock.", "cavesofnarshe-ff9-brigandine"],
   ["item-path.disc-3.aerial-exploration.brigandine-lindblum-shop", "game-item.brigandine", "disc-3.aerial-exploration", "shop", "lindblum.weapon-shop.disc-3-4", "Lindblum Weapon/Item Shop (Discs III–IV)", 4300, "repeatable", "Lindblum lists Brigandine in its Disc III–IV weapon stock. Its disc labels refer to original PlayStation periods, not live menus on newer releases.", "cavesofnarshe-ff9-brigandine"],
@@ -6556,9 +6546,7 @@ const iifaTreeShopRecoveryInputs = ([
     : itemId === "game-item.healing-rod"
       ? "The older 1,170 Gil."
       : conditions,
-  notes: id === "item-path.disc-3.ipsens-castle.lamias-flute-mogshop"
-    ? "Its weapon reference matches Lamia's Flute by price and abilities."
-    : undefined,
+  ...(id === "item-path.disc-3.ipsens-castle.lamias-flute-mogshop" ? { auditOnly: true as const } : {}),
   cost: { currency: "gil" as const, amount },
   ...(
     id === "item-path.disc-2.return-to-madain-sari.magician-cloak-morrison-mogshop"
@@ -6629,21 +6617,7 @@ const ipsensMogshopEquipmentPaths: ItemAcquisitionPath[] = ipsensMogshopEquipmen
   shopId: "ipsens-castle.kumool-mogshop",
   shopName: "Kumool's Mogshop (Ipsen's Castle)",
   cost: { currency: "gil", amount: price },
-  ...(slug === "coronet" ? { walkthroughObjectiveIds: ["disc-3.ipsens-castle.coronet-mogshop-check"] } : {}),
-  conditions: slug === "coronet"
-    ? "Check Kumool's Mogshop in Ipsen's Castle on Disc III to see if Coronet is stocked for 4,400 Gil, as availability here and on Disc IV is uncertain. If it is missing from Kumool's stock, you can still buy Coronet for 4,400 Gil from Moorock's Mogshop in Bran Bal or in Pandemonium."
-    : slug === "n-kai-armlet"
-      ? "Sold at Kumool's Mogshop in Ipsen's Castle for 3,000 Gil on Discs III–IV (you also return to Kumool during the Disc IV Mognet sidequest). Check the displayed shop stock on Disc III, as availability may vary."
-      : slug === "jade-armlet"
-        ? "The Disc IV Mognet chain returns to Kumool."
-    : ipsensDisc3And4EquipmentProducts.has(slug)
-      ? ""
-    : "Exact post-story shop access has not been independently.",
-  notes: slug === "coronet"
-    ? "Its Italian armor entry 'Turbante' matches Coronet's 4,400-Gil price, +1 physical defense, +35 magic defense, Man Eater/Return Magic abilities, and wind nullification, but names Daguerreo as a seller. This is not Disc III-specific evidence."
-    : ipsensDisc3And4EquipmentProducts.has(slug)
-      ? ""
-      : undefined,
+  ...(slug === "coronet" ? { auditOnly: true as const, walkthroughObjectiveIds: ["disc-3.ipsens-castle.coronet-mogshop-check"] } : {}),
   sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-ipsens-castle-71891", "rpgclassics-shops", "flactem-shops-disc-4", ...(ipsensDisc3And4EquipmentProducts.has(slug) ? ["gamefaqs-equipment-33383", "icksmehl-shops-disc-4", "tozanarkand-ipsen-shops"] : []), ...(ipsensTozanarkandArmorProductSlugs.has(slug) ? ["tozanarkand-armor"] : []), ...(ipsensTozanarkandWeaponProductSlugs.has(slug) ? ["tozanarkand-weapons"] : []), ...(slug === "n-kai-armlet" ? ["icksmehl-shops-disc-3", "icksmehl-armlets"] : []), ...(slug === "coronet" ? ["opatil-ipsens-castle-map", "gamefaqs-equipment-33383", "ffwiki-shops", "ffonline-ipsens-castle", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "drslice-ff9-shops", "gamefaqs-moogle-faq-23306", "rapla-ff9-shops-disc3-4", "cavesofnarshe-ff9-disc-3-map", "cavesofnarshe-ff9-disc-4-map", "tozanarkand-ipsen-shops", "tozanarkand-armor", "memoriasff-ff9-shops", "ffuniverse-ff9-guide"] : []), ...(slug === "n-kai-armlet" || slug === "jade-armlet" ? ["elitegrindlab-ipsens-castle"] : [])],
 }));
 
@@ -6672,15 +6646,7 @@ const ipsensMogshopSupplyPaths: ItemAcquisitionPath[] = ipsensMogshopSupplyProdu
   shopId: "ipsens-castle.kumool-mogshop",
   shopName: "Kumool's Mogshop (Ipsen's Castle)",
   cost: { currency: "gil", amount: price },
-  conditions: slug === "remedy"
-    ? "Check Kumool's Mogshop in Ipsen's Castle on Disc III to see if Remedy is stocked for 300 Gil, as both Disc III and Disc IV availability here is uncertain. It can also be bought in Lindblum (Discs II–IV), Treno (Discs III–IV), Fossil Roo, and the Black Mage Village."
-    : slug === "magic-tag"
-      ? "Sold at Kumool's Mogshop in Ipsen's Castle on Discs III and IV for 100 Gil (or 150 Gil depending on your version; check the displayed price)."
-    : ipsensDisc3SupplyOmittedSlugs.has(slug)
-      ? ""
-    : ipsensDisc3SupplyListedSlugs.has(slug)
-      ? "You can buy it here again on Disc IV."
-    : "You can also check the shop when you return on Disc IV.",
+  ...(slug === "remedy" ? { auditOnly: true as const } : {}),
   sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "icksmehl-shops-disc-3", ...(slug === "magic-tag" ? ["ffwiki-magic-tag"] : []), ...(slug === "remedy" ? ["ffwiki-shops", "gamefaqs-moogle-faq-23306", "ffuniverse-ff9-guide", "final-fantasy-ch-ipsens-mogshop", "neoseeker-item-locations-182566"] : [])],
 }));
 
@@ -6690,18 +6656,13 @@ const ipsensMogshopDisc4SupplyPaths: ItemAcquisitionPath[] = ipsensMogshopSupply
   chapterId: "disc-4.return-to-gaia",
   method: "mogshop",
   quantity: 1,
-  availability: ipsensMogshopDisc4SupplySlugs.has(slug) ? "repeatable" : "window-unverified",
+  availability: "window-unverified",
   shopId: "ipsens-castle.kumool-mogshop",
   shopName: "Kumool's Mogshop (Ipsen's Castle, Disc IV return)",
   cost: { currency: "gil", amount: price },
   conditions: slug === "remedy"
-    ? "Available at Kumool's Mogshop in Ipsen's Castle for 300 Gil, though Disc IV availability is uncertain—check the displayed inventory during the Disc IV Mognet visit."
-    : slug === "magic-tag"
-      ? "Sold at Kumool's Mogshop in Ipsen's Castle on Disc IV (revisited during the Disc IV Mognet sidequest) for 100 Gil (or 150 Gil depending on your version; check the displayed price)."
-      : "Check with Kumool on your Disc IV visit to Ipsen’s Castle.",
-  notes: slug === "remedy"
-    ? "Check the displayed inventory."
-    : undefined,
+    ? "Check Kumool’s stock on Disc IV. If he does not have Remedy, buy it at Black Mage Village instead."
+    : "Check the stock and price when you visit Kumool on Disc IV. Do not count on the same stock as Disc III.",
   walkthroughObjectiveIds: ["disc-4.return-to-gaia.mognet-letter-24"],
   sourceIds: ["icksmehl-shops-disc-4", "gamefaqs-return-to-gaia-71891", ...ipsensMogshopReentrySources, "gamefaqs-shops-71891", "rpgclassics-shops", ...(slug === "magic-tag" ? ["icksmehl-shops-disc-3", "ffwiki-magic-tag"] : []), ...(slug === "remedy" ? ["ffwiki-shops", "gamefaqs-moogle-faq-23306", "ffuniverse-ff9-guide", "cavesofnarshe-ff9-disc-4-map", "opatil-ipsens-castle-map", "final-fantasy-ch-ipsens-mogshop", "nyusuke-disc4-collector-guide", "neoseeker-item-locations-182566"] : [])],
 }));
@@ -14141,7 +14102,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     method: "hidden-pickup",
     quantity: 1,
     availability: "single-use",
-    conditions: "Search the left side of Vivi's starting Main Street for the hidden Potion before walking south into Memorial Square.",
+    conditions: "Find the first hidden Potion under the awning on the lower left of Vivi's starting street.",
     walkthroughObjectiveIds: ["disc-1.alexandria.town-collectibles"],
     sourceIds: ["gamefaqs-alexandria-71891", "gamerguides-alexandria", "vgkami-alexandria", "elitegrindlab-prima-vista"],
   },
@@ -14158,12 +14119,12 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   },
   {
     id: "item-path.disc-1.alexandria.north-street-awning-potion",
+    auditOnly: true,
     itemId: "game-item.potion",
     chapterId: "disc-1.alexandria",
     method: "hidden-pickup",
     quantity: 1,
     availability: "single-use",
-    conditions: "After returning from Memorial Square, search the left side of North Street near the awning for a Potion.",
     walkthroughObjectiveIds: ["disc-1.alexandria.town-collectibles"],
     sourceIds: ["gamefaqs-alexandria-71891", "jegged-alexandria", "gamerguides-alexandria", "vgkami-alexandria", "elitegrindlab-prima-vista"],
   },
@@ -14185,7 +14146,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     method: "hidden-pickup",
     quantity: 1,
     availability: "single-use",
-    conditions: "After the Rat Kid scene, inspect the southern fruit barrel on North Street for a second candidate Potion pickup; sources disagree whether this is distinct from the other North Street Potion.",
+    conditions: "Find the second hidden Potion farther up Vivi's starting street, next to the fruit stall on the left.",
     walkthroughObjectiveIds: ["disc-1.alexandria.town-collectibles"],
     sourceIds: ["gamefaqs-alexandria-71891", "jegged-alexandria", "vgkami-alexandria", "elitegrindlab-prima-vista"],
   },
@@ -19079,7 +19040,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopId: "lindblum.weapon-shop.pre-cleyra",
     shopName: "Dragoos' Weapon Shop (before Cleyra)",
     cost: { currency: "gil", amount: 720 },
-    conditions: "The pre-Cleyra Lindblum stock lists Silver Gloves for 720 Gil. Summit Station is the later documented shop source for the optional four-copy target.",
+    conditions: "Buy Silver Gloves for 720 Gil before Cleyra. You can also buy them for 720 Gil on your first visit to Summit Station.",
     sourceIds: silverGlovesReferenceSources,
   },
   {
@@ -19093,8 +19054,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopId: "summit-station.weapon-shop",
     shopName: "Summit Station Shop (Disc II)",
     cost: { currency: "gil", amount: 720 },
-    conditions: "Its page returned 403 on direct retrieval. The linked translation references map that name to Silver Gloves. エスカッション at Summit Station in its Disc II limited-item section. Earlier copies can come from Black Waltz 3, the Lindblum Synthesis Shop pickup, or Lindblum's pre-Cleyra weapon stock.",
-    notes: "The same Japanese item at Disc II Summit Station. The South Gate purchase on Disc II only and distinguishes a delayed Disc III+ Lindblum synthesis-shop pickup; South Gate only on Disc II. Its later shop tables do not name a South Gate counter or list this item in Disc III.",
+    conditions: "Buy Silver Gloves for 720 Gil at Summit Station before boarding the train. Count any pairs you already have from the Cargo Ship fight or Lindblum before buying extras.",
     walkthroughObjectiveIds: ["disc-2.journey-to-treno.station-shop-stock", "disc-2.journey-to-treno.station-equipment-targets"],
     sourceIds: ["rpgclassics-shops", "neoseeker-ffix-walkthrough-1816852", ...silverGlovesReferenceSources, "cour89-south-gate", "cour89-limited-shops", "cour89-silver-gloves", "gamefaqs-equipment-translation-8240", "ffwiki-translations", "gamefaqs-walkthrough-9801", "gamefaqs-south-gate-station-79143", "strategywiki-summit-station", "ffdic-escutcheon", "ffdic-south-gate-location", "rapla-ff9-armor", "drslice-summit-station-shop", "ff9matome-limited-items", "ff9-kouryaku-limited-purchases", "ffonline-south-gate-summit-station"],
   },
@@ -19150,7 +19110,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopId: "lindblum.weapon-shop.pre-cleyra",
     shopName: "Dragoos' Weapon Shop (before Cleyra)",
     cost: { currency: "gil", amount: 450 },
-    conditions: "The pre-Cleyra Lindblum stock lists Iron Helm for 450 Gil. Summit Station is the later documented shop source for the optional three-copy target.",
+    conditions: "Buy Iron Helm for 450 Gil before Cleyra. You can also buy it for 450 Gil on your first visit to Summit Station.",
     sourceIds: ironHelmReferenceSources,
   },
   {
@@ -19164,8 +19124,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopId: "summit-station.weapon-shop",
     shopName: "Summit Station Shop (Disc II)",
     cost: { currency: "gil", amount: 450 },
-    conditions: "Its page returned 403 on direct retrieval. Iron Helm at Summit Station in its Disc II limited-item section. Earlier copies can come from the Plant Brain steal, Dali Underground chest, or Lindblum's pre-Cleyra weapon stock.",
-    notes: "This supports the safe checkpoint but is not a complete stock table. Iron Helm's shops as Lindblum (Disc I) and Summit Station only; South Gate on Disc II only. Iron Helm in a generic South Gate equipment-stock entry, and its item page says South Gate (Discs I–III). Its later shop tables do not name a South Gate counter or list this item in Disc III.",
+    conditions: "Buy Iron Helm for 450 Gil at Summit Station before boarding the train. Count any helmets you already have from Plant Brain, Dali Underground, or Lindblum before buying extras.",
     walkthroughObjectiveIds: ["disc-2.journey-to-treno.station-shop-stock", "disc-2.journey-to-treno.station-equipment-targets"],
     sourceIds: ["rpgclassics-shops", "neoseeker-ffix-walkthrough-1816852", ...ironHelmReferenceSources, "cour89-south-gate", "cour89-limited-shops", "gamefaqs-walkthrough-9801", "gamefaqs-south-gate-station-79143", "strategywiki-summit-station", "ffdic-iron-helm", "ffdic-south-gate-location", "rapla-ff9-armor", "drslice-summit-station-shop", "ff9matome-limited-items", "ff9-kouryaku-limited-purchases", "ffonline-south-gate-summit-station"],
   },
@@ -20440,6 +20399,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   },
   {
     id: "item-path.disc-3.ipsens-castle.oak-staff-ipsen-mogshop",
+    auditOnly: true,
     itemId: "game-item.oak-staff",
     chapterId: "disc-3.ipsens-castle",
     method: "mogshop",
@@ -20448,8 +20408,6 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopId: "ipsens-castle.kumool-mogshop",
     shopName: "Kumool's Mogshop (Ipsen's Castle)",
     cost: { currency: "gil", amount: 2400 },
-    conditions: "",
-    notes: "Its weapon reference matches Oak Staff's price, effect, and abilities.",
     sourceIds: ["flactem-shops-disc-4", "gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-ipsens-castle-71891", "rpgclassics-weapons", "rpgclassics-shops", "icksmehl-shops-disc-4", "tozanarkand-ipsen-shops", "tozanarkand-weapons"],
   },
   ...iifaTreePickupPaths,
@@ -20570,9 +20528,8 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     availability: "repeatable",
     shopId: "ipsens-castle.kumool-mogshop",
     shopName: "Kumool's Mogshop (Ipsen's Castle)",
-    cost: { currency: "gil", amount: 7000 },
-    conditions: "Buy Poison Knuckles from the Ipsen's Castle Mogshop on Discs III–IV for 5,000 or 7,000 Gil; check the displayed price in the shop menu.",
-    notes: "Keep the current path price and inspect the displayed menu.",
+    cost: { currency: "gil", amount: 5000 },
+    conditions: "Kumool sells Poison Knuckles for 5,000 Gil on Disc III. Check the stock and price if you return on Disc IV.",
     sourceIds: ["flactem-shops-disc-4", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "gamefaqs-equipment-33383", "gamefaqs-ipsens-castle-71891", "rpgclassics-shops", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "tozanarkand-ipsen-shops", "tozanarkand-weapons"],
   },
   {
@@ -21053,7 +21010,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopId: "treno.weapon-shop.disc-2",
     shopName: "Treno Weapon Shop (Disc II)",
     cost: { currency: "gil", amount: 3100 },
-    conditions: "Available in Treno for 3,100 Gil during Disc II, then removed from Treno's stock on Discs III–IV; Cleyra and Kumool's Mogshop at Ipsen's Castle offer later copies.",
+    conditions: "Treno sells Needle Fork for 3,100 Gil on Disc II. You can also find one in a chest at Cleyra’s Trunk, before you cross the bridge out of Cleyra.",
     walkthroughObjectiveIds: ["disc-2.treno.shop-stock-window"],
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891"],
   },

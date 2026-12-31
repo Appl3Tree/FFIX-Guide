@@ -348,7 +348,6 @@ export const treasureSectionMap: Record<string, WalkthroughSectionPlacement> = {
   "item-path.disc-3.the-aftermath.chimera-armlet-serpents-gate": { sectionId: "aftermath-castle-arrival", stepId: "aftermath-base-level-pickups", order: 4 },
   "item-path.disc-1.alexandria.main-street-start-potion": { sectionId: "alexandria-town", stepId: "starting-street-potion", order: 1 },
   "item-path.disc-1.alexandria.memorial-square-potion": { sectionId: "alexandria-town", stepId: "memorial-square", order: 2 },
-  "item-path.disc-1.alexandria.north-street-awning-potion": { sectionId: "alexandria-town", stepId: "north-walkway", order: 3 },
   "item-path.disc-1.alexandria.sewing-residence-potion": { sectionId: "alexandria-town", stepId: "sewing-residence", order: 5 },
   "item-path.disc-1.alexandria.north-street-barrel-potion": { sectionId: "alexandria-town", stepId: "north-walkway", order: 4 },
   "item-path.disc-1.alexandria.morning-star-bar-potion": { sectionId: "alexandria-town", stepId: "tavern-street", order: 6 },

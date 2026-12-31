@@ -9,6 +9,9 @@ export const MAX_PROGRESS_KEY_LENGTH = 180;
 export const MAX_PROGRESS_MARKS = 12_000;
 export const MAX_ROUTE_CHECKPOINTS = 200;
 
+const ALEXANDRIA_START_POTION_MARK = "kit.treasure:item-path.disc-1.alexandria.main-street-start-potion";
+const ALEXANDRIA_AWNING_ALIAS_MARK = "kit.treasure:item-path.disc-1.alexandria.north-street-awning-potion";
+
 export function isSafeRecordKey(key: string): boolean {
   return key !== "__proto__" && key !== "constructor" && key !== "prototype" && !/^__.*__$/.test(key);
 }
@@ -167,6 +170,12 @@ export function normalizeLibrary(value: unknown): ProgressLibrary {
     seenProfileIds.add(raw.id);
     const createdAt = typeof raw.createdAt === "number" && Number.isFinite(raw.createdAt) ? raw.createdAt : Date.now();
     const updatedAt = typeof raw.updatedAt === "number" && Number.isFinite(raw.updatedAt) ? raw.updatedAt : createdAt;
+    const marks = normalizeMap(raw.marks, MAX_PROGRESS_MARKS, normalizeMark);
+    // Old guides showed the starting-street Potion twice. Keep its old mark without overriding the current one.
+    const awningMark = marks[ALEXANDRIA_AWNING_ALIAS_MARK];
+    if (awningMark?.complete && !marks[ALEXANDRIA_START_POTION_MARK] && Object.keys(marks).length < MAX_PROGRESS_MARKS) {
+      marks[ALEXANDRIA_START_POTION_MARK] = awningMark;
+    }
     profiles.push({
       id: raw.id,
       name: raw.name,
@@ -179,7 +188,7 @@ export function normalizeLibrary(value: unknown): ProgressLibrary {
       routeCheckpointTimes: normalizeMap(raw.routeCheckpointTimes, MAX_ROUTE_CHECKPOINTS, (seconds) =>
         typeof seconds === "number" && Number.isFinite(seconds) && seconds >= 0 ? Math.floor(seconds) : null),
       acknowledgedWarnings: normalizeMap(raw.acknowledgedWarnings, MAX_PROGRESS_MARKS, normalizeMark),
-      marks: normalizeMap(raw.marks, MAX_PROGRESS_MARKS, normalizeMark),
+      marks,
       createdAt,
       updatedAt,
     });

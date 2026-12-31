@@ -55,7 +55,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "starting-street-potion",
             kind: "pickup",
-            text: "Back on Main Street, duck under the awning immediately to your left for a hidden Potion.",
+            text: "Back on Vivi's starting street, look under the awning on the lower left for the first hidden Potion.",
             objectiveIds: ["disc-1.alexandria.town-collectibles"],
           },
           {
@@ -66,7 +66,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "north-walkway",
             kind: "pickup",
-            text: "Walk north for the Rat Kid scene, then check the southern barrel of the three fruit barrels on the west side of the street for a Potion before heading north to the next screen.",
+            text: "Walk north for the Rat Kid scene, then check beside the fruit barrels on the left for the second hidden Potion before heading to the next screen.",
           },
           {
             id: "tavern-street",
@@ -1148,8 +1148,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "lindblum-base-level-pickups",
             kind: "pickup",
             text: "Return to the castle and take the lift to Base Level. Ride the trolley to Serpent's Gate and collect the Wyerd Card from the far north end of the platform. Then ride to Dragon's Gate, review the merchant's listed supplies if useful, speak to Moonte, check Mognet for Stiltzkin's letter, save, and take the Tent from the hidden chest behind the platform.",
-            detailSummary: "Shop stock & Hi-Potion timing notes",
-            detail: "At Dragon's Gate (Base Level), the merchant stocks Potion (50 Gil), Phoenix Down (150 Gil), Echo Screen (50 Gil), Soft (100 Gil), Antidote (50 Gil), Eye Drops (50 Gil), and Tent (800 Gil) until Cleyra is completed, and Dragon's Gate remains accessible even after the trolley can no longer return to Lindblum. Stock up on Softs and supplies here before entering Gizamaluke's Grotto, and check the displayed shop menu in-game if you want to see whether Hi-Potions are stocked (otherwise they can be bought later at Black Mage Village for 200 Gil). Once your Base Level and Mognet tasks are finished, exit to the world map to tackle the optional Lindblum Kingdom detours before heading to Burmecia.",
+            detailSummary: "Dragon's Gate shop stock",
+            detail: "At Dragon's Gate (Base Level), the merchant stocks Potion (50 Gil), Phoenix Down (150 Gil), Echo Screen (50 Gil), Soft (100 Gil), Antidote (50 Gil), Eye Drops (50 Gil), and Tent (800 Gil) until Cleyra is completed, and Dragon's Gate remains accessible even after the trolley can no longer return to Lindblum. Stock up on Softs and supplies before entering Gizamaluke's Grotto. This shop does not sell Hi-Potions on Disc I. You can buy them for 200 Gil at Black Mage Village later. Once your Base Level and Mognet tasks are finished, exit to the world map to tackle the optional Lindblum Kingdom detours before heading to Burmecia.",
             objectiveIds: ["disc-1.lindblum.dragon-gate-shop-stock"],
           },
           {

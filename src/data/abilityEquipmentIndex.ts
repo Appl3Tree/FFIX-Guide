@@ -5403,7 +5403,6 @@ export const abilityEquipmentChapterIds: Record<string, string[]> = {
   ],
   "game-item.coronet": [
     "disc-3.aerial-exploration",
-    "disc-3.ipsens-castle",
     "disc-3.portal-to-another-world",
     "disc-4.return-to-gaia"
   ],
@@ -5697,8 +5696,7 @@ export const abilityEquipmentChapterIds: Record<string, string[]> = {
     "disc-2.iifa-tree",
     "disc-3.the-home-front",
     "disc-3.card-tournament",
-    "disc-3.aerial-exploration",
-    "disc-3.ipsens-castle"
+    "disc-3.aerial-exploration"
   ],
   "game-item.lamias-tiara": [
     "disc-2.journey-to-outer-continent",
@@ -5871,8 +5869,7 @@ export const abilityEquipmentChapterIds: Record<string, string[]> = {
     "disc-2.journey-to-treno",
     "disc-2.treno",
     "disc-2.cleyra",
-    "disc-3.lost-continent",
-    "disc-3.ipsens-castle"
+    "disc-3.lost-continent"
   ],
   "game-item.mythril-spear": [
     "disc-1.burmecia",
@@ -5891,8 +5888,7 @@ export const abilityEquipmentChapterIds: Record<string, string[]> = {
     "disc-1.lindblum",
     "disc-2.treno",
     "disc-2.journey-to-cleyra",
-    "disc-2.cleyra",
-    "disc-3.ipsens-castle"
+    "disc-2.cleyra"
   ],
   "game-item.oak-staff": [
     "disc-1.journey-to-burmecia",
@@ -5901,8 +5897,7 @@ export const abilityEquipmentChapterIds: Record<string, string[]> = {
     "disc-2.iifa-tree",
     "disc-3.the-home-front",
     "disc-3.card-tournament",
-    "disc-3.on-the-high-seas",
-    "disc-3.ipsens-castle"
+    "disc-3.on-the-high-seas"
   ],
   "game-item.obelisk": [
     "disc-3.aerial-exploration"
@@ -9758,12 +9753,6 @@ export const actionAbilityRouteSummaries: ActionAbilityRouteSummary[] = [
     "availability": "limited-window"
   },
   {
-    "itemId": "game-item.mythril-rod",
-    "chapterId": "disc-3.ipsens-castle",
-    "method": "mogshop",
-    "availability": "repeatable"
-  },
-  {
     "itemId": "game-item.dagger",
     "chapterId": "disc-1.alexandria",
     "method": "starting-equipment",
@@ -10142,12 +10131,6 @@ export const actionAbilityRouteSummaries: ActionAbilityRouteSummary[] = [
     "availability": "repeatable"
   },
   {
-    "itemId": "game-item.oak-staff",
-    "chapterId": "disc-3.ipsens-castle",
-    "method": "mogshop",
-    "availability": "repeatable"
-  },
-  {
     "itemId": "game-item.healing-rod",
     "chapterId": "disc-2.iifa-tree",
     "method": "chest",
@@ -10205,12 +10188,6 @@ export const actionAbilityRouteSummaries: ActionAbilityRouteSummary[] = [
     "itemId": "game-item.lamias-flute",
     "chapterId": "disc-3.aerial-exploration",
     "method": "shop",
-    "availability": "repeatable"
-  },
-  {
-    "itemId": "game-item.lamias-flute",
-    "chapterId": "disc-3.ipsens-castle",
-    "method": "mogshop",
     "availability": "repeatable"
   },
   {

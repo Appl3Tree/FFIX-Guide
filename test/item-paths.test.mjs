@@ -473,6 +473,7 @@ test("first-visit Dragon's Gate supplies map to separate source-scoped routes", 
     assert.ok(path?.sourceIds.includes("gamefaqs-shops-71891"));
   }
   assert.ok(paths.find((path) => path?.itemId === "game-item.soft")?.sourceIds.includes("gamefaqs-lindblum-71891"));
+  assert.equal(hiPotion?.auditOnly, true);
   assert.equal(hiPotion?.itemId, "game-item.hi-potion");
   assert.equal(hiPotion?.method, "shop-candidate");
   assert.equal(hiPotion?.cost, undefined);
@@ -616,7 +617,7 @@ test("Game8's post-attack Lindblum table crosswalks all 36 listed shop products"
   assert.ok(shoppingStep?.detail?.includes("The Japanese 金の針 row maps to English-localized Soft"));
 });
 
-test("Game8's Treno chapter cross-checks later stock while Glass Armlet stays unresolved", () => {
+test("Game8’s Treno chapter cross-checks the Disc II Glass Armlet sale and later listings", () => {
   const source = sources.find((entry) => entry.id === "game8-treno-card-tournament");
   const itemById = new Map(gameItems.map((item) => [item.id, item]));
   const glassDisc2 = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.treno.glass-armlet-shop");
@@ -3652,7 +3653,7 @@ test("Dragoos' pre-Cleyra stock paths link to the post-Festival purchase checkpo
   assert.ok(javelinDragonKillerClaim?.sourceIds.includes("gamefaqs-abilities-71891"));
 });
 
-test("Ipsen's source-reported limited Disc III Coronet route retains its displayed-stock check", () => {
+test("Ipsen’s earlier Disc III Coronet listing stays audit-only without losing its source links", () => {
   const objectiveId = "disc-3.ipsens-castle.coronet-mogshop-check";
   const objective = objectives.find((entry) => entry.id === objectiveId);
   const path = itemAcquisitionPaths.find((entry) =>
@@ -3696,7 +3697,7 @@ test("Ipsen's source-reported limited Disc III Coronet route retains its display
   assert.ok(path?.sourceIds.includes("cavesofnarshe-ff9-disc-3-map"));
   assert.ok(path?.sourceIds.includes("cavesofnarshe-ff9-disc-4-map"));
   assert.ok(shopStep?.objectiveIds?.includes(objectiveId));
-  assert.match(shopStep?.text ?? "", /whether the 4,400-Gil item is actually listed/);
+  assert.equal(path?.auditOnly, true);
   assert.ok(["ffonline-ipsens-castle", "drslice-ff9-shops", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "cavesofnarshe-ff9-disc-3-map", "cavesofnarshe-ff9-disc-4-map", "memoriasff-ff9-shops"]
     .every((sourceId) => section?.sourceIds.includes(sourceId)));
   assert.match(shopStep?.detail ?? "", /GameFAQs Shops lists Coronet for 4,400 Gil, but GameFAQs Items and RPGClassics do not/);

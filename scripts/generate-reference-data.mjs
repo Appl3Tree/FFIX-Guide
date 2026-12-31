@@ -17,7 +17,7 @@ import {
   xboxAchievements,
 } from "../src/data/achievements.ts";
 import { equipmentAbilityChapterIds } from "../src/data/equipmentAbilityChapters.ts";
-import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCategoryGuidance, sourceInventoryTargets } from "../src/data/items.ts";
+import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths as sourceItemAcquisitionPaths, itemCategoryGuidance, sourceInventoryTargets } from "../src/data/items.ts";
 import { synthesisRecipes } from "../src/data/synthesis.ts";
 import { guideChapterSequence } from "../src/data/progression.ts";
 import { guideAreas } from "../src/data/guide.ts";
@@ -36,7 +36,7 @@ import {
 } from "../src/data/walkthroughSectionMap.ts";
 import { walkthroughFieldPickups } from "../src/data/walkthroughFieldPickups.ts";
 
-
+const itemAcquisitionPaths = sourceItemAcquisitionPaths.filter((path) => !path.auditOnly);
 const itemEnemyRecords = enemyRecords.map(({ id, name, sourceIds, encounterIds, steals, drops }) => ({
   id,
   name,
@@ -483,7 +483,7 @@ const hasDisc4RecoveryPathByItemId = new Set();
 const disc4SynthResultItemIds = new Set();
 const nonSynthConfirmedItemIds = new Set();
 for (const path of itemAcquisitionPaths) {
-  if (path.method === "shop-candidate") continue;
+  if (path.method === "shop-candidate" || path.availability === "window-unverified") continue;
   if (path.method === "synthesis") {
     if (path.chapterId.startsWith("disc-4.")) {
       disc4SynthResultItemIds.add(path.itemId);

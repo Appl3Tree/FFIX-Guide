@@ -1390,11 +1390,11 @@ for (const entry of actionAbilityMastery.filter((mastery) => ["Zidane", "Dagger"
       errors.push(`${entry.character} action mastery ${entry.abilityName} must link ${equipmentName} to an item ability claim.`);
       continue;
     }
-    if (!itemAcquisitionPaths.some((path) => path.itemId === item.id)) {
+    if (!itemAcquisitionPaths.some((path) => !path.auditOnly && path.itemId === item.id)) {
       errors.push(`${entry.character} action mastery ${entry.abilityName} learning item ${equipmentName} must have a source-linked acquisition path.`);
     }
     const chapterIds = equipmentAbilityChapterIds[item.id] ?? [];
-    if (chapterIds.length === 0 || !itemAcquisitionPaths.some((path) => path.itemId === item.id && chapterIds.includes(path.chapterId))) {
+    if (chapterIds.length === 0 || !itemAcquisitionPaths.some((path) => !path.auditOnly && path.itemId === item.id && chapterIds.includes(path.chapterId))) {
       errors.push(`${entry.character} action mastery ${entry.abilityName} learning item ${equipmentName} must link an acquisition chapter.`);
     }
   }
@@ -1502,9 +1502,11 @@ if (
 }
 for (const [pathId, itemId, requiredSourceIds] of alexandriaPickupPathSpecs) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
+  const expectedAuditOnly = pathId === "item-path.disc-1.alexandria.north-street-awning-potion" ? true : undefined;
   if (
     !path || path.itemId !== itemId || path.chapterId !== "disc-1.alexandria" ||
     path.method !== "hidden-pickup" || path.availability !== "single-use" || path.quantity !== 1 ||
+    path.auditOnly !== expectedAuditOnly ||
     !path.walkthroughObjectiveIds.includes(alexandriaTownObjectiveId) ||
     !requiredSourceIds.every((sourceId) => path.sourceIds.includes(sourceId))
   ) {
@@ -3601,7 +3603,7 @@ if (
   !fossilRooFinalSweepStep?.text.includes("Original PlayStation route evidence") ||
   !fossilRooFinalSweepStep?.text.includes("newer-release access is unverified") ||
   !fossilRooFinalSweepStep?.detail?.includes("No. 3/No. 4/unnumbered conflict") ||
-  !fossilRooExitStep?.text.includes("switch No. 3")
+  !fossilRooExitStep?.text.includes("Switch 3")
 ) {
   errors.push("Fossil Roo's final Gargant cutoff must keep its safe pre-exit timing while distinguishing the three explicit No. 3 route labels, Gamer Guides' unnumbered prose, EliteGrindLab's unattributed No. 4 conflict, and Jegged's limited re-entry claim.");
 }
@@ -15156,7 +15158,7 @@ if (
   errors.push("Mythril Rod must retain all five 560-Gil source-backed shops, including the later Ipsen Mogshop source, the separate optional Need/end-inventory targets, and its Life/Silence/Shell claims.");
 }
 const ipsensEquipmentStock = [
-  ["mage-masher", 500], ["iron-sword", 660], ["mythril-spear", 1100], ["poison-knuckles", 7000],
+  ["mage-masher", 500], ["iron-sword", 660], ["mythril-spear", 1100], ["poison-knuckles", 5000],
   ["multina-racket", 750], ["mythril-rod", 560], ["lamias-flute", 3800], ["oak-staff", 2400],
   ["needle-fork", 3100], ["rising-sun", 500], ["n-kai-armlet", 3000], ["jade-armlet", 3400],
   ["venetia-shield", 2800], ["red-hat", 3000], ["golden-hairpin", 3700], ["coronet", 4400],
@@ -15368,10 +15370,6 @@ const ipsensSupplyStock = [
   ["soft", 100], ["antidote", 50], ["eye-drops", 50], ["magic-tag", 100],
   ["remedy", 300], ["vaccine", 100], ["annoyntment", 150], ["tent", 800],
 ] as const;
-const ipsensDisc4RepeatableSupplySlugs = new Set([
-  "potion", "hi-potion", "phoenix-down", "echo-screen", "soft", "antidote",
-  "eye-drops", "magic-tag", "vaccine", "annoyntment", "tent",
-]);
 const ipsensDisc3ListedSupplySlugs = new Set([
   "hi-potion", "phoenix-down", "magic-tag", "remedy", "vaccine", "annoyntment", "tent",
 ]);
@@ -15397,7 +15395,7 @@ const ipsensSupplyRouteMismatch = ipsensSupplyStock.some(([slug, expectedPrice])
     || !disc3Path.sourceIds.includes("icksmehl-shops-disc-3")
     || disc4Path?.id !== `item-path.disc-4.return-to-gaia.kumool-mogshop.${slug}`
     || disc4Path.method !== "mogshop"
-    || disc4Path.availability !== (ipsensDisc4RepeatableSupplySlugs.has(slug) ? "repeatable" : "window-unverified")
+    || disc4Path.availability !== "window-unverified"
     || disc4Path.cost?.amount !== expectedPrice
     || !disc4Path.walkthroughObjectiveIds?.includes("disc-4.return-to-gaia.mognet-letter-24")
     || !disc4Path.sourceIds.includes("icksmehl-shops-disc-4")
@@ -15497,7 +15495,7 @@ if (
   || !ipsensMognetReturnStep.detail.includes("do not resolve whether Remedy remains in stock after the Mognet return")
   || !ffuniverseIpsenSource?.notes.includes("describes its guide as containing complete shop lists")
   || !ffuniverseIpsenSource.notes.includes("Its Ipsen's Castle Mogshop table following the Hilda Garde III route lists eleven supplies and omits Remedy")
-  || ipsensDisc3RemedyPath?.availability !== "repeatable"
+  || ipsensDisc3RemedyPath?.auditOnly !== true
   || !ipsensDisc3RemedyPath?.sourceIds.includes("ffuniverse-ff9-guide")
   || !ipsensDisc3RemedyPath?.sourceIds.includes("neoseeker-item-locations-182566")
   || !ipsensDisc3RemedyPath?.conditions.includes("Neoseeker's search-indexed Remedy row")
@@ -15558,7 +15556,7 @@ if (
   || !ffwikiMagicTagSource?.notes.includes("Japanese name as Ofuda")
   || !ffwikiMagicTagSource.notes.includes("Talisman")
 ) {
-  errors.push("Ipsen's Castle Mogshop must retain twelve English Disc III supply paths and twelve separate Disc IV paths, record Opa-Til's undated supply-table omission, FFUniverse's complete-list Disc III Remedy omission, and Neoseeker's scoped Remedy item-row omission without erasing the sourced route, preserve the Disc IV Remedy candidate as window-unverified, record icksmehl's supply rows and Disc IV omission, classify the eleven Disc IV listed products as repeatable, preserve the Magic Tag/Talisman price conflict, and link late routes to Kumool's Mognet return.");
+  errors.push("Ipsen's Castle Mogshop must retain twelve English Disc III supply paths and twelve separate Disc IV paths, record Opa-Til's undated supply-table omission, FFUniverse's complete-list Disc III Remedy omission, and Neoseeker's scoped Remedy item-row omission without erasing the sourced route, preserve the Disc IV Remedy candidate as window-unverified, record icksmehl's supply rows and Disc IV omission, keep the rest of the Disc IV stock conditional in the guide, preserve the Magic Tag/Talisman price conflict, and link late routes to Kumool's Mognet return.");
 }
 const tozanarkandIpsenExpectedPrices: Record<string, number> = {
   "game-item.mage-masher": 500,
@@ -15660,14 +15658,14 @@ if (
   !ipsensKumoolSection.sourceIds.includes("cavesofnarshe-ff9-disc-4-map") ||
   !ipsensKumoolSection.sourceIds.includes("opatil-ipsens-castle-map") ||
   !ipsensKumoolShopStep?.objectiveIds?.includes("disc-3.ipsens-castle.coronet-mogshop-check") ||
-  !ipsensKumoolShopStep?.text.includes("use the Coronet check to record whether the 4,400-Gil item is actually listed") ||
+  !ipsensCoronetPath?.auditOnly ||
   !ipsensKumoolShopStep?.detail.includes("GameFAQs Shops lists Coronet for 4,400 Gil, but GameFAQs Items and RPGClassics do not") ||
   !ipsensKumoolShopStep.detail.includes("Caves of Narshe's search-indexed Disc III Ipsen table lists Needle Fork but omits Coronet") ||
   !ipsensKumoolShopStep.detail.includes("Opa-Til's directly readable Japanese Ipsen Mogshop table also lists 21 equipment rows without Coronet") ||
   !ipsensKumoolShopStep.detail.includes("Disc IV map area index labels Ipsen's Castle 'No Shops', conflicting with icksmehl's explicit Disc IV Ipsen Mogshop table") ||
   !ipsensKumoolShopStep.detail.includes("Moorock's Bran Bal shop for 4,400 Gil")
 ) {
-  errors.push("Ipsen's 4,400-Gil Coronet route must retain its source-reported limited Disc III opportunity, Opa-Til's undated equipment-table omission, active-stock/Disc-IV caveats, displayed-stock check, and separate Bran Bal recovery route.");
+  errors.push("Ipsen's 4,400-Gil Coronet route must preserve the old Disc III listing as audit-only evidence, Opa-Til's undated equipment-table omission, the Disc IV caveat, the existing objective, and the separate Bran Bal recovery route.");
 }
 const earlierMognetLetterWarnings = [
   "missable.disc-1.village-of-dali.kumop-letter",
@@ -16512,6 +16510,7 @@ if (
     !gameItems.find((item) => item.id === dragonGateDisc1StockSpecs[index][1])?.sourceIds.includes("icksmehl-shops-disc-1")) ||
   !dragonGateDisc1StockPaths.find((path) => path?.itemId === "game-item.soft")?.sourceIds.includes("gamefaqs-lindblum-71891") ||
   !dragonGateHiPotionCandidate ||
+  !dragonGateHiPotionCandidate.auditOnly ||
   dragonGateHiPotionCandidate.itemId !== "game-item.hi-potion" ||
   dragonGateHiPotionCandidate.method !== "shop-candidate" ||
   dragonGateHiPotionCandidate.cost !== undefined ||
@@ -16611,7 +16610,7 @@ if (
   !dragonGateDisc1StockStep.detail?.includes("GameFAQs' initial Lindblum shop section says its listed inventories remain available until Cleyra is completed") ||
   !dragonGateDisc1StockStep.detail.includes("inspect the displayed menu")
 ) {
-  errors.push("The first-visit Dragon's Gate routes must retain seven priced GameFAQs/icksmehl Disc I listings, keep Hi-Potion unpriced and window-unverified, and distinguish GameFAQs Items' generic late-game row from seller-specific evidence.");
+  errors.push("The first-visit Dragon's Gate routes must retain seven priced GameFAQs/icksmehl Disc I listings, exclude the older Hi-Potion report from the player route, and distinguish GameFAQs Items' generic late-game row from seller-specific evidence.");
 }
 const returnLindblumShopObjective = objectivesById.get("disc-2.return-to-lindblum.optional-shop-stock");
 const returnLindblumShopSpecs: [string, string, number, string][] = [
@@ -16978,7 +16977,7 @@ const equipmentAbilityItemIds = new Set(equipmentAbilityClaims.map((claim) => cl
 const equipmentAbilityChapterOrder = new Map(guideAreas.map((chapter, index) => [chapter.id, index] as const));
 const expectedEquipmentAbilityChapters = new Map<string, Set<string>>();
 for (const path of itemAcquisitionPaths) {
-  if (!equipmentAbilityItemIds.has(path.itemId)) continue;
+  if (path.auditOnly || !equipmentAbilityItemIds.has(path.itemId)) continue;
   const chapterIds = expectedEquipmentAbilityChapters.get(path.itemId) ?? new Set<string>();
   chapterIds.add(path.chapterId);
   expectedEquipmentAbilityChapters.set(path.itemId, chapterIds);
