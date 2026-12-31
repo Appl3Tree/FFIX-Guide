@@ -35,9 +35,9 @@ const PROFILE_FIELD_LABELS: Record<string, string> = {
 };
 
 const statusLabels: Record<SyncController["status"], string> = {
-  local: "Saved on this device",
-  "config-incomplete": "Saved on this device",
-  "signed-out": "Saved on this device · signed out",
+  local: "Saved on device",
+  "config-incomplete": "Saved on device",
+  "signed-out": "Signed out",
   checking: "Checking cloud",
   synced: "Cloud synced",
   syncing: "Syncing progress",
