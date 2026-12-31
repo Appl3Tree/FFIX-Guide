@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { sources } from "../src/data/sources.ts";
-import { tetraMasterCards } from "../src/data/tetraMasterCards.ts";
+import { tetraMasterCards as tetraMasterCardsData } from "../src/data/tetraMasterCards.ts";
+import { withVerificationEvidence } from "../scripts/verification-evidence.mjs";
+
+const tetraMasterCards = withVerificationEvidence("tetraMasterCards", tetraMasterCardsData);
 
 test("Mythril Sword shows all five FAQ-listed opportunities across its first and additional routes", () => {
   const card = tetraMasterCards.find((entry) => entry.number === 80);

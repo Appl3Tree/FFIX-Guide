@@ -29,6 +29,7 @@ export type InlineEnemyEntry = {
   ap: string;
   gil: string;
   exp: string;
+  disputedStats?: ("level" | "HP" | "MP" | "AP" | "Gil" | "EXP")[];
   weaknesses: string[];
   absorbs: string[];
   immunities: string[];

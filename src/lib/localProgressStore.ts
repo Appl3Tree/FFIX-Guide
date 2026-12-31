@@ -16,8 +16,8 @@ export type Handoff = "unchanged" | "reset" | "parked" | "protected";
 export type WriteOptions = { claimGuest?: boolean };
 export type InitialSyncAction = "adopt-remote" | "create-remote" | "choice-required";
 
-const MEMORY_ONLY_NOTICE = "Browser storage couldn't save the latest edits. Export a JSON backup before closing this tab.";
-const PROTECTED_NOTICE = "This browser is preserving another account's local save separately.";
+const MEMORY_ONLY_NOTICE = "Your latest changes couldn't be saved on this device. Save a backup file before closing this tab.";
+const PROTECTED_NOTICE = "This device keeps progress for another account separate from yours.";
 
 function readStoredBase(storage: ProgressStorage, uid: string): SyncBase | null {
   try {
@@ -338,7 +338,7 @@ export function createLocalProgressStore(getStorage: () => ProgressStorage) {
         const owner = getStorage().getItem(LOCAL_OWNER_KEY);
         return owner && owner !== uid ? PROTECTED_NOTICE : "";
       } catch {
-        return "Browser storage is unavailable. Export a JSON backup before closing this tab.";
+        return "This device can't save your changes right now. Save a backup file before closing this tab.";
       }
     },
     canPublishTelemetry({ uid }: LocalProgress) {

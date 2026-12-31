@@ -36,7 +36,7 @@ const treasureMethodLabels: Record<string, string> = {
 };
 
 const stealSlotRates: Record<string, { label: string; roll: string; boosted?: boolean }> = {
-  common: { label: "Common", roll: "256/256" },
+  common: { label: "Common 100%", roll: "256/256" },
   uncommon: { label: "Uncommon 25%", roll: "64/256" },
   "semi-rare": { label: "Semi-rare 6.25%", roll: "16/256", boosted: true },
   rare: { label: "Rare 0.39%", roll: "1/256", boosted: true },
@@ -61,7 +61,7 @@ function stealAbilitiesForChapter(chapterId?: string) {
 const SUPPLEMENTAL_BOSS_KILL_MOVES: Record<string, readonly { name: string; note?: string }[]> = {
   "enemy.beatrix-alexandria": [
     { name: "Shock", note: "Heavy single-target sword art; keep HP topped up." },
-    { name: "Thunder Slash", note: "Lightning-elemental hit; Silk Shirt or Coral Ring mitigates." },
+    { name: "Thunder Slash", note: "A Lightning attack. Silk Shirt reduces the damage, and Coral Ring absorbs it." },
     { name: "Climhazzard", note: "Scripted 1-HP finisher ending the fight at 0 HP or turn 10." },
   ],
 };
@@ -135,8 +135,8 @@ function StealPill({ steal, enemyName, stolen, masterThief, onToggleMark, onPeek
     >
       <input type="checkbox" checked={stolen} aria-label={`Mark ${steal.itemName} stolen from ${enemyName}`} onChange={() => onToggleMark(steal.markId)} />
       <ItemNameTrigger name={steal.itemName} onPeekItem={onPeekItem} />
-      <small title={slot ? `${slot.roll} on this roll, if the earlier rolls fail` : undefined}>{slot?.label ?? steal.slot}</small>
-      {masterThief && slot?.boosted && <small className="wt-steal-boost" title="With Master Thief equipped, this roll is 32/256">MT 12.5%</small>}
+      <small title={slot ? `${slot.label} (${slot.roll}) if the earlier rolls fail` : undefined}>{slot?.label ?? steal.slot}</small>
+      {masterThief && slot?.boosted && <small className="wt-steal-boost" title="With Master Thief equipped, this roll is 12.5% (32/256)">Master Thief: 12.5%</small>}
     </div>
   );
 }
@@ -144,9 +144,9 @@ function StealPill({ steal, enemyName, stolen, masterThief, onToggleMark, onPeek
 function StealOddsNote({ bandit, masterThief }: { bandit: boolean; masterThief: boolean }) {
   return (
     <span className="wt-master-thief-note">
-      After the initial Steal check, items roll from rarest to most common. Rates are per roll, not per attempt.
-      {bandit ? " Bandit skips the initial check." : ""}
-      {masterThief ? " Master Thief → 12.5% on Semi-rare and Rare rolls." : ""}
+      If Steal passes its first check, the game tries for the rarest item first. Each percentage is for that item, not for the whole attempt.
+      {bandit ? " Bandit skips the first check." : ""}
+      {masterThief ? " Master Thief raises each rare and semi-rare roll to 12.5%." : ""}
     </span>
   );
 }
@@ -340,9 +340,9 @@ export function InlineAreaEnemiesBlock({ pools, chapterId, isMarked, onToggleMar
               </span>
             ) : null}
             {enemy.isFirstAppearance ? <span className="wt-badge wt-badge-new">First seen</span> : null}
-            {enemy.level ? <span className="wt-stat-chip">Lv {enemy.level}</span> : null}
-            {enemy.hp ? <span className="wt-stat-chip">HP {enemy.hp}</span> : null}
-            {enemy.ap ? <span className="wt-stat-chip">AP {enemy.ap}</span> : null}
+            {enemy.level && !enemy.disputedStats?.includes("level") ? <span className="wt-stat-chip">Lv. {enemy.level}</span> : null}
+            {enemy.hp && !enemy.disputedStats?.includes("HP") ? <span className="wt-stat-chip">HP {enemy.hp}</span> : null}
+            {enemy.ap && !enemy.disputedStats?.includes("AP") ? <span className="wt-stat-chip">AP {enemy.ap}</span> : null}
             {enemy.weaknesses.length > 0 ? <span className="wt-stat-chip wt-stat-weak">Weak: {enemy.weaknesses.slice(0, 3).join(", ")}</span> : null}
             {enemy.absorbs && enemy.absorbs.length > 0 ? <span className="wt-stat-chip wt-stat-absorb">Absorbs: {enemy.absorbs.join(", ")}</span> : null}
             {enemy.immunities && enemy.immunities.length > 0 ? <span className="wt-stat-chip wt-stat-absorb">Null: {enemy.immunities.join(", ")}</span> : null}
@@ -644,12 +644,12 @@ export function InlineBossBlock({ encounters, chapterId, stepProse = "", isMarke
                       </div>
                     ) : null}
                     <div className="wt-boss-stats">
-                      {enemy.level ? <span className="wt-stat-chip">Lv {enemy.level}</span> : null}
-                      {enemy.hp ? <span className="wt-stat-chip">HP {enemy.hp}</span> : null}
-                      {enemy.mp ? <span className="wt-stat-chip">MP {enemy.mp}</span> : null}
-                      {enemy.ap ? <span className="wt-stat-chip">AP {enemy.ap}</span> : null}
-                      {enemy.gil ? <span className="wt-stat-chip">Gil {enemy.gil}</span> : null}
-                      {enemy.exp ? <span className="wt-stat-chip">EXP {enemy.exp}</span> : null}
+                      {enemy.level && !enemy.disputedStats?.includes("level") ? <span className="wt-stat-chip">Lv. {enemy.level}</span> : null}
+                      {enemy.hp && !enemy.disputedStats?.includes("HP") ? <span className="wt-stat-chip">HP {enemy.hp}</span> : null}
+                      {enemy.mp && !enemy.disputedStats?.includes("MP") ? <span className="wt-stat-chip">MP {enemy.mp}</span> : null}
+                      {enemy.ap && !enemy.disputedStats?.includes("AP") ? <span className="wt-stat-chip">AP {enemy.ap}</span> : null}
+                      {enemy.gil && !enemy.disputedStats?.includes("Gil") ? <span className="wt-stat-chip">Gil {enemy.gil}</span> : null}
+                      {enemy.exp && !enemy.disputedStats?.includes("EXP") ? <span className="wt-stat-chip">EXP {enemy.exp}</span> : null}
                       {enemy.blueMagic.map((spell: BlueMagicEntry) => <BlueMagicPill key={blueMagicName(spell)} spell={spell} isMarked={isMarked} onToggleMark={onToggleMark} />)}
                     </div>
                     {showQuickCard ? (
@@ -690,7 +690,7 @@ export function InlineBossBlock({ encounters, chapterId, stepProse = "", isMarke
                     {enemy.steals.length > 0 ? (
                       <div className="wt-boss-steals">
                         <div className="wt-boss-steals-head">
-                          <span className="wt-loot-label">Must-Steal ({stealsDone}/{enemy.steals.length}):</span>
+                          <span className="wt-loot-label">Items to steal ({stealsDone}/{enemy.steals.length}):</span>
                           <StealOddsNote bandit={stealAbilities.bandit} masterThief={hasBoostedSteals} />
                         </div>
                         <div className="wt-boss-steal-pills">
@@ -827,7 +827,7 @@ export function InlineShopsAndSynthesisBlock({ shops, synthesis, isMarked, onTog
                             <span className="wt-badge wt-badge-unique">Unique: {item.teachesUnique.join(", ")}</span>
                           ) : null}
                           {item.synthUsedIn && item.synthUsedIn.length > 0 ? (
-                            <span className="wt-badge wt-badge-synth-lock">Synth Base → {item.synthUsedIn.join(", ")}</span>
+                            <span className="wt-badge wt-badge-synth-lock">Used to make: {item.synthUsedIn.join(", ")}</span>
                           ) : null}
                           {item.isFirstAppearance ? <span className="wt-badge wt-badge-new">New</span> : null}
                         </span>

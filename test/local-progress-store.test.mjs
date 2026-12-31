@@ -136,7 +136,7 @@ test("quarantine failure on storage quota preserves Alice's private save and pre
   assert.equal(storage.getItem(STORAGE_KEY), JSON.stringify(aliceUnsynced));
   assert.equal(storage.getItem(`${SYNC_STORAGE_PREFIX}bob`), null);
   assert.equal(store.readBase("bob")?.revision, 5);
-  assert.ok(store.notice({ uid: "bob", library: bobCloud }).includes("JSON backup"));
+  assert.match(store.notice({ uid: "bob", library: bobCloud }), /save a backup file before closing/i);
 
   // Guest session under quota failure also gets a clean empty library without seeing or overwriting Alice.
   const guestOpen = store.open(null, true, "bob");

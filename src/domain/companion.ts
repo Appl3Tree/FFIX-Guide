@@ -807,7 +807,7 @@ export const CHAPTER_CUTOFF_HEADLINES: Record<string, string> = {
   "disc-3.portal-to-another-world": "Before leaving Terra / Pandemonium permanently",
   "disc-4.return-to-gaia": "Register Nero Family #1 at Tantalus Hideout BEFORE Memoria",
   "disc-4.memoria": "Before the Crystal World final ascent",
-  "disc-4.final-preparations": "Before approaching Kuja (Final Battle PONR)",
+  "disc-4.final-preparations": "Finish your preparations before the final battle",
 };
 
 

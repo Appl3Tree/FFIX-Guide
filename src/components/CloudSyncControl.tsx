@@ -35,9 +35,9 @@ const PROFILE_FIELD_LABELS: Record<string, string> = {
 };
 
 const statusLabels: Record<SyncController["status"], string> = {
-  local: "Saved locally",
-  "config-incomplete": "Local-only mode",
-  "signed-out": "Local · signed out",
+  local: "Saved on this device",
+  "config-incomplete": "Saved on this device",
+  "signed-out": "Saved on this device · signed out",
   checking: "Checking cloud",
   synced: "Cloud synced",
   syncing: "Syncing progress",
@@ -284,7 +284,7 @@ export function CloudSyncControl({ sync }: Props) {
         </button>
       </> : firebaseEnabled ? <button className="cloud-sync-button" type="button" onClick={() => { clearAuthSecrets(); setAuthOpen(true); }} disabled={!sync.authReady || authBusy} title="Sign in to sync progress across devices" aria-label="Sign in to sync progress across devices">
         <LogIn size={14} aria-hidden="true" /><span>Sign in</span>
-      </button> : <span className="sr-only">Local-only mode. Progress is saved on this device.</span>}
+      </button> : <span className="sr-only">Progress is saved on this device.</span>}
       <span className="sr-only" aria-live="polite">{sync.message}</span>
 
       {authModalVisible && createPortal(
@@ -317,7 +317,7 @@ export function CloudSyncControl({ sync }: Props) {
           </div>
           <button className="sync-dialog-close" type="button" disabled={authBusy} onClick={() => setAuthOpen(false)} aria-label="Close sign in dialog"><X size={17} /></button>
         </div>
-        <p className="sync-dialog-lead">Sign in with the same FF Guides account to sync your playthroughs, checklists, treasures, enemies, ATEs, and achievements across devices.</p>
+        <p className="sync-dialog-lead">Sign in to your FF Guides cloud account to use the same playthroughs and checklists on your other devices.</p>
         <form className="auth-form" onSubmit={(event) => void handleEmailSubmit(event)}>
           <div className="auth-mode-tabs" role="group" aria-label="Account mode">
             <button type="button" aria-pressed={authMode === "signin"} disabled={authBusy} className={authMode === "signin" ? "active" : ""} onClick={() => { setAuthMode("signin"); clearAuthSecrets(); }}>

@@ -103,7 +103,7 @@ const firstListedOpportunities: Array<{ summary: string; availability: string }>
   { summary: "Chocograph 23 treasure at Fairy Island", availability: "Disc 3-4" },
   { summary: "Race Hippaul to level 50 at Alexandria/Main Street", availability: "Disc 3" },
   { summary: "Reach 300 skips at Alexandria/Square or Steeple", availability: "Disc 1/3/4" },
-  { summary: "Listed by the FAQ at Tot's Treno residence (tagged '[no cards]')", availability: "Disc 3" },
+  { summary: "Tot's Treno residence (only if you hold no cards)", availability: "Disc 3" },
   { summary: "Reach 100 skips at Alexandria/Square or Steeple", availability: "Disc 1/3/4" },
   { summary: "Win from Mario during Treno's card tournament", availability: "Disc 3" },
   { summary: "Dive Spot south of the Forgotten Continent", availability: "Disc 3-4" },
@@ -199,10 +199,10 @@ Win from Old Lady at Alexandria/Main Street :: Disc 3
 Win from Benero at Alexandria/Wpn. Shop :: Disc 3
 Win from Zenero at Alexandria/Wpn. Shop :: Disc 3
 Win from Trude at Dali/Windmill 1F :: Disc 4
-32/256 source-reported card drop from Goblin :: Disc 1/3/4
-32/256 source-reported card drop from Prison Cage :: Disc 1
-32/256 source-reported card drop from Python :: Disc 1-4
-32/256 source-reported card drop from Vice :: Disc 1-4
+12.5% (32/256) chance to get the card after defeating Goblin :: Disc 1/3/4
+12.5% (32/256) chance to get the card after defeating Prison Cage :: Disc 1
+12.5% (32/256) chance to get the card after defeating Python :: Disc 1-4
+12.5% (32/256) chance to get the card after defeating Vice :: Disc 1-4
 `),
   2: cardFaqRoutes(`
 Found in a draw at Alexandria/Residence :: Disc 1
@@ -250,10 +250,10 @@ Win from Genero at Alexandria/Wpn. Shop :: Disc 3
 Win from Boatman at Alexandria/By the Steeple :: Disc 3
 Win from Part-Time Worker Mary at Dali/Wpn. Shop :: Disc 4
 Win from Trude at Dali/Windmill 1F :: Disc 4
-32/256 source-reported card drop from Dendrobium :: Disc 1
-32/256 source-reported card drop from Fang :: Disc 1
-32/256 source-reported card drop from Plant Spider :: Disc 1
-32/256 source-reported card drop from Sealion :: Disc 1
+12.5% (32/256) chance to get the card after defeating Dendrobium :: Disc 1
+12.5% (32/256) chance to get the card after defeating Fang :: Disc 1
+12.5% (32/256) chance to get the card after defeating Plant Spider :: Disc 1
+12.5% (32/256) chance to get the card after defeating Sealion :: Disc 1
 `),
   3: cardFaqRoutes(`
 Win from Noble Lord at Alexandria/Main Street :: Disc 1
@@ -295,12 +295,12 @@ Buy from Card Sellar at Treno/Card Stadium :: Disc 2-4
 Win from Michelle at Alexandria/Main Street :: Disc 3
 Win from Zenero at Alexandria/Wpn. Shop :: Disc 3
 Win from Trude at Dali/Windmill 1F :: Disc 4
-32/256 source-reported card drop from Black Waltz 1 :: Disc 1
-32/256 source-reported card drop from Ghost :: Disc 1/2/4
-32/256 source-reported card drop from Mu :: Disc 1/4
-32/256 source-reported card drop from Mu (Friendly) :: Disc 1-4
-32/256 source-reported card drop from Skeleton :: Disc 1-4
-32/256 source-reported card drop from Type A :: Disc 1
+12.5% (32/256) chance to get the card after defeating Black Waltz 1 :: Disc 1
+12.5% (32/256) chance to get the card after defeating Ghost :: Disc 1/2/4
+12.5% (32/256) chance to get the card after defeating Mu :: Disc 1/4
+12.5% (32/256) chance to get the card after defeating Mu (Friendly) :: Disc 1-4
+12.5% (32/256) chance to get the card after defeating Skeleton :: Disc 1-4
+12.5% (32/256) chance to get the card after defeating Type A :: Disc 1
 `),
   4: cardFaqRoutes(`
 Win from Noble Lord at Alexandria/Main Street :: Disc 1
@@ -352,12 +352,12 @@ Win from Old Lady at Alexandria/Main Street :: Disc 3
 Win from Benero at Alexandria/Wpn. Shop :: Disc 3
 Win from Zenero at Alexandria/Wpn. Shop :: Disc 3
 Win from Trude at Dali/Windmill 1F :: Disc 4
-32/256 source-reported card drop from Cave Imp :: Disc 1
-32/256 source-reported card drop from Flan :: Disc 1
-32/256 source-reported card drop from Hornet :: Disc 1-4
-32/256 source-reported card drop from Serpion :: Disc 1-4
-32/256 source-reported card drop from Trick Sparrow :: Disc 2-4
-32/256 source-reported card drop from Wyerd :: Disc 1
+12.5% (32/256) chance to get the card after defeating Cave Imp :: Disc 1
+12.5% (32/256) chance to get the card after defeating Flan :: Disc 1
+12.5% (32/256) chance to get the card after defeating Hornet :: Disc 1-4
+12.5% (32/256) chance to get the card after defeating Serpion :: Disc 1-4
+12.5% (32/256) chance to get the card after defeating Trick Sparrow :: Disc 2-4
+12.5% (32/256) chance to get the card after defeating Wyerd :: Disc 1
 `),
   5: cardFaqRoutes(`
 Win from Noble Lord at Alexandria/Main Street :: Disc 1
@@ -401,11 +401,11 @@ Win from Genero at Alexandria/Wpn. Shop :: Disc 3
 Win from Benero at Alexandria/Wpn. Shop :: Disc 3
 Win from Zenero at Alexandria/Wpn. Shop :: Disc 3
 Win from Part-Time Worker Mary at Dali/Wpn. Shop :: Disc 4
-32/256 source-reported card drop from Black Waltz 2 :: Disc 3
-32/256 source-reported card drop from Carve Spider :: Disc 1-4
-32/256 source-reported card drop from Hedgehog Pie :: Disc 1-4
-32/256 source-reported card drop from Ladybird (Friendly) :: Disc 2-4
-32/256 source-reported card drop from Zaghnol :: Disc 2-4
+12.5% (32/256) chance to get the card after defeating Black Waltz 2 :: Disc 3
+12.5% (32/256) chance to get the card after defeating Carve Spider :: Disc 1-4
+12.5% (32/256) chance to get the card after defeating Hedgehog Pie :: Disc 1-4
+12.5% (32/256) chance to get the card after defeating Ladybird (Friendly) :: Disc 2-4
+12.5% (32/256) chance to get the card after defeating Zaghnol :: Disc 2-4
 `),
   6: cardFaqRoutes(`
 Win from Noble Lady at Alexandria/Main Street :: Disc 1
@@ -442,9 +442,9 @@ Win from Benero at Alexandria/Wpn. Shop :: Disc 3
 Win from Zenero at Alexandria/Wpn. Shop :: Disc 3
 Win from Boatman at Alexandria/By the Steeple :: Disc 3
 Win from Part-Time Worker Mary at Dali/Wpn. Shop :: Disc 4
-32/256 source-reported card drop from Basilisk :: Disc 1-4
-32/256 source-reported card drop from Ladybird :: Disc 1/2/4
-32/256 source-reported card drop from Lizard Man :: Disc 1-4
+12.5% (32/256) chance to get the card after defeating Basilisk :: Disc 1-4
+12.5% (32/256) chance to get the card after defeating Ladybird :: Disc 1/2/4
+12.5% (32/256) chance to get the card after defeating Lizard Man :: Disc 1-4
 `),
   7: cardFaqRoutes(`
 Win from Alleyway Jack at Alexandria/Pub :: Disc 1
@@ -479,8 +479,8 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3
 Win from Boatman at Alexandria/By the Steeple :: Disc 3
 Win from Field Chocobo at Chocobo's Paradise :: Disc 3-4
 Win from Part-Time Worker Mary at Dali/Wpn. Shop :: Disc 4
-32/256 source-reported card drop from Lamia :: Disc 1-4
-32/256 source-reported card drop from Zombie :: Disc 2-4
+12.5% (32/256) chance to get the card after defeating Lamia :: Disc 1-4
+12.5% (32/256) chance to get the card after defeating Zombie :: Disc 2-4
 `),
   8: cardFaqRoutes(`
 Win from Mick at Alexandria/Main Street :: Disc 1
@@ -531,9 +531,9 @@ Win from Field Chocobo at Chocobo's Paradise :: Disc 3-4
 Win from Part-Time Worker Mary at Dali/Wpn. Shop :: Disc 4
 Win from Trude at Dali/Windmill 1F :: Disc 4
 Win from Bomb Master Shannon at Treno/Card Stadium :: Disc 4
-32/256 source-reported card drop from Axe Beak :: Disc 1-4
-32/256 source-reported card drop from Bomb :: Disc 1-4
-32/256 source-reported card drop from Magic Vice :: Disc 1-4
+12.5% (32/256) chance to get the card after defeating Axe Beak :: Disc 1-4
+12.5% (32/256) chance to get the card after defeating Bomb :: Disc 1-4
+12.5% (32/256) chance to get the card after defeating Magic Vice :: Disc 1-4
 `),
   9: cardFaqRoutes(`
 Win from Maggie at Alexandria/Pub :: Disc 1
@@ -582,9 +582,9 @@ Win from Boatman at Alexandria/By the Steeple :: Disc 3
 Win from Attic Man Wake during Treno's card tournament :: Disc 3
 Win from Field Chocobo at Chocobo's Paradise :: Disc 3-4
 Win from Part-Time Worker Jeff at Dali/Wpn. Shop :: Disc 4
-32/256 source-reported card drop from Abomination :: Disc 2/4
-32/256 source-reported card drop from Clipper :: Disc 1-4
-32/256 source-reported card drop from Ironite :: Disc 1-4
+12.5% (32/256) chance to get the card after defeating Abomination :: Disc 2/4
+12.5% (32/256) chance to get the card after defeating Clipper :: Disc 1-4
+12.5% (32/256) chance to get the card after defeating Ironite :: Disc 1-4
 `),
   10: cardFaqRoutes(`
 Win from Noble Lady at Alexandria/Main Street :: Disc 1
@@ -630,10 +630,10 @@ Win from Attic Man Wake during Treno's card tournament :: Disc 3
 Win from Field Chocobo at Chocobo's Paradise :: Disc 3-4
 Win from Reef Chocobo at Chocobo's Paradise :: Disc 3-4
 Win from Part-Time Worker Jeff at Dali/Wpn. Shop :: Disc 4
-32/256 source-reported card drop from Antlion (A) :: Disc 2
-32/256 source-reported card drop from Antlion (B) :: Disc 3
-32/256 source-reported card drop from Axolotl :: Disc 1-4
-32/256 source-reported card drop from Sahagin :: Disc 2-4
+12.5% (32/256) chance to get the card after defeating Antlion (A) :: Disc 2
+12.5% (32/256) chance to get the card after defeating Antlion (B) :: Disc 3
+12.5% (32/256) chance to get the card after defeating Axolotl :: Disc 1-4
+12.5% (32/256) chance to get the card after defeating Sahagin :: Disc 2-4
 `),
   11: cardFaqRoutes(`
 Win from Shopkeeper at Alexandria/Wpn. Shop :: Disc 1
@@ -681,9 +681,9 @@ Win from Cardona Bishop during Treno's card tournament :: Disc 3
 Win from Mountain Chocobo at Chocobo's Paradise :: Disc 3-4
 Win from Reef Chocobo at Chocobo's Paradise :: Disc 3-4
 Win from Part-Time Worker Jeff at Dali/Wpn. Shop :: Disc 4
-32/256 source-reported card drop from Type C :: Disc 2
-32/256 source-reported card drop from Yeti :: Disc 1/2/4
-32/256 source-reported card drop from Yeti (Friendly) :: Disc 2-4
+12.5% (32/256) chance to get the card after defeating Type C :: Disc 2
+12.5% (32/256) chance to get the card after defeating Yeti :: Disc 1/2/4
+12.5% (32/256) chance to get the card after defeating Yeti (Friendly) :: Disc 2-4
 `),
   12: cardFaqRoutes(`
 Win from Female Red Mage at Lindblum/Shopping Area :: Disc 1
@@ -725,9 +725,9 @@ Win from Mountain Chocobo at Chocobo's Paradise :: Disc 3-4
 Win from Reef Chocobo at Chocobo's Paradise :: Disc 3-4
 Win from Part-Time Worker Mary at Dali/Wpn. Shop :: Disc 4
 Win from Part-Time Worker Jeff at Dali/Wpn. Shop :: Disc 4
-32/256 source-reported card drop from Gnoll :: Disc 2-3
-32/256 source-reported card drop from Mimic :: Disc 1-4
-32/256 source-reported card drop from Type B :: Disc 2
+12.5% (32/256) chance to get the card after defeating Gnoll :: Disc 2-3
+12.5% (32/256) chance to get the card after defeating Mimic :: Disc 1-4
+12.5% (32/256) chance to get the card after defeating Type B :: Disc 2
 `),
   13: cardFaqRoutes(`
 Win from Lady with an Apron at Lindblum/Church Street :: Disc 1
@@ -766,9 +766,9 @@ Win from Cardona Bishop during Treno's card tournament :: Disc 3
 Win from Boatman at Alexandria/By the Steeple :: Disc 3-4
 Win from Mountain Chocobo at Chocobo's Paradise :: Disc 3-4
 Win from Reef Chocobo at Chocobo's Paradise :: Disc 3-4
-32/256 source-reported card drop from Bandersnatch :: Disc 2-4
-32/256 source-reported card drop from Land Worm :: Disc 3-4
-32/256 source-reported card drop from Seeker Bat :: Disc 2
+12.5% (32/256) chance to get the card after defeating Bandersnatch :: Disc 2-4
+12.5% (32/256) chance to get the card after defeating Land Worm :: Disc 3-4
+12.5% (32/256) chance to get the card after defeating Seeker Bat :: Disc 2
 `),
   14: cardFaqRoutes(`
 Win from Attendant at Lindblum/T.D Station :: Disc 1/3/4
@@ -809,9 +809,9 @@ Win from Boatman at Alexandria/By the Steeple :: Disc 3-4
 Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
 Win from Field Chocobo at Chocobo's Paradise :: Disc 3-4
 Win from Mountain Chocobo at Chocobo's Paradise :: Disc 3-4
-32/256 source-reported card drop from Feather Circle :: Disc 3-4
-32/256 source-reported card drop from Mandragora :: Disc 1-4
-32/256 source-reported card drop from Stroper :: Disc 2-3
+12.5% (32/256) chance to get the card after defeating Feather Circle :: Disc 3-4
+12.5% (32/256) chance to get the card after defeating Mandragora :: Disc 1-4
+12.5% (32/256) chance to get the card after defeating Stroper :: Disc 2-3
 `),
   15: cardFaqRoutes(`
 Win from Chef at Summit Station/Rest Stop :: Disc 2
@@ -855,8 +855,8 @@ Win from Weimar at Alexandria/By the Steeple :: Disc 3-4
 Win from Tom at Alexandria/By the Steeple :: Disc 3-4
 Win from Boatman at Alexandria/By the Steeple :: Disc 3-4
 Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
-32/256 source-reported card drop from Blazer Beetle :: Disc 2-4
-32/256 source-reported card drop from Crawler :: Disc 2
+12.5% (32/256) chance to get the card after defeating Blazer Beetle :: Disc 2-4
+12.5% (32/256) chance to get the card after defeating Crawler :: Disc 2
 `),
   16: [
     { summary: "Win from Mick at Alexandria/Main Street", availability: "Disc 1", sourceId: "gamefaqs-card-locations-24067" },
@@ -914,8 +914,8 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Retired Boatman at Alexandria/By the Steeple", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Part-Time Worker Jeff at Dali/Wpn. Shop", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Trude at Dali/Windmill 1F", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Griffin", availability: "Disc 2-4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Sand Scorpion", availability: "Disc 1-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Griffin", availability: "Disc 2-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Sand Scorpion", availability: "Disc 1-4", sourceId: "gamefaqs-card-locations-24067" },
   ],
   17: [
     { summary: "Win from Maggie at Alexandria/Pub", availability: "Disc 1", sourceId: "gamefaqs-card-locations-24067" },
@@ -976,10 +976,10 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Tom at Alexandria/By the Steeple", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Retired Boatman at Alexandria/By the Steeple", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Reef Chocobo at Chocobo's Paradise", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Feather Circle (Friendly)", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Goblin Mage", availability: "Disc 2-4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Nymph", availability: "Disc 1/2/4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Nymph (Friendly)", availability: "Disc 2-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Feather Circle (Friendly)", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Goblin Mage", availability: "Disc 2-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Nymph", availability: "Disc 1/2/4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Nymph (Friendly)", availability: "Disc 2-4", sourceId: "gamefaqs-card-locations-24067" },
   ],
   18: [
     { summary: "Win from Noble Lord at Alexandria/Main Street", availability: "Disc 1", sourceId: "gamefaqs-card-locations-24067" },
@@ -1035,9 +1035,9 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Weimar at Alexandria/By the Steeple", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Mountain Chocobo at Chocobo's Paradise", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Sea Chocobo at Chocobo's Paradise", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Mistodon (A)", availability: "Disc 2-3", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Mistodon (B)", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Sand Golem", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Mistodon (A)", availability: "Disc 2-3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Mistodon (B)", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Sand Golem", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
   ],
   19: [
     { summary: "Win from Shopkeeper at Alexandria/Wpn. Shop", availability: "Disc 1", sourceId: "gamefaqs-card-locations-24067" },
@@ -1084,9 +1084,9 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Hippolady at Alexandria/Inn", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Ashley at Alexandria/Alley", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Sea Chocobo at Chocobo's Paradise", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Wraith (Blue)", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Zemzelett", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Zuu", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Wraith (Blue)", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Zemzelett", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Zuu", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
   ],
   20: [
     { summary: "Win from Female Red Mage at Lindblum/Shopping Area", availability: "Disc 1", sourceId: "gamefaqs-card-locations-24067" },
@@ -1105,7 +1105,7 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Genero at Alexandria/Wpn. Shop", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Shopkeeper at Alexandria/Wpn. Shop", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Synthesist at Alexandria/Synthesist", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "Listed by the FAQ at Tot's Treno residence (tagged '[no cards]')", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Tot's Treno residence (only if you hold no cards)", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Attic Man Wake during Treno's card tournament", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Cardona Bishop during Treno's card tournament", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Mario during Treno's card tournament", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
@@ -1124,8 +1124,8 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Boatman at Alexandria/By the Steeple", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Sea Chocobo at Chocobo's Paradise", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Part-Time Worker Mary at Dali/Wpn. Shop", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Anemone", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Dragonfly", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Anemone", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Dragonfly", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
   ],
   21: [
     { summary: "Win from Mick at Alexandria/Main Street", availability: "Disc 1", sourceId: "gamefaqs-card-locations-24067" },
@@ -1174,9 +1174,9 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Mario at Treno/Slums", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Sea Chocobo at Chocobo's Paradise", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Trude at Dali/Windmill 1F", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Carrion Worm", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Jabberwock (Friendly)", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Myconid", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Carrion Worm", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Jabberwock (Friendly)", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Myconid", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
   ],
   22: [
     { summary: "Win from Maggie at Alexandria/Pub", availability: "Disc 1", sourceId: "gamefaqs-card-locations-24067" },
@@ -1206,7 +1206,7 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Old Man at Alexandria/Main Street", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Toms Mother at Alexandria/Square", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Retired Boatman at Alexandria/By the Steeple", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "Listed by the FAQ at Tot's Treno residence (tagged '[no cards]')", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Tot's Treno residence (only if you hold no cards)", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Attic Man Wake during Treno's card tournament", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Cardona Bishop during Treno's card tournament", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Young Lady at Lindblum/Main Street", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
@@ -1225,9 +1225,9 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Weimar at Alexandria/By the Steeple", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Mario at Treno/Slums", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Field Chocobo at Chocobo's Paradise", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Catoblepas", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Cerberus", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Whale Zombie", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Catoblepas", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Cerberus", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Whale Zombie", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
   ],
   23: [
     { summary: "Win from Noble Lord at Alexandria/Main Street", availability: "Disc 1", sourceId: "gamefaqs-card-locations-24067" },
@@ -1270,8 +1270,8 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Tour Guide at Alexandria/Square", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Ashley at Alexandria/Alley", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Mario at Treno/Slums", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Hilgigars", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Soul Cage", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Hilgigars", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Soul Cage", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
   ],
   24: [
     { summary: "Win from Alleyway Jack at Alexandria/Pub", availability: "Disc 1", sourceId: "gamefaqs-card-locations-24067" },
@@ -1294,7 +1294,7 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Shopkeeper at Alexandria/Wpn. Shop", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Synthesist at Alexandria/Synthesist", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Onionmeister at Alexandria/By the Steeple", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "Listed by the FAQ at Tot's Treno residence (tagged '[no cards]')", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Tot's Treno residence (only if you hold no cards)", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Young Lady at Lindblum/Main Street", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Craftsman at Lindblum/Main Street", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Olivier at Lindblum/Shopping Area", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
@@ -1309,7 +1309,7 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Man at Alexandria/Square", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Mario at Treno/Slums", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Part-Time Worker Jeff at Dali/Wpn. Shop", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Cactuar", availability: "Disc 2-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Cactuar", availability: "Disc 2-4", sourceId: "gamefaqs-card-locations-24067" },
   ],
   25: [
     { summary: "Win from Female Red Mage at Lindblum/Shopping Area", availability: "Disc 1", sourceId: "gamefaqs-card-locations-24067" },
@@ -1341,8 +1341,8 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Reef Chocobo at Chocobo's Paradise", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Sea Chocobo at Chocobo's Paradise", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Part-Time Worker Mary at Dali/Wpn. Shop", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Garuda", availability: "Disc 1-4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Gimme Cat", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Garuda", availability: "Disc 1-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Gimme Cat", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
   ],
   26: [
     { summary: "Win from Lady with an Apron at Lindblum/Church Street", availability: "Disc 1", sourceId: "gamefaqs-card-locations-24067" },
@@ -1373,8 +1373,8 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Adventurer at Daguerreo/Entrance", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Booklover at Daguerreo/Entrance", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Mountain Chocobo at Chocobo's Paradise", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Agares", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Gigan Octopus", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Agares", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Gigan Octopus", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
   ],
   27: [
     { summary: "Win from Attendant at Lindblum/T.D Station", availability: "Disc 1/3/4", sourceId: "gamefaqs-card-locations-24067" },
@@ -1405,8 +1405,8 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Synthesist Expert at Daguerreo/Right Hall", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Sky Chocobo at Chocobo's Paradise", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Field Chocobo at Chocobo's Paradise", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Amdusias", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Jabberwock", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Amdusias", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Jabberwock", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
   ],
   28: [
     { summary: "Win from Chef at Summit Station/Rest Stop", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
@@ -1439,7 +1439,7 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Scholar at Daguerreo/Right Hall", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Scholar at Daguerreo/2nd Floor", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Sky Chocobo at Chocobo's Paradise", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Torama", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Torama", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
   ],
   29: [
     { summary: "Win from Queen Stella at Treno/Queen's House", availability: "Disc 2-4", sourceId: "gamefaqs-card-locations-24067" },
@@ -1452,7 +1452,7 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Mick at Alexandria/Main Street", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Flower Girl at Alexandria/Square", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Onionmeister at Alexandria/By the Steeple", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "Listed by the FAQ at Tot's Treno residence (tagged '[no cards]')", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Tot's Treno residence (only if you hold no cards)", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Young Lady at Lindblum/Main Street", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Craftsman at Lindblum/Main Street", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Card Freak at Lindblum/Station Area", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
@@ -1470,7 +1470,7 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Engineer Zebolt at Daguerreo/2nd Floor", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Sky Chocobo at Chocobo's Paradise", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Part-Time Worker Jeff at Dali/Wpn. Shop", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Ochu", availability: "Disc 2-3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Ochu", availability: "Disc 2-3", sourceId: "gamefaqs-card-locations-24067" },
   ],
   30: [
     { summary: "Win from Innkeeper at Treno/Pub", availability: "Disc 2-4", sourceId: "gamefaqs-card-locations-24067" },
@@ -1500,7 +1500,7 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Engineer Zebolt at Daguerreo/2nd Floor", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Sky Chocobo at Chocobo's Paradise", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Reef Chocobo at Chocobo's Paradise", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Troll", availability: "Disc 2-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Troll", availability: "Disc 2-4", sourceId: "gamefaqs-card-locations-24067" },
   ],
   31: [
     { summary: "Win from Mick at Alexandria/Main Street", availability: "Disc 1", sourceId: "gamefaqs-card-locations-24067" },
@@ -1545,7 +1545,7 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Mountain Chocobo at Chocobo's Paradise", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Trude at Dali/Windmill 1F", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Black Mage No.24 at Mage Village/Entrance", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Epitaph", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Epitaph", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
   ],
   32: [
     { summary: "Win from Maggie at Alexandria/Pub", availability: "Disc 1", sourceId: "gamefaqs-card-locations-24067" },
@@ -1585,7 +1585,7 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Engineer Zebolt at Daguerreo/2nd Floor", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Genome at Mage Village/Entrance", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Black Mage No.24 at Mage Village/Entrance", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Red Dragon", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Red Dragon", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
   ],
   33: [
     { summary: "Win from Noble Lord at Alexandria/Main Street", availability: "Disc 1", sourceId: "gamefaqs-card-locations-24067" },
@@ -1619,8 +1619,8 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Genome at Mage Village/Entrance", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Black Mage No.24 at Mage Village/Entrance", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Black Mage No.123 at Mage Village/Inn", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Grenade", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Yan", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Grenade", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Yan", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
   ],
   34: [
     { summary: "Win from Shopkeeper at Alexandria/Wpn. Shop", availability: "Disc 1", sourceId: "gamefaqs-card-locations-24067" },
@@ -1652,7 +1652,7 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Black Mage No.24 at Mage Village/Entrance", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Black Mage No.123 at Mage Village/Inn", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Black Mage No.234 at Mage Village/Inn", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Draken", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Draken", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
   ],
   35: [
     { summary: "Win from Female Red Mage at Lindblum/Shopping Area", availability: "Disc 1", sourceId: "gamefaqs-card-locations-24067" },
@@ -1682,7 +1682,7 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Genome at Mage Village/Inn", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Black Mage No.123 at Mage Village/Inn", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Black Mage No.234 at Mage Village/Inn", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Meltigemini", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Meltigemini", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
   ],
   36: [
     { summary: "Win from Lady with an Apron at Lindblum/Church Street", availability: "Disc 1", sourceId: "gamefaqs-card-locations-24067" },
@@ -1709,8 +1709,8 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Black Mage No.123 at Mage Village/Inn", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Black Mage No.234 at Mage Village/Inn", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Black Mage No.189 at Mage Village/Pond", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Grand Dragon", availability: "Disc 1-4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Quale", availability: "Disc 1-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Grand Dragon", availability: "Disc 1-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Quale", availability: "Disc 1-4", sourceId: "gamefaqs-card-locations-24067" },
   ],
   37: [
     { summary: "Win from Attendant at Lindblum/T.D Station", availability: "Disc 1/3/4", sourceId: "gamefaqs-card-locations-24067" },
@@ -1735,7 +1735,7 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Black Mage No.234 at Mage Village/Inn", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Black Mage No.44 at Mage Village/Pond", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Black Mage No.189 at Mage Village/Pond", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Worm Hydra", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Worm Hydra", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
   ],
   38: [
     { summary: "Win from Chef at Summit Station/Rest Stop", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
@@ -1762,7 +1762,7 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Genome at Mage Village/Pond", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Black Mage No.189 at Mage Village/Pond", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Lani at Madain Sari/Kitchen", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Hecteyes", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Hecteyes", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
   ],
   39: [
     { summary: "Win from Queen Stella at Treno/Queen's House", availability: "Disc 2-4", sourceId: "gamefaqs-card-locations-24067" },
@@ -1782,9 +1782,9 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Black Mage No.192 at Mage Village/Synthesist", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Part-Time Worker Jeff at Dali/Wpn. Shop", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Lani at Madain Sari/Kitchen", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Behemoth", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Ogre (A)", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Ogre (B)", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Behemoth", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Ogre (A)", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Ogre (B)", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
   ],
   40: [
     { summary: "Win from Innkeeper at Treno/Pub", availability: "Disc 2-4", sourceId: "gamefaqs-card-locations-24067" },
@@ -1806,7 +1806,7 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Black Mage No.192 at Mage Village/Synthesist", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Black Mage No.56 at Mage Village/Cemetery", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Lani at Madain Sari/Kitchen", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Armstrong", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Armstrong", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
   ],
   41: [
     { summary: "Win from Waitress at Treno/Pub", availability: "Disc 2-4", sourceId: "gamefaqs-card-locations-24067" },
@@ -1831,8 +1831,8 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Black Mage No.192 at Mage Village/Synthesist", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Black Mage No.56 at Mage Village/Cemetery", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Lani at Madain Sari/Kitchen", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Ash", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Chimera", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Ash", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Chimera", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
   ],
   42: [
     { summary: "Win from Nobleman at Treno/Gate", availability: "Disc 2-4", sourceId: "gamefaqs-card-locations-24067" },
@@ -1851,8 +1851,8 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Black Mage No.33 at Mage Village/Water Mill", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Black Mage No.192 at Mage Village/Synthesist", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Black Mage No.56 at Mage Village/Cemetery", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Lich (Crystal)", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Wraith (Red)", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Lich (Crystal)", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Wraith (Red)", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
   ],
   43: [
     { summary: "Win from Girl at Treno/Walkway", availability: "Disc 2-4", sourceId: "gamefaqs-card-locations-24067" },
@@ -1869,7 +1869,7 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Black Mage No.33 at Mage Village/Water Mill", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Black Mage No.189 at Mage Village/Pond", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Black Mage No.56 at Mage Village/Cemetery", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Gargoyle", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Gargoyle", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
   ],
   44: [
     { summary: "Win from Black Mage No.24 at Mage Village/Entrance", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
@@ -1889,9 +1889,9 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Genome at Mage Village/Water Mill", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Black Mage No.33 at Mage Village/Water Mill", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Black Mage No.44 at Mage Village/Pond", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Stilva", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Vepal (Green)", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Vepal (Red)", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Stilva", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Vepal (Green)", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Vepal (Red)", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
   ],
   45: [
     { summary: "Win from John Fruitbringer at Conde Petie/Item Shop", availability: "Disc 2-3", sourceId: "gamefaqs-card-locations-24067" },
@@ -1915,7 +1915,7 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Genome at Mage Village/Pond", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Straight Shooter Shak at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Lani at Madain Sari/Kitchen", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Grimlock", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Grimlock", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
   ],
   46: [
     { summary: "Win from Robert Dogherder at Conde Petie/Pathway", availability: "Disc 2-3", sourceId: "gamefaqs-card-locations-24067" },
@@ -1937,7 +1937,7 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Black Mage No.24 at Mage Village/Entrance", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Black Mage No.192 at Mage Village/Synthesist", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Straight Shooter Shak at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Tonberry", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Tonberry", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
   ],
   47: [
     { summary: "Win from Ryan at Alexandria/Main Street", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
@@ -1953,8 +1953,8 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Genome at Mage Village/Entrance", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Black Mage No.56 at Mage Village/Cemetery", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Straight Shooter Shak at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Kraken (Crystal)", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Veteran", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Kraken (Crystal)", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Veteran", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
   ],
   48: [
     { summary: "Win from Hippaul at Alexandria/Main Street", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
@@ -1967,9 +1967,9 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Black Mage No.123 at Mage Village/Inn", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Black Mage No.33 at Mage Village/Water Mill", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Straight Shooter Shak at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Shell Dragon (A)", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Shell Dragon (B)", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Tiamat (Crystal)", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Shell Dragon (A)", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Shell Dragon (B)", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Tiamat (Crystal)", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
   ],
   49: [
     { summary: "Win from Red Mage at Alexandria/Inn", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
@@ -1980,18 +1980,18 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Genome at Mage Village/Water Mill", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Black Mage No.234 at Mage Village/Inn", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Malboro Master Joe at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Malboro", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Malboro", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
   ],
   50: [
     { summary: "Win from Beast Master Gilbert at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Mover", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Mover", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
   ],
   51: [
     { summary: "Win from Genome at Mage Village/Water Mill", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Beast Master Gilbert at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Abadon (A)", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Abadon (B)", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Iron Man", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Abadon (A)", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Abadon (B)", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Iron Man", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
   ],
   52: [
     { summary: "Win from Beast Master Gilbert at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
@@ -2010,7 +2010,7 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
   55: [
     { summary: "Win from Beast Master Gilbert at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Dark Phantom at Memoria/Stairs", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Ozma", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Ozma", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
   ],
   56: [
     { summary: "Win from Rare Phantom at Memoria/Time Warp", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
@@ -2022,7 +2022,7 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Black Mage No.56 at Mage Village/Cemetery", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Magic Master Thalisa at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Strong Phantom at Memoria/Lost Memory", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Hades", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Hades", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
   ],
   58: [
     { summary: "Win from Black Mage No.189 at Mage Village/Pond", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
@@ -2046,8 +2046,8 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Black Mage No.44 at Mage Village/Pond", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Straight Shooter Shak at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Eidolon Master Leyra at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Garuda (Friendly)", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Valia Pira", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Garuda (Friendly)", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Valia Pira", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
   ],
   61: [
     { summary: "Win from Scholar at Daguerreo/Right Hall", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
@@ -2056,8 +2056,8 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Eidolon Master Leyra at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Lani at Madain Sari/Kitchen", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Strong Phantom at Memoria/Lost Memory", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Maliris (Crystal)", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Ring Leader", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Maliris (Crystal)", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Ring Leader", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
   ],
   62: [
     { summary: "Win from Carpenters Assistant 2 at Lindblum/Square", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
@@ -2065,8 +2065,8 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Black Mage No.234 at Mage Village/Inn", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Black Mage No.192 at Mage Village/Synthesist", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Eidolon Master Leyra at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Taharka", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Tantarian", availability: "Disc 2-3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Taharka", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Tantarian", availability: "Disc 2-3", sourceId: "gamefaqs-card-locations-24067" },
   ],
   63: [
     { summary: "Win from Bookworm at Daguerreo/Entrance", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
@@ -2076,8 +2076,8 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Black Mage No.44 at Mage Village/Pond", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Eidolon Master Leyra at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Strong Phantom at Memoria/Lost Memory", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Ark", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Earth Guardian", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Ark", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Earth Guardian", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
   ],
   64: [
     { summary: "Win from Genome at Mage Village/Pond", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
@@ -2101,7 +2101,7 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Genome at Mage Village/Pond", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Eidolon Master Leyra at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Lani at Madain Sari/Kitchen", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Silver Dragon", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Silver Dragon", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
   ],
   69: [
     { summary: "Win from Old Man at Daguerreo/2nd Floor", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
@@ -2130,8 +2130,8 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Black Mage No.234 at Mage Village/Inn", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Strong Phantom at Memoria/Lost Memory", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Rare Phantom at Memoria/Time Warp", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Nova Dragon", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Yan (Friendly)", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Nova Dragon", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Yan (Friendly)", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
   ],
   75: [
     { summary: "Win from Dark Phantom at Memoria/Stairs", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
@@ -2166,9 +2166,9 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
   ],
   80: [
     { summary: "Win from Weapon Master Hunt at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Gizamaluke", availability: "Disc 1", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Soldier (A)", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Soldier (B)", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Gizamaluke", availability: "Disc 1", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Soldier (A)", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Soldier (B)", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
   ],
   81: [
     { summary: "Win from Four-Armed Man at Daguerreo/Right Hall", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
@@ -2213,7 +2213,7 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Synthesist Expert at Daguerreo/Right Hall", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Sky Chocobo at Chocobo's Paradise", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Rare Phantom at Memoria/Time Warp", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Gigan Toad", availability: "Disc 1-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Gigan Toad", availability: "Disc 1-4", sourceId: "gamefaqs-card-locations-24067" },
   ],
   93: [
     { summary: "Win from Sailor Erin during Treno's card tournament", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
@@ -2248,9 +2248,9 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
     { summary: "Win from Weaponsmith at Daguerreo/Left Hall", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Old Man at Daguerreo/2nd Floor", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Genome at Mage Village/Inn", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Adamantoise", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Dracozombie", availability: "Disc 2-4", sourceId: "gamefaqs-card-locations-24067" },
-    { summary: "32/256 source-reported card drop from Ralvuimago", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Adamantoise", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Dracozombie", availability: "Disc 2-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "12.5% (32/256) chance to get the card after defeating Ralvuimago", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
   ],
   98: [
     { summary: "Card at the Desert Palace/Sanctum", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },

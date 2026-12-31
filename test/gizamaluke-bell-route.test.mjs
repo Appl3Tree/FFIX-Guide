@@ -1,9 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { objectives } from "../src/data/guide.ts";
-import { itemAcquisitionPaths } from "../src/data/items.ts";
+import { itemAcquisitionPaths as itemAcquisitionPathsData } from "../src/data/items.ts";
 import { sources } from "../src/data/sources.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
+import { withVerificationEvidence } from "../scripts/verification-evidence.mjs";
+
+const itemAcquisitionPaths = withVerificationEvidence("itemAcquisitionPaths", itemAcquisitionPathsData);
 
 const objectiveId = "disc-1.journey-to-burmecia.gizamaluke-bell-route";
 

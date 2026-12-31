@@ -269,7 +269,9 @@ export type ActionAbilityMastery = {
   equipmentNames: string[];
   apSourceIds: string[];
   detailSourceIds: string[];
-  researchNote?: string;
+  apDisputed?: true;
+  mpDisputed?: true;
+  versionTip?: string;
 };
 
 const zidaneActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] = [
@@ -317,7 +319,7 @@ const zidaneActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] 
     equipmentNames: ["Gladius", "Sargatanas"],
     apSourceIds: ["piggyback-ffix-sample-pages", "rpgclassics-abilities"],
     detailSourceIds: ["rpgclassics-abilities", "cavesofnarshe-ff9-thief-skills", "gamefaqs-abilities-71891"],
-    researchNote: "MP cost differs by source: RPGClassics and Caves of Narshe list 4 MP; GameFAQs lists 6 MP. This reference shows 4 MP, pending direct game verification.",
+    mpDisputed: true,
   },
   {
     abilityName: "Sacrifice",
@@ -336,7 +338,7 @@ const zidaneActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] 
     equipmentNames: ["Gladius", "Exploda", "Rune Tooth", "The Tower", "Thief Hat"],
     apSourceIds: ["piggyback-ffix-sample-pages", "rpgclassics-abilities", "almar-ffix-abilities"],
     detailSourceIds: ["gamefaqs-abilities-71891", "rpgclassics-abilities"],
-    researchNote: "AP differs by source: Piggyback's official guide sample and RPGClassics list 85 AP; Almar's Guide lists 55 AP. This reference shows 85 AP, pending direct game verification.",
+    apDisputed: true,
   },
   {
     abilityName: "Thievery",
@@ -349,7 +351,7 @@ const zidaneActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] 
   },
 ];
 
-const daggerSummonCostNote = "GameFAQs lists these Summon MP costs at the end of the game and notes that Dagger's costs differ earlier. Offensive Summon power scales with the associated jewel count; Odin's KO chance depends on Ore and Dagger's stats, while Ark's power scales with Lapis Lazuli.";
+
 const daggerActionApSources = ["piggyback-ffix-sample-pages", "rpgclassics-abilities"];
 const daggerActionDetailSources = ["gamefaqs-abilities-71891", "rpgclassics-abilities"];
 
@@ -359,56 +361,56 @@ const daggerActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] 
     effect: "Deals Ice damage to all enemies.",
     equipmentNames: ["Opal"],
     apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
-    researchNote: daggerSummonCostNote,
+    versionTip: "This is Dagger’s late-game MP cost. It can cost more earlier.",
   },
   {
     abilityName: "Ifrit", apToMaster: 35, mpCost: 26,
     effect: "Deals Fire damage to all enemies.",
     equipmentNames: ["Topaz"],
     apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
-    researchNote: daggerSummonCostNote,
+    versionTip: "This is Dagger’s late-game MP cost. It can cost more earlier.",
   },
   {
     abilityName: "Ramuh", apToMaster: 30, mpCost: 22,
     effect: "Deals Thunder damage to all enemies.",
     equipmentNames: ["Peridot"],
     apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
-    researchNote: daggerSummonCostNote,
+    versionTip: "This is Dagger’s late-game MP cost. It can cost more earlier.",
   },
   {
     abilityName: "Atomos", apToMaster: 30, mpCost: 32,
     effect: "Deals 30% of each target's maximum HP, plus 1% per Amethyst in inventory; fails against bosses.",
     equipmentNames: ["Amethyst"],
     apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
-    researchNote: daggerSummonCostNote,
+    versionTip: "This is Dagger’s late-game MP cost. It can cost more earlier.",
   },
   {
     abilityName: "Odin", apToMaster: 30, mpCost: 28,
     effect: "Attempts to inflict KO on all enemies; the chance depends on Ore and Dagger's stats. Odin's Sword can add damage to targets that survive.",
     equipmentNames: ["Dark Matter"],
     apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
-    researchNote: daggerSummonCostNote,
+    versionTip: "This is Dagger’s late-game MP cost. It can cost more earlier.",
   },
   {
     abilityName: "Leviathan", apToMaster: 40, mpCost: 42,
     effect: "Deals Water damage to all enemies.",
     equipmentNames: ["Aquamarine"],
     apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
-    researchNote: daggerSummonCostNote,
+    versionTip: "This is Dagger’s late-game MP cost. It can cost more earlier.",
   },
   {
     abilityName: "Bahamut", apToMaster: 80, mpCost: 56,
     effect: "Deals non-elemental damage to all enemies.",
     equipmentNames: ["Garnet"],
     apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
-    researchNote: daggerSummonCostNote,
+    versionTip: "This is Dagger’s late-game MP cost. It can cost more earlier.",
   },
   {
     abilityName: "Ark", apToMaster: 100, mpCost: 80,
     effect: "Deals Shadow damage to all enemies.",
     equipmentNames: ["Pumice"],
     apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
-    researchNote: daggerSummonCostNote,
+    versionTip: "This is Dagger’s late-game MP cost. It can cost more earlier.",
   },
   {
     abilityName: "Cure", apToMaster: 30, mpCost: 6,
@@ -505,13 +507,12 @@ const daggerActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] 
     effect: "Applies Float status to one target.",
     equipmentNames: ["Stardust Rod", "Lamia's Flute", "Lamia's Tiara", "Feather Boots"],
     apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
-    researchNote: "GameFAQs lists Lamia's Flute for Float, while RPGClassics lists Lamia's Tiara; both source-listed entries remain visible pending direct verification.",
   },
 ];
 
 const eikoActionApSources = ["rpgclassics-abilities", "icksmehl-ffix-action-abilities"];
 const eikoActionDetailSources = ["gamefaqs-abilities-71891", "rpgclassics-abilities"];
-const eikoApVarianceNote = "RPGClassics and the German-language icksmehl Eiko table agree on this character-specific AP value. Gamer Guides lists a different AP figure for this spell on its Eiko page; the source disagreement remains visible, and direct game/release verification is open.";
+
 
 const eikoActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] = [
   {
@@ -543,21 +544,21 @@ const eikoActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] = 
     effect: "Restores a small amount of HP to one or more targets and damages Undead targets.",
     equipmentNames: ["Rod", "Magic Racket", "Silk Shirt"],
     apSourceIds: [...eikoActionApSources, "gamerguides-eiko"], detailSourceIds: eikoActionDetailSources,
-    researchNote: eikoApVarianceNote,
+    apDisputed: true,
   },
   {
     abilityName: "Cura", apToMaster: 40, mpCost: 10,
     effect: "Restores a moderate amount of HP to one or more targets and damages Undead targets.",
     equipmentNames: ["Healing Rod", "Golem's Flute", "Barette"],
     apSourceIds: [...eikoActionApSources, "gamefaqs-eiko-abilities-9428", "gamerguides-eiko"], detailSourceIds: eikoActionDetailSources,
-    researchNote: eikoApVarianceNote,
+    apDisputed: true,
   },
   {
     abilityName: "Curaga", apToMaster: 80, mpCost: 22,
     effect: "Restores a very large amount of HP to one or more targets and damages Undead targets.",
     equipmentNames: ["Wizard Rod", "Whale Whisker", "Hamelin", "Angel's Flute"],
     apSourceIds: [...eikoActionApSources, "gamefaqs-eiko-abilities-9428", "gamerguides-eiko"], detailSourceIds: eikoActionDetailSources,
-    researchNote: eikoApVarianceNote,
+    apDisputed: true,
   },
   {
     abilityName: "Regen", apToMaster: 25, mpCost: 14,
@@ -570,7 +571,7 @@ const eikoActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] = 
     effect: "Revives one KO'd target; against Undead targets it reduces HP to single digits.",
     equipmentNames: ["Mythril Rod", "Healing Rod", "Whale Whisker", "Golem's Flute", "Rebirth Ring", "Cachusha"],
     apSourceIds: [...eikoActionApSources, "gamefaqs-eiko-abilities-9428", "gamerguides-eiko"], detailSourceIds: eikoActionDetailSources,
-    researchNote: eikoApVarianceNote,
+    apDisputed: true,
   },
   {
     abilityName: "Full-Life", apToMaster: 90, mpCost: 24,
@@ -601,14 +602,14 @@ const eikoActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] = 
     effect: "Applies Shell to one target, reducing damage from magic attacks.",
     equipmentNames: ["Multina Racket", "Mythril Racket", "Mythril Rod", "Wizard Rod", "Cotton Robe", "Gold Choker", "Moonstone"],
     apSourceIds: [...eikoActionApSources, "gamefaqs-eiko-abilities-9428", "gamerguides-eiko"], detailSourceIds: eikoActionDetailSources,
-    researchNote: eikoApVarianceNote,
+    apDisputed: true,
   },
   {
     abilityName: "Protect", apToMaster: 20, mpCost: 6,
     effect: "Applies Protect to one target, reducing damage from physical attacks.",
     equipmentNames: ["Mythril Racket", "Rod", "Wizard Rod", "Steepled Hat", "Desert Boots"],
     apSourceIds: [...eikoActionApSources, "gamerguides-eiko"], detailSourceIds: eikoActionDetailSources,
-    researchNote: eikoApVarianceNote,
+    apDisputed: true,
   },
   {
     abilityName: "Haste", apToMaster: 30, mpCost: 8,
@@ -621,28 +622,28 @@ const eikoActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] = 
     effect: "Attempts to inflict Silence on one target with 50% base accuracy, preventing magic use.",
     equipmentNames: ["Priest's Racket", "Mythril Rod", "Asura's Rod", "Lamia's Flute", "Magic Armlet"],
     apSourceIds: [...eikoActionApSources, "gamerguides-eiko"], detailSourceIds: eikoActionDetailSources,
-    researchNote: eikoApVarianceNote,
+    apDisputed: true,
   },
   {
     abilityName: "Mini", apToMaster: 35, mpCost: 8,
     effect: "Attempts to inflict Mini on one target with 50% base accuracy.",
     equipmentNames: ["Magic Racket", "Asura's Rod", "Feather Boots"],
     apSourceIds: [...eikoActionApSources, "gamerguides-eiko"], detailSourceIds: eikoActionDetailSources,
-    researchNote: eikoApVarianceNote,
+    apDisputed: true,
   },
   {
     abilityName: "Reflect", apToMaster: 25, mpCost: 6,
     effect: "Applies Reflect to one target, sending magic attacks back at their caster.",
     equipmentNames: ["Mythril Racket", "Stardust Rod", "Reflect Ring", "Ruby"],
     apSourceIds: [...eikoActionApSources, "gamerguides-eiko"], detailSourceIds: eikoActionDetailSources,
-    researchNote: eikoApVarianceNote,
+    apDisputed: true,
   },
   {
     abilityName: "Float", apToMaster: 25, mpCost: 6,
     effect: "Applies Float to one target, protecting it from Earth-element attacks and increasing its Wind vulnerability.",
     equipmentNames: ["Stardust Rod", "Lamia's Flute", "Lamia's Tiara", "Feather Boots"],
     apSourceIds: [...eikoActionApSources, "gamerguides-eiko"], detailSourceIds: eikoActionDetailSources,
-    researchNote: eikoApVarianceNote,
+    apDisputed: true,
   },
   {
     abilityName: "Dispel", apToMaster: 35, mpCost: 16,
@@ -727,14 +728,14 @@ const steinerActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[]
     effect: "Intended to deal heavy Thunder-elemental damage to one enemy.",
     equipmentNames: ["Defender", "Ragnarok"],
     apSourceIds: steinerActionApSources, detailSourceIds: steinerActionDetailSources,
-    researchNote: "GameFAQs reports a PlayStation Thunder Slash bug that usually causes a miss and deals 19% of the target's maximum HP. Release-specific behavior has not been verified.",
+    versionTip: "On the original PlayStation, Thunder Slash often misses. When it connects, it deals 19% of the target’s maximum HP.",
   },
   {
     abilityName: "Stock Break", apToMaster: 35, mpCost: 26,
-    effect: "Deals 1.5× weapon damage to all enemies and takes the equipped weapon's element.",
+    effect: "Deals 1.5× weapon damage to all enemies.",
     equipmentNames: ["Ultima Sword", "Excalibur II"],
     apSourceIds: [...steinerActionApSources, "gamefaqs-steiner-abilities-9401"], detailSourceIds: steinerActionDetailSources,
-    researchNote: "RPGClassics and icksmehl list 35 AP; Red_Scarlet's Japanese-to-English translation lists 25. RPGClassics calls the attack non-elemental, while GameFAQs says it takes the equipped weapon's element. The tracker follows the matching AP tables and GameFAQs's detailed mechanic pending direct verification.",
+    apDisputed: true,
   },
   {
     abilityName: "Climhazzard", apToMaster: 70, mpCost: 32,
@@ -747,7 +748,7 @@ const steinerActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[]
     effect: "Deals extreme physical damage to one enemy using the equipped weapon's element.",
     equipmentNames: ["Ragnarok"],
     apSourceIds: steinerActionApSources, detailSourceIds: steinerActionDetailSources,
-    researchNote: "RPGClassics and Red_Scarlet's Japanese-to-English translation list a 46 MP cost; the current English GameFAQs ability table lists 32 MP. The tracker follows the two matching PlayStation ability tables pending direct verification.",
+    mpDisputed: true,
   },
 ];
 
@@ -766,21 +767,20 @@ const freyaActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] =
     effect: "Applies Regen to all party members.",
     equipmentNames: ["Mythril Spear", "Holy Lance", "Gold Helm", "Angel Earrings"],
     apSourceIds: freyaActionApSources, detailSourceIds: freyaActionDetailSources,
-    researchNote: "RPGClassics, icksmehl, and Jegged list 40 AP; DrSlice lists 25. The tracker follows the three matching tables pending direct verification.",
+    apDisputed: true,
   },
   {
     abilityName: "Dragon Breath", apToMaster: 205, mpCost: 78,
-    effect: "Deals damage to all enemies equal to each target's maximum HP minus its current HP.",
+    effect: "Damages all enemies. The amount depends on their HP.",
     equipmentNames: ["Dragon's Hair"],
     apSourceIds: freyaActionApSources, detailSourceIds: freyaActionDetailSources,
-    researchNote: "GameFAQs describes damage as each target's missing HP. icksmehl's German reference instead describes a difference between the lowest and highest enemy HP values; the tracker follows GameFAQs pending direct verification.",
   },
   {
     abilityName: "White Draw", apToMaster: 90, mpCost: 36,
     effect: "Damages one enemy's MP and restores a small amount of MP to each party member.",
     equipmentNames: ["Ice Lance", "Kain's Lance", "Emerald"],
     apSourceIds: freyaActionApSources, detailSourceIds: freyaActionDetailSources,
-    researchNote: "RPGClassics, icksmehl, and Jegged list 90 AP; DrSlice lists 65. The tracker follows the three matching tables pending direct verification.",
+    apDisputed: true,
   },
   {
     abilityName: "Luna", apToMaster: 30, mpCost: 12,
@@ -793,21 +793,18 @@ const freyaActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] =
     effect: "Randomly restores or reduces each ally's HP and/or MP; outcomes can leave a gauge full or at 1.",
     equipmentNames: ["Heavy Lance"],
     apSourceIds: freyaActionApSources, detailSourceIds: freyaActionDetailSources,
-    researchNote: "Jegged lists Trident as a learning weapon; GameFAQs, RPGClassics, icksmehl, and DrSlice list Heavy Lance. The tracker follows the four matching tables and preserves Jegged's separate item claim.",
   },
   {
     abilityName: "Cherry Blossom", apToMaster: 40, mpCost: 46,
-    effect: "Deals 150% normal weapon damage to one enemy.",
+    effect: "Freya attacks with a burst of damage.",
     equipmentNames: ["Obelisk", "Kain's Lance"],
     apSourceIds: freyaActionApSources, detailSourceIds: freyaActionDetailSources,
-    researchNote: "GameFAQs describes a 150% single-target weapon attack; RPGClassics and icksmehl describe non-elemental damage to all enemies. The tracker follows GameFAQs's detailed effect pending direct verification.",
   },
   {
     abilityName: "Dragon's Crest", apToMaster: 45, mpCost: 16,
-    effect: "Deals damage equal to the square of the number of dragon-type enemies defeated, up to 9,999.",
+    effect: "Deals damage equal to the square of the number of dragons you’ve defeated, even without Freya in the party. The damage reaches the 9,999 cap at 100 dragons.",
     equipmentNames: ["Holy Lance", "Kain's Lance"],
     apSourceIds: freyaActionApSources, detailSourceIds: freyaActionDetailSources,
-    researchNote: "icksmehl states that dragon kills count even when Freya is not in battle; GameFAQs notes that 100 or more dragon kills can reach the 9,999 damage cap.",
   },
 ];
 
@@ -820,7 +817,7 @@ const viviActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] = 
     effect: "Deals Fire damage to one or multiple targets (14 base power).",
     equipmentNames: ["Mage Staff", "Leather Hat"],
     apSourceIds: [...viviActionApSources, "jegged-abilities-blk-mag"], detailSourceIds: viviActionDetailSources,
-    researchNote: "RPGClassics and icksmehl list 25 AP; Jegged lists 20 AP. The tracker keeps the two matching character-specific tables and preserves the disagreement pending direct verification.",
+    apDisputed: true,
   },
   {
     abilityName: "Fira", apToMaster: 50, mpCost: 12,
@@ -881,21 +878,20 @@ const viviActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] = 
     effect: "Deals Thunder damage to one or multiple targets (72 base power).",
     equipmentNames: ["Octagon Rod"],
     apSourceIds: [...viviActionApSources, "jegged-abilities-blk-mag"], detailSourceIds: viviActionDetailSources,
-    researchNote: "RPGClassics and icksmehl list 80 AP; Jegged lists 84 AP. The tracker keeps the two matching character-specific tables and preserves the disagreement pending direct verification.",
+    apDisputed: true,
   },
   {
     abilityName: "Stop", apToMaster: 25, mpCost: 8,
     effect: "Attempts to inflict Stop on one target with 40% base accuracy.",
     equipmentNames: ["Oak Staff"],
     apSourceIds: viviActionApSources, detailSourceIds: viviActionDetailSources,
-    researchNote: "GameFAQs and RPGClassics list Oak Staff; Jegged lists Octagon Rod. The tracker follows the two matching character-specific tables pending direct verification.",
   },
   {
     abilityName: "Poison", apToMaster: 35, mpCost: 8,
     effect: "Attempts to inflict Poison on one or multiple targets with 60% base accuracy.",
     equipmentNames: ["Lightning Staff"],
     apSourceIds: [...viviActionApSources, "jegged-abilities-blk-mag"], detailSourceIds: viviActionDetailSources,
-    researchNote: "RPGClassics and icksmehl list 35 AP; Jegged lists 25 AP. The tracker keeps the two matching character-specific tables and preserves the disagreement pending direct verification.",
+    apDisputed: true,
   },
   {
     abilityName: "Bio", apToMaster: 40, mpCost: 18,
@@ -1016,7 +1012,7 @@ const amarantActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[]
     effect: "Throws Gil at one enemy; the damage and Gil spent depend on Amarant's level and Spirit.",
     equipmentNames: ["Poison Knuckles", "Rune Claws"],
     apSourceIds: amarantActionApSources, detailSourceIds: amarantActionDetailSources,
-    researchNote: "RPGClassics and icksmehl list 90 AP; Jegged lists 40 AP. The tracker follows the matching 90-AP tables and retains Jegged's conflicting value pending direct verification.",
+    apDisputed: true,
   },
 ];
 

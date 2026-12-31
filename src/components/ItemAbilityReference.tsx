@@ -201,7 +201,10 @@ export function ItemAbilityReference({ onOpenChapter, initialQuery, queryNonce }
     const targetsByItem = new globalThis.Map<string, ItemInventoryTarget[]>();
     const abilitiesByItem = new globalThis.Map<string, EquipmentAbilityClaim[]>();
     for (const target of sourceInventoryTargets) targetsByItem.set(target.itemId, [...(targetsByItem.get(target.itemId) ?? []), target]);
-    for (const claim of equipmentAbilityClaims) abilitiesByItem.set(claim.itemId, [...(abilitiesByItem.get(claim.itemId) ?? []), claim]);
+    for (const claim of equipmentAbilityClaims) {
+      if (claim.sourceConflict) continue;
+      abilitiesByItem.set(claim.itemId, [...(abilitiesByItem.get(claim.itemId) ?? []), claim]);
+    }
 
     return gameItems.map((item) => {
       const targets = [...(targetsByItem.get(item.id) ?? [])].sort(sortByChapter);

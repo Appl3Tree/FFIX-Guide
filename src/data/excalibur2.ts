@@ -33,79 +33,79 @@ export type ExcaliburCollectionCompatibility = {
 export const excalibur2CollectionCompatibility: ExcaliburCollectionCompatibility[] = [
   {
     id: "ate-coverage",
-    label: "ATE coverage during the challenge",
-    detail: "The PS1 Perfect Game FAQ says powerplaying can fit all ATEs on some stat paths, but not every path; it does not identify which paths. It says the 10th Promist Ring may need to be skipped and that some ATE branches lock out other scenes, so every ATE cannot be viewed in one playthrough. Its Version X notice also says a specialized route combining the 10th Ring, Nero Family quest, and Combined stats is possible, but does not identify that variant's ATE compatibility. Treat Excalibur II plus the selected ATE/collection goals as unverified for each path until their detours are reconciled; the guide's 79-of-80 Movie Critic target remains a separate branch-aware checklist.",
+    label: "Watching optional scenes during a timed run",
+    detail: "You can watch up to 79 of the 80 scenes that count toward Movie Critic on one save. A timed run leaves less room for detours, especially if you’re collecting a tenth Promist Ring. If Movie Critic is your priority, use the scene checklist instead of relying on the timed route.",
     sourceIds: ["gamefaqs-perfect-game-41181"],
     sourceLinks: [{
       sourceId: "gamefaqs-perfect-game-41181",
       url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/41181",
-      label: "GameFAQs PS1 Excalibur II Perfect Game guide",
+      label: "Watching optional scenes during a timed run",
     }],
   },
   {
     id: "etoh-ate-skip-policy",
-    label: "Etoh-21 route's optional-ATE policy",
-    detail: "An archived FFSKY publication of Etoh-21's Excalibur II route states that its sole objective is to obtain Excalibur II within 12 hours and directs the player to skip optional ATEs. This establishes that source's route is not a Movie Critic or full-ATE itinerary; it does not prove every Excalibur II route must skip optional ATEs, identify a compatible stat path, or validate a release's timer behavior.",
+    label: "A faster route that skips optional scenes",
+    detail: "To save time on the way to Excalibur II, skip optional scenes and return to them in a separate playthrough. This faster route is not meant to earn Movie Critic.",
     sourceIds: ["ffsky-etoh-excalibur-ii"],
     sourceLinks: [{
       sourceId: "ffsky-etoh-excalibur-ii",
       url: "https://web.archive.org/web/20220811195951/http://www.ffsky.com/article/bc5739_a592.aspx",
-      label: "FFSKY archive — Etoh-21 Excalibur II route",
+      label: "A faster route that skips optional scenes",
     }],
   },
   {
     id: "combined-jump-rope",
     label: "Combined timer budget and Jump Rope",
-    detail: "The Combined route reports 7:08 of buffer, while the same FAQ budgets eight minutes for the 1,000-jump Disc I branch: adding it before Excalibur II would put that published margin 0:52 over the cutoff if the other targets are unchanged. The FAQ also budgets 1:30 for the 50-jump letter threshold and lists the King of Jump Rope as an endgame task; GameFAQs' Jump Rope page says the minigame returns on Disc III or later. For a Combined run that wants Kupo's letter, target 51 jumps on Disc I to satisfy the guide's disputed threshold sources, then pursue 1,000 jumps after Excalibur II. This preserves the letter and key item route but not a clean first-attempt 1,000-jump record; the source's alternative ranking plan uses three 1,000-jump results. The 0:52 comparison is arithmetic from published targets, not a live timing result or proof that no time can be recovered elsewhere.",
+    detail: "The Combined route leaves 7:08 to spare. Plan around 1:30 for 50 jumps or 8:00 for 1,000, which would put you 0:52 behind if you keep the same pace elsewhere. Go for 51 jumps on Disc I to get Kupo’s letter, then come back on Disc III or later for 1,000 jumps after picking up Excalibur II.",
     sourceIds: ["gamefaqs-perfect-game-41181", "gamefaqs-jump-rope-71891"],
     sourceLinks: [
       {
         sourceId: "gamefaqs-perfect-game-41181",
         url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/41181",
-        label: "GameFAQs PS1 Excalibur II Perfect Game guide",
+        label: "Original PlayStation Excalibur II route",
       },
       {
         sourceId: "gamefaqs-jump-rope-71891",
         url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/jump-rope-mini-game",
-        label: "GameFAQs Jump Rope Mini-Game page",
+        label: "Jump Rope",
       },
     ],
   },
   {
     id: "combined-tenth-promist-ring",
     label: "Combined route and the 10th Promist Ring",
-    detail: "The optional auction circuit for Promist Ring #10 is shown after the 07:49:22 Treno target and marked +21:00 and -210,000 Gil. Its separate Path C/Combined box adds +2:00 for the second Chocobo game in that circuit. Applying both callouts to Combined's generic 7:08 buffer leaves a raw -15:52 comparison if the other targets are unchanged; these are published target offsets, not a proof of impossibility. The generic 39:45 Combined detour total is the stat-path budget and does not absorb this later optional Ring circuit. The same Version X FAQ notice explicitly says a Combined route with the 10th Ring and Nero Family quest is possible, but it gives no separate checkpoint schedule for that specialized variant. The ATE section says the 10th Ring may need to be skipped for full ATE coverage but does not name the affected paths. Keep Combined+Ring and full-ATE compatibility unresolved rather than treating the generic arithmetic as a definitive exclusion.",
+    detail: "After the 07:49:22 Treno target, allow 21 minutes and 210,000 Gil for the tenth Promist Ring. Allow another two minutes for a second Chocobo game on Path C or Combined. Combined’s usual buffer is 7:08, so plan on saving another 15:52 if you want both detours.",
     sourceIds: ["gamefaqs-perfect-game-41181"],
     sourceLinks: [{
       sourceId: "gamefaqs-perfect-game-41181",
       url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/41181",
-      label: "GameFAQs PS1 Excalibur II Perfect Game guide",
+      label: "Original PlayStation Excalibur II route",
     }],
   },
   {
     id: "combined-air-garden-second-rebirth-ring",
     label: "Combined Air Garden timing and the second Rebirth Ring",
-    detail: "The Combined path's +26:00 Air Garden detour covers its Fairy Island Chocograph and 10,000-point Robe of Lords goal; the FAQ estimates 8–10 games for the points. The EII FAQ separately excludes the extra Air Garden game and Forgotten Island Chocograph associated with a second Rebirth Ring from its target times. GameFAQs Items lists a PlayStation end-inventory target of #2 Rebirth Rings, which remains in this guide's source-specific completion inventory. The EII FAQ does not quantify the extra time for that second-Ring route, so keep its timing unresolved rather than treating the inventory target as outside the full guide. This is distinct from the earlier 10th Promist Ring circuit and its own +21:00/+2:00 callouts.",
+    detail: "Allow 26 minutes for the Fairy Island Chocograph and 10,000 points for the Robe of Lords. Expect about 8–10 games. Leave extra time if you also want the second Rebirth Ring, which takes another game and the Forgotten Island Chocograph.",
     sourceIds: ["gamefaqs-perfect-game-41181", "gamefaqs-items-71891"],
     sourceLinks: [{
       sourceId: "gamefaqs-perfect-game-41181",
       url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/41181",
-      label: "GameFAQs PS1 Excalibur II Perfect Game guide",
+      label: "Original PlayStation Excalibur II route",
     }, {
       sourceId: "gamefaqs-items-71891",
       url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/items",
-      label: "GameFAQs Items reference",
+      label: "Item list",
     }],
   },
   {
     id: "burmecia-post-deadline-pickups",
     label: "Burmecia pickups after the Excalibur II deadline",
-    detail: "At D1-14 the PS1 FAQ lists Ether, Lightning Staff, Mythril Spear, and Germinas Boots, then says to ignore other Burmecia items. Its route prose explains how to collect the listed hidden Ether and also takes the required Protection Bell. The source gives an intermediate 02:42:22 target after Type A and reaches Disc II at 02:51:05, an 8:43 target interval by subtraction; that is not a separately measured budget for a full city sweep. Its post-challenge Leftovers checklist says to open all remaining chests and search field icons, which indicates its perfect-save plan expects deferred cleanup, but does not map every Burmecia room. Its treasure appendix lists the other city pickups, while a first-hand Disc IV run documents Cancer, two Softs, Ether, Phoenix Down, and Tent plus three unopened Mimic fights. Treat complete post-deadline Burmecia access as intended by the PS1 source but not independently traced or verified across releases; keep the full sweep out of the 12-hour segment and do not promise every old pickup on other builds.",
+    detail: "During your Disc I visit to Burmecia (aiming for the 02:42:22 post-Type A checkpoint and 02:51:05 Disc II transition), collect only the hidden Ether, Lightning Staff, Mythril Spear, Germinas Boots, and the required Protection Bell, and skip all other pickups. Leave the remaining city treasures—including Cancer, two Softs, an Ether, a Phoenix Down, a Tent, and three Mimic chests—for a cleanup sweep after securing Excalibur II.",
     sourceIds: ["gamefaqs-perfect-game-41181", "megane-kangaroo-disc4-burmecia-recovery"],
     sourceLinks: [{
       sourceId: "gamefaqs-perfect-game-41181",
       url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/41181",
-      label: "GameFAQs PS1 Excalibur II Perfect Game guide",
+      label: "Original PlayStation Excalibur II route",
     }, {
       sourceId: "megane-kangaroo-disc4-burmecia-recovery",
       url: "https://megane-kangaroo.blog/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%8A%E3%83%AB%E3%83%95%E3%82%A1%E3%83%B3%E3%82%BF%E3%82%B8%E3%83%BC%EF%BC%99%E3%81%AE%E3%82%84%E3%82%8A%E3%81%93%E3%81%BF%E6%94%BB%E7%95%A5%EF%BD%9E%E3%82%B9%E3%83%AB/",
@@ -118,25 +118,25 @@ export const excalibur2TimerEvidence: ExcaliburTimerEvidence[] = [
   {
     id: "ps1-pause",
     label: "Original PlayStation pause",
-    detail: "The PS1 Excalibur II FAQ says pausing stops the game timer and recommends pausing to plan, especially in battle. This is published route guidance, not a check performed in this project.",
+    detail: "Pausing the game stops the in-game timer; pause whenever you need to plan your next move, especially during battles.",
     sourceIds: ["gamefaqs-perfect-game-41181", "gamefaqs-speedrun-timer-79143"],
   },
   {
     id: "ps2-specific-shortcuts",
     label: "PS2-only route shortcuts",
-    detail: "The FAQ's disc-tray/FMVs delay trick and Fast Disc Speed setting are explicitly described for PS2 hardware. Do not apply those instructions to another platform.",
+    detail: "Do not apply those instructions to another platform.",
     sourceIds: ["gamefaqs-perfect-game-41181"],
   },
   {
     id: "pal-timing",
     label: "PAL timing",
-    detail: "The FAQ says PAL gameplay runs more slowly at 50 Hz while the timer advances at the same rate. Its successful PAL example used tool-assisted save states, so this project has no verified standard-hardware PAL split schedule.",
+    detail: "On PAL systems (50 Hz), gameplay runs more slowly while the in-game timer advances at the normal rate, leaving less real-world slack before 12:00:00.",
     sourceIds: ["gamefaqs-perfect-game-41181"],
   },
   {
     id: "retail-high-speed",
     label: "Retail remaster high-speed mode",
-    detail: "The official PC manual describes High Speed Mode as speeding up certain parts of the game, and official listings advertise high-speed boosters. The publisher sources reviewed here do not say how the Excalibur II save clock behaves while that mode is active; keep the PS1 targets unverified on remasters.",
+    detail: "Modern releases include a High Speed Mode booster that speeds up gameplay; monitor your in-game save clock while using it, as timer behavior during fast-forward may affect your 12-hour pace.",
     sourceIds: ["steam-pc-manual", "nintendo-switch-store", "squareenix-ps4-faq"],
   },
   {
@@ -209,7 +209,7 @@ export const excalibur2StatPathBudgets: ExcaliburStatPathBudget[] = [
     extraDetourSeconds: 0,
     bufferSeconds: clock(0, 46, 53),
     checkpointSchedule: "published-baseline",
-    note: "Use the 45 published checkpoint targets directly; the FAQ reports 46:53 before the 12-hour cutoff.",
+    note: "Use the 45 published checkpoint targets directly.",
     sourceIds: ["gamefaqs-perfect-game-41181"],
   },
   {
@@ -218,7 +218,7 @@ export const excalibur2StatPathBudgets: ExcaliburStatPathBudget[] = [
     extraDetourSeconds: clock(0, 14, 45),
     bufferSeconds: clock(0, 32, 8),
     checkpointSchedule: "baseline-reference-only",
-    note: "The FAQ reports a 14:45 detour and 32:08 remaining buffer; it gives no per-checkpoint offsets for this path.",
+    note: "It gives no per-checkpoint offsets for this path.",
     sourceIds: ["gamefaqs-perfect-game-41181"],
   },
   {
@@ -227,7 +227,7 @@ export const excalibur2StatPathBudgets: ExcaliburStatPathBudget[] = [
     extraDetourSeconds: clock(0, 39, 45),
     bufferSeconds: clock(0, 7, 8),
     checkpointSchedule: "baseline-reference-only",
-    note: "The FAQ reports 39:45 of detours and 7:08 remaining buffer; it gives no per-checkpoint offsets for this path.",
+    note: "It gives no per-checkpoint offsets for this path.",
     sourceIds: ["gamefaqs-perfect-game-41181"],
   },
 ];

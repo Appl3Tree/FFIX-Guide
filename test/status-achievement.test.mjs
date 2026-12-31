@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { enemyRecords } from "../src/data/enemies.ts";
-import { aCleanBillStatusChecklist } from "../src/data/statusAchievementChecklist.ts";
+import { aCleanBillStatusChecklist as aCleanBillStatusChecklistData } from "../src/data/statusAchievementChecklist.ts";
 import { sources } from "../src/data/sources.ts";
+import { withVerificationEvidence } from "../scripts/verification-evidence.mjs";
+
+const aCleanBillStatusChecklist = withVerificationEvidence("aCleanBillStatusChecklist", aCleanBillStatusChecklistData);
 
 test("A Clean Bill of Health gives the sourced early Freeze route and preserves its danger caveat", () => {
   const freeze = aCleanBillStatusChecklist.find((item) => item.status === "Freeze");

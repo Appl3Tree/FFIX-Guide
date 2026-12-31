@@ -932,7 +932,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "rpgclassics-armor"
     ],
-    "verification": "partial"
+    "verification": "partial",
+    "sourceConflict": true
   },
   {
     "itemId": "game-item.survival-vest",
@@ -3421,7 +3422,7 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "jegged-abilities-dragon"
     ],
     "verification": "partial",
-    "sourceConflict": "Single-source conflict: Jegged pairs Six Dragons with Trident, while GameFAQs, RPGClassics, Piggyback, and Final Fantasy Wiki pair Six Dragons with Heavy Lance and list Luna as Trident's only taught ability. Use Heavy Lance for route planning; direct release verification remains open."
+    "sourceConflict": true
   },
   {
     "itemId": "game-item.cats-claws",

@@ -1,11 +1,18 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { enemyCatalogCoverage, enemyEncounters, enemyRecords } from "../src/data/enemies.ts";
+import { enemyCatalogCoverage as enemyCatalogCoverageData, enemyEncounters as enemyEncountersData, enemyRecords as enemyRecordsData } from "../src/data/enemies.ts";
 import { objectives } from "../src/data/guide.ts";
-import { itemAcquisitionPaths } from "../src/data/items.ts";
+import { itemAcquisitionPaths as itemAcquisitionPathsData } from "../src/data/items.ts";
 import { blueMagicMastery } from "../src/data/blueMagicMastery.ts";
 import { sources } from "../src/data/sources.ts";
-import { walkthroughChapters } from "../src/data/walkthrough.ts";
+import { walkthroughChapters as walkthroughChaptersData } from "../src/data/walkthrough.ts";
+import { withVerificationEvidence } from "../scripts/verification-evidence.mjs";
+
+const enemyCatalogCoverage = withVerificationEvidence("enemyCatalogCoverage", enemyCatalogCoverageData);
+const enemyEncounters = withVerificationEvidence("enemyEncounters", enemyEncountersData);
+const enemyRecords = withVerificationEvidence("enemyRecords", enemyRecordsData);
+const itemAcquisitionPaths = withVerificationEvidence("itemAcquisitionPaths", itemAcquisitionPathsData);
+const walkthroughChapters = withVerificationEvidence("walkthroughChapters", walkthroughChaptersData);
 
 const objectiveId = "disc-4.return-to-gaia.island-blue-magic";
 const sourceId = "gamefaqs-enemy-list-71891";

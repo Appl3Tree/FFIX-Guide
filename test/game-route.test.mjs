@@ -1,11 +1,20 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { enemyRecords } from "../src/data/enemies.ts";
-import { missables, objectives } from "../src/data/guide.ts";
+import { enemyRecords as enemyRecordsData } from "../src/data/enemies.ts";
+import { missables as missablesData, objectives } from "../src/data/guide.ts";
 import { sources } from "../src/data/sources.ts";
 import { sourceLinks } from "../src/data/sourceLinks.ts";
-import { gameRouteCoverage, gameRouteCutoffs, gameRouteEdges, storyPartySequences } from "../src/data/progression.ts";
-import { walkthroughChapters } from "../src/data/walkthrough.ts";
+import { gameRouteCoverage as gameRouteCoverageData, gameRouteCutoffs as gameRouteCutoffsData, gameRouteEdges as gameRouteEdgesData, storyPartySequences as storyPartySequencesData } from "../src/data/progression.ts";
+import { walkthroughChapters as walkthroughChaptersData } from "../src/data/walkthrough.ts";
+import { withVerificationEvidence } from "../scripts/verification-evidence.mjs";
+
+const enemyRecords = withVerificationEvidence("enemyRecords", enemyRecordsData);
+const missables = withVerificationEvidence("missables", missablesData);
+const gameRouteCoverage = withVerificationEvidence("gameRouteCoverage", gameRouteCoverageData);
+const gameRouteCutoffs = withVerificationEvidence("gameRouteCutoffs", gameRouteCutoffsData);
+const gameRouteEdges = withVerificationEvidence("gameRouteEdges", gameRouteEdgesData);
+const storyPartySequences = withVerificationEvidence("storyPartySequences", storyPartySequencesData);
+const walkthroughChapters = withVerificationEvidence("walkthroughChapters", walkthroughChaptersData);
 
 test("the researched story route simulates through the ending and all optional paths rejoin", () => {
   const mainPath = [gameRouteCoverage.chapterIds[0]];

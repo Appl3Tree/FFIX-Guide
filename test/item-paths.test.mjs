@@ -1,12 +1,27 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { missables, objectives } from "../src/data/guide.ts";
+import { missables as missablesData, objectives } from "../src/data/guide.ts";
 import { sources } from "../src/data/sources.ts";
-import { enemyEncounters, enemyRecords } from "../src/data/enemies.ts";
-import { chocographItemRewardPaths, equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCategoryGuidance, itemCatalogCoverage, sourceInventoryTargets } from "../src/data/items.ts";
-import { gameRouteEdges } from "../src/data/progression.ts";
-import { synthesisRecipes } from "../src/data/synthesis.ts";
-import { walkthroughChapters } from "../src/data/walkthrough.ts";
+import { enemyEncounters as enemyEncountersData, enemyRecords as enemyRecordsData } from "../src/data/enemies.ts";
+import { chocographItemRewardPaths as chocographItemRewardPathsData, equipmentAbilityClaims as equipmentAbilityClaimsData, gameItems as gameItemsData, itemAcquisitionPaths as itemAcquisitionPathsData, itemCategoryGuidance as itemCategoryGuidanceData, itemCatalogCoverage as itemCatalogCoverageData, sourceInventoryTargets as sourceInventoryTargetsData } from "../src/data/items.ts";
+import { gameRouteEdges as gameRouteEdgesData } from "../src/data/progression.ts";
+import { synthesisRecipes as synthesisRecipesData } from "../src/data/synthesis.ts";
+import { walkthroughChapters as walkthroughChaptersData } from "../src/data/walkthrough.ts";
+import { withVerificationEvidence } from "../scripts/verification-evidence.mjs";
+
+const missables = withVerificationEvidence("missables", missablesData);
+const enemyEncounters = withVerificationEvidence("enemyEncounters", enemyEncountersData);
+const enemyRecords = withVerificationEvidence("enemyRecords", enemyRecordsData);
+const chocographItemRewardPaths = withVerificationEvidence("chocographItemRewardPaths", chocographItemRewardPathsData);
+const equipmentAbilityClaims = withVerificationEvidence("equipmentAbilityClaims", equipmentAbilityClaimsData);
+const gameItems = withVerificationEvidence("gameItems", gameItemsData);
+const itemAcquisitionPaths = withVerificationEvidence("itemAcquisitionPaths", itemAcquisitionPathsData);
+const itemCategoryGuidance = withVerificationEvidence("itemCategoryGuidance", itemCategoryGuidanceData);
+const itemCatalogCoverage = withVerificationEvidence("itemCatalogCoverage", itemCatalogCoverageData);
+const sourceInventoryTargets = withVerificationEvidence("sourceInventoryTargets", sourceInventoryTargetsData);
+const gameRouteEdges = withVerificationEvidence("gameRouteEdges", gameRouteEdgesData);
+const synthesisRecipes = withVerificationEvidence("synthesisRecipes", synthesisRecipesData);
+const walkthroughChapters = withVerificationEvidence("walkthroughChapters", walkthroughChaptersData);
 test("all game items and acquisition paths own unique source lists and list each source once", () => {
   assert.equal(new Set(gameItems.map((item) => item.sourceIds)).size, gameItems.length);
   assert.equal(new Set(itemAcquisitionPaths.map((path) => path.sourceIds)).size, itemAcquisitionPaths.length);

@@ -61,7 +61,7 @@ export function TetraMasterReference({ profile, onToggleObjective, onOpenChapter
         <p className="tetra-master-card-alert-deadline"><strong>Deadline:</strong> {formatPlayerText(record.deadline)}</p>
         <div className="tetra-master-card-alert-actions">
           <button type="button" className="inline-link" onClick={() => onOpenChapter("disc-3.card-tournament")}>Open Treno tournament</button>
-          <button type="button" className="inline-link" onClick={() => onOpenChapter("disc-3.desert-palace")}>Open Desert Palace fallback</button>
+          <button type="button" className="inline-link" onClick={() => onOpenChapter("disc-3.desert-palace")}>Find it in Desert Palace</button>
         </div>
         <details>
           <summary>Show recovery details</summary>

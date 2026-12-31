@@ -16,7 +16,7 @@ export const PLAYER_PREPARATION_BY_SECTION: Record<string, PlayerPreparationCopy
   },
   "crash-site-and-prison-cages": {
     profile: "Two back-to-back scripted rescue battles with no pause between them. If either captive is KO'd, it's Game Over.",
-    setup: "First fight (Garnet): Zidane enters Trance immediately — use Free Energy instead of Tidal Flame, which hits Garnet too. Heal Garnet with a Potion after two Absorbs. Second fight (Vivi): Vivi casts Fire automatically while trapped. Have Zidane try for the Broadsword and Leather Wrist steals while Vivi is healthy, healing after two Absorbs or stopping early if Vivi's HP gets tight.",
+    setup: "Keep some Potions ready. Use one on Garnet after two Absorbs in the first fight. In the second fight Vivi casts Fire while trapped; have Zidane steal only while Vivi is safe, and heal after two Absorbs or sooner if his HP gets low.",
   },
   "prima-vista-wreckage": {
     profile: "A straightforward solo duel for Zidane against Baku's weak physical attacks and occasional missed turns.",
@@ -260,7 +260,7 @@ export const PLAYER_PREPARATION_BY_ENEMY: Record<string, PlayerPreparationCopy> 
   },
   "enemy.bomb-prima-vista-stage": {
     profile: "Untargetable scripted stage Bomb that ends the battle after growing three times.",
-    setup: "Attack Steiner or Defend while the Bomb uses Grow three times. This scripted stage version cannot be Eaten for Blue Magic or looted.",
+    setup: "Attack Steiner or choose Defend while the Bomb uses Grow three times. There’s nothing to steal here.",
   },
   "enemy.beatrix-cleyra": {
     profile: "Scripted 10-turn (or 0 HP) survival battle ending in Stock Break at 1 HP.",

@@ -1,36 +1,64 @@
-import { achievementSourceCounts, arcs, guideAreas, missables, objectives, objectiveCategories, sideContentInventory } from "../src/data/guide.ts";
+import { achievementSourceCounts, arcs, guideAreas, missables as missablesData, objectives as objectivesData, objectiveCategories, sideContentInventory as sideContentInventoryData } from "../src/data/guide.ts";
 import { sources } from "../src/data/sources.ts";
 import { sourceLinks } from "../src/data/sourceLinks.ts";
 import { androidAchievements, iosAchievements, ps4Trophies, steamAchievements, xboxAchievements } from "../src/data/achievements.ts";
-import { excalibur2Checkpoints, excalibur2CollectionCompatibility, excalibur2StatPathBudgets } from "../src/data/excalibur2.ts";
-import { activeTimeEvents, movieCriticEligibleEvents, movieCriticExclusiveGroupId, movieCriticTarget } from "../src/data/ates.ts";
-import { ateObjectiveDependencies, gameRouteCoverage, gameRouteCutoffs, gameRouteEdges, guideChapterSequence, guideSequenceEdges, objectiveAccessDependencies, objectiveDependencies, questPrerequisiteDependencies, storyPartySequences } from "../src/data/progression.ts";
+import { excalibur2Checkpoints, excalibur2CollectionCompatibility as excalibur2CollectionCompatibilityData, excalibur2StatPathBudgets as excalibur2StatPathBudgetsData } from "../src/data/excalibur2.ts";
+import { activeTimeEvents as activeTimeEventsData, movieCriticEligibleEvents, movieCriticExclusiveGroupId, movieCriticTarget } from "../src/data/ates.ts";
+import { ateObjectiveDependencies, gameRouteCoverage as gameRouteCoverageData, gameRouteCutoffs as gameRouteCutoffsData, gameRouteEdges as gameRouteEdgesData, guideChapterSequence, guideSequenceEdges, objectiveAccessDependencies, objectiveDependencies, questPrerequisiteDependencies, storyPartySequences as storyPartySequencesData } from "../src/data/progression.ts";
 import { findObjectiveDependencyCycles } from "../src/domain/progression.ts";
 import {
-  chocoboBeachLocations,
+  chocoboBeachLocations as chocoboBeachLocationsData,
   chocoboBeachObjectiveId,
   chocoboBeachObjectiveIds,
   chocographCatalogSourceIds,
   chocographMapObjectiveId,
-  chocographMaps,
+  chocographMaps as chocographMapsData,
   chocographPieceAcquisitionWindows,
   chocographPieceObjectiveId,
 } from "../src/data/chocobo.ts";
-import { chocographItemRewardPaths, equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCategoryGuidance, itemCatalogCoverage, sourceInventoryTargets } from "../src/data/items.ts";
+import { chocographItemRewardPaths as chocographItemRewardPathsData, equipmentAbilityClaims as equipmentAbilityClaimsData, gameItems, itemAcquisitionPaths as itemAcquisitionPathsData, itemCategoryGuidance as itemCategoryGuidanceData, itemCatalogCoverage as itemCatalogCoverageData, sourceInventoryTargets as sourceInventoryTargetsData } from "../src/data/items.ts";
 import { equipmentAbilityChapterIds } from "../src/data/equipmentAbilityChapters.ts";
 import { actionAbilityMastery, supportAbilityMastery } from "../src/data/abilityMastery.ts";
 import { blueMagicMastery } from "../src/data/blueMagicMastery.ts";
 import { characterCommandReference } from "../src/data/characterCommands.ts";
-import { eliteGrindLabDisc4BlackCatCrosswalkItemIds, ffmasterDisc4BlackCatListedItemIds, synthesisRecipes } from "../src/data/synthesis.ts";
-import { walkthroughChapters } from "../src/data/walkthrough.ts";
-import { enemyCatalogCoverage, enemyEncounters, enemyRecords } from "../src/data/enemies.ts";
+import { eliteGrindLabDisc4BlackCatCrosswalkItemIds, ffmasterDisc4BlackCatListedItemIds, synthesisRecipes as synthesisRecipesData } from "../src/data/synthesis.ts";
+import { walkthroughChapters as walkthroughChaptersData } from "../src/data/walkthrough.ts";
+import { enemyCatalogCoverage as enemyCatalogCoverageData, enemyEncounters as enemyEncountersData, enemyRecords as enemyRecordsData } from "../src/data/enemies.ts";
 import { itemEnemyEncounters, itemEnemyRecords } from "../src/data/itemEnemyIndex.ts";
 import { blueMagicTeachersByAbility } from "../src/data/blueMagicTeacherIndex.ts";
 import { enemyLootItemNames } from "../src/data/enemyLootNames.ts";
 import { ragtimeMouseFinalRewardObjectiveId, ragtimeMouseQuestions, ragtimeQuestionSourceIds } from "../src/data/ragtimeMouse.ts";
-import { aCleanBillStatusChecklist } from "../src/data/statusAchievementChecklist.ts";
-import { tetraMasterCards, tetraMasterCardObjectives, tetraMasterCardSourceIds } from "../src/data/tetraMasterCards.ts";
-import { sideContentRecords } from "../src/data/sideContent.ts";
+import { aCleanBillStatusChecklist as aCleanBillStatusChecklistData } from "../src/data/statusAchievementChecklist.ts";
+import { tetraMasterCards as tetraMasterCardsData, tetraMasterCardObjectives, tetraMasterCardSourceIds } from "../src/data/tetraMasterCards.ts";
+import { sideContentRecords as sideContentRecordsData } from "../src/data/sideContent.ts";
+import { withVerificationEvidence } from "./verification-evidence.mjs";
+
+const missables = withVerificationEvidence("missables", missablesData);
+const objectives = withVerificationEvidence("objectives", objectivesData);
+const sideContentInventory = withVerificationEvidence("sideContentInventory", sideContentInventoryData);
+const excalibur2CollectionCompatibility = withVerificationEvidence("excalibur2CollectionCompatibility", excalibur2CollectionCompatibilityData);
+const excalibur2StatPathBudgets = withVerificationEvidence("excalibur2StatPathBudgets", excalibur2StatPathBudgetsData);
+const activeTimeEvents = withVerificationEvidence("activeTimeEvents", activeTimeEventsData);
+const gameRouteCoverage = withVerificationEvidence("gameRouteCoverage", gameRouteCoverageData);
+const gameRouteCutoffs = withVerificationEvidence("gameRouteCutoffs", gameRouteCutoffsData);
+const gameRouteEdges = withVerificationEvidence("gameRouteEdges", gameRouteEdgesData);
+const storyPartySequences = withVerificationEvidence("storyPartySequences", storyPartySequencesData);
+const chocoboBeachLocations = withVerificationEvidence("chocoboBeachLocations", chocoboBeachLocationsData);
+const chocographMaps = withVerificationEvidence("chocographMaps", chocographMapsData);
+const chocographItemRewardPaths = withVerificationEvidence("chocographItemRewardPaths", chocographItemRewardPathsData);
+const equipmentAbilityClaims = withVerificationEvidence("equipmentAbilityClaims", equipmentAbilityClaimsData);
+const itemAcquisitionPaths = withVerificationEvidence("itemAcquisitionPaths", itemAcquisitionPathsData);
+const itemCategoryGuidance = withVerificationEvidence("itemCategoryGuidance", itemCategoryGuidanceData);
+const itemCatalogCoverage = withVerificationEvidence("itemCatalogCoverage", itemCatalogCoverageData);
+const sourceInventoryTargets = withVerificationEvidence("sourceInventoryTargets", sourceInventoryTargetsData);
+const synthesisRecipes = withVerificationEvidence("synthesisRecipes", synthesisRecipesData);
+const walkthroughChapters = withVerificationEvidence("walkthroughChapters", walkthroughChaptersData);
+const enemyCatalogCoverage = withVerificationEvidence("enemyCatalogCoverage", enemyCatalogCoverageData);
+const enemyEncounters = withVerificationEvidence("enemyEncounters", enemyEncountersData);
+const enemyRecords = withVerificationEvidence("enemyRecords", enemyRecordsData);
+const aCleanBillStatusChecklist = withVerificationEvidence("aCleanBillStatusChecklist", aCleanBillStatusChecklistData);
+const tetraMasterCards = withVerificationEvidence("tetraMasterCards", tetraMasterCardsData);
+const sideContentRecords = withVerificationEvidence("sideContentRecords", sideContentRecordsData);
 
 const errors: string[] = [];
 const warnings: string[] = [];
@@ -99,10 +127,10 @@ if (new Set(itemAcquisitionPaths.map((path) => path.sourceIds)).size !== itemAcq
 checkUnique("enemy encounter", enemyEncounters.map((encounter) => encounter.id));
 for (const encounter of enemyEncounters) checkUnique(`enemy encounter source link ${encounter.id}`, encounter.sourceIds);
 if (new Set(enemyEncounters.map((encounter) => encounter.sourceIds)).size !== enemyEncounters.length) errors.push("Enemy encounters must not share mutable sourceIds array instances.");
-const expectedItemEnemyRecords = enemyRecords.map(({ id, name, sourceIds, encounterIds, steals, drops }) => ({
+const expectedItemEnemyRecords = enemyRecordsData.map(({ id, name, sourceIds, encounterIds, steals, drops }) => ({
   id, name, sourceIds, encounterIds, steals, drops,
 }));
-const expectedItemEnemyEncounters = enemyEncounters.map(({ id, chapterId, location, sourceIds, formation }) => ({
+const expectedItemEnemyEncounters = enemyEncountersData.map(({ id, chapterId, location, sourceIds, formation }) => ({
   id, chapterId, location, sourceIds,
   formation: formation.map(({ enemyId, quantity, quantityRange }) => ({
     enemyId,
@@ -4722,7 +4750,8 @@ if (
   errors.push("A Clean Bill of Health must connect Freeze to the sourced Black Waltz 3 rematch route, later enemy alternatives, source provenance, and the physical-hit KO caveat.");
 }
 for (const { platform, records } of achievementCatalogs) {
-  const achievement = records.find((record) => record.id === "a-clean-bill-of-health");
+  const evidenceName = { steam: "steamAchievements", ps4: "ps4Trophies", xbox: "xboxAchievements", ios: "iosAchievements", android: "androidAchievements" }[platform];
+  const achievement = withVerificationEvidence(evidenceName, records).find((record) => record.id === "a-clean-bill-of-health");
   if (
     !achievement?.guideObjectiveIds?.includes(cleanBillObjectiveId) ||
     !achievement.guideChapterIds?.includes("disc-1.journey-to-burmecia") ||

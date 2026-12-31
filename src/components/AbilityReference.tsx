@@ -14,6 +14,15 @@ import { guideAreas } from "../data/guide";
 import type { PlaythroughProfile } from "../domain/progress";
 
 const guideAreaById = new globalThis.Map(guideAreas.map((area) => [area.id, area] as const));
+const disputedLearningEquipment = new Set(abilityEquipmentClaims.flatMap((claim) => {
+  if (!claim.sourceConflict) return [];
+  const item = abilityEquipmentItems.find(({ id }) => id === claim.itemId);
+  return item ? [`${claim.abilityName}:${item.name}`] : [];
+}));
+
+function teachingEquipment(entry: (typeof actionAbilityMastery)[number]) {
+  return entry.equipmentNames.filter((name) => !disputedLearningEquipment.has(`${entry.abilityName}:${name}`));
+}
 
 const acquisitionMethodLabels: Record<string, string> = {
   "starting-inventory": "Starting inventory",
@@ -101,6 +110,7 @@ export function AbilityReference({ profile, onToggleObjective, onOpenChapter, in
     const itemById = new globalThis.Map(abilityEquipmentItems.map((item) => [item.id, item] as const));
     const byAbility = new Map<string, Map<string, AbilityEquipmentItem>>();
     for (const claim of abilityEquipmentClaims) {
+      if (claim.sourceConflict) continue;
       const item = itemById.get(claim.itemId);
       if (!item) continue;
       const equipment = byAbility.get(claim.abilityName) ?? new Map<string, AbilityEquipmentItem>();
@@ -203,7 +213,7 @@ export function AbilityReference({ profile, onToggleObjective, onOpenChapter, in
     for (const entry of actionAbilityMastery) {
       if (profile.marks[entry.id]?.complete === true) continue;
       const routes: LearningRouteSuggestion[] = [];
-      for (const itemName of entry.equipmentNames) {
+      for (const itemName of teachingEquipment(entry)) {
         const item = itemByName.get(itemName);
         if (!item) continue;
         for (const chapterId of abilityEquipmentChapterIds[item.id] ?? []) {
@@ -222,7 +232,7 @@ export function AbilityReference({ profile, onToggleObjective, onOpenChapter, in
             chapterId,
             chapterIndex,
             routeDistance,
-            learningDetail: `${entry.apToMaster} AP · ${itemName}`,
+            learningDetail: entry.apDisputed ? itemName : `${entry.apToMaster} AP · ${itemName}`,
             sourceSummary,
           });
         }
@@ -344,8 +354,8 @@ export function AbilityReference({ profile, onToggleObjective, onOpenChapter, in
                 const learned = profile.marks[entry.id]?.complete === true;
                 return <tr key={entry.id}>
                   <th scope="row">{entry.character}</th>
-                  <td>{entry.apToMaster}</td>
-                  <td>{entry.mpCost ?? "None"}</td>
+                  <td>{entry.apDisputed ? "—" : entry.apToMaster}</td>
+                  <td>{entry.mpDisputed ? "—" : entry.mpCost ?? "None"}</td>
                   <td><button
                     type="button"
                     className={`ability-learning-toggle ${learned ? "is-learned" : ""}`}
@@ -358,7 +368,8 @@ export function AbilityReference({ profile, onToggleObjective, onOpenChapter, in
             </table>
             {ability.actionMastery.map((entry) => <div className="equipment-ability-action-detail" key={`${entry.id}.detail`}>
               <p>{entry.effect}</p>
-              <p><strong>Learned from:</strong> {entry.equipmentNames.join(", ")}</p>
+              {entry.versionTip && <p>{entry.versionTip}</p>}
+              <p><strong>Learned from:</strong> {teachingEquipment(entry).join(", ")}</p>
             </div>)}
             {actionEquipmentWithoutItemRecord.length > 0 && <p className="equipment-ability-index-note">Also learned from: {actionEquipmentWithoutItemRecord.join(", ")}.</p>}
           </section>}

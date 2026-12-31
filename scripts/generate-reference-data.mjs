@@ -599,11 +599,14 @@ for (const recipe of synthesisReferenceRecords) {
   else firstChapterBySynthRecipeId.set(recipe.id, recipe.earliestChapterId);
 }
 
-function statSummaryValue(enemy, field) {
-  const matches = enemy.stats.filter((entry) => entry.field === field);
-  if (matches.length === 0) return "";
-  const primary = matches.find((entry) => entry.status === "baseline") ?? matches[0];
-  return String(primary.value);
+function statSummaryValue(enemy, field, disputedStats) {
+  const claims = enemy.stats.filter((entry) => entry.field === field);
+  if (!claims.length) return "";
+  const agreed = new Set(claims.filter((claim) => claim.verification !== "disputed").map((claim) => claim.value));
+  if (agreed.size === 1) return String(agreed.values().next().value);
+  disputedStats.push(field);
+  // Keep the stored value for comparison in data checks. The card hides this field.
+  return String(claims[0].value);
 }
 
 function formatCostSummary(cost) {
@@ -756,18 +759,23 @@ function buildInlineEnemy(enemy, chapterId, includeTactics) {
         abilityName,
         markId: blueMagicMasteryObjectiveId(abilityName),
       }));
+  const abilityLessonStillAhead = chapterId === "disc-1.alexandria" || (
+    chapterId === "disc-1.evil-forest" && (enemy.id.startsWith("enemy.prison-cage") || enemy.id === "enemy.baku-crash-site")
+  );
+  const disputedStats = [];
   const base = {
     enemyId: enemy.id,
     markId: `kit.enemy:${enemy.id}`,
     name: enemy.name,
     category: enemy.kind,
     isFirstAppearance: firstChapterByEnemyId.get(enemy.id) === chapterId,
-    level: statSummaryValue(enemy, "level") || statSummaryValue(enemy, "Level"),
-    hp: statSummaryValue(enemy, "HP"),
-    mp: statSummaryValue(enemy, "MP"),
-    ap: statSummaryValue(enemy, "AP"),
-    gil: statSummaryValue(enemy, "Gil"),
-    exp: statSummaryValue(enemy, "EXP"),
+    level: statSummaryValue(enemy, "level", disputedStats),
+    hp: statSummaryValue(enemy, "HP", disputedStats),
+    mp: statSummaryValue(enemy, "MP", disputedStats),
+    ap: abilityLessonStillAhead ? "" : statSummaryValue(enemy, "AP", disputedStats),
+    gil: statSummaryValue(enemy, "Gil", disputedStats),
+    exp: statSummaryValue(enemy, "EXP", disputedStats),
+    ...(disputedStats.length > 0 ? { disputedStats } : {}),
     weaknesses,
     absorbs,
     immunities,
@@ -1129,7 +1137,7 @@ for (const chapterId of guideChapterSequence) {
         const isFinalShop = entry.method !== "shop-candidate" && isLimited && (lastConfirmed === chapterId || isSharedShimmeringCutoff);
         const cutoffLabel = isFinalShop ? (SHOP_CUTOFF_LABELS_BY_CHAPTER[chapterId] ?? "Limited window") : undefined;
         const teachesUnique = uniqueAbilitiesByItemId.get(entry.itemId);
-        const synthUsedIn = NOTABLE_SHOP_SYNTH_BASE_IDS.has(entry.itemId)
+        const synthUsedIn = chapterOrderIndex.get(chapterId) >= chapterOrderIndex.get("disc-1.lindblum") && NOTABLE_SHOP_SYNTH_BASE_IDS.has(entry.itemId)
           ? (synthRecipesUsingItemId.get(entry.itemId) ?? []).slice(0, 2)
           : undefined;
         const recoveryStatus = entry.method !== "shop-candidate" && (isFinalShop || isLimited)
@@ -1301,6 +1309,7 @@ export type InlineEnemyEntry = {
   ap: string;
   gil: string;
   exp: string;
+  disputedStats?: ("level" | "HP" | "MP" | "AP" | "Gil" | "EXP")[];
   weaknesses: string[];
   absorbs: string[];
   immunities: string[];
@@ -1815,6 +1824,7 @@ const chapterDiscLabel = (chapterId) => {
 };
 const itemAbilitiesByItemId = new Map();
 for (const claim of equipmentAbilityClaims) {
+  if (claim.sourceConflict) continue;
   const list = itemAbilitiesByItemId.get(claim.itemId) ?? [];
   if (!list.includes(claim.abilityName)) list.push(claim.abilityName);
   itemAbilitiesByItemId.set(claim.itemId, list);
@@ -1941,6 +1951,7 @@ for (const entry of supportAbilityMastery) {
 }
 const itemsByAbilityName = new Map();
 for (const claim of equipmentAbilityClaims) {
+  if (claim.sourceConflict) continue;
   const name = itemNameById.get(claim.itemId);
   if (!name) continue;
   const list = itemsByAbilityName.get(claim.abilityName) ?? [];
@@ -1997,7 +2008,7 @@ for (const entry of actionAbilityMastery.filter((row) => row.command === "Summon
     category: "ability",
     badge: "Summon",
     title: `${entry.abilityName} (${entry.character})`,
-    subtitle: `Eidolon · ${teachingItems.length > 0 ? `Learned from ${teachingItems.join(", ")} · ` : ""}${entry.apToMaster} AP · ${entry.mpCost} MP`,
+    subtitle: ["Eidolon", teachingItems.length > 0 && `Learned from ${teachingItems.join(", ")}`, !entry.apDisputed && `${entry.apToMaster} AP`, !entry.mpDisputed && entry.mpCost !== null && `${entry.mpCost} MP`].filter(Boolean).join(" · "),
     keywords: [entry.abilityName, entry.character, ...teachingItems, "eidolon", "summon"].join(" ").toLowerCase(),
     target: { view: "reference", refSection: "summons", query: entry.abilityName },
   });

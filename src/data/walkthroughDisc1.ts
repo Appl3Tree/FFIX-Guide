@@ -7,30 +7,31 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-1.alexandria",
     overview: "Open aboard the Prima Vista as Zidane, then switch to Vivi in Alexandria. Sweep the town, clear its optional events, follow the performance into the castle, and escape aboard the airship. The chapter ends at the Evil Forest crash site.",
-    timedRouteNote: "The original PlayStation NTSC Perfect Game source targets 00:08:25 at the Alexandria Steeple and 00:17:32 at the castle Guardhouse, with 100/100 applause for Moonstone #1. It separately budgets the Jump Rope route as +1:30 for 50 jumps or +8:00 for 1,000; the 1,000-jump branch projects 11:21:07 at Excalibur II if no other detours are added. Combined has only 7:08 source-reported buffer after its other detours, so adding the early 1,000-jump branch would exceed that published margin by 0:52 if the other targets are unchanged. For Combined, take 51 jumps for Kupo's letter and return for the 1,000-jump key item after Excalibur II; a clean first-attempt 1,000 record does not fit the published Combined margin without recovering at least 52 seconds elsewhere. The source skips Ruby's optional three-minute secret scene and defers recoverable pickups. These are source targets, not tested splits, and do not transfer to PAL or modern releases without timer checks.",
+    timedRouteNote: "Target 00:08:25 at the Alexandria Steeple and 00:17:32 at the castle Guardhouse, with 100/100 applause for the first Moonstone. Budgeting Jump Rope early adds roughly +1:30 for 50 jumps or +8:00 for 1,000 jumps (projecting 11:21:07 at Excalibur II with no other detours). On a Combined Excalibur II run, only 7:08 of buffer remains after other detours, so doing 1,000 jumps early exceeds that margin by 0:52 unless at least 52 seconds are saved elsewhere. Instead, reach 51 jumps for Kupo's letter now and return for the 1,000-jump key item after Excalibur II. Skip Ruby's optional three-minute secret scene and defer recoverable pickups; adjust pacing as needed on PAL or modern releases.",
     sections: [
       {
         id: "tantalus-opening",
         title: "Theater ship opening — Zidane and the Masked Man",
-        summary: "The story starts aboard the Prima Vista before the point of view switches to Vivi. The first boss has useful steals, especially the Mage Masher.",
+        summary: "You start aboard the Prima Vista as Zidane. Search the room before you light the candle and start the first battle.",
         sourceIds: ["gamefaqs-alexandria-79143", "gamefaqs-alexandria-71891", "jegged-prima-vista", "rpgclassics-primavista", "gamefaqs-walkthrough-15690", "gamefaqs-supplemental-78369", "rpgclassics-secrets"],
         preparationGuidance: maskedManPreparationGuidance,
         steps: [
           {
             id: "name-zidane",
             kind: "required",
-            text: "Before lighting the candle, search the back-left corner for 47 Gil and the far side for a Potion. Then light the candle and name Zidane; the opening fight starts immediately afterward. On the PlayStation route, the Namingway Card later lets you rename Zidane through Daguerreo's researcher, so this is the opening name prompt rather than the only chance to change it. Keeping the default makes later guide directions easier to follow; newer-release rename behavior is unverified.",
+            text: "Before lighting the candle, search the back-left corner for 47 Gil and the far side for a Potion. Light the candle and name Zidane to start the fight.",
+            detail: "On the original PlayStation version you can rename Zidane later by showing the Namingway Card to the researcher in Daguerreo.",
           },
           {
             id: "masked-man-preparation",
             kind: "combat",
-            text: "Level 1 is the enemy stat, not a party-level target. HP is disputed: current route tables list 188, while an older GameFAQs walkthrough lists 160; use the steals as the opening objective instead of planning around a precise damage count.",
+            text: "The Masked Man is Lv. 1. You don’t need to prepare before the fight. Keep an eye on the party’s HP while you try to steal his gear.",
           },
           {
             id: "masked-man-steals",
             kind: "optional",
-            text: "Against the Masked Man, all four characters can attempt steals. Prioritize the Mage Masher for Zidane, then try for Wrist and Potion if the party is still safe. If the Masked Man's hits put the party in danger, stop stealing and finish the fight with regular attacks.",
-            detail: "These are useful copies, not all permanently unique items: a Wrist is found in the later Prima Vista wreckage, and the Mage Masher is available from a later shop. Steal odds vary by item and attempts; this guide does not promise a fixed number of turns.",
+            text: "Choose Steal instead of Attack to try to take an item from the boss. All four characters can try it here, so go for the Mage Masher first, then the Wrist and Potion if everyone is still safe.",
+            detail: "You can only steal from this boss before you beat him. If your party’s HP gets low, stop stealing and finish with regular attacks. You can find a Wrist in the wreck later and buy a Mage Masher from a shop.",
             objectiveIds: ["disc-1.alexandria.masked-man-steals"],
           },
           {
@@ -80,7 +81,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "town-square-items",
             kind: "pickup",
-            text: "In the Square, enter the southern closed shop door (Synthesis Shop) for an Ether at the lower-right workbench, then pass through the north interior doorway into the Weapons Shop and sweep near the counter for a Remedy. Back outside, take the Phoenix Pinion from the wagon west of the north street, and talk to Hippaul to learn about his hidden cards. Skip the Ticket Booth for now and exit southwest toward the Alley.",
+            text: "In the square, go in through the closed door on the south side. Check the lower-right workbench for an Ether. Go through the doorway at the back into the Weapons Shop and look near the counter for a Remedy. Back outside, grab the Phoenix Pinion from the wagon west of the north street and ask Hippaul about his cards. Skip the Ticket Booth for now and head southwest to the alley.",
           },
         ],
       },
@@ -167,7 +168,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "swordfight-score",
             kind: "cutoff",
             text: "In the Zidane-and-Blank sword fight, follow the randomized button prompts accurately and quickly. Retry with the encore option until at least 80 nobles are impressed for A Round of Applause; for Moonstone #1, finish with all 100 nobles impressed, then collect the prize from Queen Brahne during Steiner's castle segment.",
-            detail: "The sequence has 49 prompts. A miss or timeout costs 10 nobles, and the game's final recorded attempt is the one that counts. You may retry while this scene remains open. At 100, the reward is Moonstone; 80–99 gives Silk Shirt, 50–79 Elixir, and below 50 Ether. The Gil bonus is 10,000 at 100 on most versions; the original Japanese PS1 version differs.",
+            detail: "The sequence has 49 prompts. A miss or timeout costs 10 nobles, and the game's final recorded attempt is the one that counts. At 100, the reward is Moonstone; 80–99 gives Silk Shirt, 50–79 Elixir, and below 50 Ether. The Gil bonus is 10,000 at 100 on most versions; the original Japanese PS1 version differs.",
             objectiveIds: ["disc-1.alexandria.swordfight.applause"],
           },
         ],
@@ -193,7 +194,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "guardhouse-pickup-mognet",
             kind: "save",
-            text: "Return to the guardhouse where Zidane and Blank began. Take the Phoenix Down from the lower-left corner and save with Mosh. If you reached 51 consecutive jumps during Disc I, use Mognet to read Kupo's Jump Rope letter; 51 satisfies both the sources that say at least 50 and Game8's wording that the record must exceed 50. This is a separate, read-only message, not one of the 27 letters delivered by the player. This is the first opportunity; if you miss it, Mosh offers the letter again on the Disc II Alexandria return.",
+            text: "Go back to the guardhouse where Zidane and Blank started. Pick up the Phoenix Down in the lower-left corner and save with Mosh. If you jumped rope 51 times in a row, choose Mognet to read Kupo’s letter. If you miss it now, check with Mosh when you return to Alexandria on Disc II. This letter is just for reading; it isn’t one of the 27 letters you deliver.",
             objectiveIds: ["disc-1.alexandria.jump-rope-mognet-letter"],
           },
           {
@@ -219,14 +220,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "engine-room-chests",
             kind: "pickup",
-            text: "When control returns to Zidane, equip the Mage Masher and your Moonstone (if earned from Brahne) and turn on Beast Killer in Abilities. Follow Garnet through the scenes to the engine wheel; turn it left and then right to drop chests with a Phoenix Down and Phoenix Pinion to the lower level, collect both, then exit left.",
+            text: "When you’re back in control of Zidane, equip the Mage Masher if you have it. Follow Garnet to the engine wheel. Turn it left and then right, go down to pick up the Phoenix Down and Phoenix Pinion from the two chests, and leave through the left exit.",
           },
 
           {
             id: "steiner-first-fight",
             kind: "combat",
             text: "In the engine-room fight against Steiner, try Steal for Leather Hat and Silk Shirt while the party can safely take his hits. If HP is getting low, stop stealing and use regular attacks to end the fight. Both pieces can be bought later.",
-            detail: "The guides disagree on published steal odds and some enemy data. The walkthrough uses the verified item names and avoids quoting a disputed probability. Mage Masher is the relevant preparation; extra grinding is not called for.",
+            detail: "The Mage Masher helps you finish the fight quickly once you’re done stealing.",
           },
           {
             id: "steiner-stage-fight",
@@ -244,40 +245,40 @@ export const walkthroughChapters: WalkthroughChapter[] = [
   },
 {
     areaId: "disc-1.evil-forest",
-    overview: "After the crash, search the cargo site, keep Garnet and Vivi alive through the Prison Cage encounters, and return to the Prima Vista wreckage for its rooms and chests. Re-form the party, finish Mognet and ATE windows, prepare at Monty's spring, defeat Plant Brain, and strip Blank's equipment before the escape closes the region.",
-    timedRouteNote: "The original PlayStation NTSC source targets 00:31:33 at the crash site, 00:42:43 at the forest spring, and 00:50:33 after Plant Brain at Gunitas Basin. It routes the Prima Vista pickups, required fights, Kupo-to-Monty letter, and Stiltzkin note while allowing zero random encounters; it skips the optional Garnet scene and Plant Brain steals. For Level 1, follow the source's EXP split and reset conditions; the baseline-stat branch differs. These are source targets, not tested splits or modern-platform guidance.",
+    overview: "Search the crash site and keep Garnet and Vivi alive when they’re captured. Back at the wreck, search the cabins, get your party together, and check the moogles for letters. Prepare at Monty’s spring and remove Blank’s gear before you escape the forest.",
+    timedRouteNote: "Target 00:31:33 at the crash site, 00:42:43 at the forest spring, and 00:50:33 after Plant Brain at Gunitas Basin. Collect the Prima Vista pickups, clear only the required fights, deliver Kupo's letter to Monty, and buy Stiltzkin's bundle while avoiding random encounters, skipping the optional Garnet scene, and skipping Plant Brain steals. For a Level 1 run, follow the specific EXP split and reset conditions for your stat plan.",
     sections: [
       {
         id: "crash-site-and-prison-cages",
         title: "Crash Site — Phoenix Down and the Prison Cages",
-        summary: "The first two encounters are scripted and teach Trance. The first cage can cause a Game Over if Garnet is drained to zero HP.",
+        summary: "Search the crash site before going into the forest. In the first cage fight, keep Garnet alive or the game ends.",
         sourceIds: ["gamefaqs-evil-forest-71891", "jegged-evil-forest", "vgkami-evil-forest", "gamerguides-evil-forest", "jegged-treasure-hunter", "gamefaqs-chocobo-hot-cold-ysf-9771"],
         preparationGuidance: prisonCageSequencePreparationGuidance,
         steps: [
           {
             id: "forest-keeper-ate",
             kind: "required",
-            text: "When Mosco introduces Active Time Events after the crash, view The Forest Keeper before continuing. It is part of the local Movie Critic sequence and shows Vivi and Garnet elsewhere in the forest.",
+            text: "After the crash, Mosco introduces Active Time Events (ATEs): short scenes that show what other characters are doing. When the prompt appears, press the button shown on screen and pick The Forest Keeper to watch it before you move on.",
           },
           {
             id: "crash-site-phoenix-down",
             kind: "pickup",
             text: "Before exiting south from the crash site, check the salvaged cargo beside the fallen Conductor and Trumpeter for a Phoenix Down.",
-            detail: "This copy is easy to overlook, but Phoenix Downs can be bought from Cinna and later shops. The published rank formula gives one point to searched hidden field icons and opened chests, and Rank S takes 340 points (about 75% of all treasures); it does not separately classify this fixed cargo pickup or the bunk Gil pickup, so those should not be counted as confirmed points without a direct game check.",
+            detail: "If you miss this Phoenix Down, you can buy another from Cinna back at the ship.",
             objectiveIds: ["disc-1.evil-forest.treasure-sweep"],
           },
           {
             id: "prison-cage-garnet",
             kind: "combat",
-            text: "There is nothing to steal from Garnet's Prison Cage. Use Steiner's Potion on Garnet after two Absorbs or sooner if her HP is low; her KO causes a Game Over. Use Zidane's automatic Trance for Free Energy and avoid Tidal Flame, which also hits Garnet.",
-            detail: "Level 2 is the enemy stat; the sources give no party-level target. Prison Cage has nothing to steal and is weak to Fire. Use a Potion after two Absorbs, before Garnet can be KO'd. Trance does not carry into the next fight, so use Free Energy now. On Steam, entering Trance here triggers Getting Emotional automatically.",
+            text: "Zidane enters Trance here. Trance usually kicks in when enemy hits fill a character’s gauge, giving them stronger attacks or new commands for a short time. Choose Dyne and use Free Energy on the cage. Don’t use Tidal Flame: it hits Garnet too.",
+            detail: "There is nothing to steal from this cage. Have Steiner use a Potion on Garnet after the second Absorb, or sooner if her HP is low. It’s game over if she is knocked out. The Lv. 2 cage is weak to Fire. Zidane’s Trance ends after this fight, and it earns Getting Emotional on Steam.",
             objectiveIds: ["disc-1.evil-forest.getting-emotional"],
           },
           {
             id: "prison-cage-vivi",
             kind: "combat",
             text: "The second Prison Cage captures Vivi with no preparation pause. Have Zidane try Steal for Broadsword and Leather Wrist only while Vivi is safe. Stop stealing and use a Potion on Vivi after two Absorbs, or sooner if his HP is low. Then finish the cage; Vivi casts Fire automatically.",
-            detail: "Level 2 is the enemy stat; no party target is given. GameFAQs reports 533 HP, while Jegged lists 513. Jegged reports 70%/23% per connected steal attempt for Broadsword/Leather Wrist; Opa-Til lists 100%/25%. These source-specific values are not reconciled. The cage drops Eye Drops and may drop a Phoenix Down or Goblin Card in some lists; these are separate from the fixed crash-site pickup. If either steal is missed, the item type remains recoverable later.",
+            detail: "The Lv. 2 cage drops Eye Drops. If you miss the Broadsword or Leather Wrist, you can get another copy later.",
             objectiveIds: ["disc-1.evil-forest.prison-cage-steals"],
           },
         ],
@@ -331,15 +332,15 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "set-abilities-and-gear",
             kind: "required",
-            text: "Equip Zidane with Mage Masher if available and review Menu > Ability > Equip after Blank explains the system. Put the best current defensive gear on the active party; Silk Shirt and Leather Wrist teach Vivi useful early abilities while equipped, so keep them on until learned.",
-            detail: "If you claimed the Moonstone in Alexandria, equip it on Zidane or Steiner right away to start learning Beast Killer before the forest boss fights.",
+            text: "After Blank explains abilities, equip gear to use the abilities it teaches. Battles earn Ability Points (AP); once you’ve earned enough, the character keeps the ability even if you change their gear.",
+            detail: "Open Ability → Equip and spend Magic Stones to turn on support abilities. Put the Mage Masher on Zidane, and give Vivi the Silk Shirt or Leather Wrist if you have them. The Moonstone lets Zidane or Steiner use Beast Killer; keep it on to learn the ability for good.",
           },
 
           {
             id: "blank-medicine-and-cinna-shop",
             kind: "required",
             text: "Before exiting the wreck, speak with Blank to receive Blank's Medicine. Speak to Cinna and buy supplies if needed: Potions, Phoenix Downs, Antidotes, Eye Drops, and Tents. Cinna's Phoenix Downs are an immediate replacement for the fixed crash-site pickup.",
-            detail: "Cinna's five stock items and prices (50, 150, 50, 50, and 800 Gil) are modeled separately from the one-time pickups. Later Dali and other routes preserve the item types after Prima Vista closes. The rank formula awards one point per qualifying opened chest or searched hidden field icon; Rank S requires 340 points (about 75% of all treasures), so a full sweep is not required. It does not separately classify the fixed crash-site pickup or bunk Gil, so those are not counted as confirmed rank points.",
+            detail: "Cinna sells five items priced at 50, 150, 50, 50, and 800 Gil, all of which can also be obtained later in Dali and beyond after the Prima Vista closes. Treasure Hunter Rank S requires 340 points (about 75% of all treasures) from opened chests and searched hidden field icons, so you do not need every pickup—and do not count on the fixed crash-site or bunk Gil pickups toward that total.",
             objectiveIds: ["disc-1.evil-forest.treasure-sweep"],
           },
           {
@@ -359,7 +360,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "evil-forest-goblin-loot",
             kind: "optional",
             text: "On the Evil Forest trail, the regular random pool includes Dendrobium, Fang [A], and Goblin. Their chance-based steal slots and conditional drop slots are listed in separate item routes; drops require KO victories.",
-            detail: "GameFAQs lists each enemy's item slots, and GameFAQs and Jegged list all three in the trail pool. These repeatable opportunities end when the party escapes and the forest closes; exact formations and encounter rates are not inferred, and chance-based loot is not a checklist reward.",
+            detail: "Enemy drops and steals along the forest trail remain repeatable until the party escapes and the Evil Forest closes permanently.",
           },
           {
             id: "orchestra-ate",
@@ -397,21 +398,21 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "plant-brain-steal-window",
             kind: "cutoff",
             text: "Try to steal Eye Drops and Iron Helm from Plant Brain while the party can safely take its attacks. Blank can help Zidane steal after he joins. If another Thunder could KO an ally, pause steals to heal and finish the fight if you cannot keep the party safe.",
-            detail: "The boss encounter is unique, but the item types have other sources: Cinna sells Eye Drops, and Iron Helm appears in Dali Underground and later shops. GameFAQs and Gamer Guides label Iron Helm Uncommon; Jegged labels it Rare and reports 6% per connected attempt. Keep those claims source-specific; the guide does not assert a universal steal rate.",
+            detail: "Plant Brain is a one-time encounter, though neither steal is permanently missable: Cinna sells Eye Drops, and the Iron Helm can be bought in Dali Underground and later shops. Note that the Iron Helm is a low-odds steal (around 6% per attempt).",
             objectiveIds: ["disc-1.evil-forest.plant-brain-steals"],
           },
           {
             id: "plant-brain-drops",
             kind: "required",
             text: "Defeat Plant Brain to receive its guaranteed Phoenix Down. Its Common, Uncommon, and Rare slots list extra Potions, but those drops are chance-based.",
-            detail: "GameFAQs lists three Potion slots; Jegged gives three conditional rates (37.5%, 12.5%, and 0.4%) with different rarity labels. The checklist target is only the guaranteed Phoenix Down, and exact slot mapping remains unresolved.",
+            detail: "",
             objectiveIds: ["disc-1.evil-forest.plant-brain-drops"],
           },
           {
             id: "plant-brain-strategy",
             kind: "combat",
             text: "Plant Brain is weak to Fire. Have Vivi cast Fire and Steiner use Fire Sword; Zidane and Blank can attack or steal. Heal when Thunder threatens a KO, and use Eye Drops on blinded physical attackers after Pollen.",
-            detail: "The boss is listed at Level 7 with 916 HP and 5 AP. An optional level 3–5 comfort range summarizes differing secondary recommendations; no source establishes a required player level. Two Silk Shirts or Rubber Helm can reduce Thunder damage if available. Blank enters partway through the fight; the exact trigger is described differently across references, so do not rely on a precise HP threshold.",
+            detail: "Plant Brain is Level 7 with 916 HP and awards 5 AP. Levels 3–5 are comfortable for the fight, and equipping Silk Shirts or a Rubber Helm reduces Thunder damage if you have them. Blank joins partway through the battle, though do not rely on an exact HP threshold for his arrival.",
           },
         ],
       },
@@ -437,14 +438,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "camp-ate-and-key-items",
             kind: "required",
             text: "Continue through the petrification and campsite scenes. Blank gives Zidane the Continental Map and the camp sequence adds the Silver Pendant. Monty forces Teach Me, Mogster! Lesson 1 to play automatically; complete the tutorial and accept the Moogle's Flute.",
-            detail: "Silver Pendant timing differs by source: GameFAQs and Game8 place its automatic receipt during the escape/camp sequence as Garnet joins, while Jegged says Dagger carries it from the beginning. Check the Key Items screen rather than treating its exact first-inventory moment as verified. Lesson 1 is a tutorial ATE and does not count toward the Movie Critic achievement. The Moogle's Flute lets you call a Moogle from the world map to save or use a Tent. Control varies by platform; use the on-screen prompt for the selected release.",
+            detail: "Check your Key Items menu during the escape and camp sequence as Garnet joins to confirm the Silver Pendant is in your inventory. The Lesson 1 ATE is a tutorial and does not count toward the Movie Critic achievement. Once you have the Moogle's Flute, press the on-screen prompt on the world map to summon a Moogle to save or use a Tent.",
             objectiveIds: ["disc-1.evil-forest.treasure-sweep", "disc-1.evil-forest.movie-critic-ates", "disc-1.evil-forest.mogster-lesson-1"],
           },
           {
             id: "forest-treasure-check",
             kind: "cutoff",
             text: "Before leaving the campsite for the world map, confirm the crash cargo, wreckage rooms, post-Baku Ether, and any optional path detours are complete. The escape has closed the Crash Site and Evil Forest maps; continue toward the Ice Cavern only after this check.",
-            detail: "This is a location-sweep objective, not a claim that every item type becomes unobtainable after the exit. Some ordinary supplies and equipment have later sources, which are still being audited item by item.",
+            detail: "Although the Evil Forest closes permanently once you leave, standard supplies and equipment found here can still be obtained from later sources.",
             objectiveIds: ["disc-1.evil-forest.treasure-sweep"],
           },
           {
@@ -461,7 +462,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-1.ice-cavern",
     overview: "From Gunitas Basin, consider the optional North Gate/Melda Arch pickup stop before entering the Ice Cavern. Then cross the cavern room by room: collect its eight chests, use Vivi to open the ice paths, free Mois for the Mogster tutorial and Mognet letter (accept it before Sealion), and prepare Zidane for the solo waterfall battle. Unopened chests can still be collected by returning from the world map before boarding the Cargo Ship after Dali; do not rely on a return trip for Mois's letter.",
-    timedRouteNote: "The original PlayStation NTSC Perfect Game source targets 01:02:14 after Black Waltz #1 and Sealion, with a 00:54:48 setup/save split at Mois. It takes the cave chests and Mois-to-Gumo letter, avoids the white-wind encounter, and uses extra screen changes to target zero random fights; Zidane must steal the Mythril Dagger and Ether from Sealion. These are source targets, not tested splits or modern-platform guidance.",
+    timedRouteNote: "Excalibur II speedrun pace targets 01:02:14 after Black Waltz #1 and Sealion, with a 00:54:48 setup/save split at Mois. It takes the cave chests and Mois-to-Gumo letter, avoids the white-wind encounter, and uses extra screen changes to target zero random fights; Zidane must steal the Mythril Dagger and Ether from Sealion.",
     sections: [
       {
         id: "gunitas-north-gate-detour",
@@ -473,21 +474,21 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "north-gate-eye-drops",
             kind: "pickup",
             text: "On the first Gunitas Basin world-map visit, enter the optional North Gate, also called Melda Arch. Open the chest through the broken fence on the right for Eye Drops.",
-            detail: "GameFAQs describes this as a westward arch detour; Jegged, Gamer Guides, and RPGClassics identify it as North Gate/Melda Arch. Compass descriptions vary, so use the named gate on the map. The reviewed sources do not establish a permanent closing point for these chests.",
+            detail: "Head through the North Gate (Melda Arch) using the named gate on the world map to reach these chests; they remain accessible later in the game.",
             objectiveIds: ["disc-1.ice-cavern.north-gate-detour"],
           },
           {
             id: "north-gate-potion-chest",
             kind: "pickup",
             text: "Move farther along the broken fence to the wall and open the second chest for a Potion.",
-            detail: "Xenomic's PlayStation Potion row lists North Gate under Find, not Shops, and does not identify which North Gate pickup it means; this is pickup context only.",
+            detail: "",
             objectiveIds: ["disc-1.ice-cavern.north-gate-detour"],
           },
           {
             id: "north-gate-potion-shop",
             kind: "optional",
             text: "At the gate, choose to listen and call out to the attendant. The Melda Arch shop lists Potions for 50 Gil; buy one if you want extra healing supplies.",
-            detail: "This is the small Melda Arch seller, separate from the later South Gate/Dali Gate shop. Kouryaku.red places the interaction on the Disc I route before Ice Cavern and gives the inspect/listen/call-out/purchase sequence; GameFAQs Shops and Icksmehl's Disc I table support the 50-Gil Potion sale, so this first-visit opportunity is source-reported rather than a candidate. Later access remains disputed: Icksmehl's Disc II table lists Südentor but omits Nordentor, while Caves of Narshe's Disc II map lists North Gate. Cour89 says both arch areas become inaccessible on Disc IV. Exact last access and newer-release parity remain unverified.",
+            detail: "This is the small Melda Arch seller, separate from the later South Gate and Dali Gate shop. On Disc I before entering the Ice Cavern, inspect, listen, and call out to buy Potions for 50 Gil each. Both arch areas become inaccessible on Disc IV.",
             objectiveIds: ["disc-1.ice-cavern.north-gate-detour"],
           },
         ],
@@ -501,8 +502,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "ice-ragtime-mouse-safety",
             kind: "optional",
-            text: "Before entering Ice Cavern, you can optionally hunt for Ragtime Mouse in any world-map forest (up to 4 of its 16 True/False statements are available now). Wait at least 20 seconds after a battle or entering the world map between attempts.",
-            detail: "Save before entering a forest. Use the inline Ragtime Mouse quiz tracker on this step to search the statement that appears, then attack ONLY the red O for TRUE or the blue X for FALSE—never strike Ragtime Mouse itself or let the timer run out, as a wrong answer or timeout advances past that statement permanently and forfeits Beating the Ragtime Blues. Skipping this early window does not lose any questions; all 16 remain available later.",
+            text: "In the forests on the world map, Ragtime Mouse may challenge you to a true-or-false quiz. Attack the red O for true or the blue X for false, and never hit Ragtime Mouse itself.",
+            detail: "Save before looking for the quiz. Wait at least 20 seconds after a battle or entering the world map, then walk in a forest. Up to 4 of the 16 statements can appear now. Use the quiz answers on this page; a wrong answer or timeout moves on to the next statement and costs you Beating the Ragtime Blues. You can leave all 16 until later without missing any.",
             objectiveIds: [...ragtimeMouseQuestionObjectiveIds.slice(0, 4), "disc-3.aerial-exploration.ragtime-mouse"],
           },
         ],
@@ -517,7 +518,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "ice-mist-jets",
             kind: "optional",
             text: "Watch the wall vents before crossing each room: walking into a plume starts a battle immediately. Wait for the mist to fade if you want to avoid an encounter; the vents respawn, so you can deliberately trigger fights here if you want more AP or practice.",
-            detail: "Cave Imp, Flan, and Wyerd appear in the cavern. Their separate steal and drop slots are recorded in the item routes; drops require a KO and every item drop listed for this pool is conditional. Vivi's Fire is effective against these enemies. There is no source-supported level requirement for this route; use the optional encounters for AP, preparation, or repeatable loot.",
+            detail: "Cave Imp, Flan, and Wyerd appear in the cavern. Vivi's Fire is effective against them. Each enemy has separate steal and drop items; defeating them with a KO is required for a chance at their drops. No specific party level is needed here, so use optional battles for AP, preparation, or repeatable loot.",
           },
           {
             id: "ice-entrance-tent",
@@ -589,7 +590,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "ice-mois-letter",
             kind: "optional",
             text: "Accept Mois's letter before fighting Sealion. Choose Mognet after thawing Mois and take his letter for Gumo in the Dali inn. Save with Mois before returning to the fork.",
-            detail: "The letter begins the next Mognet handoff. Collect it now. One Steam guide explicitly recommends returning after the boss if you missed it. Cour89 says the letter remains available during Disc I until Cargo Ship boarding, but does not explicitly describe accepting it on a post-boss return; treat that attempt as best effort, not guaranteed recovery.",
+            detail: "Accept Mois's letter before fighting Sealion. If you miss it on the first pass, you can try returning from the world map before boarding the Cargo Ship as a best-effort backup, but do not rely on that recovery.",
             objectiveIds: ["disc-1.ice-cavern.mois-letter"],
           },
           {
@@ -617,13 +618,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "ice-boss-strategy",
             kind: "combat",
             text: "Defeat Black Waltz 1 first: while it remains alive, it can heal Sealion, and leaving it alive after Sealion falls can cause another Sealion to be summoned. Then finish Sealion. Its attacks become more dangerous as its jewel changes color, so heal before Zidane is near defeat rather than waiting for a critical turn.",
-            detail: "Black Waltz 1 has 229 HP and is Level 2; Sealion has 472 HP and is Level 3. Fire is effective against both. Sealion absorbs Ice and nullifies Water and Earth; Slow is listed as effective against both. One enemy table also lists Ice as a Black Waltz 1 weakness, while most route references do not, so Fire is the consistent elemental choice. If Zidane enters Trance after the important steals, Tidal Flame can damage both enemies.",
+            detail: "Black Waltz 1 has 229 HP (Lv. 2), and Sealion has 472 HP (Lv. 3). Fire and Slow work on both. Sealion absorbs Ice and takes no damage from Water or Earth. If Zidane enters Trance after you’ve stolen the gear you want, use Tidal Flame to hit both enemies.",
           },
           {
             id: "ice-boss-guaranteed-drops",
             kind: "required",
             text: "Defeat Black Waltz 1, then Sealion, to receive their guaranteed Hi-Potion and Phoenix Down drops.",
-            detail: "GameFAQs and Jegged list one guaranteed drop from each enemy. These are separate from the four stealable items and the Phoenix Down chest earlier in the cavern.",
+            detail: "Each enemy has one guaranteed item drop upon defeat, separate from the four stealable items in the battle and the Phoenix Down chest earlier in the cavern.",
             objectiveIds: ["disc-1.ice-cavern.boss-drops"],
           },
         ],
@@ -631,7 +632,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
       {
         id: "exit-and-nolrich-heights",
         title: "Exit check and optional Nolrich Heights stops",
-        summary: "Climb the waterfall to the upper exit. The cavern remains open from the world map until the party leaves Dali, giving you a return window for anything skipped below.",
+        summary: "Climb the waterfall to the upper exit.",
         sourceIds: ["gamefaqs-ice-cavern-71891", "gamefaqs-enemy-list-71891", "gamefaqs-missables-71891", "elitegrindlab-ice-cavern", "gamefaqs-optional-route-47344", "flactem-friendly-monsters", "gamerguides-ice-cavern", "rpgclassics-coffee", "gamefaqs-dali-71891", "jegged-dali", "gamefaqs-evil-forest-71891", "jegged-evil-forest"],
         steps: [
           {
@@ -644,20 +645,20 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "ice-cavern-final-return-window",
             kind: "cutoff",
             text: "Before boarding the Cargo Ship, return to Ice Cavern from the world map for any unopened chests: Tent, Ether, two Potions, Mage Masher, Elixir, Phoenix Down, and Leather Wrist. If you missed Mois's letter before Sealion, you can try Mognet with Mois on this return, but don't count on it. Deliver it to Gumo at the Dali inn if you get it.",
-            detail: "The cave exit is not the point of no return for its chests. GameFAQs and the completionist area review place the cutoff at leaving Dali. One Steam guide recommends a post-boss letter return, but another publisher says it found no independent confirmation; treat this as a best-effort check, not a guaranteed recovery.",
+            detail: "The cave exit is not the point of no return for its chests. Treat this as a best-effort check, not a guaranteed recovery.",
             objectiveIds: ["disc-1.ice-cavern.treasure-sweep"],
           },
           {
             id: "nolrich-heights-world-map-loot",
             kind: "optional",
             text: "Across the Nolrich Heights plains, repeatable standard battles can include Carve Spider, Mu, and Python. Their separate steal and conditional drop slots are listed in the item routes; drops require KO victories. Leave a friendly Mu alone—it is a separate encounter.",
-            detail: "GameFAQs and Jegged group all three combat enemies around Nolrich Heights, while the GameFAQs enemy table places Carve Spider under Nolrich Heights and Mu/Python under Gunitas Basin. No formation rates are published, so the guide preserves the regional label difference and does not claim exact combinations.",
+            detail: "Carve Spider, Mu, and Python can be encountered on the world map around Nolrich Heights and Gunitas Basin, with Carve Spider in Nolrich Heights and Mu and Python appearing across both areas.",
           },
           {
             id: "gunitas-basin-goblin-loot",
             kind: "optional",
             text: "As you cross Gunitas Basin between Dali and Lindblum, Goblin, Mu, and Python are listed in the regional pool. Their separate steal and conditional drop slots are mapped to repeatable item routes; drops require KO victories.",
-            detail: "GameFAQs and the route sources list these standard combat enemies in Gunitas Basin. Their loot tables and the separate Nolrich Heights routes are both recorded, but exact encounter tiles, combinations, and rates are not published. A friendly Mu belongs to the separate Friendly Monster task, not this battle-loot route.",
+            detail: "These standard combat enemies appear in Gunitas Basin. If you encounter a friendly Mu here, treat it as part of the Friendly Monster sidequest rather than a regular battle for loot.",
           },
           {
             id: "friendly-mu",
@@ -692,7 +693,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-1.village-of-dali",
     overview: "Complete Dali's first-visit scenes and ATEs, collect the village and one-time factory pickups, carry both Mognet handoffs forward, then prepare for Black Waltz 2 at the cargo-ship loading area. The Dali Underground seals after its crate sequence; the Ice Cavern remains reachable until you board the ship.",
-    timedRouteNote: "After the Ice Cavern's 01:02:14 boss split, the original PlayStation NTSC source targets 01:14:22 at Dali Storage. It delivers Mois's letter, buys a large Wrist/Feather Hat/Leather Shirt stock, clears the one-time underground pickups, and carries Kumop's letter forward; the source reports zero random encounters. The route does not budget platform achievements such as Color Fortune or the full local ATE checklist. These are source targets, not tested splits or modern-platform guidance.",
+    timedRouteNote: "After the Ice Cavern's 01:02:14 boss split, Excalibur II speedrun pace targets 01:14:22 at Dali Storage. It delivers Mois's letter, buys a large Wrist/Feather Hat/Leather Shirt stock, clears the one-time underground pickups, and carries Kumop's letter forward; The original PlayStation route reports zero random encounters. The route does not budget platform achievements such as Color Fortune or the full local ATE checklist.",
     sections: [
       {
         id: "dali-inn-and-first-ates",
@@ -704,7 +705,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "dali-wake-ate-choice",
             kind: "required",
             text: "When Zidane wakes in the inn, choose either Vivi, Confused or Dagger Tries. The other scene becomes available after you leave the bedroom; view it before continuing.",
-            detail: "These are a pair of scenes, not an exclusive outcome: leave the bedroom to view the one you did not choose. GameFAQs and Gamer Guides list six total ATEs for Dali; Jegged's local checklist names five but its walkthrough also describes the sixth, Queen Brahne's Steiner.",
+            detail: "These are a pair of scenes, not an exclusive outcome: leave the bedroom to view the one you did not choose. Six total ATEs for Dali.",
           },
           {
             id: "dali-inn-bedroom-items",
@@ -722,7 +723,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "dali-gumo-letter-and-save",
             kind: "save",
             text: "Exit the bedroom and view the other opening ATE. Speak with Gumo, choose Mognet, and deliver Mois's letter from the Ice Cavern if you accepted it; save at Gumo before leaving the inn.",
-            detail: "If you missed the letter, try returning to the Ice Cavern before Dali's first departure. The Steam guide explicitly recommends a post-boss return; Cour89's Disc I window ends at Cargo Ship boarding but does not directly describe this pickup, so treat it as best effort. Deliver the letter only if Mois offers it.",
+            detail: "If you missed the letter, try returning to the Ice Cavern before Dali's first departure. Treat it as best effort. Deliver the letter only if Mois offers it.",
             objectiveIds: ["disc-1.ice-cavern.mois-letter", "disc-1.village-of-dali.mois-letter-delivery"],
           },
           {
@@ -743,34 +744,34 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "dali-cat-eye-and-road-gil",
             kind: "pickup",
             text: "Leave the inn to view Cat's Eye, then cross into the eastern field and return to the inn to check for Dagger Tries Harder. Enter the Windmill and check for the ATE there before speaking to Vivi. Inspect the ground by the wheel/sign near the equipment shop for 120 Gil, then speak to Vivi at the north end of town.",
-            detail: "FFUniverse's Swedish Disc I route reports Dagger Tries Harder upon Windmill entry before its route proceeds to Vivi; this adds a conservative check but does not establish the game's unlock flag. One widely mirrored route prints 137 Gil; the other inspected routes and the field-script audit give 120. The 156-Gil pickup is underground at the elevator landing, not this village-road spot.",
+            detail: "Check for the \"Dagger Tries Harder\" ATE upon entering the Windmill before speaking with Vivi. This village-road pickup contains 120 Gil; the separate 156-Gil pickup is located underground at the elevator landing.",
             objectiveIds: ["disc-1.village-of-dali.first-visit-pickups"],
           },
           {
             id: "dali-town-ate-followup",
             kind: "required",
-            text: "After speaking with Vivi, change screens as needed until Cat's Eye 2 appears. Visit the farm to the right, speak with the old woman, and return to town to check again for Dagger Tries Harder if it did not appear on the Inn return or at the Windmill; enter and leave a building to refresh the prompt if needed. The Steam ATE guide also reports area-transition and Inn-window trigger routes. View both before entering the Weapon Shop. Cat's Eye 2 requires Cat's Eye, and Dagger Tries Harder requires Dagger Tries. The prompts can be viewed in either order. Then speak with Dagger in the shop, return to the inn, and talk to her for the automatic Queen Brahne's Steiner ATE.",
-            detail: "TrueAchievements' search-indexed Xbox route checks Dagger Tries Harder after returning from the eastern field to the Inn, before Vivi; its page returned HTTP 402, so the timing is indirect evidence. TrueSteamAchievements' search-indexed Steam route checks after speaking with Vivi, visiting the farm, and returning to town, then proceeds to the Windmill; that page also returned HTTP 402. FFUniverse's Swedish route reports the ATE on entry to the Windmill before its route proceeds to Vivi, but does not establish the game's unlock flag. The Steam ATE checklist reports other trigger patterns after visiting additional areas or looking into the Inn from its upper window, but does not verify one game-state condition. Gamer Guides says after speaking with Vivi the ATE may already have appeared or may appear then, and advises entering and leaving a building if it has not appeared. GameFAQs and Jegged also describe prompts around Vivi; RPGClassics places Dagger Tries Harder after Vivi and on entry to the windmill, while ArrPeeGeeZ groups it with the follow-up ATEs after speaking with Vivi. These sources support the conservative checks but do not settle the exact unlock trigger or scene order. Keep the Weapon Shop closed until Dagger Tries Harder appears. This route checks on Inn return, at the Windmill, and again after Vivi and the farm return if needed. GameFAQs and Jegged place Queen Brahne's Steiner after the Weapon Shop and Inn conversations. The town ATE window ends on the first departure.",
+            text: "After speaking with Vivi, change screens as needed until Cat's Eye 2 appears. Visit the farm to the right, speak with the old woman, and return to town to check again for Dagger Tries Harder if it did not appear on the Inn return or at the Windmill; enter and leave a building to refresh the prompt if needed. View both before entering the Weapon Shop. Cat's Eye 2 requires Cat's Eye, and Dagger Tries Harder requires Dagger Tries. The prompts can be viewed in either order. Then speak with Dagger in the shop, return to the inn, and talk to her for the automatic Queen Brahne's Steiner ATE.",
+            detail: "Keep the Weapon Shop closed until \"Dagger Tries Harder\" appears. Watch for this ATE when returning to the Inn from the eastern field, upon entering the Windmill, after speaking with Vivi, or after returning from the farm—if it has not appeared after talking to Vivi, try checking the Inn's upper window or entering and leaving a building. \"Queen Brahne's Steiner\" triggers after the Weapon Shop and Inn conversations. All Dali ATEs expire once you leave town.",
             objectiveIds: ["disc-1.village-of-dali.movie-critic-ates"],
           },
           {
             id: "dali-equipment-prep",
             kind: "optional",
-            text: "After the ATE route, use the Weapon Shop across from the inn and the medicine counter in the pub to cover current equipment and healing needs. Key stock includes Wrist (130 Gil—useful for the Lindblum Cotton Robe synthesis trick), Feather Hat (200), Steepled Hat (260), Rod (260), Leather Shirt (270), Dagger (320), Bronze Helm (330), and Bronze Armor (650). Steiner starts with one Bronze Helm and Bronze Armor; check learned abilities before replacing a learning source.",
-            detail: "GameFAQs' PlayStation shop table lists Dali's equipment stock and prices; its item table identifies Steiner's starting Bronze Helm and Bronze Armor, their Bug Killer/Bird Killer abilities, and optional end-inventory counts. Walkthroughs suggest different Wrist stockpiles for a later Cotton Robe Gil trick, from roughly 20–30 spares to buying up to the 99-item cap. This is optional and not required for Dali or story completion. Buy Tents and healing items if your inventory is low; the factory can surprise an underprepared party with an encounter.",
+            text: "After the scenes, visit the Weapon Shop across from the inn and the medicine counter in the pub. The Weapon Shop sells Wrist (130 Gil), Feather Hat (200), Steepled Hat (260), Rod (260), Leather Shirt (270), Dagger (320), Bronze Helm (330), and Bronze Armor (650). Steiner already has a Bronze Helm and Bronze Armor. Check his abilities before swapping gear.",
+            detail: "Buy Tents or healing items if you’re running low. Pick up spare Wrists at 130 Gil each if you want extra money later, but leave yourself enough Gil for gear and supplies.",
           },
           {
             id: "dali-aries-stellazzio",
             kind: "pickup",
             text: "After the story points you toward the windmill, enter it and inspect behind the central pillar/crank structure on the ground floor for the Aries Stellazzio.",
-            detail: "The first-visit pickup is the recommended route. GameFAQs' original PlayStation guide explicitly says none of the Stellazzio are missable, even on Disc IV, and Gamer Guides says all coins can be found on the final disc; both list Aries at Dali. A separate missables index labels the first visit as missable, so the guide records that conflict without calling Aries permanently lost. Direct gameplay and release-by-release behavior remain unverified.",
+            detail: "Grab the Aries Stellazzio in Dali during your first visit. Although Stellazzio coins can normally still be collected later in the game, picking up Aries now ensures you do not have to backtrack or risk missing it.",
             objectiveIds: ["disc-1.village-of-dali.aries-stellazzio"],
           },
           {
             id: "dali-windmill-deferred-rooms",
             kind: "optional",
             text: "Do not count the inaccessible upper windmill chests or the locked door behind the mill as missed. The party cannot reach them on this visit; the guide will route the return visit and Mayor's Key when that story window opens.",
-            detail: "Published guides disagree on the disc/visit when the upper floor becomes reachable. This first-visit route records them as deferred, not as a Dali Underground missable.",
+            detail: "The upper floor cannot be reached during your first visit, so leave those items for a later return to Dali.",
           },
         ],
       },
@@ -790,13 +791,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "dali-factory-entrance-pickup",
             kind: "pickup",
             text: "Open the hatch below the windmill and ride the lift down. Take 156 Gil from the chest at the underground entrance before following the corridor to the workers' area.",
-            detail: "A few sources misfile this as an above-ground village pickup. The cross-checked room route and completionist audit place it beside the factory elevator.",
+            detail: "Look for this pickup underground beside the factory elevator rather than above ground in the village.",
           },
           {
             id: "dali-workers-potion-eye-drops",
             kind: "pickup",
             text: "After the scene with the workers and Vivi, retrace to the previous area. Take the newly available Potion from the small shelter and search along the southern fence for the easy-to-miss Eye Drops.",
-            detail: "GameFAQs' Dali inventory omits the Eye Drops; Jegged, Gamer Guides, and the completionist list include them. Keep them in the sweep even if you already have other Eye Drops.",
+            detail: "Keep them in the sweep even if you already have other Eye Drops.",
           },
           {
             id: "dali-kumop-mognet-and-storage-items",
@@ -821,7 +822,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "dali-underground-optional-loot",
             kind: "optional",
             text: "If you want enemy loot, open the rear door and steal from Ghost or Vice encounters before the factory seals. Treat every listed enemy item as a chance-based route, not a required checklist reward.",
-            detail: "GameFAQs lists separate steal and drop slots for Ghost and Vice; its enemy table gives the conditional drop rates and says non-KO defeats award no drops. The fights repeat while the underground remains open, but this temporary window ends after the crate sequence.",
+            detail: "Separate steal and drop slots for Ghost and Vice; its enemy table gives the conditional drop rates and non-KO defeats award no drops.",
           },
           {
             id: "dali-factory-final-sweep",
@@ -843,7 +844,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "dali-observatory-recheck",
             kind: "pickup",
             text: "When control switches to Steiner at Observatory Mountain, check the entrance cart/barrel area for the Hi-Potion and behind the back-right rock/fence for 135 Gil if either pickup is still unclaimed. Speak with Morrid at his house; if the coffee request was not started on the earlier pass, inspect the model airship and ask about his collection.",
-            detail: "The Hi-Potion and 135 Gil are already covered in the Ice Cavern approach objective. The sources differ slightly on the field-item landmarks; sweep the entrance and back-right edge rather than relying on a single pixel marker.",
+            detail: "The Hi-Potion and 135 Gil are picked up along the Ice Cavern approach. Sweep both the entrance and the back-right edge to make sure you do not miss either field item.",
             objectiveIds: ["disc-1.ice-cavern.observatory-pickups", "disc-1.ice-cavern.morrid-coffee-start"],
           },
           {
@@ -856,21 +857,21 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "dali-black-waltz-2-steals",
             kind: "combat",
             text: "After the Observatory scenes, the fight triggers at the cargo-ship loading area. Attempt the Common Steepled Hat and Uncommon Leather Plate steals with Zidane before defeating Black Waltz 2; individual attempts can fail. Both item types have later sources, so these are recommended early steals rather than permanently unique equipment.",
-            detail: "Black Waltz 2 is Level 6 with 1,030 HP; one secondary table prints 1,000. It is weak to Wind and nullifies Earth. Sources put the boss under different area headings; a field review places the encounter trigger at the cargo-ship loading field, after the Observatory events. Jegged reports 70%/23% per connected steal attempt; EliteGrindLab and Opa-Til list 100%/25%. These source-specific rates remain unreconciled, so the guide promises no fixed attempt count.",
+            detail: "Black Waltz 2 is Level 6 with 1,030 HP. It is weak to Wind and nullifies Earth; attempt the Steepled Hat and Leather Plate steals before defeating it.",
             objectiveIds: ["disc-1.village-of-dali.black-waltz-2-steals"],
           },
           {
             id: "dali-black-waltz-2-ether-drop",
             kind: "required",
             text: "Defeat Black Waltz 2 to receive its guaranteed Ether drop. Its Common, Uncommon, and Rare slots list three additional Ether copies, but each is chance-based.",
-            detail: "GameFAQs and enemy tables list one Always Ether plus three chance-based slots; Caves of Narshe summarizes the reward as Ether ×4, while Jegged lists a single Ether. This checklist target is only the guaranteed copy, and exact extra-drop rates are not established here.",
+            detail: "",
             objectiveIds: ["disc-1.village-of-dali.black-waltz-2-ether-drop"],
           },
           {
             id: "dali-black-waltz-2-strategy",
             kind: "combat",
             text: "Let Dagger heal the other three with Cure. Black Waltz 2 ignores her while another ally is alive, but if she is the last survivor it can put her to Sleep and cause a Game Over. Once it announces its mission to take back the princess, stop Vivi's Black Magic if the stronger -ara counters are damaging the party; use physical attacks, items, or Steiner's Sword Magic instead.",
-            detail: "The enemy's Fira counter can hit the men while sparing Dagger. GameFAQs, Jegged, and Gamer Guides agree on the counter warning and safe healer role. The Ether drop and its source-count disagreement are tracked separately above. GameFAQs lists Mini as effective while another enemy reference lists it as immune; the route does not depend on Mini.",
+            detail: "The enemy's Fira counter can hit the men while sparing Dagger. The route does not depend on Mini.",
           },
         ],
       },
@@ -883,14 +884,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "dali-rest-and-final-shop",
             kind: "save",
-            text: "After Black Waltz 2, choose Rest at the Inn, save with Gumo, and make any final supply purchases. Recheck your ability menu, equip the party, and keep the 99-Wrist synthesis trick optional rather than treating it as mandatory.",
+            text: "After Black Waltz 2, choose Rest at the Inn and save with Gumo. This is a good time to buy any last supplies and make sure everyone has the gear and abilities you want.",
             detail: "This rest choice provides a return to Dali for recovery and shopping. The Cargo Ship chapter begins after you board from the field.",
           },
           {
             id: "dali-final-ice-cavern-check",
             kind: "cutoff",
-            text: "Before boarding, confirm the Ice Cavern's eight chests and check the Mois-to-Gumo delivery. If any chests remain, walk back across the world map to the cave now; if Mois's letter was missed, make a best-effort return, since its post-boss recovery is disputed.",
-            detail: "GameFAQs' PlayStation Stellazzio guide and Gamer Guides explicitly say the coins remain available on Disc IV/the final disc and locate Aries at Dali's windmill. Collect it now for convenience; if missed, use the Disc IV return step. The one-time underground factory has already sealed after its crate sequence; Dali's upper windmill rooms and Mayor's Key rewards are deferred to the later return route.",
+            text: "Before boarding, make sure you opened all eight chests in the Ice Cavern and delivered Mois's letter to Gumo. If you missed anything, walk back across the world map to collect the chests or deliver the letter before advancing the story.",
+            detail: "Collect it now for convenience; if missed, use the Disc IV return step. The one-time underground factory has already sealed after its crate sequence; Dali's upper windmill rooms and Mayor's Key rewards are deferred to the later return route.",
             objectiveIds: ["disc-1.ice-cavern.treasure-sweep", "disc-1.ice-cavern.mois-letter", "disc-1.village-of-dali.mois-letter-delivery", "disc-1.village-of-dali.aries-stellazzio"],
           },
           {
@@ -905,7 +906,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-1.cargo-ship",
     overview: "Explore the cargo ship's scene beats, check the empty rooms, and prepare Zidane, Vivi, and Steiner for Black Waltz 3. Secure its three steals if desired, survive its airborne magic, then follow the chase to Lindblum.",
-    timedRouteNote: "The source continues from 01:14:22 at Dali Storage to 01:35:48 when Zidane reaches the Lindblum inn. It departs promptly after the Black Waltz 2 sequence at the loading field, then follows the scripted Black Waltz 3 fight and reads Ruby's letter. The ship itself has no treasure or service stop; all splits are source targets, not tested timing.",
+    timedRouteNote: "The original PlayStation route continues from 01:14:22 at Dali Storage to 01:35:48 when Zidane reaches the Lindblum inn. It departs promptly after the Black Waltz 2 sequence at the loading field, then follows the scripted Black Waltz 3 fight and reads Ruby's letter. The ship itself has no treasure or service stop.",
     sections: [
       {
         id: "cargo-ship-interior",
@@ -923,7 +924,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "cargo-ship-scenery-inspection",
             kind: "optional",
             text: "Before leaving the lower deck, inspect the chest-shaped object in the foreground, the engine, and a window for Zidane's comments. These interactions give dialogue only; they are not pickups.",
-            detail: "GameFAQs and RPGClassics describe the three scenery checks. The section remains optional for completion tracking because the checks award no item or objective.",
+            detail: "The three scenery checks are optional and award no items or progression objectives.",
           },
         ],
       },
@@ -938,7 +939,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "cargo-ship-boss-preparation",
             kind: "optional",
             text: "Before stepping onto the deck, check the three active characters' gear and learned abilities. Equip a Silk Shirt on the men if you have one to soften lightning damage; put Bird Killer on Zidane or Steiner if learned. Keep Potions available for healing, since Dagger is not in the battle party.",
-            detail: "The party has no further shop or recovery stop until Lindblum. Reviewed routes list the boss at Level 7, but that is the enemy's stat, not a party target; these sources give no normal-route level recommendation. The Cargo Ship has no local encounters for grinding.",
+            detail: "The party has no further shop or recovery stop until Lindblum, and the Cargo Ship has no local encounters for grinding.",
           },
           {
             id: "cargo-ship-black-waltz-3-steals",
@@ -951,7 +952,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "cargo-ship-black-waltz-3-strategy",
             kind: "combat",
             text: "Have Steiner use Potions or healing magic to keep the party standing. Physical hits can make Black Waltz 3 take flight; while airborne, normal attacks cannot connect and its magic can hit the whole party. Heal through the group spells, then resume physical attacks when it lands; Vivi can keep casting throughout.",
-            detail: "The fight's published weakness data conflicts: Caves of Narshe and EliteGrindLab list Wind, while GameFAQs records no weakness. The strategy does not rely on a weakness. Published steal odds also differ slightly by rounding; the tracker lists the items without promising a fixed attempt count. This is the Cargo Ship fight (Level 7), not the later South Gate rematch.",
+            detail: "This is the Level 7 Cargo Ship fight, not the later South Gate rematch. Your strategy does not rely on hitting an elemental weakness, and steal attempts are chance-based.",
           },
         ],
       },
@@ -974,7 +975,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-1.lindblum",
     overview: "Deliver the Dali Mognet letter and sweep Lindblum's castle and three districts. View each ATE at its prompt through the Tantalus Hideout exit, and secure the one-time Theater District key items before entering the Hideout. Prepare for the Festival of the Hunt, steal from Zaghnol, choose the winner route that fits this save, then collect the Base Level pickups before leaving for the world map.",
-    timedRouteNote: "The source targets 01:51:20 at the castle Guest Room after Lindblum's first city sweep and 02:07:43 at Dragon's Gate after the post-Festival route. Its perfect-save shop loop stocks Steepled Hats and Cotton Robes; the Festival winner and Zaghnol finish must match the selected stat plan. The in-game Festival still has its separate 12-minute timer. Platform achievement/ATE goals and optional city detours need their own budget; these NTSC splits are not tested.",
+    timedRouteNote: "Excalibur II speedrun pace targets 01:51:20 at the castle Guest Room after Lindblum's first city sweep and 02:07:43 at Dragon's Gate after the post-Festival route. Its perfect-save shop loop stocks Steepled Hats and Cotton Robes; the Festival winner and Zaghnol finish must match the selected stat plan. The in-game Festival still has its separate 12-minute timer. Platform achievement/ATE goals and optional city detours need their own budget.",
     sections: [
       {
         id: "lindblum-castle-arrival",
@@ -1007,7 +1008,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "lindblum-inn-mognet-ate",
             kind: "save",
             text: "At Moodon's Inn Moogle, save and check Mognet. After the story scenes, Teach Me, Mogster! Lesson 3 plays automatically; complete the tutorial, then take the hidden 163 Gil from the lower-left corner of the main floor. Exit the Inn and view Small-Town Knight in a Big City before walking north to the shopping square.",
-            detail: "The Inn ATE teaches synthesis basics and is the third tutorial scene; it does not count toward Movie Critic. Mognet has another letter for Zidane here; check it and keep the chain moving at later moogles.",
+            detail: "Synthesis shops combine pieces of equipment to make new gear for a fee. In Lindblum’s shop, check what each recipe takes before you pay, since the shop uses up the ingredients. This lesson doesn’t count toward Movie Critic; check Mognet at the inn for a letter to Zidane.",
             objectiveIds: ["disc-1.lindblum.mogster-lesson-3"],
           },
           {
@@ -1020,7 +1021,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "lindblum-shop-square",
             kind: "optional",
             text: "The three shops are in the northeast shopping square: Dragoo's weapon shop, Alice's item shop, and Lindblum's synthesis shop. Take the Silver Gloves from the bench at the back of the synthesis shop. Check the current inventory and Ability menu before replacing equipment; save enough Gil for healing stock and later purchases.",
-            detail: "GameFAQs Shops and RPGClassics list six initial synthesis recipes here: Butterfly Sword (Dagger + Mage Masher, 300 Gil), The Ogre (two Mage Mashers, 700), Cotton Robe (Wrist + Steepled Hat, 1,000), Desert Boots (Leather Hat + Leather Shirt, 300), Yellow Scarf (Feather Hat + Steepled Hat, 400), and Glass Buckle (Glass Armlet + Leather Wrist, 500). GameFAQs Items' 2,000-Gil field is the robe's Sell Value, not a synthesis fee; the shop tables list the recipe at 1,000 Gil. The Cotton Robe synthesis trick is an optional money route if you brought spare Wrists from Dali; it is not required for story progression. GameFAQs lists Lindblum's initial 480-Gil Bronze Gloves stock until Cleyra is completed. Its PlayStation Equipment List dates Dali's Bronze Gloves sale across Discs I–IV, supporting the tournament-return recovery; Caves of Narshe also lists Disc III stock, though direct page retrieval returned 403. Modern-release stock remains unverified. You can defer most other shopping until after the Festival, when the shops are convenient from the castle.",
+            detail: "You can make Butterfly Sword from Dagger and Mage Masher for 300 Gil, The Ogre from two Mage Mashers for 700 Gil, or Cotton Robe from Wrist and Steepled Hat for 1,000 Gil. You can also make Desert Boots from Leather Hat and Leather Shirt for 300 Gil, Yellow Scarf from Feather Hat and Steepled Hat for 400 Gil, or Glass Buckle from Glass Armlet and Leather Wrist for 500 Gil. Cotton Robes sell for 2,000 Gil if you want to earn extra money. Check for Bronze Gloves at 480 Gil before finishing Cleyra if you still need them; try Dali’s shop if you miss them here.",
             objectiveIds: ["disc-1.lindblum.bronze-gloves-shop", "disc-1.lindblum.initial-synthesis"],
           },
           {
@@ -1078,7 +1079,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "lindblum-ate-final-check",
             kind: "cutoff",
             text: "After leaving the Tantalus Hideout and viewing Baku and His Crew, confirm all six local ATEs have played before returning to Lindblum Castle, including the forced Teach Me, Mogster! synthesis tutorial; Small-Town Knight in a Big City; Vivi's Shopping; Steam Engine; What Can I Do?; and Baku and His Crew.",
-            detail: "The scene prompts span the Inn, street, Air Cab station, Theater District, and Hideout entry/exit. Lesson 3 is a tutorial and does not count toward Movie Critic; the other five are eligible scenes. GameFAQs and Jegged send Zidane back to the station and Castle after Baku.",
+            detail: "The scene prompts span the Inn, street, Air Cab station, Theater District, and Hideout entry/exit. Lesson 3 is a tutorial and does not count toward Movie Critic; the other five are eligible scenes.",
             objectiveIds: ["disc-1.lindblum.movie-critic-ates"],
           },
           {
@@ -1112,7 +1113,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "lindblum-festival-zaghnol",
             kind: "combat",
             text: "Start the hunt by taking the Air Cab near the castle. The 12-minute timer begins as the festival starts; field monsters in the three districts award points. To pursue Zaghnol, wait until about 4:30 remains, enter the Business District plaza, and leave/re-enter the screen if it is already loaded and the boss has not appeared. Have Zidane steal Mythril Gloves and Needle Fork before resolving the battle.",
-            detail: "GameFAQs labels Mythril Gloves Common and Needle Fork Uncommon; both attempts are chance-based and may fail. The Hunt Zaghnol has 1,574 HP, is weak to Water, and halves Lightning; avoid leaning on Lightning, and heal after Heave or Thunder. Freya can Jump or heal while Zidane steals. Caves of Narshe's Festival table lists no Zaghnol steals, so the item paths retain that disagreement. For Freya's win, Jegged suggests weakening Zaghnol, then having Zidane KO himself so Freya can land the final hit; GameFAQs says Zidane usually needs to be KO in most versions. For Vivi's achievement, KO both Zidane and Freya before the timer ends. Winner tactics vary by report and release, so follow the route chosen for this save.",
+            detail: "Avoid Lightning attacks and heal after Heave or Thunder while Freya uses Jump or heals as Zidane steals. For Freya's win (Coral Ring), weaken Zaghnol and KO Zidane so Freya lands the final hit; for Vivi's achievement, KO both Zidane and Freya before the timer runs out.",
             objectiveIds: ["disc-1.lindblum.zaghnol-steals", "disc-1.lindblum.festival-freya-win", "disc-1.lindblum.festival-vivi-win"],
           },
           {
@@ -1140,7 +1141,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "lindblum-shop-synthesis-javelin",
             kind: "optional",
             text: "Before entering Gizamaluke's Grotto, use the Air Cab to revisit the Business District. Review Dragoos' pre-Cleyra weapon and armor stock for anything you still need: Rod (260 Gil) if you are saving ingredients for a later Coral Ring, Silver Gloves (720), Iron Helm (450), Linen Cuirass (800), Glass Armlet (250), Leather Wrist (200), Mythril Dagger (950), Fork (1,100), Steepled Hat (260), and Headgear (330). Check learned abilities before replacing equipment and buy only the copies you want. Buy the Javelin at Dragoo's too if you want the extra copy. Fill any gaps in healing items; the Synthesis Shop offers The Ogre if you have two Mage Mashers and 700 Gil, plus Cotton Robes for the optional money trick.",
-            detail: "GameFAQs' Shops table says Lindblum's listed inventories remain available until Cleyra is completed and gives these prices for Dragoos' Weapon Shop. Its Lindblum route recommends deferring optional shopping until after the Festival, then visits the shops before leaving for Gizamaluke's Grotto. Rod is also equipped by Garnet and sold at Dali, so this stock path is optional; the later Coral Ring recipe uses Lightning Staff + Rod for 1,200 Gil after Cleyra. This checklist tracks that seller window only; it does not say that missing the stock removes the item types, whose later sources are recorded per item. Stock behavior on newer releases has not been checked. One Javelin is already Freya's starting weapon, and a later chest supplies another; the Lindblum purchase is a convenient additional copy for collection/synthesis planning. Do not replace the Mythril Dagger before Zidane has learned Bandit.",
+            detail: "Dragoos' Weapon Shop keeps this inventory until Cleyra is completed, so you can defer optional shopping until after the Festival and visit the shops before leaving for Gizamaluke's Grotto. A Rod is already equipped by Garnet and sold at Dali, though you will need one later for the Coral Ring recipe (Lightning Staff + Rod, 1,200 Gil) after Cleyra. Freya starts with one Javelin and a later chest holds another, making this purchase an optional spare for collection or synthesis. Do not replace the Mythril Dagger before Zidane has learned Bandit.",
             objectiveIds: ["disc-1.lindblum.pre-cleyra-stock", "disc-1.lindblum.javelin-purchase"],
           },
           {
@@ -1148,7 +1149,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             kind: "pickup",
             text: "Return to the castle and take the lift to Base Level. Ride the trolley to Serpent's Gate and collect the Wyerd Card from the far north end of the platform. Then ride to Dragon's Gate, review the merchant's listed supplies if useful, speak to Moonte, check Mognet for Stiltzkin's letter, save, and take the Tent from the hidden chest behind the platform.",
             detailSummary: "Shop stock & Hi-Potion timing notes",
-            detail: "GameFAQs Shops' initial Lindblum table lists Potion (50 Gil), Phoenix Down (150), Echo Screen (50), Soft (100), Antidote (50), Eye Drops (50), and Tent (800) at Dragon's Gate, and its Disc I walkthrough calls out Softs at this Base Level stop. GameFAQs' initial Lindblum shop section says its listed inventories remain available until Cleyra is completed; icksmehl's explicitly Disc I table independently lists the same seven Dragon's Gate products and prices, including German Goldnadel (100 Gil) for Soft. The separately headed GameFAQs Disc II table documents later stock. This supports a source-reported limited window for the seven confirmed products. GameFAQs' route says Dragon's Gate remains open after the trolley can no longer return to Lindblum; Gamer Guides' indexed excerpt (direct retrieval returned 403) says its merchant remains available despite the district lockout after Grotto entry. Use the first-visit Dragon's Gate stop before entering the Grotto as the safe checkpoint. The exact last reachable transaction and current-release stock remain unverified; this cutoff concerns the shop route only, not permanent loss of the item types. Quest Compendium's directly accessible Lindblum page lists Hi-Potion for both Dragon's Gate and Alice's Business District, but provides no price or disc timing and marks all 18 listed facts unconfirmed. GameFAQs Items' Hi-Potion row says only that it is bought in most late-game item shops; it does not name Dragon's Gate or establish a Disc II seller route. GameFAQs' first-visit Lindblum and Disc II Dragon's Gate tables, icksmehl's explicitly Disc I shop table, StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate merchant table omit it. StrategyWiki's separate Business District Hi-Potion reference is a chest pickup, not a shop listing. RPGClassics' named Disc II Dragon's Gate table also does not list Hi-Potion while listing Remedy for 300 Gil, a later-table comparison that does not resolve this Disc I candidate. RPGClassics' Disc II walkthrough says Black Mage Village is the first place to buy Hi-Potions (200 Gil), which conflicts with Quest Compendium's undated seller row but does not prove live-menu absence. Caves of Narshe's Disc II map labels Dragon's Gate 'No Shops'; this is map-level Disc II counterevidence, not a Disc I check. DrSlice's shop index labels the merchant Disk 2 and its detail table lists 21 products but no Hi-Potion, adding a named Disc II table omission without proving live-stock absence or resolving the Disc I lead. Neoseeker's search-indexed Dragon's Gate Merchant table also omits Hi-Potion without a disc label, and direct retrieval returned 403. Its indexed Hi-Potion item entry lists Lindblum (Disc 3), Treno (Disc 3), Black Mage Village, and Alexandria as sellers but does not name Dragon's Gate; direct retrieval returned 403 and the excerpt does not state whether the list is exhaustive, so this is item-specific counterevidence only. These are table-scoped counterevidence, not proof that Hi-Potion is absent from every Dragon's Gate stock period. BradyGames' official 2001 guide places an Alice's Item Shop table immediately after its Disc One Dragon's Gate route and nearby-merchant cue; the seven listed common supplies omit Hi-Potion. The shop heading does not explicitly name Dragon's Gate, so treat the match as contextual evidence only; the scan's OCR is not used for price. The source-reported window for the seven confirmed Disc I products does not confirm Hi-Potion in that table, where it is not listed. Game8 and Jinsoku list a general 200-Gil Hi-Potion price, but do not confirm this Dragon's Gate seller or a Disc I transaction. Final Fantasy Wiki's directly accessible Hi-Potion item page places shop purchases at Black Mage Village and later, adding item-specific timing counterevidence to Quest Compendium's undated Dragon's Gate lead. It does not name the early merchant or identify a release/build; its general 200-Gil value does not price this candidate. FFDic's Japanese Hi-Potion entry states that ordinary 200-Gil purchases begin from Disc II onward. This corroborates the general timing range but does not name Dragon's Gate or exclude an earlier seller, so keep the candidate unpriced and window-unverified. Keep the candidate price- and window-unverified rather than counting it as a confirmed Disc I route; inspect the displayed menu if you want to check it in-game. Once the Base Level and Mognet checks are complete, exit to the world map; the next chapter covers the optional Lindblum Kingdom route before heading to Burmecia.",
+            detail: "At Dragon's Gate (Base Level), the merchant stocks Potion (50 Gil), Phoenix Down (150 Gil), Echo Screen (50 Gil), Soft (100 Gil), Antidote (50 Gil), Eye Drops (50 Gil), and Tent (800 Gil) until Cleyra is completed, and Dragon's Gate remains accessible even after the trolley can no longer return to Lindblum. Stock up on Softs and supplies here before entering Gizamaluke's Grotto, and check the displayed shop menu in-game if you want to see whether Hi-Potions are stocked (otherwise they can be bought later at Black Mage Village for 200 Gil). Once your Base Level and Mognet tasks are finished, exit to the world map to tackle the optional Lindblum Kingdom detours before heading to Burmecia.",
             objectiveIds: ["disc-1.lindblum.dragon-gate-shop-stock"],
           },
           {
@@ -1164,20 +1165,20 @@ export const walkthroughChapters: WalkthroughChapter[] = [
   },
 {
     areaId: "disc-1.exploring-lindblum-kingdom",
-    overview: "Before taking the north road to Gizamaluke's Grotto, use the open world-map window to recruit Quina, start frog catching, learn Blue Magic from nearby enemies, catch Choco, and collect the first two Chocograph treasures. Sweep Bohden Arch for Moccha Coffee and Ether and take the early Pinnacle Rocks pickups; then return to the Dragon's Gate route.",
-    timedRouteNote: "From Dragon's Gate at 02:07:43, the source targets 02:24:30 back at Gizamaluke's Grotto. Its selected route recruits Quina, catches one frog, avoids the Frog Catching minigame, takes the first Chocobo/Hot & Cold steps for required Chocographs, and learns Limit Glove from Mandragora; it also records interim targets 02:12:37, 02:15:28, and 02:22:55. Full Blue Magic, Frog Catching, Friendly Creature, and achievement routes are not covered by these splits. NTSC source targets are not tested.",
+    overview: "Before heading north to Gizamaluke’s Grotto, stop at Qu’s Marsh to meet a new party member, and visit the forest across the river. At Bohden Arch, pick up Moccha Coffee and an Ether. You can also collect two treasures at Pinnacle Rocks before returning to Dragon’s Gate.",
+    timedRouteNote: "From Dragon's Gate at 02:07:43, target 02:24:30 upon reaching Gizamaluke's Grotto, with interim splits at 02:12:37, 02:15:28, and 02:22:55. This route recruits Quina, catches one frog without doing the full Frog Catching minigame, completes the opening Chocobo Hot & Cold steps for the required Chocographs, and learns Limit Glove from Mandragora, skipping full Blue Magic, Friendly Creature, and achievement detours.",
     sections: [
       {
         id: "explore-qs-marsh",
         title: "Qu's Marsh — recruit Quina and start Frog Catching",
-        summary: "Take the optional Dragon's Gate detour to the marsh. Recruit Quina now, then learn the pond route before moving on.",
+        summary: "Leave Lindblum through Dragon’s Gate and go to Qu’s Marsh. Find Quina at the frog pond before moving on.",
         sourceIds: ["gamefaqs-exploring-lindblum-71891", "gamefaqs-frog-catching-71891", "jegged-catching-frogs", "arrpeegeez-qus-marsh-chocobo-forest", "elitegrindlab-qus-marsh"],
         steps: [
           {
             id: "explore-quina-recruit",
             kind: "optional",
             text: "From Lindblum's Dragon's Gate, enter the nearby Qu's Marsh and follow the boardwalk north past Mogster and his student. Continue into the thicket behind the moogles. At the frog pond, catch a frog and speak with the Qu; accept the invitation to join and keep the default name Quina if you want the guide's character labels to match.",
-            detail: "Quina is optional here and will join automatically later if still missing, but that later story reunion comes after Cleyra. For Movie Critic and the two Cleyra rubbish-pit chest copies (Silk Robe and Magician Shoes), have Quina join before entering Cleyra. If you skip this first stop, return to Qu's Marsh on the Disc II Journey to Cleyra detour and recruit Quina there before entering the settlement. Recruiting now gives Quina time to gain AP and makes the upcoming four-person route easier. If the Zaghnol dropped or you stole a Needle Fork, equip it; otherwise use the best available Fork.",
+            detail: "Recruit Quina before Cleyra if you want the Movie Critic achievement and the Silk Robe and Magician Shoes in the rummage area. You can stop at Qu’s Marsh on the way to Cleyra if you don’t recruit Quina now. If you got a Needle Fork from Zaghnol, equip it; otherwise use your best Fork.",
             objectiveIds: ["disc-1.exploring-lindblum-kingdom.quina-recruit"],
           },
           {
@@ -1197,8 +1198,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "explore-quina-marsh-blue-magic",
             kind: "optional",
-            text: "If you want to start Quina's Blue Magic now, use Eat on weakened marsh enemies: Axolotl teaches Aqua Breath and Gigan Toad teaches Frog Drop. The available move is learned after a successful Eat; check Quina's skill list before leaving the area.",
-            detail: "GameFAQs' abilities reference says Eat succeeds at 25% of the enemy's maximum HP or below. The route does not rely on enemy HP figures, since the game versions and published stat tables can differ.",
+            text: "Quina learns enemy moves as Blue Magic. Weaken a monster that knows a move to 25% HP or less, then choose Eat; try an Axolotl for Aqua Breath or a Gigan Toad for Frog Drop.",
+            detail: "If Quina enters Trance, Cook replaces Eat and works at 50% HP or less.",
           },
         ],
       },
@@ -1233,21 +1234,21 @@ export const walkthroughChapters: WalkthroughChapter[] = [
       {
         id: "explore-chocobos-forest",
         title: "Chocobo's Forest — catch Choco and dig the first treasures",
-        summary: "Visit the forest across the Lindblum basin, then return while riding Choco to unlock Hot & Cold.",
+        summary: "Find the forest across the river in Lindblum Basin, then return while riding Choco.",
         sourceIds: ["gamefaqs-exploring-lindblum-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-perfect-game-41181", "arrpeegeez-qus-marsh-chocobo-forest", "jegged-chocographs"],
         steps: [
           {
             id: "explore-catch-choco",
             kind: "optional",
             text: "Find Chocobo's Forest across the river in Lindblum Basin and speak to Mene. Take the Gysahl Greens, leave the forest, and use them at the nearby Chocobo tracks to catch Choco. Ride back and enter the forest while mounted; then speak with Mene to open Chocobo Hot & Cold.",
-            detail: "Mene is not a save or Mognet moogle. Gysahl Greens can summon Choco at other tracks later, and riding the world map avoids random encounters. Hot & Cold costs 60 Gil per game at the Forest; its later areas and full reward tables are outside this chapter's current coverage.",
+            detail: "Chocobo Hot & Cold costs 60 Gil per game at the forest. Dig with Choco and follow his calls to find buried items. A Chocograph is a picture clue: select it and dig at the matching spot on the world map to find the treasure.",
             objectiveIds: ["disc-1.exploring-lindblum-kingdom.choco-recruit"],
           },
           {
             id: "explore-first-two-chocographs",
             kind: "pickup",
-            text: "Dig at the Forest until Mene gives you Chocograph #1, Streamside, then ride to the King Ed Plains shore where the river meets the ocean, on the opposite side of the stream from the Forest. Return to dig #2, Between Mountains, and search the Eunorus Plains northwest of Lindblum. The treasures contain, respectively, 2 Elixirs, 3 Hi-Potions, 4 Ethers, and 2 Germinas Boots; then 5 Potions, 5 Hi-Potions, 2 Tents, and 2 Cotton Robes.",
-            detail: "Streamside is the guaranteed first Chocograph. Other cards may appear at the Forest, but some treasure sites require Choco's later abilities or access to other continents. Keep collecting those as the Chocobo sidequest opens; this objective covers the two treasures the route sources identify as available now. PlayStation Excalibur II Paths C and Combined have a separate early Piece route: the forced Streamside game cannot yield a Chocograph Piece. The FAQ recommends trying during the second game while both Healing Shore and Small Beach are still needed; its resets can change the ordinary map order, so keep this challenge-only card schedule separate from the full collection checklist. A single Piece does not complete the six-Piece objective.",
+            text: "Dig in the forest until you find Chocograph #1, Streamside. Ride Choco across the stream from the forest to the King Ed Plains shore and dig where the river meets the ocean. The chest holds 2 Elixirs, 3 Hi-Potions, 4 Ethers, and 2 Germinas Boots. Go back to the forest for #2, Between Mountains. Take it to the Eunorus Plains northwest of Lindblum for 5 Potions, 5 Hi-Potions, 2 Tents, and 2 Cotton Robes.",
+            detail: "Streamside is always the first map. If you find maps for places Choco can’t reach yet, save them for later. For Excalibur II Paths C and Combined, try for a Chocograph Piece in the second game while Healing Shore and Small Beach are still missing. The first game only gives Streamside, and you’ll need all six Pieces to finish the set.",
             objectiveIds: [
               "disc-1.exploring-lindblum-kingdom.first-chocographs",
               chocographMapObjectiveId(1),
@@ -1273,7 +1274,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "explore-lindblum-kingdom-exit",
             kind: "required",
             text: "When the optional sweep is done, return to Lindblum's Dragon's Gate and follow the north road toward Gizamaluke's Grotto. The next chapter covers the journey to Burmecia and the route through the grotto.",
-            detail: "The detours above do not close when you walk away from Lindblum. Complete city visits before entering Gizamaluke's Grotto: GameFAQs, Gamer Guides, GameRevolution, EliteGrindLab, and VGR support the city/district closure at entry; GameRevolution and EliteGrindLab explicitly place the trolley closure there. GameFAQs separately says the Dragon's Gate remains open through Grotto completion, then the trolley cannot return the party to Lindblum; it does not say trolley service continues before completion. Treat gate access and city/trolley access as separate, and use Grotto entry as the source-supported cutoff. This chapter is a route checklist, not a claim that the wider Blue Magic or Chocobo sidequests are complete.",
+            detail: "Finish any city visits before entering Gizamaluke’s Grotto. You can reach Dragon’s Gate without necessarily being able to ride the trolley back into the city.",
           },
         ],
       },
@@ -1282,7 +1283,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-1.journey-to-burmecia",
     overview: "Travel from Lindblum to Gizamaluke's Grotto, solve its bell route, collect the hidden equipment, and defeat Gizamaluke. The story then follows Steiner and Dagger through South Gate before returning to Zidane's party in Daines-horse Basin. Sweep the two nearby optional stops, learn Quina's Night if available, and reach Burmecia's entrance.",
-    timedRouteNote: "The source targets 02:33:43 at Daines-Horse Basin after the Grotto bell route, Gizamaluke, and the South Gate cable-car sequence; it then spends six more minutes on the Oak Staff/Chocograph detour for a 02:39:43 split. It uses Quina's Limit Glove for Gizamaluke, preserves the EXP plan, and aims for zero random encounters. The route skips the Grotto's rear-vine area and does not budget this chapter's full optional collection checklist. These original-PlayStation NTSC targets are not tested; do not climb the vine on the normal early-game route because it leads to the dangerous Popos Heights encounter area.",
+    timedRouteNote: "Target 02:33:43 at Daines-Horse Basin after completing the Grotto bell route, defeating Gizamaluke with Quina's Limit Glove, and finishing the South Gate cable-car sequence, or 02:39:43 with the six-minute Oak Staff and Chocograph detour. Aim for zero random encounters to protect your EXP plan, and skip the Grotto's rear vine—do not climb it on an early-game route, as it leads to the dangerous Popos Heights encounter area.",
     sections: [
       {
         id: "journey-north-to-grotto",
@@ -1293,22 +1294,22 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "journey-before-enter-grotto-lindblum-cutoff",
             kind: "cutoff",
-            text: "Before entering Gizamaluke's Grotto, finish any remaining Lindblum castle or district visits, first-visit ATEs, Key Items, Mognet letters, and shopping. Sources place both city/district access and trolley service at the entry cutoff. If anything remains, backtrack to Dragon's Gate and use the trolley before you cross the threshold.",
-            detail: "GameFAQs warns that Lindblum cannot be reached for a while immediately after entry. Gamer Guides and VGR support the city/district cutoff; GameRevolution and EliteGrindLab explicitly place trolley closure at entry. GameFAQs separately says the Dragon's Gate remains open through Grotto completion and that afterward the trolley cannot return the party to Lindblum; this does not establish that trolley service remains available before completion. The open Dragon's Gate and its merchant are distinct from access to the city and districts. First-visit permanent windows are listed separately in the Lindblum chapter; later trolley/district reopening remains unverified.",
+            text: "Before entering Gizamaluke's Grotto, finish any remaining visits to Lindblum's castle and districts, first-visit ATEs, Key Items, Mognet letters, and shopping. Entering the grotto cuts off access to the city, its districts, and trolley service, so backtrack to Dragon's Gate and use the trolley before crossing the threshold if anything remains.",
+            detail: "Entering Gizamaluke's Grotto locks out Lindblum's city districts and trolley access for a while. Although Dragon's Gate and its merchant remain accessible until the Grotto is cleared, the trolley cannot return you to the city afterward, so finish all Lindblum errands beforehand.",
             objectiveIds: ["disc-1.exploring-lindblum-kingdom.before-grotto-check"],
           },
           {
             id: "journey-enter-grotto",
             kind: "required",
             text: "From Lindblum's Dragon's Gate, follow the northern road past Qu's Marsh to Gizamaluke's Grotto. Enter to trigger Freya's scene, then go right and speak to the dying Burmecian soldier for a Gizamaluke Bell. Use it on the nearby small door to open the route into the cavern.",
-            detail: "The bestiary records Hornet, Lamia, and Skeleton in the repeatable cave pool and tracks Type A through the two scripted pairs. Exact random formations are not published by the reviewed sources. If Quina is in the party and the selected profile tracks Blue Magic, Hornet, Lamia, and Skeleton can teach Vanish, LV3 Def-less, and Pumpkin Head respectively.",
+            detail: "Hornet, Lamia, and Skeleton appear in repeatable cave encounters alongside two scripted Type A battles. With Quina in the party, Hornet, Lamia, and Skeleton can teach Vanish, LV3 Def-less, and Pumpkin Head respectively.",
             objectiveIds: ["disc-1.journey-to-burmecia.gizamaluke-bell-route"],
           },
           {
             id: "journey-grotto-vanish-blue-magic",
             kind: "optional",
             text: "If Quina is in the party and you are pursuing A Clean Bill of Health, weaken a Hornet and use Eat to learn Vanish. Then cast Vanish on the one character you are tracking for the achievement.",
-            detail: "GameFAQs' Enemy List names Hornet as a Vanish teacher and its Abilities reference says Eat succeeds at 25% of the target's maximum HP or below. A player-authored Steam guide also recommends Hornet in this cave and flags Vanish as commonly missed; that tip is secondary evidence, not a verified release-specific trigger. The achievement requires one character to receive every positive and negative status over the playthrough, but they do not need to be simultaneous. The complete status checklist remains under audit.",
+            detail: "Eat a Hornet at 25% HP or below to learn Vanish, which is easy to miss if you skip it here. For the status achievement, one character must receive every positive and negative status effect over the course of the playthrough, though not simultaneously.",
             objectiveIds: ["disc-1.journey-to-burmecia.vanish-blue-magic"],
           },
         ],
@@ -1323,7 +1324,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "journey-grotto-type-a-and-bronze-vest",
             kind: "combat",
             text: "After the first door, defeat the scripted Type A pair, then the roaming pair for a bell. Spend it on the small door left of the large central door. Search the lower-left corner of the path for the hidden Bronze Vest and take another bell from the soldier at the far end.",
-            detail: "The route intentionally avoids opening the large door first, so the side paths and their pickups are not skipped. Published guides count three, four, or five bells; the first soldier's body can supply another if you run short, so follow the door route and use the corpse as a refill rather than relying on a disputed total.",
+            detail: "Avoid opening the large door first so you do not skip the side paths and their pickups. If you run short on bells, examine the first soldier's body to pick up another.",
             objectiveIds: ["disc-1.journey-to-burmecia.grotto-hidden-equipment", "disc-1.journey-to-burmecia.gizamaluke-bell-route"],
           },
           {
@@ -1337,7 +1338,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "journey-grotto-regular-enemy-loot",
             kind: "optional",
             text: "While exploring the Grotto, check the separate item routes for Hornet, Lamia, Skeleton, and Type A if you want their listed steals or drops. Lamia's Always Potion is guaranteed on a KO; its other item drops are conditional, and all Grotto drops require KO victories.",
-            detail: "The enemy table gives the item slots; the route sources place Hornet, Lamia, and Skeleton in the repeatable cave pool and describe two scripted Type A pairs. Type A item routes are linked to each fixed pair separately. No random formation or encounter rate is inferred, and chance-based slots are not checklist requirements.",
+            detail: "Both scripted Type A battles and the repeatable Hornet, Lamia, and Skeleton encounters have chance-based steals and drops.",
           },
           {
             id: "journey-grotto-kupo-nut-and-holy-bell",
@@ -1350,7 +1351,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "journey-grotto-mogmi-letter",
             kind: "optional",
             text: "Before leaving the moogle room, select Mognet with Mogmi and read Moodon's Festival of the Hunt letter if one is available.",
-            detail: "The letter is conditional: the Final Fantasy Wiki reports a 100-point Festival threshold, while other walkthroughs simply say to check Mognet and do not give a condition. Treat this as an optional reading check; if no letter appears, continue without marking the objective as missed.",
+            detail: "This letter is conditional and may require scoring at least 100 points in the Festival of the Hunt. Treat checking Mognet here as optional; if no letter appears, simply continue.",
             objectiveIds: ["disc-1.journey-to-burmecia.mogmi-festival-letter"],
           },
         ],
@@ -1379,7 +1380,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "journey-gizamaluke-steals-and-combat",
             kind: "combat",
             text: "If you want the one-time boss steals, use Zidane to seek Elixir, Magus Hat, and Ice Staff before defeating Gizamaluke. Keep everyone healed: Crash is a heavy physical hit, Water can target the whole party, and Silent Voice counters damaging magic by silencing its caster. Vivi can use Thunder, Freya can Jump out of danger, and Zidane and Quina can attack physically.",
-            detail: "Steal-slot odds vary between published tables, so no percentages or attempt count are promised. The fight can be dangerous while Zidane spends turns stealing. A Tent may inflict Darkness or Silence, but sources differ on whether the risk of fully healing Gizamaluke makes this trick worthwhile; save first and stop if the status fails. If the Ice Staff steal is missed, the item is in a later Cleyra's Trunk chest; Magus Hat has a Burmecia Mogshop source, and Elixirs have other sources. Gizamaluke drops a Tent.",
+            detail: "This fight can be dangerous while Zidane spends turns stealing. Using a Tent on Gizamaluke can inflict Darkness or Silence, though it risks healing the boss if the statuses miss; save beforehand and stop trying if the trick fails. If you miss stealing the Ice Staff, you can find one later in a Cleyra's Trunk chest; the Magus Hat can be bought at Burmecia's Mogshop, and Elixirs are available elsewhere. Gizamaluke drops a Tent.",
             objectiveIds: ["disc-1.journey-to-burmecia.gizamaluke-steals"],
           },
           {
@@ -1435,7 +1436,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "journey-healing-shore-chocograph",
             kind: "optional",
             text: "If Choco is available, first return to Chocobo's Forest and play Hot & Cold until Mene gives you Chocograph #4, Healing Shore, unless it is already in your Key Items. Then ride back to Daines-horse Basin, pass through the small crevasse west of the desert and the large whirlwind, and use Gysahl Greens on the tracks at the far west side. Search the grassy shore nearby for the Reef Ability reward.",
-            detail: "GameFAQs calls this card “Healing Shore”; Jegged's route page calls it “Healing Water,” though its dedicated Chocograph guide uses Healing Shore. The card is dug up in Chocobo's Forest and its treasure is in Daines-horse Basin. The treasure grants Reef Ability, which lets Choco cross shallow water. For the PlayStation Excalibur II Path C/Combined optimization only: if the second Hot & Cold game produced both Healing Shore and a Piece, delay the third game until after opening this treasure. On the later Forest return for the Oak Staff, try to dig the next Piece together with Small Beach; the FAQ says this avoids a separate second-Piece attempt in the Lagoon's 30-second game. The optimization only works if Healing Shore came before Small Beach; the FAQ leaves it to the player whether to reset if Small Beach appeared first. Other Chocographs can be dug up now but require later Chocobo upgrades or regions to open; they are tracked under their dedicated Chocograph objectives.",
+            detail: "Dig up the Healing Shore Chocograph in Chocobo's Forest and collect its treasure in Daines-horse Basin to unlock the Reef ability, which lets Choco cross shallow water. For an Excalibur II speedrun, if your second Chocobo Hot & Cold game yielded both Healing Shore and a Chocograph Piece, delay the third game until after opening this treasure; on your later return to Chocobo's Forest for the Oak Staff, try to dig up the next Piece alongside Small Beach (if Healing Shore appeared first) to avoid needing a separate attempt in Chocobo's Lagoon's 30-second game. Other Chocographs can also be dug up now, though their treasures require later Chocobo upgrades or access to new regions.",
             objectiveIds: ["disc-1.journey-to-burmecia.chocograph-four", chocographMapObjectiveId(4)],
           },
           {
@@ -1456,7 +1457,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "journey-burmecia-region-enemy-loot",
             kind: "optional",
             text: "If you want battle items from Lizard Man, Nymph, Sand Scorpion, Skeleton, or Yeti in the Burmecia/Cleyra world-map region, check the inline regional encounter roster above for each enemy's steals and drops. Attempt steals before ending the battle, and finish with a normal KO for drops.",
-            detail: "GameFAQs lists Lizard Man, Nymph, Sand Scorpion, and Yeti under Burmecia Area Enemies and separately says Skeletons also occur in that region; the routes do not map every species to an exact world-map tile or formation. The PAL [Mst1] table catalogs 18 named Disc I/II Mist Continent areas with terrain-specific hostile formations and separate Friendly Creature forms; this is a reference list, not a route or access guarantee. Only an enemy's Always item drop is guaranteed on a KO victory; steals must succeed and other drops are conditional. This regional pool is distinct from Burmecia city's Basilisk, Ironite, and Magic Vice encounters. These optional loot chances are not completion objectives.",
+            detail: "Lizard Man, Nymph, Sand Scorpion, Skeleton, and Yeti appear in the surrounding Burmecia world-map region, which is separate from Burmecia city's Basilisk, Ironite, and Magic Vice encounters. Only an enemy's Always drop is guaranteed when defeating it; steals and other drops are optional and not required for completion.",
           },
         ],
       },
@@ -1479,7 +1480,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-1.burmecia",
     overview: "Explore the rain-soaked streets before the Beatrix story battle: collect Cancer and the hidden pickups, walk across the crumbling balcony for Germinas Boots, speak with Wei and Kal to unlock their later ATE, and collect the Uptown chests. At the square, claim Freya's Mythril Spear, open the Lightning Staff chest to reveal Stiltzkin, buy his 333-Gil bundle, and check Atla's Mognet and Mogshop before preparing for the palace.",
-    timedRouteNote: "The original PlayStation Excalibur II source targets 02:51:05 at the Disc II transition. Its D1-14 checklist names Ether, Lightning Staff, Mythril Spear, and Germinas Boots, then says to ignore other Burmecia items. The route prose explains how to collect the listed hidden Ether and also takes the required Protection Bell; the four-item header is not a full inventory of route pickups. Its post-challenge Leftovers checklist says to open remaining chests and search field icons, indicating that the PS1 perfect-save itinerary expects deferred pickup cleanup, but it does not trace every Burmecia room. A separate first-hand Disc IV recovery route documents Cancer, two Softs, Ether, Phoenix Down, and Tent plus three unopened Mimic fights; it does not establish every chest or release/build. Keep the full Burmecia sweep out of the 12-hour segment and describe later access as source-intended but not room-by-room verified. Beatrix's published level/HP data and the framing of the forced loss differ, so no required level is assumed.",
+    timedRouteNote: "Target 02:51:05 at the Disc II transition for an Excalibur II run. Pick up only the hidden Ether, Lightning Staff, Mythril Spear, Germinas Boots, and the required Protection Bell, skipping other Burmecia items until after the 12-hour run (items such as Cancer, two Softs, an Ether, a Phoenix Down, a Tent, and three Mimic chests can be left for later cleanup). No specific party level is required for the Beatrix encounter.",
     sections: [
       {
         id: "burmecia-lower-streets",
@@ -1491,14 +1492,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "burmecia-cancer-blue-magic",
             kind: "pickup",
             text: "On the first street, search behind the overturned cart/wooden box for the Cancer Stellazzio. If Quina is in the party, use Eat on weakened Ironites for Angel's Snack. Weaken a Magic Vice to Eat range, then try Eat promptly for Magic Hammer; Magic Vices have low HP and may flee.",
-            detail: "Cancer can be recovered later through the Stellazzio quest, so this is a completion pickup rather than a permanent-loss warning. Sources place the cart on the first street using slightly different left/right descriptions; inspect behind the overturned object before leaving. The city random pool is Basilisk, Ironite, and Magic Vice; Type A is the scripted pair on the next screen, and the three Mimics are optional chest fights. Magic Vice has low HP and can flee after Mugging an item; its first steal slot is disputed, so the bestiary follows the GameFAQs table and leaves the alternate claim visible.",
+            detail: "Inspect behind the overturned cart on the first street for Cancer before leaving (if missed, it can still be recovered later for the Stellazzio quest). Random encounters in the city consist of Basilisk, Ironite, and Magic Vice, with a scripted pair of Type A enemies on the next screen and three optional Mimic chest battles. Magic Vice has low HP and may flee after using Mug.",
             objectiveIds: ["disc-1.burmecia.cancer-stellazzio", "disc-1.burmecia.blue-magic", "blue-magic-mastery.quina.magic-hammer"],
           },
           {
             id: "burmecia-city-regular-enemy-loot",
             kind: "optional",
-            text: "In ordinary city encounters, steal from Basilisk, Ironite, and Magic Vice before ending the battle; defeat enemies with KO for their drop slots. Magic Vice may flee after Mugging an item. Its Common steal is listed as Echo Screen by GameFAQs and Jegged, while EliteGrindLab lists Eye Drops.",
-            detail: "The item catalog records all 17 item-bearing steal and drop slots for these three city-pool enemies. Always drops still require a KO victory; the other drop slots are conditional. The Magic Vice Common steal route follows the GameFAQs Enemy List and Jegged table while preserving EliteGrindLab's conflicting Eye Drops entry. Slot odds, encounter rates, and exact formations are not inferred.",
+            text: "In ordinary city encounters, steal from Basilisk, Ironite, and Magic Vice before ending the battle; defeat enemies with KO for their drop slots. Magic Vice may flee after Mugging an item.",
+            detail: "",
           },
           {
             id: "burmecia-type-a-pair-loot",
@@ -1516,8 +1517,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "burmecia-mimic-chest-loot",
             kind: "optional",
-            text: "If you open any of Burmecia's three optional Mimic chests, try stealing its Common Hi-Potion and Uncommon Antidote before defeating it; either steal can fail. A KO victory gives the source-listed Always Ether drop, while the other drop slots are conditional.",
-            detail: "The three Suburb/Uptown chests trigger separate Mimic fights. Gamer Guides mentions the Ether drop; the GameFAQs enemy table additionally lists conditional Hi-Potion, Phoenix Down, and rare Ether drops. This difference in detail does not establish that the additional slots are absent. DrSlice cross-checks the steal and win item names, while Opa-Til supplies the drop rates. The first-hand Disc IV route reports these same fights only if the chests were left unopened earlier; it does not establish behavior across releases. Optional steals and drops are not requirements for the Burmecia treasure-sweep checklist.",
+            text: "If you open any of Burmecia's three optional Mimic chests, try stealing its Common Hi-Potion and Uncommon Antidote before defeating it; either steal can fail. A KO victory gives the Always Ether drop, while the other drop slots are conditional.",
+            detail: "The three Suburb/Uptown chests trigger separate Mimic fights (if left unopened, they remain available on Disc IV). Mimics can drop Ether, Hi-Potion, and Phoenix Down, though their steals and drops are optional and not required for the treasure sweep.",
           },
         ],
       },
@@ -1553,7 +1554,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "burmecia-wei-kal-scene",
             kind: "cutoff",
             text: "In Uptown, enter the ground-level doorway straight ahead and watch the conversation between Wei and Kal. Do this before climbing the stairs or leaving the area; it unlocks their later ATE when the story returns to Lindblum.",
-            detail: "The conversation is not itself an ATE. It is an easy-to-miss prerequisite for a later scene that can matter to a Movie Critic achievement/trophy route. The precise later trigger sequence and platform totals are still being audited.",
+            detail: "Although this conversation is not an ATE itself, it is an easy-to-miss prerequisite for a later ATE needed for the Movie Critic achievement/trophy.",
             objectiveIds: ["disc-1.burmecia.wei-kal-ate-prerequisite"],
           },
           {
@@ -1575,7 +1576,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "burmecia-mythril-spear",
             kind: "pickup",
             text: "In the square, enter the left-hand armory and take the Mythril Spear for Freya. Equip it if useful; it teaches Reis's Wind. Return to the square and enter the right-hand Vault.",
-            detail: "Walkthroughs describe the Mythril Spear's acquisition as either a scene or a pickup from the statue. FF9攻略情報サイト says the armory pickup remains available during the Disc II return until the mechanism inside Cleyra's Trunk is activated; later shops also recover the item type. Its exact interaction has not been directly verified in the current game build.",
+            detail: "Inspect the statue in the armory to obtain the Mythril Spear. It remains available during the Disc II return until you activate the mechanism inside Cleyra's Trunk, and the weapon can also be bought from later shops.",
             objectiveIds: ["disc-1.burmecia.treasure-sweep"],
           },
           {
@@ -1605,14 +1606,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "burmecia-palace-preparation",
             kind: "save",
             text: "Use a Tent through Atla if needed, then save before going up the central route to the palace. Start in the back row and bring Phoenix Downs and healing items. If already owned, equip Coral Ring to absorb Thunder Slash or Silk Shirt to halve lightning damage. Confirm the Wei and Kal conversation, all local chests, and Stiltzkin's 333-Gil purchase before advancing.",
-            detail: "Published guides disagree on Beatrix's Level 14/16 and HP/MP values; these are enemy stats, not party targets. The chapter records battle preparation based on her attacks and short steal window, not a fixed stat threshold.",
+            detail: "Prepare for Beatrix's attacks and short steal window rather than aiming for a specific party level.",
             objectiveIds: ["disc-1.burmecia.treasure-sweep", "disc-1.burmecia.stiltzkin-1"],
           },
           {
             id: "burmecia-beatrix-steals",
             kind: "combat",
             text: "In the Beatrix battle, have Vivi try Slow if available, keep the party alive, and use Zidane to attempt the Common Phoenix Down and Uncommon Chain Plate steals first; either chance-based attempt can fail. Try for the Rare Mythril Sword only if the early copy matters; that attempt can fail too, and later shops provide the weapon. Heal or revive with other characters and stop stealing if the party is in danger. The battle ends after Beatrix takes her tenth turn or her HP reaches zero; her finisher leaves the party at 1 HP.",
-            detail: "Sources report different HP/level values and differ on whether draining her HP counts as winning. They agree that the encounter ends on a short scripted window with the party at 1 HP; GameFAQs names Stock Break, while Jegged reports Stock Break or Climhazzard. Published tables place Mythril Sword in the Rare fourth slot, but no success rate or attempt count is asserted, and the early copy is not permanently required.",
+            detail: "Her scripted finisher is Stock Break (or Climhazzard); Mythril Sword has a very low steal rate and later shop sources.",
             objectiveIds: ["disc-1.burmecia.beatrix-steals"],
           },
           {

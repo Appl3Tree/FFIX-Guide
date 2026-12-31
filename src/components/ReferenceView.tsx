@@ -447,8 +447,8 @@ export function ReferenceView({ profile, profileCount, profileMessage, deepLink,
       </section>
 
       <section className="data-principles">
-        <div><div className="eyebrow">SAVE DATA</div><h2>Back up or move your progress.</h2><p>Walkthrough checklists and reference trackers share the same saved progress. Export a backup file any time to move saves between devices.</p></div>
-        <div className="profile-backup-panel"><div className="backup-heading"><Archive size={17} /><div><strong>Progress backup</strong><span>{profileCount} profile{profileCount === 1 ? "" : "s"} · local export available</span></div></div><div className="backup-actions"><button className="secondary-button" onClick={onExport}><ArrowDownToLine size={15} /> Export all</button><button className="secondary-button" onClick={onImport}><ArrowUpFromLine size={15} /> Restore backup</button></div><span className="sr-only" aria-live="polite">{profileMessage}</span></div>
+        <div><div className="eyebrow">YOUR SAVES</div><h2>Back up or move your progress.</h2><p>Save a backup file to keep a copy of all your profiles, or load that file on another device.</p></div>
+        <div className="profile-backup-panel"><div className="backup-heading"><Archive size={17} /><div><strong>Progress backup</strong><span>{profileCount} profile{profileCount === 1 ? "" : "s"} saved on this device</span></div></div><div className="backup-actions"><button className="secondary-button" onClick={onExport}><ArrowDownToLine size={15} /> Save Backup File</button><button className="secondary-button" onClick={onImport}><ArrowUpFromLine size={15} /> Load Backup File</button></div><span className="sr-only" aria-live="polite">{profileMessage}</span></div>
       </section>
     </>
   );

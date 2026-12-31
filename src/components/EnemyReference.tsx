@@ -201,8 +201,8 @@ export function EnemyReference({ profile, onToggleObjective, onOpenChapter, onNa
                       {Object.entries(enemyFieldLabels).map(([field, label]) => {
                         const claims = statsByField[field as keyof typeof enemyFieldLabels] ?? [];
                         if (claims.length === 0) return null;
-                        const values = [...new Set(claims.map((claim) => claim.value))];
-                        return <div key={field}><dt>{label}</dt><dd>{values.map((value, idx) => <span key={`${field}-${value}`}>{idx > 0 ? " / " : ""}{value.toLocaleString()}</span>)}</dd></div>;
+                        const values = new Set(claims.filter((claim) => claim.verification !== "disputed").map((claim) => claim.value));
+                        return values.size === 1 ? <div key={field}><dt>{label}</dt><dd>{[...values][0].toLocaleString()}</dd></div> : null;
                       })}
                     </dl>
                   </section>
@@ -224,10 +224,12 @@ export function EnemyReference({ profile, onToggleObjective, onOpenChapter, onNa
                   <section className="enemy-detail-section enemy-combat-facts" aria-label={`${enemy.name} combat details`}>
                     <h3>Combat details</h3>
                     <dl>{enemy.facts.map((fact, factIndex) => {
+                      const labelText = formatPlayerText(fact.label);
+                      if (!labelText) return null;
                       const detailText = formatPlayerText(fact.detail);
                       return <div key={`${fact.category}-${factIndex}`}>
                         <dt>{enemyFactLabels[fact.category]}</dt>
-                        <dd><strong>{formatPlayerText(fact.label)}</strong>{detailText && <small>{detailText}</small>}</dd>
+                        <dd><strong>{labelText}</strong>{detailText && <small>{detailText}</small>}</dd>
                       </div>;
                     })}</dl>
                     {enemy.blueMagic.length > 0 && <div className="enemy-blue-magic">

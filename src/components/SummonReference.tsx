@@ -114,7 +114,8 @@ function SummonLearningSource({ entry, profile, onToggleObjective, onOpenChapter
     <div className="summon-character-heading">
       <div>
         <h3>{mastery.character}</h3>
-        <p>{mastery.apToMaster} AP to master · {mastery.mpCost ?? "—"} MP</p>
+        <p>{!mastery.apDisputed && `${mastery.apToMaster} AP to master`}{!mastery.apDisputed && !mastery.mpDisputed && mastery.mpCost !== null && " · "}{!mastery.mpDisputed && mastery.mpCost !== null && `${mastery.mpCost} MP`}</p>
+        {mastery.versionTip && <p>{mastery.versionTip}</p>}
       </div>
       <button
         type="button"
@@ -199,7 +200,7 @@ export function SummonReference({ profile, onToggleObjective, onOpenChapter, ini
         return <li className="summon-entry" key={summon.name}>
           <details key={openOnNavigation ? queryNonce : undefined} open={openOnNavigation || undefined}>
             <summary>
-              <span className="summon-name"><strong>{summon.name}</strong><small>{summon.characters.map(({ mastery }) => `${mastery.character} · ${mastery.apToMaster} AP · ${mastery.mpCost} MP`).join("; ")} · {learned}/{summon.characters.length} learned</small></span>
+              <span className="summon-name"><strong>{summon.name}</strong><small>{summon.characters.map(({ mastery }) => [mastery.character, !mastery.apDisputed && `${mastery.apToMaster} AP`, !mastery.mpDisputed && mastery.mpCost !== null && `${mastery.mpCost} MP`].filter(Boolean).join(" · ")).join("; ")} · {learned}/{summon.characters.length} learned</small></span>
               <ChevronDown className="enemy-record-chevron" size={16} aria-hidden="true" />
             </summary>
             <div className="summon-entry-body">

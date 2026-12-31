@@ -1,9 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { objectives } from "../src/data/guide.ts";
-import { gameItems, itemAcquisitionPaths } from "../src/data/items.ts";
+import { gameItems, itemAcquisitionPaths as itemAcquisitionPathsData } from "../src/data/items.ts";
 import { sources } from "../src/data/sources.ts";
-import { walkthroughChapters } from "../src/data/walkthrough.ts";
+import { walkthroughChapters as walkthroughChaptersData } from "../src/data/walkthrough.ts";
+import { withVerificationEvidence } from "../scripts/verification-evidence.mjs";
+
+const itemAcquisitionPaths = withVerificationEvidence("itemAcquisitionPaths", itemAcquisitionPathsData);
+const walkthroughChapters = withVerificationEvidence("walkthroughChapters", walkthroughChaptersData);
 
 const allStoryProfiles = ["comprehensive", "achievements", "excalibur-ii", "custom", "perfect"];
 const objectiveById = new Map(objectives.map((objective) => [objective.id, objective]));

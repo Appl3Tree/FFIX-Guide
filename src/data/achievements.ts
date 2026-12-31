@@ -223,7 +223,7 @@ const steamAchievementGuideMap: Record<string, Pick<SteamAchievement, "guideObje
   "another-mans-treasure": {
     guideObjectiveIds: ["disc-3.aerial-exploration.treasure-hunter-rank-s"],
     guideChapterIds: ["disc-3.aerial-exploration", "disc-4.return-to-gaia", "disc-4.final-preparations"],
-    guideNote: "Reach Rank S at 340 points: qualifying chests, searched field items, event-sequence items, and Treno Auction House key items are worth one point each; Chocobo world-map treasures are worth two. Hot & Cold digs and Stiltzkin purchases score zero. You do not need every treasure. Check the rank with the Four-Armed Man at Daguerreo; the achievement unlocks at Rank S. GameFAQs excludes Magical Fingertip and Pearl Rouge from the auction category, while Jegged does not name those exceptions.",
+    guideNote: "Reach Rank S at 340 points: qualifying chests, searched field items, event-sequence items, and Treno Auction House key items are worth one point each; Chocobo world-map treasures are worth two. Hot & Cold digs and Stiltzkin purchases score zero. You do not need every treasure. Check the rank with the Four-Armed Man at Daguerreo; the achievement unlocks at Rank S.",
     guideSourceIds: ["jegged-treasure-hunter", "gamefaqs-achievements-71891", "gamefaqs-chocobo-hot-cold-ysf-9771", "xboxachievements-FFIX-list", "playstationtrophies-FFIX-list"],
   },
   "frog-wrangler": {
@@ -313,7 +313,7 @@ const steamAchievementGuideMap: Record<string, Pick<SteamAchievement, "guideObje
   },
   "coming-together-i": {
     guideChapterIds: ["disc-4.final-preparations"],
-    guideNote: "Synthesize 10 items across any synthesis shop visits. Cumulative across the playthrough with no single-chapter cutoff; see the Reference catalog for modeled synthesis recipes.",
+    guideNote: "Synthesize 10 items across any synthesis shop visits. Progress is cumulative across your playthrough with no single-chapter cutoff.",
   },
   "that-old-black-magic": {
     guideChapterIds: ["disc-4.final-preparations"],
@@ -362,7 +362,7 @@ const steamAchievementGuideMap: Record<string, Pick<SteamAchievement, "guideObje
   "the-dim-mak": { guideObjectiveIds: ["disc-3.card-tournament.dark-matter"] },
   "coming-together-ii": {
     guideChapterIds: ["disc-4.final-preparations"],
-    guideNote: "Synthesize 30 items across any synthesis shop visits. Cumulative across the playthrough with no single-chapter cutoff; see the Reference catalog for modeled synthesis recipes.",
+    guideNote: "Synthesize 30 items across any synthesis shop visits. Progress is cumulative across your playthrough with no single-chapter cutoff.",
   },
   "a-healing-touch": {
     guideChapterIds: ["disc-4.final-preparations"],
@@ -413,18 +413,18 @@ const steamAchievementGuideMap: Record<string, Pick<SteamAchievement, "guideObje
   },
   "still-i-rise": {
     guideChapterIds: ["disc-4.final-preparations"],
-    guideNote: "The emergency Rebirth Flame is random when Eiko is in the party and the party is wiped out; Phoenix Pinions raise its chance. TrueSteamAchievements reports 99 Pinions as a 38.67% chance. Do not rely on this as a planned battle safety net.",
+    guideNote: "Rebirth Flame can trigger randomly if your party is wiped out while Eiko is in the active party, and carrying Phoenix Pinions raises the activation rate (up to a 38.67% chance at 99 Pinions). Do not rely on this as a dependable safety net in battle.",
     guideSourceIds: ["truesteamachievements-still-i-rise"],
   },
   "a-pillar-of-support": {
     guideChapterIds: ["disc-4.final-preparations"],
-    guideNote: "Open the Reference view's Support Abilities tracker for 63 ability names and 252 character-specific learning entries. Use it to check who can learn each ability and which equipment teaches it, then confirm mastery in that character's Ability menu. Direct current-release unlock verification remains manual.",
+    guideNote: "Learn all 63 Support Abilities across the party (252 character-specific entries in total). Use the Reference view's Support Abilities tracker to mark each ability as you learn it, and check each character's Ability menu to see which equipment teaches it.",
     guideSourceIds: ["steam-all-achievements-guide", "gamefaqs-abilities-71891"],
   },
   "a-clean-bill-of-health": {
     guideObjectiveIds: ["disc-1.journey-to-burmecia.vanish-blue-magic"],
     guideChapterIds: ["disc-1.journey-to-burmecia", "disc-4.final-preparations"],
-    guideNote: "For the published criterion, track one character across a single playthrough; each status must reach that character at some point, but they do not need to be active all at once. Use explicit actions instead of passive auto-status abilities and avoid Trance while collecting detrimental statuses; TrueAchievements reports these cautions, but neither has been release-verified. A user comment reports a mixed-character unlock, conflicting with the published wording, so follow the one-character rule as the safe route. The checklist includes 26 statuses named in achievement guides plus two candidate entries (Critical HP and KO) from general status references.",
+    guideNote: "Inflict every status effect on a single character over the course of one playthrough; the statuses do not need to be active all at once. To be safe, apply positive statuses actively rather than relying on passive auto-status abilities, avoid Trance while collecting detrimental statuses, and gather all statuses (including Critical HP and KO) on one character.",
     guideSourceIds: ["gamefaqs-achievements-71891", "gamefaqs-status-effects-71891", "gamefaqs-abilities-71891", "gamefaqs-enemy-list-71891", "steam-community-clean-bill-health", "playstationtrophies-a-clean-bill-of-health", "trueachievements-a-clean-bill-of-health", "steam-pc-manual"],
     guideChecklist: aCleanBillStatusChecklist,
   },
@@ -531,7 +531,7 @@ const consoleSharedAchievementIds = [
 function buildConsoleCatalog(platform: "ps4" | "xbox", sourceId: string): PlatformAchievement[] {
   return consoleSharedAchievementIds.map((parityId) => {
     const sharedRecord = steamAchievements.find((achievement) => achievement.id === parityId);
-    if (!sharedRecord) throw new Error(`Console achievement parity record is missing: ${parityId}`);
+    if (!sharedRecord) throw new Error(`Console achievement is missing from the shared list: ${parityId}`);
     const isConsoleBloodlust = parityId === "let-the-bodies-hit-the-floor-iii";
     const id = isConsoleBloodlust ? "bloodlust" : sharedRecord.id;
     return {

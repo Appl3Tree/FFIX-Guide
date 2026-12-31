@@ -16,7 +16,7 @@ export type BlueMagicMastery = {
   effect: string;
   teachers: BlueMagicTeacher[];
   sourceIds: string[];
-  researchNote?: string;
+
 };
 
 type BlueMagicRow = Omit<BlueMagicMastery, "id" | "character" | "teachers">;
@@ -49,7 +49,6 @@ const blueMagicRows: BlueMagicRow[] = [
   {
     abilityName: "Magic Hammer", mpCost: 2,
     effect: "Damages one enemy's MP by a random amount.", sourceIds: blueMagicSources,
-    researchNote: "GameFAQs describes the random MP damage as reaching up to the target's current HP, while icksmehl describes a range up to the target's current MP. The tracker uses the current-MP wording and keeps this source discrepancy visible.",
   },
   { abilityName: "Auto-Life", mpCost: 14, effect: "Applies Auto-Life to one target.", sourceIds: blueMagicSources },
 ];

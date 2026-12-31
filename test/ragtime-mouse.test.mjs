@@ -1,11 +1,16 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { achievementCatalogs } from "../src/data/achievements.ts";
-import { missables, objectives } from "../src/data/guide.ts";
+import { missables as missablesData, objectives } from "../src/data/guide.ts";
 import { sources } from "../src/data/sources.ts";
-import { gameRouteCutoffs } from "../src/data/progression.ts";
+import { gameRouteCutoffs as gameRouteCutoffsData } from "../src/data/progression.ts";
 import { ragtimeMouseFinalRewardObjectiveId, ragtimeMouseQuestions, ragtimeQuestionSourceIds } from "../src/data/ragtimeMouse.ts";
-import { walkthroughChapters } from "../src/data/walkthrough.ts";
+import { walkthroughChapters as walkthroughChaptersData } from "../src/data/walkthrough.ts";
+import { withVerificationEvidence } from "../scripts/verification-evidence.mjs";
+
+const missables = withVerificationEvidence("missables", missablesData);
+const gameRouteCutoffs = withVerificationEvidence("gameRouteCutoffs", gameRouteCutoffsData);
+const walkthroughChapters = withVerificationEvidence("walkthroughChapters", walkthroughChaptersData);
 
 const questionById = new Map(ragtimeMouseQuestions.map((question) => [question.id, question]));
 const objectiveById = new Map(objectives.map((objective) => [objective.id, objective]));

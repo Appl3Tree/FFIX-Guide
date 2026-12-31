@@ -2,15 +2,20 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { achievementCatalogs } from "../src/data/achievements.ts";
 import {
-  activeTimeEvents,
+  activeTimeEvents as activeTimeEventsData,
   movieCriticEligibleEvents,
   movieCriticExclusiveGroupId,
   movieCriticTarget,
 } from "../src/data/ates.ts";
-import { achievementSourceCounts, missables, objectives } from "../src/data/guide.ts";
+import { achievementSourceCounts, missables as missablesData, objectives } from "../src/data/guide.ts";
 import { sources } from "../src/data/sources.ts";
 import { ateObjectiveDependencies, guideChapterSequence, objectiveAccessDependencies, objectiveDependencies } from "../src/data/progression.ts";
-import { walkthroughChapters } from "../src/data/walkthrough.ts";
+import { walkthroughChapters as walkthroughChaptersData } from "../src/data/walkthrough.ts";
+import { withVerificationEvidence } from "../scripts/verification-evidence.mjs";
+
+const activeTimeEvents = withVerificationEvidence("activeTimeEvents", activeTimeEventsData);
+const missables = withVerificationEvidence("missables", missablesData);
+const walkthroughChapters = withVerificationEvidence("walkthroughChapters", walkthroughChaptersData);
 
 const eventByObjective = new Map(activeTimeEvents.map((event) => [event.objectiveId, event]));
 const objectiveById = new Map(objectives.map((objective) => [objective.id, objective]));

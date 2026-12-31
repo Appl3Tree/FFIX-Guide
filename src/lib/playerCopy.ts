@@ -209,7 +209,7 @@ function cleanClause(raw: string): string {
     .replace(/\b(?:The\s+)?(?:original\s+PlayStation\s+(?:NTSC\s+)?)?(?:(?:Perfect\s+Game|Excalibur\s+II)\s+)?(?:source|route)\s+targets\b/gi, "Excalibur II speedrun pace targets")
     .replace(/\bThe\s+source\s+maps\b/gi, "The Excalibur II speedrun route paces")
     .replace(/\bThe\s+source\s+route\s+follows\b/gi, "The speedrun route follows")
-    .replace(/\bThe\s+source\s+(?:budgets?|splits?|sets?|places?|uses?|lists?|notes?|targets?)\b/gi, "The speedrun plan $1")
+    .replace(/\bThe\s+source\s+(budgets?|splits?|sets?|places?|uses?|lists?|notes?|targets?)\b/gi, "The speedrun plan $1")
     .replace(/\b(?:Most|Some|Other)?\s*route\s+sources?\s+(?:put|place|list|say|recommend|suggest|note)\s+(?:that\s+)?/gi, "")
     .replace(/\b(?:The\s+)?walkthroughs?\s+(?:report|say|list|place|suggest|recommend|note|describe|also\s+recommends?)\s+(?:that\s+)?/gi, "")
     .replace(/\b(?:The\s+)?bestiary\s+(?:records?|keeps?|separates?|cross-checks?)\s+/gi, "")

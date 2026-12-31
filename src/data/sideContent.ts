@@ -63,7 +63,7 @@ export const sideContentRecords: SideContentRecord[] = [
     name: "Mognet",
     kind: "sidequest",
     window: "Discs I–IV (several letter handoffs close on story cutoffs; repair chain on Disc IV)",
-    summary: "Deliver letters between Moogles across Gaia and complete the Disc IV Mognet Central repair chain using Superslick from Ruby in Alexandria. Earlier missable letters do not block the Disc IV repair quest in reviewed route sources, but individual letter windows close permanently.",
+    summary: "Deliver letters between Moogles across Gaia and complete the Disc IV Mognet Central repair chain using Superslick from Ruby in Alexandria. Earlier missable letters close permanently once their story windows pass, though they do not block the Disc IV repair quest.",
     chapterIds: ["disc-1.alexandria", "disc-1.ice-cavern", "disc-1.village-of-dali", "disc-2.cleyra", "disc-3.portal-to-another-world", "disc-4.return-to-gaia"],
     objectiveIds: [
       "disc-1.alexandria.kupo-letter",
@@ -148,7 +148,7 @@ export const sideContentRecords: SideContentRecord[] = [
     name: "Ragtime Mouse",
     kind: "minigame",
     window: "Discs I–IV forest encounters (wrong answers/timeouts do not repeat)",
-    summary: "Answer all 16 true/false quiz statements in forest encounters across Gaia and claim the final reward. Answering every question correctly is permanently missable if any question is answered incorrectly; hit-Mouse behavior and earliest Disc III question unlocks remain source-conflicted.",
+    summary: "Answer all 16 true/false quiz statements in forest encounters across Gaia and claim the final reward. Answering every question correctly is permanently missable if any question is answered incorrectly.",
     chapterIds: ["disc-1.ice-cavern", "disc-2.outer-continent", "disc-3.aerial-exploration", "disc-4.final-preparations"],
     objectiveIds: [
       ...ragtimeMouseQuestions.map((question) => question.objectiveId),

@@ -139,7 +139,7 @@ const navItems: { id: View; label: string; icon: typeof Compass }[] = [
   { id: "overview", label: "Overview", icon: Compass },
   { id: "route", label: "Route Map", icon: Map },
   { id: "walkthrough", label: "Walkthrough", icon: BookOpen },
-  { id: "ates", label: "ATE Tracker", icon: Clapperboard },
+  { id: "ates", label: "Active Time Events", icon: Clapperboard },
   { id: "missables", label: "Missables", icon: ShieldAlert },
   { id: "achievements", label: "Achievements", icon: Trophy },
   { id: "reference", label: "Reference", icon: Database },
@@ -815,7 +815,7 @@ function App() {
     event.target.value = "";
     if (!file) return;
     if (file.size > MAX_BACKUP_BYTES) {
-      setProfileMessage("That backup file is too large (maximum 2 MB). Export a fresh FFIX Guide backup and try again.");
+      setProfileMessage("That backup file is too large (maximum 2 MB). Try another FFIX Guide backup file.");
       return;
     }
     try {
@@ -1014,7 +1014,7 @@ function App() {
             onNavigate={navigate}
             isObjectiveComplete={(objectiveId) => objectiveIsComplete(activeProfile, objectiveId)}
           /></Suspense>}
-          <input ref={importInput} className="sr-only" type="file" accept="application/json,.json" aria-label="Restore progress backup" tabIndex={-1} onChange={importProgress} />
+          <input ref={importInput} className="sr-only" type="file" accept="application/json,.json" aria-label="Load Backup File" tabIndex={-1} onChange={importProgress} />
           </>}
         </main>
       </div>
@@ -1212,7 +1212,7 @@ function Sidebar({
       <div className="sidebar-bottom">
         <div className="sidebar-note">
           <span className="sidebar-note-icon"><Sparkles size={15} /></span>
-          <div><strong>Built for careful runs</strong><p>Track objectives, ATEs, and one-way cutoffs across Discs I–IV.</p></div>
+          <div><strong>Built for careful runs</strong><p>Keep track of what you've done and what you can still miss.</p></div>
         </div>
         <div className="sidebar-version"><span className="status-dot" /> FFIX Field Guide · Discs I–IV</div>
       </div>
@@ -1553,8 +1553,8 @@ function Overview({
           </form>
           {isNewProfileNameDuplicate && <small id="new-profile-name-error" className="profile-validation-message" role="status">That name is already in use. Choose a different name.</small>}
           <div className="backup-actions">
-            <button className="secondary-button" onClick={onExport}><ArrowDownToLine size={15} /> Export</button>
-            <button className="secondary-button" onClick={onImport}><ArrowUpFromLine size={15} /> Restore</button>
+            <button className="secondary-button" onClick={onExport}><ArrowDownToLine size={15} /> Save Backup File</button>
+            <button className="secondary-button" onClick={onImport}><ArrowUpFromLine size={15} /> Load Backup File</button>
           </div>
           <span className="sr-only" aria-live="polite">{profileMessage}</span>
         </div>
@@ -1617,7 +1617,7 @@ function ExcaliburTimer({ profile, onRecordCheckpoint }: {
         <strong>{remainingSeconds === null ? "—" : remainingSeconds <= 0 ? "Cutoff reached" : formatClock(remainingSeconds)}</strong>
         <small>{remainingSeconds === null ? "Enter your save-file clock above." : remainingSeconds <= 0 ? "Reach Memoria's Gate to Space with under 12:00:00 on the clock to collect Excalibur II." : "Save with less than 12 hours on the game clock to collect the weapon."}</small>
       </div>
-      <p className="checkpoint-source-note">Baseline splits follow the standard PlayStation NTSC Excalibur II pace (Paths A, B, and Level 1). Modern releases with speed boosters typically finish well ahead of these splits.</p>
+      <p className="checkpoint-source-note">These target times are for Paths A, B, and Level 1 on the original North American PlayStation version. Check the time on your save, not a stopwatch, especially if you use a speed boost.</p>
       <details className="checkpoint-timer-evidence">
         <summary>Timer rules and version differences</summary>
         <ul>
@@ -2465,7 +2465,7 @@ function Walkthrough({
 
   return (
     <div className="walkthrough-view">
-      <PageHeading eyebrow="STORY ROUTE" title="Walkthrough" lead="Linear start-to-finish guide across all 44 chapters with inline treasures, ATEs, bosses, area enemies, shops, and synthesis." />
+      <PageHeading eyebrow="STORY ROUTE" title="Walkthrough" lead="Follow the story from start to finish. Each chapter shows what to pick up, how to win its battles, and what to finish before leaving." />
       <WalkthroughCompanionStrip
         playstyle={playstyle}
         progress={playstyleProgress}

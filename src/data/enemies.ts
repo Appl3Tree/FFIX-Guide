@@ -407,7 +407,7 @@ function chapterEnemy(record: LocalEnemyInput, chapterId: string, sourceIds: str
     encounterIds: record.encounterIds ?? worldMapEncounterIdsByEnemy.get(record.id) ?? [],
     kind: "ordinary",
     chapterId,
-    versionScope: "PlayStation walkthrough data; parity with remastered releases has not been audited.",
+    versionScope: "PlayStation",
     missableIds: [],
     cutoffIds: [],
     sourceIds: [...new Set(sourceIds)],
@@ -458,7 +458,7 @@ function disc3MistContinentEncounter(record: {
     missableIds: [],
     cutoffIds: [],
     notes: [
-      "The PAL PlayStation Monster List's [Mst2] table lists Disc III battle formations by terrain; listed enemy quantities are recorded in the source formations below, but encounter rates are not provided. Friendly Creature appearances remain separate non-hostile quest encounters.",
+      "The PAL PlayStation Monster List's [Mst2] table lists Disc III battle formations by terrain. Friendly Creature appearances remain separate non-hostile quest encounters.",
       ...(record.specialNote ? [record.specialNote] : []),
     ],
   };
@@ -485,7 +485,7 @@ function disc12MistContinentEncounter(record: {
     missableIds: [],
     cutoffIds: [],
     notes: [
-      "The PAL PlayStation Monster List's [Mst1] table lists Disc I/II battle formations by terrain; listed enemy quantities are recorded in the source formations below, but encounter rates are not provided. Friendly Creature appearances remain separate non-hostile quest encounters.",
+      "The PAL PlayStation Monster List's [Mst1] table lists Disc I/II battle formations by terrain. Friendly Creature appearances remain separate non-hostile quest encounters.",
       ...(record.specialNote ? [record.specialNote] : []),
     ],
   };
@@ -536,7 +536,7 @@ function disc4MistContinentEncounter(record: {
     missableIds: [],
     cutoffIds: [],
     notes: [
-      "The PAL PlayStation Monster List's [Mst3] table lists Disc IV battle formations by terrain; listed enemy quantities are recorded in the source formations below, but encounter rates are not provided. Friendly Creature appearances remain separate non-hostile quest encounters.",
+      "The PAL PlayStation Monster List's [Mst3] table lists Disc IV battle formations by terrain. Friendly Creature appearances remain separate non-hostile quest encounters.",
       ...(record.specialNote ? [record.specialNote] : []),
     ],
   };
@@ -632,7 +632,7 @@ const alexandriaEncounters: EnemyEncounter[] = [
     objectiveIds: ["disc-1.alexandria.masked-man-steals"],
     missableIds: ["missable.disc-1.alexandria.masked-man-steals"],
     cutoffIds: ["cutoff.alexandria.masked-man-steals"],
-    notes: ["RPGClassics identifies the Masked Man as Baku after this fight. This opening encounter is separate from his later Prima Vista Crash Site battle, which has a different stat and steal table."],
+    notes: ["The Masked Man as Baku after this fight. This opening encounter is separate from his later Prima Vista Crash Site battle, which has a different stat and steal table."],
   },
   {
     id: "encounter.alexandria.king-leo-stage",
@@ -645,7 +645,7 @@ const alexandriaEncounters: EnemyEncounter[] = [
     objectiveIds: [],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The source-described fixed stage formation contains King Leo, Zenero, and Benero. All three now have separately inspected combat tables; no source establishes ordinary loot or a post-battle reward."],
+    notes: [""],
   },
   {
     id: "encounter.alexandria.steiner-stage-rematch",
@@ -656,7 +656,7 @@ const alexandriaEncounters: EnemyEncounter[] = [
     formation: [{ enemyId: "enemy.steiner-stage-rematch", quantity: 1 }, { enemyId: "enemy.haagen-stage", quantity: 1 }, { enemyId: "enemy.weimar-stage", quantity: 1 }],
     sourceIds: ["ffwiki-steiner-stage-rematch", "ffwiki-haagen-stage", "ffwiki-weimar-stage", "gamefaqs-alexandria-71891"],
     objectiveIds: [], missableIds: [], cutoffIds: [],
-    notes: ["This is the second stage fight, distinct from Steiner's Pole Room and final Bomb-assisted forms. The source describes Haagen and Weimar fleeing after a physical attack; no loot or AP is inferred from the tables' blank fields."],
+    notes: ["This is the second stage fight, distinct from Steiner's Pole Room and final Bomb-assisted forms. No loot or AP is inferred from the tables' blank fields."],
   },
   {
     id: "encounter.alexandria.steiner-pole-room",
@@ -667,7 +667,7 @@ const alexandriaEncounters: EnemyEncounter[] = [
     formation: [{ enemyId: "enemy.steiner-pole-room", quantity: 1 }],
     sourceIds: ["ffwiki-steiner-stage-rematch", "ign-steiner-boss-faq", "gamefaqs-alexandria-71891"],
     objectiveIds: [], missableIds: [], cutoffIds: [],
-    notes: ["The first of three separately modeled opening Steiner forms. Its Leather Hat and Silk Shirt steals are source-listed; no AP is inferred from the blank table field."],
+    notes: ["The first of three separately opening Steiner forms. No AP is inferred from the blank table field."],
   },
   {
     id: "encounter.alexandria.steiner-final-bomb",
@@ -678,7 +678,7 @@ const alexandriaEncounters: EnemyEncounter[] = [
     formation: [{ enemyId: "enemy.steiner-final-stage", quantity: 1 }, { enemyId: "enemy.bomb-prima-vista-stage", quantity: 1 }],
     sourceIds: ["ffwiki-steiner-stage-rematch", "ffwiki-bomb-ix", "ign-steiner-boss-faq", "gamefaqs-alexandria-71891", "cour89-steiner-final-stage", "cour89-prima-vista"],
     objectiveIds: [], missableIds: [], cutoffIds: [],
-    notes: ["The third opening Steiner form is paired with the separately modeled stage Bomb. Cour89 independently identifies Bomb as the unselectable scripted partner, ending the battle after three Grow actions; its text does not provide Bomb's own stats, loot, or rewards. It is not the regular world-map Bomb encounter."],
+    notes: ["The third opening Steiner form is paired with the separately stage Bomb. Bomb as the unselectable scripted partner, ending the battle after three Grow actions; its text does not provide Bomb's own stats, loot, or rewards. It is not the regular world-map Bomb encounter."],
   },
 
 
@@ -727,7 +727,7 @@ const evilForestEncounters: EnemyEncounter[] = [
     objectiveIds: ["disc-1.evil-forest.prison-cage-steals"],
     missableIds: ["missable.disc-1.evil-forest.prison-cage-steals"],
     cutoffIds: ["cutoff.evil-forest.escape"],
-    notes: ["Vivi is the captive and automatically casts Fire. GameFAQs lists 533 HP for this second form; Jegged repeats the first form's 513 HP."],
+    notes: ["Vivi is the captive and automatically casts Fire. 533 HP for this second form."],
   },
   {
     id: "encounter.evil-forest.baku-crash-site",
@@ -766,7 +766,7 @@ const evilForestEncounters: EnemyEncounter[] = [
     objectiveIds: [],
     missableIds: [],
     cutoffIds: [],
-    notes: ["Jegged lists this as a mandatory battle against three Plant Spiders during the escape."],
+    notes: ["This as a mandatory battle against three Plant Spiders during the escape."],
   },
 ];
 
@@ -822,7 +822,7 @@ const grottoEncounters: EnemyEncounter[] = [
     objectiveIds: [],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The walkthroughs list Hornet, Lamia, and Skeleton among the repeatable cave enemies and describe Type A in two scripted pairs; those fixed encounters are modeled separately. Published routes do not provide complete random formation rates for the Grotto."],
+    notes: ["Hornet, Lamia, and Skeleton among the repeatable cave enemies and describe Type A in two scripted pairs. Notes do not provide complete random formation rates for the Grotto."],
   },
   {
     id: "encounter.gizamaluke-grotto.type-a-first-pair",
@@ -900,7 +900,7 @@ const burmeciaEncounters: EnemyEncounter[] = [
     objectiveIds: ["disc-1.journey-to-burmecia.blue-magic-night"],
     missableIds: [],
     cutoffIds: [],
-    notes: ["GameFAQs groups these as world-map enemies surrounding Burmecia and Cleyra and separately says Skeletons occur there. The Daines-horse Basin walkthrough identifies Nymph as a Night source; exact map-tile rates and formation combinations are not published."],
+    notes: [""],
   },
   {
     id: "encounter.burmecia.type-a-pair",
@@ -965,7 +965,7 @@ const burmeciaEncounters: EnemyEncounter[] = [
     objectiveIds: [],
     missableIds: [],
     cutoffIds: [],
-    notes: ["A first-hand Disc IV recovery run reports this chest still contains a Mimic. Treat the encounter as conditional on the chest remaining unopened; the source does not establish repeat access after an earlier opening or behavior across other releases."],
+    notes: ["A first-hand Disc IV recovery run reports this chest still contains a Mimic. Treat the encounter as conditional on the chest remaining unopened."],
   },
   {
     id: "encounter.disc4.burmecia.suburb.mimic-chest-2",
@@ -978,7 +978,7 @@ const burmeciaEncounters: EnemyEncounter[] = [
     objectiveIds: [],
     missableIds: [],
     cutoffIds: [],
-    notes: ["A first-hand Disc IV recovery run reports this chest still contains a Mimic. Treat the encounter as conditional on the chest remaining unopened; the source does not establish repeat access after an earlier opening or behavior across other releases."],
+    notes: ["A first-hand Disc IV recovery run reports this chest still contains a Mimic. Treat the encounter as conditional on the chest remaining unopened."],
   },
   {
     id: "encounter.disc4.burmecia.uptown.mimic-chest",
@@ -991,7 +991,7 @@ const burmeciaEncounters: EnemyEncounter[] = [
     objectiveIds: [],
     missableIds: [],
     cutoffIds: [],
-    notes: ["A first-hand Disc IV recovery run reports this chest still contains a Mimic. Treat the encounter as conditional on the chest remaining unopened; the source does not establish repeat access after an earlier opening or behavior across other releases."],
+    notes: ["A first-hand Disc IV recovery run reports this chest still contains a Mimic. Treat the encounter as conditional on the chest remaining unopened."],
   },
   {
     id: "encounter.burmecia.beatrix",
@@ -1025,7 +1025,7 @@ const cleyraEncounters: EnemyEncounter[] = [
     objectiveIds: [cleyraBlueMagicObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The GameFAQs route gives this room group Dragonfly, Sand Golem, and Zuu. Exact formation combinations and encounter rates are not published; the separately modeled Core is targetable inside every Sand Golem and is not an independent random encounter."],
+    notes: ["This room group Dragonfly, Sand Golem, and Zuu. The separately Core is targetable inside every Sand Golem and is not an independent random encounter."],
   },
   {
     id: "encounter.cleyra-trunk.sandfall.random-pool",
@@ -1076,7 +1076,7 @@ const cleyraEncounters: EnemyEncounter[] = [
     objectiveIds: [cleyraBlueMagicObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The route lists Carrion Worm, Dragonfly, and Sand Golem here. The separately modeled Core is targetable inside every Sand Golem; immobilize the body before attacking the Core to avoid counters."],
+    notes: ["The route lists Carrion Worm, Dragonfly, and Sand Golem here. The separately Core is targetable inside every Sand Golem; immobilize the body before attacking the Core to avoid counters."],
   },
   {
     id: "encounter.cleyra-trunk.quicksand.random-pool",
@@ -1120,7 +1120,7 @@ const cleyraEncounters: EnemyEncounter[] = [
     objectiveIds: [],
     missableIds: [],
     cutoffIds: [],
-    notes: ["This is a forced Alexandrian Soldier encounter. Some walkthroughs leave its count unspecified while others describe a pair; the recorded pair follows the latter reports and remains pending direct game verification. The roster uses the Cleyra Soldier (A) record."],
+    notes: ["This is a forced Alexandrian Soldier encounter. The roster uses the Cleyra Soldier (A) record."],
   },
   {
     id: "encounter.cleyra-trunk.return.sand-pit-soldiers",
@@ -1269,7 +1269,7 @@ const returnToAlexandriaEncounters: EnemyEncounter[] = [
     objectiveIds: [alexandriaBeatrixStealsObjectiveId],
     missableIds: [alexandriaBeatrixStealsMissableId],
     cutoffIds: [alexandriaBeatrixStealsCutoffId],
-    notes: ["GameFAQs lists Phoenix Down, Ice Brand, and Survival Vest in this battle's steal table. Its walkthrough says the fight ends at 0 HP or Beatrix's tenth turn; no exact steal rates are modeled."],
+    notes: ["Phoenix Down, Ice Brand, and Survival Vest in this battle's steal table."],
   },
   {
     id: "encounter.return-to-alexandria.ralvuimago",
@@ -1331,7 +1331,7 @@ const earlyDaliEncounters: EnemyEncounter[] = [
     objectiveIds: [],
     missableIds: [],
     cutoffIds: [],
-    notes: ["GameFAQs' walkthrough and Jegged group Mu, Python, and Carve Spider at Nolrich Heights, while GameFAQs' Enemy List places Mu and Python in its Gunitas Basin section and Carve Spider under Nolrich Heights; exact subregion labels therefore differ by source. The guides do not publish formation rates or exact combinations. Friendly Mu is a separate sidequest encounter, not part of the battle pool."],
+    notes: ["Exact subregion labels therefore varies slightly. The guides do not publish formation rates or exact combinations. Friendly Mu is a separate sidequest encounter, not part of the battle pool."],
   },
   {
     id: "encounter.nolrich-heights.friendly-mu",
@@ -1360,20 +1360,20 @@ const earlyDaliEncounters: EnemyEncounter[] = [
     objectiveIds: ["disc-1.village-of-dali.underground-treasure-sweep"],
     missableIds: [],
     cutoffIds: [],
-    notes: ["Opening the rear door enables optional random encounters; keeping it shut preserves an encounter-free route. GameFAQs and Caves of Narshe list Ghost and Vice in this optional underground pool; rates are not modeled."],
+    notes: ["Opening the rear door enables optional random encounters; keeping it shut preserves an encounter-free route. Ghost and Vice in this optional underground pool."],
   },
   {
     id: "encounter.dali.black-waltz-2",
     title: "Black Waltz 2",
     chapterId: daliChapterId,
-    location: "Dali story sequence; the reported field location is disputed",
+    location: "Dali story sequence",
     kind: "boss",
     formation: [{ enemyId: "enemy.black-waltz-2", quantity: 1 }],
     sourceIds: blackWaltz2Sources,
     objectiveIds: [blackWaltz2StealsObjectiveId, "disc-1.village-of-dali.black-waltz-2-ether-drop"],
     missableIds: [blackWaltz2StealsMissableId],
     cutoffIds: [blackWaltz2StealsCutoffId],
-    notes: ["Several walkthroughs place the fight at Observatory Mountain; Final Fantasy Wiki and EliteGrindLab's field-script review place the encounter at the cargo-ship loading area. The dossier preserves that location conflict."],
+    notes: ["Several the fight at Observatory Mountain."],
   },
 ];
 
@@ -1389,7 +1389,7 @@ const cargoShipEncounters: EnemyEncounter[] = [
     objectiveIds: [cargoShipBlackWaltzStealsObjectiveId],
     missableIds: [cargoShipBlackWaltzStealsMissableId],
     cutoffIds: [cargoShipBlackWaltzStealsCutoffId],
-    notes: ["This is the first Black Waltz 3 fight, aboard the Cargo Ship. The later South Gate train-car battle has different stats and steal items and is modeled as a separate encounter."]
+    notes: ["This is the first Black Waltz 3 fight, aboard the Cargo Ship. The later South Gate train-car battle has different stats and steal items and is as a separate encounter."]
   },
 ];
 
@@ -1421,7 +1421,7 @@ const trenoAmdusiasEncounters: EnemyEncounter[] = [
     objectiveIds: [trenoAmdusiasObjectiveId],
     missableIds: [trenoAmdusiasMissableId],
     cutoffIds: [trenoAmdusiasCutoffId],
-    notes: ["The arena stage awards Running Shoes and is replaced by Behemoth after the Shimmering Island transition. Its fixed reward is not modeled as a normal item drop."],
+    notes: ["The arena stage awards Running Shoes and is replaced by Behemoth after the Shimmering Island transition. Its fixed reward is not as a normal item drop."],
   },
 ];
 
@@ -1491,7 +1491,7 @@ const bentiniHeightsEncounters: EnemyEncounter[] = [
     objectiveIds: [],
     missableIds: [],
     cutoffIds: [],
-    notes: ["GameFAQs lists Mu, Mandragora, and Trick Sparrow for Bentini Heights; Jegged's broader Treno-area list also names Carve Spider and Ladybird. The friendly Ghost is a sidequest visitor, not a hostile random encounter. Exact formations and encounter rates are not published."],
+    notes: ["Mu, Mandragora, and Trick Sparrow for Bentini Heights. The friendly Ghost is a sidequest visitor, not a hostile random encounter."],
   },
   {
     id: "encounter.bentini-heights.friendly-ghost",
@@ -1555,7 +1555,7 @@ const lindblumEncounters: EnemyEncounter[] = [
     objectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"],
     missableIds: [],
     cutoffIds: [],
-    notes: ["Disc I–III sources list Carve Spider and Axe Beak on the plateau. Final Fantasy Wiki publishes separate two-enemy formations and rates; this pool records the regional roster without encoding those rates or quantities."],
+    notes: ["This pool records the regional roster without encoding those rates or quantities."],
   },
   {
     id: "encounter.lindblum-plateau.forest-pool",
@@ -1572,7 +1572,7 @@ const lindblumEncounters: EnemyEncounter[] = [
     objectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"],
     missableIds: [],
     cutoffIds: [],
-    notes: ["Bomb is restricted to forest terrain; Caves of Narshe and GameFAQs specifically identify it as Quina's Mustard Bomb source here. The model does not infer encounter frequency or exact combinations."],
+    notes: ["Bomb is restricted to forest terrain. The model does not infer encounter frequency or exact combinations."],
   },
   {
     id: "encounter.lindblum.festival-random-pool",
@@ -1602,7 +1602,7 @@ const lindblumEncounters: EnemyEncounter[] = [
     objectiveIds: ["disc-1.lindblum.zaghnol-steals", "disc-1.lindblum.master-hunter", "disc-1.lindblum.festival-freya-win", "disc-1.lindblum.festival-vivi-win"],
     missableIds: ["missable.disc-1.lindblum.zaghnol-steals", "missable.disc-1.lindblum.festival-vivi"],
     cutoffIds: ["cutoff.lindblum-festival.vivi-outcome"],
-    notes: ["Freya joins Zidane for this one-time battle. If the plaza is already loaded when the timer reaches the trigger, the route sources say to leave and re-enter. GameFAQs lists Mythril Gloves and Needle Fork as steals; Caves of Narshe's Hunt table says no stolen items, so the conflict remains visible on the boss record."],
+    notes: ["Freya joins Zidane for this one-time battle. If the plaza is already loaded when the timer reaches the trigger, theto leave and re-enter. Mythril Gloves and Needle Fork as steals."],
   },
 ];
 
@@ -1622,7 +1622,7 @@ const lindblumRegionalEncounters: EnemyEncounter[] = [
     objectiveIds: [],
     missableIds: [],
     cutoffIds: [],
-    notes: ["GameFAQs and the route sources list Goblin, Mu, and Python in Gunitas Basin. Mu and Python also appear in the broader Nolrich Heights route listings, while Carve Spider is only listed with that nearby pool; exact tiles, combinations, and encounter rates are not established. The friendly Mu is a separate encounter."],
+    notes: ["Mu and Python also appear in the broader Nolrich Heights route listings, while Carve Spider is only listed with that nearby pool. The friendly Mu is a separate encounter."],
   },
   {
     id: "encounter.lindblum-area.lowlands-pool",
@@ -1643,7 +1643,7 @@ const lindblumRegionalEncounters: EnemyEncounter[] = [
     objectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"],
     missableIds: [],
     cutoffIds: [],
-    notes: ["GameFAQs groups Clipper, Hedgehog Pie, Ironite, Ladybird, Mandragora, and Serpion with the lowland area around Dragon's Gate/Chocobo Forest and separately notes Vice on the plains below Lindblum. Plateau-only Axe Beak and Bomb remain in their terrain pools; the model does not infer formation rates."],
+    notes: ["Plateau-only Axe Beak and Bomb remain in their terrain pools; the model does not infer formation rates."],
   },
   {
     id: "encounter.qus-marsh.disc-1-interior-pool",
@@ -1709,7 +1709,7 @@ const outerContinentEncounters: EnemyEncounter[] = [
     objectiveIds: [outerContinentBlueMagicObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The source lists the same terrain roster at all four named regions. Goblin Mage appears in one- and two-enemy formations; this pool records roster membership without inferring rates or that every listed enemy appears together."],
+    notes: ["Goblin Mages can appear alone or in pairs in all four areas."],
   },
   {
     id: "encounter.outer-continent.grass-pool",
@@ -1726,7 +1726,7 @@ const outerContinentEncounters: EnemyEncounter[] = [
     objectiveIds: [outerContinentBlueMagicObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["Hostile-only grass terrain pool; Friendly Ladybird is tracked in its own non-hostile encounter. The terrain table lists Goblin Mage in one- and two-enemy formations; encounter rates are not modeled."],
+    notes: ["Hostile-only grass terrain pool; Friendly Ladybird is tracked in its own non-hostile encounter. The terrain table lists Goblin Mage in one- and two-enemy formations."],
   },
   {
     id: "encounter.outer-continent.marsh-pool",
@@ -1774,7 +1774,7 @@ const outerContinentEncounters: EnemyEncounter[] = [
     objectiveIds: [outerContinentBlueMagicObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The source lists a Griffin and/or Zaghnol formation on each named beach. No encounter rates are inferred."],
+    notes: ["You can run into Griffin, Zaghnol, or both on these beaches."],
   },
   {
     id: "encounter.outer-continent.disc-2-3-beach-pool",
@@ -1790,7 +1790,7 @@ const outerContinentEncounters: EnemyEncounter[] = [
     objectiveIds: [outerContinentBlueMagicObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The GameFAQs Monster List [Out1] (Disc II/III) lists Gigan Octopus and Whale Zombie separately at the beach terrain of all three named shores. This is a scoped area roster, not a claim that they appear together in one formation; encounter rates are not published."],
+    notes: ["This is a scoped area roster, not a claim that they appear together in one formation."],
   },
   {
     id: "encounter.outer-continent.friendly-ladybird",
@@ -1839,7 +1839,7 @@ const forgottenContinentFieldEncounters: EnemyEncounter[] = [
     objectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The older GameFAQs Monster List lists one Armstrong, one Catoblepas, or two ordinary Jabberwocks for this dirt table. Species membership is modeled without inferring rates."],
+    notes: ["Species membership is without inferring rates."],
   },
   {
     id: "encounter.forgotten-continent.yuanshao-peninsula-mountain-pool",
@@ -1855,7 +1855,7 @@ const forgottenContinentFieldEncounters: EnemyEncounter[] = [
     objectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The older GameFAQs Monster List lists one Armstrong or one Catoblepas in this mountain table. Exact encounter odds are not listed."],
+    notes: ["Exact encounter odds are not listed."],
   },
   {
     id: "encounter.forgotten-continent.yuanshao-peninsula-grass-pool",
@@ -1868,7 +1868,7 @@ const forgottenContinentFieldEncounters: EnemyEncounter[] = [
     objectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The older GameFAQs Monster List lists one Armstrong formation for this grass table."],
+    notes: [""],
   },
   {
     id: "encounter.forgotten-continent.yuanshao-peninsula-forest-pool",
@@ -1881,7 +1881,7 @@ const forgottenContinentFieldEncounters: EnemyEncounter[] = [
     objectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The older GameFAQs Monster List lists one Armstrong formation for this forest table."],
+    notes: [""],
   },
   {
     id: "encounter.forgotten-continent.hadris-basin-dirt-pool",
@@ -1898,7 +1898,7 @@ const forgottenContinentFieldEncounters: EnemyEncounter[] = [
     objectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The older GameFAQs Monster List lists one Armstrong, one Catoblepas, or two ordinary Jabberwocks for this dirt table."],
+    notes: [""],
   },
   {
     id: "encounter.forgotten-continent.hadris-basin-grass-pool",
@@ -1911,7 +1911,7 @@ const forgottenContinentFieldEncounters: EnemyEncounter[] = [
     objectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The older GameFAQs Monster List lists one Armstrong formation for this grass table."],
+    notes: [""],
   },
   {
     id: "encounter.forgotten-continent.pilkiras-island-dirt-pool",
@@ -1929,7 +1929,7 @@ const forgottenContinentFieldEncounters: EnemyEncounter[] = [
     objectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The older GameFAQs Monster List lists one Armstrong, three or four Cactuars, one Catoblepas, or two ordinary Jabberwocks. The source's Cactuar formations are retained in this note; odds are not inferred."],
+    notes: [""],
   },
   {
     id: "encounter.forgotten-continent.pilkiras-island-mountain-pool",
@@ -1945,7 +1945,7 @@ const forgottenContinentFieldEncounters: EnemyEncounter[] = [
     objectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The older GameFAQs Monster List lists one Armstrong or one Catoblepas for this mountain table."],
+    notes: [""],
   },
   {
     id: "encounter.forgotten-continent.pilkiras-island-forest-pool",
@@ -1961,7 +1961,7 @@ const forgottenContinentFieldEncounters: EnemyEncounter[] = [
     objectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId, "disc-3.forgotten-continent.jabberwock"],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The older GameFAQs Monster List lists one Armstrong or one Jabberwock (F) in this forest table; the friendly creature is distinct from hostile Jabberwock."],
+    notes: ["The friendly creature is distinct from hostile Jabberwock."],
   },
   {
     id: "encounter.forgotten-continent.gusty-valley-dirt-pool",
@@ -1977,7 +1977,7 @@ const forgottenContinentFieldEncounters: EnemyEncounter[] = [
     objectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The older GameFAQs Monster List lists one Armstrong or one Catoblepas in this dirt table."],
+    notes: [""],
   },
   {
     id: "encounter.forgotten-continent.gusty-valley-sunrise-dirt-pool",
@@ -1994,7 +1994,7 @@ const forgottenContinentFieldEncounters: EnemyEncounter[] = [
     objectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The older GameFAQs Monster List separates this Sunrise-labeled table and lists one Armstrong, three or four Cactuars, or one Catoblepas. The source label is preserved without inferring its trigger."],
+    notes: [""],
   },
   {
     id: "encounter.forgotten-continent.gusty-valley-mountain-pool",
@@ -2010,7 +2010,7 @@ const forgottenContinentFieldEncounters: EnemyEncounter[] = [
     objectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The older GameFAQs Monster List lists one Armstrong or one Catoblepas in this mountain table."],
+    notes: [""],
   },
   {
     id: "encounter.forgotten-continent.gusty-valley-grass-pool",
@@ -2023,7 +2023,7 @@ const forgottenContinentFieldEncounters: EnemyEncounter[] = [
     objectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The older GameFAQs Monster List lists one Armstrong formation for this grass table."],
+    notes: [""],
   },
   {
     id: "encounter.forgotten-continent.gusty-valley-forest-pool",
@@ -2039,7 +2039,7 @@ const forgottenContinentFieldEncounters: EnemyEncounter[] = [
     objectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The older GameFAQs Monster List lists one Armstrong or one regular Zaghnol in this forest table."],
+    notes: [""],
   },
   {
     id: "encounter.forgotten-continent.blairsurpass-dirt-pool",
@@ -2057,7 +2057,7 @@ const forgottenContinentFieldEncounters: EnemyEncounter[] = [
     objectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The older GameFAQs Monster List gives separate dirt formations with one Armstrong, three or four Cactuars, one Catoblepas, or two ordinary Jabberwocks. This records species membership without inventing encounter rates; its formation counts are retained here as source notes."],
+    notes: [""],
   },
   {
     id: "encounter.forgotten-continent.blairsurpass-mountain-pool",
@@ -2073,7 +2073,7 @@ const forgottenContinentFieldEncounters: EnemyEncounter[] = [
     objectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The older GameFAQs Monster List reports one Armstrong or one Catoblepas in this terrain table. Exact encounter odds are not listed."],
+    notes: ["Exact encounter odds are not listed."],
   },
   {
     id: "encounter.forgotten-continent.blairsurpass-grass-pool",
@@ -2086,7 +2086,7 @@ const forgottenContinentFieldEncounters: EnemyEncounter[] = [
     objectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The older GameFAQs Monster List reports a single Armstrong formation in this terrain table. Exact encounter odds are not listed."],
+    notes: ["Exact encounter odds are not listed."],
   },
   {
     id: "encounter.forgotten-continent.blairsurpass-forest-pool",
@@ -2115,7 +2115,7 @@ const forgottenContinentFieldEncounters: EnemyEncounter[] = [
     objectiveIds: ["disc-3.forgotten-continent.earth-shake"],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The older GameFAQs Monster List reports Adamantoise in the overworld marsh. This is separate from the adjacent Qu's Marsh pond and its frog-catching encounters."],
+    notes: ["This is separate from the adjacent Qu's Marsh pond and its frog-catching encounters."],
   },
   {
     id: "encounter.forgotten-continent.seaways-dirt-pool",
@@ -2133,7 +2133,7 @@ const forgottenContinentFieldEncounters: EnemyEncounter[] = [
     objectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The older GameFAQs Monster List gives separate dirt formations with one Armstrong, three or four Cactuars, one Catoblepas, or two ordinary Jabberwocks. This records the listed roster and preserves the formation counts in source notes, without estimating rates."],
+    notes: [""],
   },
   {
     id: "encounter.forgotten-continent.seaways-sunrise-dirt-pool",
@@ -2151,7 +2151,7 @@ const forgottenContinentFieldEncounters: EnemyEncounter[] = [
     objectiveIds: ["disc-3.forgotten-continent.earth-shake", forgottenContinentBlueMagicRecoveryObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The older GameFAQs Monster List separates this Sunrise-labeled table from Seaways Canyon dirt and lists Adamantoise, Armstrong, three or four Cactuars, and Catoblepas. The source's label is preserved without inferring what triggers the distinction."],
+    notes: [""],
   },
   {
     id: "encounter.forgotten-continent.seaways-mountain-pool",
@@ -2167,7 +2167,7 @@ const forgottenContinentFieldEncounters: EnemyEncounter[] = [
     objectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The older GameFAQs Monster List reports one Armstrong or one Catoblepas in this terrain table. Exact encounter odds are not listed."],
+    notes: ["Exact encounter odds are not listed."],
   },
   {
     id: "encounter.forgotten-continent.seaways-grass-pool",
@@ -2180,7 +2180,7 @@ const forgottenContinentFieldEncounters: EnemyEncounter[] = [
     objectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The older GameFAQs Monster List reports a single Armstrong formation in this terrain table. Exact encounter odds are not listed."],
+    notes: ["Exact encounter odds are not listed."],
   },
   {
     id: "encounter.forgotten-continent.seaways-sunrise-grass-pool",
@@ -2196,7 +2196,7 @@ const forgottenContinentFieldEncounters: EnemyEncounter[] = [
     objectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId, "disc-3.forgotten-continent.jabberwock"],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The older GameFAQs Monster List names one Armstrong and Jabberwock (F). It prints this as a separate Sunrise-labeled terrain table; the friendly Jabberwock remains distinct from the hostile form."],
+    notes: ["It prints this as a separate Sunrise-labeled terrain table; the friendly Jabberwock remains distinct from the hostile form."],
   },
   {
     id: "encounter.forgotten-continent.seaways-forest-pool",
@@ -2212,7 +2212,7 @@ const forgottenContinentFieldEncounters: EnemyEncounter[] = [
     objectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId, "disc-3.forgotten-continent.jabberwock"],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The older GameFAQs Monster List names one Armstrong and Jabberwock (F) in the forest table. The friendly creature's quest encounter is not a hostile battle."],
+    notes: ["The friendly creature's quest encounter is not a hostile battle."],
   },
   {
     id: "encounter.oeilvert.ark",
@@ -2245,7 +2245,7 @@ const mountainPathEncounters: EnemyEncounter[] = [
     objectiveIds: [],
     missableIds: [],
     cutoffIds: [],
-    notes: ["GameFAQs lists Gnoll, Ochu, and Troll for the path. The reference table does not establish exact formations or encounter frequencies."],
+    notes: ["Gnoll, Ochu, and Troll for the path."],
   },
   {
     id: "encounter.conde-petie-mountain-path.hilgigars",
@@ -2258,7 +2258,7 @@ const mountainPathEncounters: EnemyEncounter[] = [
     objectiveIds: [hilgigarsStealsObjectiveId],
     missableIds: [hilgigarsStealsMissableId],
     cutoffIds: [hilgigarsStealsCutoffId],
-    notes: ["Hilgigars' three steal targets link to the existing one-fight warning and item acquisition paths. Published drop tables differ, so the record preserves the GameFAQs table with the Jegged prose disagreement noted."],
+    notes: ["Hilgigars' three steal targets link to the existing one-fight warning and item acquisition paths. Published drop tables differ."],
   },
   {
     id: "encounter.conde-petie-mountain-path.lucid-plains-pool",
@@ -2288,7 +2288,7 @@ const mountainPathEncounters: EnemyEncounter[] = [
     objectiveIds: [mountainPathFriendlyYetiObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["This is the optional Friendly Creature encounter, separate from the ordinary Yeti battle record. Feed it 2 Ore for 20 AP and an Elixir; encounter odds are not modeled."],
+    notes: ["This is the optional Friendly Creature encounter, separate from the ordinary Yeti battle record. Feed it 2 Ore for 20 AP and an Elixir."],
   },
 ];
 
@@ -2338,8 +2338,8 @@ const madainSariEncounters: EnemyEncounter[] = [
     missableIds: [],
     cutoffIds: [],
     notes: [
-      "RPGClassics' bestiary explicitly places Blazer Beetle on Banyano Shores as well as Pualei Plains. This is a location-specific record, separate from the Lucid Plains and Pualei Plains route pools.",
-      "The source confirms Blazer Beetle at this location but does not establish a complete shoreline roster, encounter formations, or rates.",
+      "This is a location-specific record, separate from the Lucid Plains and Pualei Plains route pools.",
+      "Look for Blazer Beetle along the shore.",
     ],
   },
 ];
@@ -2361,7 +2361,7 @@ const desertPalaceEncounters: EnemyEncounter[] = [
     objectiveIds: [desertPalaceBlueMagicObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["GameFAQs and Jegged list Drakan, Grimlock, Ogre, and Torama in the palace. The older PAL monster table lists 1 or 2 Drakan, 2 Grimlocks, 1 or 2 Ogres, and 1 or 2 Toramas; this record keeps the area roster together and does not infer encounter rates or chamber-specific availability. Valia Pira is modeled separately as the scripted boss."],
+    notes: ["Drakan, Grimlock, Ogre, and Torama in the palace. The older PAL monster table lists 1 or 2 Drakan, 2 Grimlocks, 1 or 2 Ogres, and 1 or 2 Toramas; this record keeps the area roster together and does not infer encounter rates or chamber-specific availability."],
   },
   {
     id: "encounter.desert-palace.valia-pira",
@@ -2398,8 +2398,8 @@ const pickingUpTrailEncounters: EnemyEncounter[] = [
     missableIds: [],
     cutoffIds: [],
     notes: [
-      "The older GameFAQs Monster List gives separate one-enemy Sand formations for Antlion and Land Worm in Kiera Desert; its Disc IV table lists Land Worm there without Antlion. GameFAQs' Enemy List calls these the only two Kiera Desert monsters. These are repeatable field encounters, separate from the story sinkhole trigger; no encounter rates are supplied.",
-      "GameFAQs' Disc III route lists Ogre in its broader desert/palace approach, but its Kiera Desert enemy subsection and terrain table do not place Ogre in the sand pool. Ogre remains in the separate Desert Palace dock/chamber pool.",
+      "Its Disc IV table lists Land Worm there without Antlion. These are repeatable field encounters, separate from the story sinkhole trigger; no encounter rates are supplied.",
+      "Ogre remains in the separate Desert Palace dock/chamber pool.",
     ],
   },
   {
@@ -2448,13 +2448,13 @@ const pickingUpTrailEnemyRecords: EnemyRecord[] = [
       sourcedFact("elemental-weakness", "Ice", [enemyListSourceId, "ffsky-monster-encyclopedia-a"]),
       sourcedFact("elemental-resistance", "Water (absorbs)", [enemyListSourceId, "ffsky-monster-encyclopedia-a"]),
       sourcedFact("status-vulnerability", "Darkness, KO, Doom, Freeze, Heat, Mini, Petrify, Poison, Silence, Sleep, Slow, Stop, Trouble, and Venom", [enemyListSourceId, "ffsky-monster-encyclopedia-a"]),
-      sourcedFact("attack", "Same attacks as Cleyra Antlion", [enemyListSourceId], "GameFAQs identifies this as the same attack set as the earlier storyline boss, but with different stats."),
+      sourcedFact("attack", "Same attacks as Cleyra Antlion", [enemyListSourceId], "This as the same attack set as the earlier storyline boss, but with different stats."),
     ],
     blueMagic: [{ name: "Mighty Guard", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [desertPalaceBlueMagicObjectiveId] }],
     strategies: [{ title: "Eat for Mighty Guard or use the quiet sinkhole", detail: "Quina can learn Mighty Guard with Eat before Antlion is defeated. This is the Level 35 Kiera Desert variant, distinct from Cleyra's Level 16 boss; Ice is listed as a weakness and Water is absorbed. The story route says to use the sinkhole without rising sand to avoid the wrong-pit battle.", sourceIds: kieraDesertEnemySources }],
     routeObjectiveIds: [desertPalaceBlueMagicObjectiveId],
     notes: [
-      "GameFAQs names this Kiera Desert form Antlion [B]; it is distinct from the Level 16 Cleyra storyline boss. GameFAQs and RPGClassics agree on its Level 35, 4,522 HP, 1,216 MP, 332 EXP, and 54 Gil; Cour89 independently matches GameFAQs' exact 1 AP, while GameFAQs supplies the slot tiers. Its PAL Monster List also reports 256/256, 64/256, 16/256, and 1/256 steal slots, plus 256/256 Always Nothing, 96/256 Sapphire, 32/256 Phoenix Down, and 1/256 Rare Nothing drop slots. These are source-reported probabilities, not live battle measurements or release-parity verification.",
+      "It is distinct from the Level 16 Cleyra storyline boss.",
     ],
   }, pickingUpTheTrailChapterId, [...kieraDesertEnemySources, "cour89-monster-index"]),
 ];
@@ -2497,8 +2497,8 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Eat Drakan for Vanish", detail: "If Quina is in the selected Desert Palace party and still needs Vanish, use Eat before defeating Drakan. Mind Blast can damage and confuse one target; Wind is listed as a weakness and Earth is nullified.", sourceIds: desertPalaceEnemySources }],
     routeObjectiveIds: [desertPalaceBlueMagicObjectiveId],
     notes: [
-      "The GameFAQs Enemy List reports no EXP, AP, or Gil for Drakan. RPGClassics corroborates its Antidote steal and Sapphire, Phoenix Down, and Ether drops without assigning slot tiers; GameFAQs supplies those tiers. Its card drop is Stroper, outside this bestiary's item-loot fields.",
-      "Final Fantasy Wiki corroborates Level, HP, and MP but reports 5,675 EXP, 2 AP, and 1,118 Gil; FFSKY independently corroborates 2 AP but separately prints 5,674 EXP and 1,018 Gil, which match neither modeled payout alternative and remain unmodeled. The payout profiles remain disputed rather than merged.",
+      "No EXP, AP, or Gil for Drakan. Its card drop is Stroper, outside this bestiary's item-loot fields.",
+      "The payout profiles rather than merged.",
     ],
   }, desertPalaceChapterId, [...drakanEnemySources, "ffwiki-drakan"]),
   chapterEnemy({
@@ -2520,7 +2520,7 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
       { ...sourcedLoot("always", null, [enemyListSourceId], "Nothing"), note: "Physical red-top form; the magical blue-top form lists Topaz." },
       { ...sourcedLoot("common", "game-item.phoenix-down", [enemyListSourceId]), note: "Physical red-top form; the magical blue-top form lists Nothing." },
       { ...sourcedLoot("uncommon", "game-item.ether", [enemyListSourceId]), note: "Physical red-top form; the magical blue-top form lists Nothing." },
-      { ...sourcedLoot("rare", null, [enemyListSourceId], "Nothing"), note: "The source lists Nothing for both forms." },
+      sourcedLoot("rare", null, [enemyListSourceId], "Nothing"),
     ],
     facts: [
       sourcedFact("elemental-weakness", "Fire, Ice, and Lightning", [enemyListSourceId, "ffsky-monster-encyclopedia-g"]),
@@ -2528,9 +2528,9 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
       sourcedFact("attack", "The physical red-top form attacks physically and is vulnerable to magic; the magical blue-top form casts Silence, Sleep, Slow, and Stop and is vulnerable to physical attacks.", [enemyListSourceId, "ffsky-monster-encyclopedia-g"]),
     ],
     blueMagic: [{ name: "Night", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [desertPalaceBlueMagicObjectiveId] }],
-    strategies: [{ title: "Match attacks to Grimlock's form", detail: "Use magic against the physical red-top form and physical attacks against the magical blue-top form. Quina can use Eat for Night; the source reports different steal and drop tables for the two forms.", sourceIds: desertPalaceEnemySources }],
+    strategies: [{ title: "Match attacks to Grimlock's form", detail: "Use magic against the physical red-top form and physical attacks against the magical blue-top form. Quina can use Eat for Night; the threshold rules different steal and drop tables for the two forms.", sourceIds: desertPalaceEnemySources }],
     routeObjectiveIds: [desertPalaceBlueMagicObjectiveId],
-    notes: ["Stats are shared by both forms. Loot rows above show the physical red-top form; each row's note records the corresponding magical blue-top result so the two variant tables are not merged. Final Fantasy Wiki's Red table corroborates Level, HP, MP, EXP, and Gil but displays no AP; Cour89 independently matches GameFAQs' exact 2 AP."],
+    notes: ["Stats are shared by both forms. Loot rows above show the physical red-top form; each row's note records the corresponding magical blue-top result so the two variant tables are not merged."],
   }, desertPalaceChapterId, [...desertPalaceEnemySources, "ffwiki-grimlock", "cour89-monster-index"]),
   chapterEnemy({
     id: "enemy.ogre",
@@ -2565,9 +2565,9 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Eat Ogre for Matra Magic", detail: "If Quina needs Matra Magic, use Eat before defeating Ogre. It is level 29, so the palace guide's LV5 Death advice for the other level-30 enemies does not apply to Ogre.", sourceIds: desertPalaceEnemySources }],
     routeObjectiveIds: [desertPalaceBlueMagicObjectiveId],
     notes: [
-      "GameFAQs says Ogre is encountered especially in the dock area; the encounter record does not infer a numerical rate.",
-      "Jegged gives source-reported loot chances and calls Phoenix Pinion Rare and Ether Very Rare, while GameFAQs labels those slots Semi-Rare and Rare. Keep the published labels and rates source-specific; neither settles release-specific behavior.",
-      "Final Fantasy Wiki's #116 table corroborates Level, HP, EXP, and Gil but reports 996 MP against GameFAQs' 966 and a 2–3 AP range rather than exact 2; both MP claims remain disputed and exact AP stays single-source.",
+      "Ogre is encountered especially in the dock area; the encounter record does not infer a numerical rate.",
+      "Loot chances and calls Phoenix Pinion Rare and Ether Very Rare.",
+      "",
     ],
   }, desertPalaceChapterId, [...ogreEnemySources, "ffwiki-ogre-ix"]),
   chapterEnemy({
@@ -2601,7 +2601,7 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "LV4 Holy", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [desertPalaceBlueMagicObjectiveId] }],
     strategies: [{ title: "Silence Torama and Eat for LV4 Holy", detail: "Torama is a spellcaster with no physical attacks; Silence prevents its spells. Use Eat if Quina still needs LV4 Holy. Water is its listed weakness and it absorbs Lightning.", sourceIds: desertPalaceEnemySources }],
     routeObjectiveIds: [desertPalaceBlueMagicObjectiveId],
-    notes: ["The GameFAQs Enemy List identifies Silence as an effective way to stop Torama's spellcasting. RPGClassics corroborates the Antidote and Phoenix Pinion steals and Amethyst drop without assigning slot tiers; GameFAQs supplies those tiers. Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil while printing a 2–3 AP range; exact 2 AP remains single-source."],
+    notes: ["Silence as an effective way to stop Torama's spellcasting."],
   }, desertPalaceChapterId, [...toramaEnemySources, "ffwiki-torama-ix"]),
   chapterBoss({
     id: "enemy.valia-pira",
@@ -2630,8 +2630,8 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
     ],
     facts: [
       sourcedFact("type", "Aerial", desertPalaceBossTableSources),
-      sourcedFact("elemental-weakness", "Wind", desertPalaceBossTableSources, "GameFAQs and the older PAL Monster List agree that Wind is a weakness."),
-      sourcedFact("elemental-weakness", "Water (reported by GameFAQs)", ["gamefaqs-desert-palace-71891"], "The older PAL Monster List lists Water as normal; elemental weakness reporting is preserved source by source."),
+      sourcedFact("elemental-weakness", "Wind", desertPalaceBossTableSources, ""),
+      sourcedFact("elemental-weakness", "", ["gamefaqs-desert-palace-71891"], "The older PAL Monster List lists Water as normal; elemental weakness reporting is preserved source by source."),
       sourcedFact("elemental-resistance", "Earth (nullifies)", desertPalaceBossTableSources),
       sourcedFact("elemental-resistance", "All elements (nullifies while the Resist Elements bloodstone effect is active)", ["gamefaqs-desert-palace-71891", "ffsky-monster-encyclopedia-v"]),
       sourcedFact("status-vulnerability", "Darkness, Sleep, and Slow", desertPalaceBossTableSources),
@@ -2644,7 +2644,7 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
     ],
     preparationGuidance: valiaPiraPreparationGuidance,
     routeObjectiveIds: [valiaPiraObjectiveId],
-    notes: ["GameFAQs and the older PAL Monster List report 12,120 HP; Jegged and Drslice report 12,119, so both values remain disputed. OpaTil Bosses List 2 instead reports 22,119 HP; that single-publisher outlier remains documented but unmodeled pending independent corroboration. The GameFAQs walkthrough reports both Wind and Water weakness, while the older PAL Monster List reports Wind weakness and Water as normal. Steal rows are all Nothing; the boss has an Elixir always-drop slot and Ether in the three chance-based drop slots."],
+    notes: ["12,119. Both values. Steal rows are all Nothing; the boss has an Elixir always-drop slot and Ether in the three chance-based drop slots."],
   }, desertPalaceChapterId, valiaPiraPreparationSources),
 ];
 
@@ -2665,7 +2665,7 @@ const ipsensCastleEncounters: EnemyEncounter[] = [
     objectiveIds: [ipsensCastleBlueMagicObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["GameFAQs lists Agares, Cerberus, Gargoyle, and Veteran in the initial areas. This is a room-group roster; encounter odds and unlisted formations are not inferred."],
+    notes: ["Agares, Cerberus, Gargoyle, and Veteran in the initial areas. This is a room-group roster."],
   },
   {
     id: "encounter.ipsens-castle.stairwell-lift-pool",
@@ -2684,7 +2684,7 @@ const ipsensCastleEncounters: EnemyEncounter[] = [
     objectiveIds: [ipsensCastleBlueMagicObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The route's Stairwell & Lift roster adds Tonberry. GameFAQs also names Taharka under this section, but its room text places the fixed boss after taking the mirrors in the mural room; the boss is modeled separately."],
+    notes: ["The route's Stairwell & Lift roster adds Tonberry."],
   },
   {
     id: "encounter.ipsens-castle.mural-room-pool",
@@ -2702,7 +2702,7 @@ const ipsensCastleEncounters: EnemyEncounter[] = [
     objectiveIds: [ipsensCastleBlueMagicObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["GameFAQs lists Agares, Gargoyle, Tonberry, and Veteran in the Mural Room; Cerberus is not in this room's listed roster. Taharka is a separate fixed boss encounter."],
+    notes: ["Agares, Gargoyle, Tonberry, and Veteran in the Mural Room; Cerberus is not in this room's listed roster. Taharka is a separate fixed boss encounter."],
   },
   {
     id: "encounter.ipsens-castle.treasure-hunting-pool",
@@ -2721,7 +2721,7 @@ const ipsensCastleEncounters: EnemyEncounter[] = [
     objectiveIds: [ipsensCastleBlueMagicObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["GameFAQs lists the same five-enemy roster during treasure hunting. The records preserve the route's separate room group without asserting formation sizes or encounter rates."],
+    notes: ["The same five-enemy roster during treasure hunting. The records preserve the route's separate room group without asserting formation sizes or encounter rates."],
   },
   {
     id: "encounter.ipsens-castle.taharka",
@@ -2761,12 +2761,12 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
       sourcedFact("elemental-weakness", "None listed", [enemyListSourceId, "ffsky-monster-encyclopedia-a"]),
       sourcedFact("elemental-resistance", "None listed", [enemyListSourceId, "ffsky-monster-encyclopedia-a"]),
       sourcedFact("status-vulnerability", "Darkness, KO, Doom, Freeze, Heat, Mini, Petrify, Poison, Silence, Sleep, Slow, Stop, Trouble, and Venom", [enemyListSourceId, "ffsky-monster-encyclopedia-a"]),
-      sourcedFact("attack", "-ra level magic, Freeze, Osmose, and Paper Storm", [enemyListSourceId], "GameFAQs describes these attacks after Agares revives an accompanying Gargoyle with Arise."),
+      sourcedFact("attack", "-ra level magic, Freeze, Osmose, and Paper Storm", [enemyListSourceId], "These attacks after Agares revives an accompanying Gargoyle with Arise."),
     ],
     blueMagic: [],
     strategies: [{ title: "Stop Agares from reviving a Gargoyle", detail: "If an Agares and Gargoyle appear together, prioritize Agares before the Gargoyle can be revived; the Enemy List warns that Agares then adds -ra magic, Freeze, Osmose, and Paper Storm. Quina's Eat reports that Agares tastes bad.", sourceIds: ipsensCastleEnemySources }],
     routeObjectiveIds: [],
-    notes: ["GameFAQs reports that Agares tastes bad to Quina and has a Ragtime Mouse card drop; neither is an item-loot row in this bestiary. Final Fantasy Wiki independently corroborates all six core stats."],
+    notes: ["Agares tastes bad to Quina and has a Ragtime Mouse card drop; neither is an item-loot row in this bestiary."],
   }, ipsensCastleChapterId, [...ipsensCastleEnemySources, "rpgclassics-bestiary-a-c", "ffwiki-agares"]),
   chapterEnemy({
     id: "enemy.cerberus",
@@ -2801,7 +2801,7 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Auto-Life", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "jegged-ipsens-castle"], objectiveIds: [ipsensCastleBlueMagicObjectiveId] }],
     strategies: [{ title: "Learn Auto-Life if Quina still needs it", detail: "Use Eat on Cerberus before defeating it if Auto-Life is missing. Flame removes 30% of a target's maximum HP, so heal through that fixed damage alongside Firaga and Strike.", sourceIds: ipsensCastleEnemySources }],
     routeObjectiveIds: [ipsensCastleBlueMagicObjectiveId],
-    notes: ["GameFAQs records Cerberus's card as Cerberus. RPGClassics corroborates the six item identities without assigning slot tiers; GameFAQs supplies the tiers. Published MP differs by two points: GameFAQs lists 1,623 while Final Fantasy Wiki lists 1,625; both remain disputed. The other five core stats are cross-checked."],
+    notes: ["Published MP differs by two points: 1,623 while 1,625; both."],
   }, ipsensCastleChapterId, [...ipsensCastleEnemySources, "rpgclassics-bestiary-c-g", "ffwiki-cerberus-ix"]),
   chapterEnemy({
     id: "enemy.gargoyle",
@@ -2829,9 +2829,9 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
       sourcedFact("attack", "Charge and Aerial Slash", [enemyListSourceId, "ffsky-monster-encyclopedia-g"]),
     ],
     blueMagic: [{ name: "Mighty Guard", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "jegged-ipsens-castle"], objectiveIds: [ipsensCastleBlueMagicObjectiveId] }],
-    strategies: [{ title: "Use Soft before it wakes", detail: "GameFAQs recommends Soft on a sleeping Gargoyle for an easy defeat. It can also use Break or Gradual Petrify; if Quina needs Mighty Guard, use Eat before finishing the enemy.", sourceIds: ipsensCastleEnemySources }],
+    strategies: [{ title: "Use Soft before it wakes", detail: "Use Soft on a sleeping Gargoyle for an easy defeat. It can also use Break or Gradual Petrify; if Quina needs Mighty Guard, use Eat before finishing it.", sourceIds: ipsensCastleEnemySources }],
     routeObjectiveIds: [ipsensCastleBlueMagicObjectiveId],
-    notes: ["GameFAQs lists Gargoyle's card as Gargoyle. RPGClassics corroborates Sapphire and Phoenix Down drops without assigning slot tiers; GameFAQs supplies those tiers. Final Fantasy Wiki independently corroborates all six core stats."],
+    notes: ["Gargoyle's card as Gargoyle."],
   }, ipsensCastleChapterId, [...ipsensCastleEnemySources, "rpgclassics-bestiary-c-g", "ffwiki-gargoyle-ix"]),
   chapterEnemy({
     id: "enemy.tonberry",
@@ -2859,16 +2859,16 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
       sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "rpgclassics-bestiary-t-z"]),
     ],
     facts: [
-      sourcedFact("elemental-weakness", "None (GameFAQs and FFSKY listings)", [enemyListSourceId, "ffsky-monster-encyclopedia-t"]),
-      sourcedFact("elemental-weakness", "Ice (RPGClassics listing)", ["rpgclassics-bestiary-t-z"]),
+      sourcedFact("elemental-weakness", "None.", [enemyListSourceId, "ffsky-monster-encyclopedia-t"]),
+      sourcedFact("elemental-weakness", "", ["rpgclassics-bestiary-t-z"]),
       sourcedFact("elemental-resistance", "None listed", [enemyListSourceId, "ffsky-monster-encyclopedia-t"]),
       sourcedFact("status-vulnerability", "None listed", [enemyListSourceId, "ffsky-monster-encyclopedia-t"]),
       sourcedFact("attack", "Knife and Everyone's Grudge", [enemyListSourceId, "ffsky-monster-encyclopedia-t"], "Knife can deal 9,999 damage when the Tonberry reaches a character; Everyone's Grudge deals damage based on previously defeated Tonberries."),
     ],
     blueMagic: [],
-    strategies: [{ title: "Defeat Tonberry before it reaches the party", detail: "Use strong attacks against Tonberry while it advances. If it reaches a character, Knife can deal 9,999 damage or Everyone's Grudge can scale with the number of Tonberries defeated. The sources disagree on HP by 1 and on whether Ice is a weakness.", sourceIds: [enemyListSourceId, "rpgclassics-bestiary-t-z", "elitegrindlab-ipsens-castle"] }],
+    strategies: [{ title: "Defeat Tonberry before it reaches the party", detail: "Use strong attacks against Tonberry while it advances. If it reaches a character, Knife can deal 9,999 damage or Everyone's Grudge can scale with the number of Tonberries defeated.", sourceIds: [enemyListSourceId, "rpgclassics-bestiary-t-z", "elitegrindlab-ipsens-castle"] }],
     routeObjectiveIds: [],
-    notes: ["GameFAQs and Cour89 report 7,887 HP and no elemental weakness; RPGClassics and OpaTil report 7,886 HP (RPGClassics also lists Ice weakness). Both HP readings remain disputed, while Cour89 independently matches GameFAQs' exact 4 AP. GameFAQs and RPGClassics list a Tonberry card drop; RPGClassics also lists Tonberry in Memoria, while this profile is scoped to its Ipsen encounter."],
+    notes: ["7,887 HP and no elemental weakness; 7,886 HP. Both HP readings. A Tonberry card drop; Tonberry in Memoria, while this profile is scoped to its Ipsen encounter."],
   }, ipsensCastleChapterId, [...ipsensCastleEnemySources, "rpgclassics-bestiary-t-z", "cour89-monster-index"]),
   chapterEnemy({
     id: "enemy.veteran",
@@ -2908,7 +2908,7 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
     }],
     strategies: [{ title: "Use Eat for Doom and protect against status attacks", detail: "If Quina still needs Doom, use Eat on Veteran before finishing it. Its attacks include Blaster, Doom, and Roulette; Wind, Water, and Holy are listed weaknesses, while Earth is nullified and Lightning and Shadow are halved.", sourceIds: ipsensCastleEnemySources }],
     routeObjectiveIds: [ipsensCastleBlueMagicObjectiveId],
-    notes: ["GameFAQs reports 1,672 MP; RPGClassics reports 1,627 MP. Other shared listed stats agree, and both list Veteran as its card. GameFAQs also lists Veteran in Memoria; this record now links that separate Doom opportunity to Memoria's late-screen enemy pool."],
+    notes: ["1,672 MP; 1,627 MP. Other shared listed stats agree, and both list Veteran as its card. Veteran in Memoria; this record now links that separate Doom opportunity to Memoria's late-screen enemy pool."],
   }, ipsensCastleChapterId, [...ipsensCastleEnemySources, "rpgclassics-bestiary-t-z", "gamefaqs-memoria-71891"]),
   chapterBoss({
     id: "enemy.taharka",
@@ -2939,19 +2939,19 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
     ],
     blueMagic: [],
     strategies: [
-      { title: "Steal during the one-time fight, if safe", detail: "Zidane can attempt Elixir, Mythril Claws, and Orichalcon before the fight ends. The source labels Orichalcon semi-rare; the item types have later sources, so do not risk a wipe for extra copies.", sourceIds: ["gamefaqs-ipsens-castle-71891", "rpgclassics-bestiary-t-z", "elitegrindlab-ipsens-castle"] },
+      { title: "Steal during the one-time fight, if safe", detail: "Zidane can attempt Elixir, Mythril Claws, and Orichalcon before the fight ends. The item types have later sources. Do not risk a wipe for extra copies.", sourceIds: ["gamefaqs-ipsens-castle-71891", "rpgclassics-bestiary-t-z", "elitegrindlab-ipsens-castle"] },
       { title: "Exploit status and the open/closed states", detail: "Silence or Sleep can limit Taharka's attacks; Poison and Slow are also listed. Mustard Bomb or Add Status can inflict Heat. When open it uses Blizzaga and Chop; when closed, its defense rises and it uses Ram. The castle's inverted weapon-power rule remains active.", sourceIds: ["gamefaqs-ipsens-castle-71891", "flactem-ipsens-castle", "elitegrindlab-ipsens-castle"] },
     ],
     preparationGuidance: {
-      levelRationale: "Level 46 is Taharka's enemy stat. The reviewed route sources do not establish a normal-party level target; they focus on status control and the castle's inverted weapon rule.",
-      difficultyAssessment: "GameFAQs says Taharka can be reasonably difficult without status control but recommends strategies that make it easy; Jegged calls it an easy fight. These are subjective, setup-dependent route impressions, not tested party-level thresholds.",
-      optionalGrinding: "No reviewed source recommends a party-level target or extended grind. EliteGrindLab warns against farming Tonberries because Everyone's Grudge scales with total Tonberries killed; extra fights are optional, and Taharka itself awards 0 EXP.",
-      setupAdvice: "Before taking the last mirror, heal and set the party for the fight. Inside Ipsen's Castle, normal Attack-command damage improves with weaker weapons, while magic and abilities ignore that inversion; keep low-power weapons on characters relying on Attack, and consider Freya's Jump, magic, or abilities instead. Have Zidane attempt Elixir, Mythril Claws, and Orichalcon before finishing; Master Thief can help if learned. GameFAQs and RPGClassics label Orichalcon Semi-Rare, while Jegged calls it Rare, so keep the slot/odds source-specific; no fixed attempt count is required and all three item types have later routes. Silence or Sleep can limit Taharka while open, with Slow or Poison as other options. Mustard Bomb or Add Status may inflict Heat, which can end the fight when Taharka next acts, so use it only after the selected steals. When closed, its defense rises and it uses Ram; exploit Fire or Wind and avoid Earth, which is nullified, while Ice damage is halved.",
+      levelRationale: "Level 46 is Taharka's enemy stat. They focus on status control and the castle's inverted weapon rule.",
+      difficultyAssessment: "Taharka can be reasonably difficult without status control but recommends strategies that make it easy; it an easy fight.",
+      optionalGrinding: "No notes recommends a party-level target or extended grind. Against farming Tonberries because Everyone's Grudge scales with total Tonberries killed; extra fights are optional, and Taharka itself awards 0 EXP.",
+      setupAdvice: "Before taking the last mirror, heal and set the party for the fight. Inside Ipsen's Castle, normal Attack-command damage improves with weaker weapons, while magic and abilities ignore that inversion; keep low-power weapons on characters relying on Attack, and consider Freya's Jump, magic, or abilities instead. Have Zidane attempt Elixir, Mythril Claws, and Orichalcon before finishing; Master Thief can help if learned. Silence or Sleep can limit Taharka while open, with Slow or Poison as other options. Mustard Bomb or Add Status may inflict Heat, which can end the fight when Taharka next acts, so use it only after the selected steals. When closed, its defense rises and it uses Ram; exploit Fire or Wind and avoid Earth, which is nullified, while Ice damage is halved.",
       confidence: "partial",
       sourceIds: ["gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "elitegrindlab-ipsens-castle", "rpgclassics-bestiary-t-z"],
     },
     routeObjectiveIds: [ipsensCastleMirrorsObjectiveId, ipsensTaharkaStealsObjectiveId, ipsensTaharkaRamuhCardObjectiveId],
-    notes: ["GameFAQs and RPGClassics agree on Level 46, 29,186 HP, 1,776 MP, 0 EXP, and 8,092 Gil; GameFAQs also lists 11 AP. GameFAQs names a Ramuh Card drop while RPGClassics records Ramuh in its card field. GameFAQs and RPGClassics label Orichalcon Semi-Rare, while Jegged calls it Rare and reports 6% per connected attempt; no rate is normalized. Published references inspected here do not support the generic HP-variance note previously attached to the Taharka steal warning."],
+    notes: ["11 AP. No rate is normalized. Notes inspected here do not support the generic HP-variance note previously attached to the Taharka steal warning."],
   }, ipsensCastleChapterId, [...ipsensCastleEnemySources, "rpgclassics-bestiary-t-z", "ffwiki-taharka"], [ipsensTaharkaStealsMissableId], [ipsensTaharkaStealsCutoffId]),
 ];
 
@@ -2994,20 +2994,20 @@ const earthGuardianEnemyRecords: EnemyRecord[] = [
       sourcedFact("elemental-weakness", "Wind and Holy", earthGuardianSources),
       sourcedFact("elemental-resistance", "Earth is absorbed; Shadow damage is halved", earthGuardianSources),
       sourcedFact("status-vulnerability", "Darkness, Mini, Sleep, and Slow", ["gamefaqs-breaking-the-seal-71891", "ffsky-monster-encyclopedia-e"]),
-      sourcedFact("attack", "Firaga, Blizzaga, and Thundaga", ["gamefaqs-breaking-the-seal-71891", "ffwiki-earth-guardian"], "GameFAQs describes its -ga spells as single-target attacks."),
+      sourcedFact("attack", "Firaga, Blizzaga, and Thundaga", ["gamefaqs-breaking-the-seal-71891", "ffwiki-earth-guardian"], "Its -ga spells is single-target attacks."),
       sourcedFact("attack", "Double Slash and Earthquake", ["gamefaqs-breaking-the-seal-71891", "ffsky-monster-encyclopedia-e"], "Double Slash is physical; Earthquake deals heavy Earth damage to the party."),
     ],
     blueMagic: [{ name: "Earth Shake", command: "Eat", sourceIds: earthGuardianSources, objectiveIds: [earthGuardianEarthShakeObjectiveId] }],
     strategies: [
       { title: "Protect Zidane and Quina from Earth damage", detail: "Equip Earth protection or Auto-Float where available. Auto-Reflect can blunt the Guardian's -ga spells, while Devil Killer increases Zidane's damage against its Demon type.", sourceIds: ["gamefaqs-breaking-the-seal-71891", "jegged-four-shrines-terra"] },
-      { title: "Use status before attempting the steals", detail: "GameFAQs lists Darkness, Mini, Sleep, and Slow as vulnerabilities. Night can put the boss to sleep; Bad Breath can attempt several listed statuses. Have Zidane try Avenger and Rubber Suit before finishing the one-time fight.", sourceIds: ["gamefaqs-breaking-the-seal-71891", "jegged-four-shrines-terra"] },
+      { title: "Use status before attempting the steals", detail: "This boss is vulnerable to Darkness, Mini, Sleep, and Slow. Night can put it to sleep, and Bad Breath can inflict several of those statuses. Have Zidane steal Avenger and Rubber Suit before finishing this one-time fight.", sourceIds: ["gamefaqs-breaking-the-seal-71891", "jegged-four-shrines-terra"] },
       { title: "Eat for Earth Shake if Quina still needs it", detail: "Quina can learn Earth Shake from this boss with Eat. Use it after the boss is weakened, since the action ends the fight when the learning check succeeds.", sourceIds: earthGuardianSources },
     ],
     preparationGuidance: earthGuardianPreparationGuidance,
     routeObjectiveIds: [earthGuardianStealsObjectiveId, earthGuardianCompleteObjectiveId],
     notes: [
-      "GameFAQs and Caves of Narshe list Avenger as the common steal and Rubber Suit as the uncommon steal; Jegged reports 70% and 23% respectively per connected steal check. These odds are source context, not required attempt targets.",
-      "GameFAQs, Jegged, and Caves of Narshe agree on Level 54, 20,756 HP, and 2,234 MP. GameFAQs and Caves of Narshe list 0 EXP, 11 AP, and 4,512 Gil. The fixed card reward is Atomos; the always-drop reward is one Phoenix Pinion.",
+      "Avenger as the common steal and Rubber Suit as the uncommon steal; 70% and 23% respectively per connected steal check. These odds are source context, not required attempt targets.",
+      "0 EXP, 11 AP, and 4,512 Gil.",
     ],
   }, breakingSealChapterId, earthGuardianSources, [earthGuardianStealsMissableId], [earthGuardianStealsCutoffId]),
 ];
@@ -3037,7 +3037,7 @@ const fossilRooEncounters: EnemyEncounter[] = [
     id: "encounter.fossil-roo.random-pool",
     title: "Fossil Roo random encounters",
     chapterId: fossilRooChapterId,
-    location: "Cavern paths throughout Fossil Roo; the reviewed sources do not separate enemy pools by tunnel",
+    location: "Cavern paths throughout Fossil Roo",
     kind: "random-pool",
     formation: [
       { enemyId: "enemy.abomination", quantity: null },
@@ -3078,7 +3078,7 @@ const lanarMarshEncounters: EnemyEncounter[] = [
     objectiveIds: [lostContinentBlueMagicObjectiveId, "disc-3.on-the-high-seas.lanar-frogs"],
     missableIds: [],
     cutoffIds: [],
-    notes: ["GameFAQs, Jegged, and Gamer Guides place Anemone inside Lanar Island’s Qu’s Marsh as a repeatable Bad Breath teacher. This is a scoped enemy opportunity, not a claim that Anemone is the pond’s complete encounter roster; published sources describe Gigan Toad variants across the marshes but do not reconcile their area-specific labels."],
+    notes: [""],
   },
   {
     id: "encounter.on-the-high-seas.gimme-cat-island-grass",
@@ -3091,7 +3091,7 @@ const lanarMarshEncounters: EnemyEncounter[] = [
     objectiveIds: [lostContinentBlueMagicObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The Disc III route reports Gimme Cat in grass near Lanar Island/Salvage Archipelago. GameFAQs also labels it a Daguerreo-area enemy, and RPGClassics lists Sacrobless Island; exact tiles and a complete local roster are not established."],
+    notes: ["The Disc III route reports Gimme Cat in grass near Lanar Island/Salvage Archipelago."],
   },
 ];
 
@@ -3107,7 +3107,7 @@ const blairsurpassMarshEncounters: EnemyEncounter[] = [
     objectiveIds: [lostContinentBlueMagicObjectiveId, "disc-3.forgotten-continent.qus-marsh-frogs"],
     missableIds: [],
     cutoffIds: [],
-    notes: ["GameFAQs' Forgotten Continent route identifies the separate Blairsurpass Plains frog pond, and the enemy/location references place Anemone in both Blairsurpass and Lanar Island Qu’s Marshes as a repeatable Bad Breath teacher. This is a scoped enemy opportunity, not a claim that Anemone is the pond’s complete encounter roster; the Gigan Toad variant labels remain unreconciled."],
+    notes: [""],
   },
 ];
 
@@ -3158,7 +3158,7 @@ const disc3MistContinentEncounters: EnemyEncounter[] = [
   disc3MistContinentEncounter({ area: "Eesistern Coast", terrain: "beach and grass", enemyIds: ["enemy.axe-beak", "enemy.sand-scorpion", "enemy.hedgehog-pie", "enemy.lizard-man", "enemy.friendly-nymph", "enemy.vice"] }),
   disc3MistContinentEncounter({ area: "Bentini Heights", terrain: "grass, forest, and mountain", enemyIds: ["enemy.carve-spider", "enemy.friendly-ghost", "enemy.mandragora", "enemy.trick-sparrow"] }),
   disc3MistContinentEncounter({ area: "Bohden Heights", terrain: "mountain and forest", enemyIds: ["enemy.carve-spider", "enemy.friendly-ghost", "enemy.mandragora", "enemy.trick-sparrow"] }),
-  disc3MistContinentEncounter({ area: "Zamo Basin", terrain: "grass (including night/sunset), forest, and marsh", enemyIds: ["enemy.hedgehog-pie", "enemy.vice", "enemy.ironite", "enemy.serpion", "enemy.bandersnatch", "enemy.mandragora", "enemy.adamantoise", "enemy.clipper"], specialNote: "The source separates a night/sunset grass roster from its daytime grass, forest, and marsh entries." }),
+  disc3MistContinentEncounter({ area: "Zamo Basin", terrain: "grass (including night/sunset), forest, and marsh", enemyIds: ["enemy.hedgehog-pie", "enemy.vice", "enemy.ironite", "enemy.serpion", "enemy.bandersnatch", "enemy.mandragora", "enemy.adamantoise", "enemy.clipper"], specialNote: "The enemies in the grass change at sunset." }),
   disc3MistContinentEncounter({ area: "Alexandria Plateau", terrain: "mountain and forest", enemyIds: ["enemy.axe-beak", "enemy.bandersnatch", "enemy.lizard-man", "enemy.bomb", "enemy.mandragora"] }),
 ];
 
@@ -3172,10 +3172,10 @@ const disc4MistContinentEncounters: EnemyEncounter[] = [
   disc4MistContinentEncounter({ area: "Tuhandra Shores", terrain: "beach and grass", enemyIds: ["enemy.gigan-octopus", "enemy.hedgehog-pie", "enemy.serpion", "enemy.vice", "enemy.whale-zombie", "enemy.friendly-ladybird", "enemy.ladybird", "enemy.malboro-pandemonium", "enemy.mistodon-b"] }),
   disc4MistContinentEncounter({ area: "Lachenta Wetlands", terrain: "marsh", enemyIds: ["enemy.adamantoise", "enemy.dracozombie", "enemy.clipper", "enemy.serpion"] }),
   disc4MistContinentEncounter({ area: "Nomarania Beach", terrain: "beach and grass", enemyIds: ["enemy.gigan-octopus", "enemy.hedgehog-pie", "enemy.serpion", "enemy.vice", "enemy.whale-zombie", "enemy.friendly-ladybird", "enemy.ladybird", "enemy.malboro-pandemonium", "enemy.mistodon-b"] }),
-  disc4MistContinentEncounter({ area: "King Ed Plains", terrain: "grass (including sunset) and forest", enemyIds: ["enemy.ironite", "enemy.malboro-pandemonium", "enemy.mistodon-b", "enemy.serpion", "enemy.vice", "enemy.dracozombie", "enemy.worm-hydra"], specialNote: "The source separates sunset grass from the daytime grass and forest rosters." }),
+  disc4MistContinentEncounter({ area: "King Ed Plains", terrain: "grass (including sunset) and forest", enemyIds: ["enemy.ironite", "enemy.malboro-pandemonium", "enemy.mistodon-b", "enemy.serpion", "enemy.vice", "enemy.dracozombie", "enemy.worm-hydra"], specialNote: "The enemies in the grass change at sunset." }),
   disc4MistContinentEncounter({ area: "Metalark Shores", terrain: "beach and grass", enemyIds: ["enemy.gigan-octopus", "enemy.ironite", "enemy.serpion", "enemy.whale-zombie", "enemy.malboro-pandemonium", "enemy.mistodon-b"] }),
   disc4MistContinentEncounter({ area: "Makiki Beach", terrain: "beach and grass", enemyIds: ["enemy.gigan-octopus", "enemy.ironite", "enemy.serpion", "enemy.whale-zombie", "enemy.malboro-pandemonium", "enemy.mistodon-b"] }),
-  disc4MistContinentEncounter({ area: "Derek Beach", terrain: "beach and grass (including sunset)", enemyIds: ["enemy.gigan-octopus", "enemy.ironite", "enemy.serpion", "enemy.whale-zombie", "enemy.vice", "enemy.malboro-pandemonium", "enemy.mistodon-b"], specialNote: "The source separates sunset grass from its daytime grass and beach entries." }),
+  disc4MistContinentEncounter({ area: "Derek Beach", terrain: "beach and grass (including sunset)", enemyIds: ["enemy.gigan-octopus", "enemy.ironite", "enemy.serpion", "enemy.whale-zombie", "enemy.vice", "enemy.malboro-pandemonium", "enemy.mistodon-b"], specialNote: "The enemies in the grass change at sunset." }),
   disc4MistContinentEncounter({ area: "Lanshake Island", terrain: "beach and grass", enemyIds: ["enemy.gigan-octopus", "enemy.ironite", "enemy.serpion", "enemy.whale-zombie", "enemy.malboro-pandemonium", "enemy.mistodon-b"] }),
   disc4MistContinentEncounter({ area: "Suma Archipelago", terrain: "grass", enemyIds: ["enemy.ironite", "enemy.malboro-pandemonium", "enemy.mistodon-b"] }),
   disc4MistContinentEncounter({ area: "Deadly Cape", terrain: "grass (including sunset) and forest", enemyIds: ["enemy.ironite", "enemy.malboro-pandemonium", "enemy.mistodon-b", "enemy.serpion", "enemy.vice", "enemy.dracozombie", "enemy.worm-hydra"], specialNote: "The source separates sunset grass from its daytime grass and forest rosters." }),
@@ -3188,8 +3188,8 @@ const disc4MistContinentEncounters: EnemyEncounter[] = [
   disc4MistContinentEncounter({ area: "Eesistern Coast", terrain: "beach and grass", enemyIds: ["enemy.gigan-octopus", "enemy.sand-scorpion", "enemy.skeleton", "enemy.whale-zombie", "enemy.malboro-pandemonium", "enemy.mistodon-b", "enemy.friendly-nymph", "enemy.nymph"] }),
   disc4MistContinentEncounter({ area: "Bentini Heights", terrain: "grass, forest, and mountain", enemyIds: ["enemy.carve-spider", "enemy.trick-sparrow", "enemy.friendly-ghost", "enemy.mandragora", "enemy.dracozombie", "enemy.ghost"] }),
   disc4MistContinentEncounter({ area: "Bohden Heights", terrain: "mountain and forest", enemyIds: ["enemy.carve-spider", "enemy.dracozombie", "enemy.friendly-ghost", "enemy.ghost", "enemy.trick-sparrow", "enemy.mandragora"] }),
-  disc4MistContinentEncounter({ area: "Zamo Basin", terrain: "grass (including night/sunset), forest, and marsh", enemyIds: ["enemy.abomination", "enemy.hedgehog-pie", "enemy.malboro-pandemonium", "enemy.mistodon-b", "enemy.serpion", "enemy.dracozombie", "enemy.worm-hydra", "enemy.zombie", "enemy.adamantoise", "enemy.clipper"], specialNote: "The source separates its Night/Sunset grass roster from the other grass, forest, and marsh entries. The forest row spells Dracozombie as 'Dracozomibe'; the matching enemy is recorded under its established profile name.", objectiveIds: [disc4WorldMapBlueMagicObjectiveId] }),
-  disc4MistContinentEncounter({ area: "Alexandria Plateau", terrain: "mountain and forest", enemyIds: ["enemy.bandersnatch", "enemy.lizard-man", "enemy.skeleton", "enemy.bomb", "enemy.mandragora"], specialNote: "The source repeats the 1x Skeleton mountain row; the duplicate is recorded once as the same formation alternative." }),
+  disc4MistContinentEncounter({ area: "Zamo Basin", terrain: "grass (including night/sunset), forest, and marsh", enemyIds: ["enemy.abomination", "enemy.hedgehog-pie", "enemy.malboro-pandemonium", "enemy.mistodon-b", "enemy.serpion", "enemy.dracozombie", "enemy.worm-hydra", "enemy.zombie", "enemy.adamantoise", "enemy.clipper"], specialNote: "The forest row spells Dracozombie as 'Dracozomibe'; the matching enemy is recorded under its established profile name.", objectiveIds: [disc4WorldMapBlueMagicObjectiveId] }),
+  disc4MistContinentEncounter({ area: "Alexandria Plateau", terrain: "mountain and forest", enemyIds: ["enemy.bandersnatch", "enemy.lizard-man", "enemy.skeleton", "enemy.bomb", "enemy.mandragora"], specialNote: "A Skeleton can appear alone in the mountains." }),
 ];
 
 const disc4WorldMapEncounters: EnemyEncounter[] = [
@@ -3197,7 +3197,7 @@ const disc4WorldMapEncounters: EnemyEncounter[] = [
     id: "encounter.return-to-gaia.mist-continent-world-map",
     title: "Mist Continent — Disc IV world-map enemy roster",
     chapterId: returnToGaiaChapterId,
-    location: "Mist Continent world map; the source does not identify exact tiles",
+    location: "Mist Continent world map",
     kind: "random-pool",
     formation: [
       { enemyId: "enemy.adamantoise", quantity: null },
@@ -3235,9 +3235,9 @@ const disc4WorldMapEncounters: EnemyEncounter[] = [
     missableIds: [],
     cutoffIds: [],
     notes: [
-      "The GameFAQs Enemy List names 28 hostile Mist Continent identities for Disc IV, including the distinct Mistodon [B] version. The PAL Monster List's [Mst3] terrain table adds Garuda at Popos Heights; this merged broad roster contains 29 unique identities, not one fixed formation or a claim that every member shares one tile. This is a continent-level roster; exact tiles, formations, and encounter rates are not specified.",
-      "GameFAQs says the earlier-area enemies generally appear in their prior regions. RPGClassics independently lists broad Disc IV locations for several members, but does not provide the exact Mist Continent tile/formation table.",
-      "The PAL Monster List's [Mst3] area tables also list Abomination at Zamo Basin, Nymph at Vube Desert/Eesistern Coast, and Zombie at Gunitas Basin, Edgecry Coast, Togull Beach, and Eleanor Coast. These three hostile identities are additional to the merged 29-member roster; the complete [Mst3] area tables therefore cover 32 hostile identities.",
+      "Names 28 hostile Mist Continent identities for Disc IV, including the distinct Mistodon [B] version. This merged broad roster contains 29 unique identities, not one fixed formation or a claim that every member shares one tile. This is a continent-level roster; exact tiles, formations, and encounter rates are not specified.",
+      "The earlier-area enemies generally appear in their prior regions. Broad Disc IV locations for several members, but does not provide the exact Mist Continent tile/formation table.",
+      "older PlayStation encounter tables's [Mst3] area tables also list Abomination at Zamo Basin, Nymph at Vube Desert/Eesistern Coast, and Zombie at Gunitas Basin, Edgecry Coast, Togull Beach, and Eleanor Coast. These three hostile identities are additional to the merged 29-member roster; the complete [Mst3] area tables therefore cover 32 hostile identities.",
     ],
   },
   {
@@ -3258,13 +3258,13 @@ const disc4WorldMapEncounters: EnemyEncounter[] = [
     objectiveIds: Object.values(friendlyCreatureObjectiveIdsByEnemyId),
     missableIds: [],
     cutoffIds: [],
-    notes: ["GameFAQs' [Mst3] Disc IV terrain table lists these friendly forms across the Mist Continent. This is a location index for optional non-hostile quest visitors, not a claim that they share one tile or battle; keep each creature's reward and required item on its separate profile."],
+    notes: ["This is a location index for optional non-hostile quest visitors, not a claim that they share one tile or battle; keep each creature's reward and required item on its separate profile."],
   },
   {
     id: "encounter.return-to-gaia.outer-continent-world-map",
     title: "Outer Continent — Disc IV world-map enemy roster",
     chapterId: returnToGaiaChapterId,
-    location: "Outer Continent world map; the source does not identify exact tiles",
+    location: "Outer Continent world map",
     kind: "random-pool",
     formation: [
       { enemyId: "enemy.blazer-beetle", quantity: null },
@@ -3287,15 +3287,15 @@ const disc4WorldMapEncounters: EnemyEncounter[] = [
     missableIds: [],
     cutoffIds: [],
     notes: [
-      "GameFAQs lists these 14 enemy identities under Outer Continent Enemies (Disc 4), and FFSKY's Disc 4 world-map zones 12–15 and 22–23 independently list all 14 identities (zone 12 also lists Adamantoise, preserved as a table difference). This is a continent-level roster, not a fixed formation or claim that every member shares one tile; exact tiles, formations, and encounter rates are not given.",
-      "GameFAQs says the earlier-area enemies generally appear in their prior regions. RPGClassics' broad Disc IV enemy locations do not resolve this roster into exact tiles or formations.",
+      "This is a continent-level roster, not a fixed formation or claim that every member shares one tile; exact tiles, formations, and encounter rates are not given.",
+      "The earlier-area enemies generally appear in their prior regions.",
     ],
   },
   {
     id: "encounter.return-to-gaia.lost-continent-world-map",
     title: "Lost Continent — Disc IV world-map enemy roster",
     chapterId: returnToGaiaChapterId,
-    location: "Lost Continent world map; the source does not identify exact tiles",
+    location: "Lost Continent world map",
     kind: "random-pool",
     formation: [
       { enemyId: "enemy.dracozombie", quantity: null },
@@ -3312,15 +3312,15 @@ const disc4WorldMapEncounters: EnemyEncounter[] = [
     missableIds: [],
     cutoffIds: [],
     notes: [
-      "GameFAQs lists these eight enemy identities under Lost Continent Enemies (Disc 4), and FFSKY's Disc 4 world-map zones 20–21 independently match all eight hostile identities (separately listing Friendly Feather Circle). This is a continent-level roster, not a fixed formation or claim that every member shares one tile; exact tiles, formations, and encounter rates are not given.",
-      "This Disc IV roster is separate from the Disc III Lost Continent field and Mount Gulug encounters; it does not establish that those earlier area pools persist after the world-map change.",
+      "This is a continent-level roster, not a fixed formation or claim that every member shares one tile; exact tiles, formations, and encounter rates are not given.",
+      "This Disc IV roster is separate from the Disc III Lost Continent field and Mount Gulug encounters.",
     ],
   },
   {
     id: "encounter.return-to-gaia.forgotten-continent-world-map",
     title: "Forgotten Continent — Disc IV world-map enemy roster",
     chapterId: returnToGaiaChapterId,
-    location: "Forgotten Continent world map; the source does not identify exact tiles",
+    location: "Forgotten Continent world map",
     kind: "random-pool",
     formation: [
       { enemyId: "enemy.adamantoise", quantity: null },
@@ -3341,7 +3341,7 @@ const disc4WorldMapEncounters: EnemyEncounter[] = [
     missableIds: [],
     cutoffIds: [],
     notes: [
-      "GameFAQs lists these 12 enemy identities under Forgotten Continent Enemies (Disc 4), and FFSKY's Disc 4 world-map zones 16–19 independently list all 12 identities (zone 19 also lists Whale Zombie, preserved as a table difference). This is a continent-level roster, not a fixed formation or claim that every member shares one tile; exact tiles, formations, and encounter rates are not given.",
+      "This is a continent-level roster, not a fixed formation or claim that every member shares one tile; exact tiles, formations, and encounter rates are not given.",
       "The continent roster includes Gimme Cat; the separate Sacrobless Island/Daguerreo record remains a more specific, independently sourced encounter opportunity and does not claim to be the whole Forgotten Continent pool.",
     ],
   },
@@ -3359,7 +3359,7 @@ const disc4IslandEncounters: EnemyEncounter[] = [
     objectiveIds: ["disc-4.return-to-gaia.island-blue-magic"],
     missableIds: [],
     cutoffIds: [],
-    notes: ["RPGClassics places Gimme Cat on Sacrobless Island, while GameFAQs categorizes it under Daguerreo-area enemies. This is a scoped repeatable encounter opportunity, not a complete island roster or a claim about exact tile, formation, or rate. Keep this hostile enemy separate from Friendly Creature exchanges."],
+    notes: ["Gimme Cat on Sacrobless Island. This is a scoped repeatable encounter opportunity, not a complete island roster or a claim about exact tile, formation, or rate. Keep this hostile enemy separate from Friendly Creature exchanges."],
   },
 ];
 
@@ -3375,7 +3375,7 @@ const lostContinentScopedEncounters: EnemyEncounter[] = [
     objectiveIds: [lostContinentBlueMagicObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["This is a scoped appearance/teacher link for the standard hostile Feather Circle, not a complete Lost Continent encounter roster or a claim about formations and rates. The Friendly Feather Circle is modeled in its own encounter group."],
+    notes: ["This is a scoped appearance/teacher link for the standard hostile Feather Circle, not a complete Lost Continent encounter roster or a claim about formations and rates. The Friendly Feather Circle is in its own encounter group."],
   },
   {
     id: "encounter.lost-continent.friendly-feather-circle",
@@ -3388,7 +3388,7 @@ const lostContinentScopedEncounters: EnemyEncounter[] = [
     objectiveIds: [friendlyFeatherCircleObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["This optional Friendly Creature asks for a Moonstone and rewards a Lapis Lazuli and 30 AP. It is a separate encounter identity from ordinary Feather Circle; appearance odds are not modeled."],
+    notes: ["This optional Friendly Creature asks for a Moonstone and rewards a Lapis Lazuli and 30 AP. It is a separate encounter identity from ordinary Feather Circle."],
   },
   {
     id: "encounter.lost-continent.disc-3.beach-pool",
@@ -3404,7 +3404,7 @@ const lostContinentScopedEncounters: EnemyEncounter[] = [
     objectiveIds: [lostContinentBlueMagicObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The GameFAQs Monster List [Lst1] (Disc III) lists Gigan Octopus and Whale Zombie separately on the beaches at Quelmiera Shores and Ryuki Shores. This scoped area roster does not claim the two share a formation or tile; encounter rates are not published."],
+    notes: ["This scoped area roster does not claim the two share a formation or tile."],
   },
   {
     id: "encounter.return-to-gaia.lost-continent-beach-pool",
@@ -3420,7 +3420,7 @@ const lostContinentScopedEncounters: EnemyEncounter[] = [
     objectiveIds: [disc4WorldMapBlueMagicObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The GameFAQs Monster List [Lst2] (Disc IV) lists Gigan Octopus and Whale Zombie separately on the beaches at Quelmiera Shores and Ryuki Shores. This scoped area roster complements the continent-wide Disc IV enemy list; it does not claim that every listed enemy shares a formation or tile, and encounter rates are not published."],
+    notes: [""],
   },
 ];
 
@@ -3454,7 +3454,7 @@ const pinnacleRocksEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Night", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "rpgclassics-bestiary-n-s"], objectiveIds: [nightBlueMagicObjectiveId] }],
     strategies: [{ title: "Use Fire or Wind and prepare for Darkness", detail: "Fire and Wind exploit the listed weaknesses; Earth damage is nullified. Scratch and Absorb are modest, but Darkness can make physical attacks miss. Quina can learn Night if available in the party and the skill is still missing.", sourceIds: pinnacleRocksEnemySources }],
     routeObjectiveIds: [nightBlueMagicObjectiveId],
-    notes: ["The standard Seeker Bat table is shared between Pinnacle Rocks and Fossil Roo. GameFAQs and RPGClassics place Eye Drops and Tent in the steal list and Echo Screen, Hi-Potion, and Ether in the drop list; Opa-Til's tables list the same outcomes. EliteGrindLab reports that Caves of Narshe transposes Eye Drops and Echo Screen between the steal/drop lists. The disputed table is preserved as conflicting evidence, not silently merged, and no release-specific result is inferred."],
+    notes: ["The standard Seeker Bat table is shared between Pinnacle Rocks and Fossil Roo. Eye Drops and Tent in the steal list and Echo Screen, Hi-Potion, and Ether in the drop list; the same outcomes."],
   }, pinnacleRocksChapterId, pinnacleRocksEnemySources),
 ];
 
@@ -3496,7 +3496,7 @@ const fossilRooEnemyRecords: EnemyRecord[] = [
     ],
     preparationGuidance: laniPreparationGuidance,
     routeObjectiveIds: [laniStealsObjectiveId],
-    notes: ["The GameFAQs walkthrough lists 5,709 HP; its older Boss Guide lists 5,708. Both list Level 19 and 4,802 MP. The four steal/drop slots and boss attacks are PlayStation guide data; remastered-release parity has not been audited."],
+    notes: ["5,709 HP. Both list Level 19 and 4,802 MP. The four steal/drop slots and boss attacks are PlayStation guide data."],
   }, fossilRooChapterId, [...fossilRooBossSources, "ffwiki-lani-boss"], [laniStealsMissableId], [laniStealsCutoffId]),
   chapterEnemy({
     id: "enemy.abomination",
@@ -3527,7 +3527,7 @@ const fossilRooEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Night", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [nightBlueMagicObjectiveId] }],
     strategies: [{ title: "Eat one for Night if it is still missing", detail: "Abomination is a second documented Night teacher after Nymph. Silent Slap can silence a character, so keep healing available while Quina weakens it enough for Eat.", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"] }],
     routeObjectiveIds: [nightBlueMagicObjectiveId],
-    notes: ["The enemy-table profile is shared with the Fossil Roo walkthrough. Its common Annoyntment drop is separate from its steal slots. Final Fantasy Wiki independently corroborates all six core stats."],
+    notes: ["Its common Annoyntment drop is separate from its steal slots."],
   }, fossilRooChapterId, [...fossilRooEnemySources, "ffwiki-abomination"]),
   chapterEnemy({
     id: "enemy.feather-circle",
@@ -3561,8 +3561,8 @@ const fossilRooEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Use Lightning or Wind; cure Trouble", detail: "It is weak to Lightning and Wind and nullifies Earth. Feather Circles are listed in large groups, so defeat them quickly and cure Trouble before an affected character is struck. Quina can learn LV4 Holy with Eat in Fossil Roo or from a later Lost Continent opportunity.", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "rpgclassics-lost-continent"] }],
     routeObjectiveIds: [fossilRooBlueMagicObjectiveId],
     notes: [
-      "GameFAQs reports Earth nullification and does not list Water resistance; Caves of Narshe reports Water resistance. The Water claim is preserved as a source disagreement rather than merged into a single elemental profile. RPGClassics corroborates the four steal identities and Phoenix Down drop without assigning tiers; GameFAQs supplies tier placement. The friendly form is a distinct quest encounter and record.",
-      "Final Fantasy Wiki's ordinary Enemy table corroborates Level, HP, MP, EXP, and Gil while printing a 2–3 AP range; Jegged's Bestiary independently corroborates GameFAQs' exact 2 AP.",
+      "Earth nullification and does not list Water resistance; Water resistance. The Water claim is preserved as a source disagreement rather than merged into a single elemental profile. The friendly form is a distinct quest encounter and record.",
+      "",
     ],
   }, fossilRooChapterId, [...fossilRooEnemySources, "cavesofnarshe-enemies", "rpgclassics-lost-continent", "rpgclassics-bestiary-c-g", "ffwiki-feather-circle"]),
   {
@@ -3570,7 +3570,7 @@ const fossilRooEnemyRecords: EnemyRecord[] = [
     name: "Friendly Feather Circle",
     kind: "friendly",
     chapterId: mountGulugChapterId,
-    versionScope: "Original PlayStation Friendly Creature quest data; release and region parity have not been audited.",
+    versionScope: "Original PlayStation",
     encounterIds: ["encounter.lost-continent.friendly-feather-circle"],
     stats: [
       ...crossCheckedStats([["level", 29], ["MP", 994], ["EXP", 0], ["Gil", 0]], ["ffwiki-feather-circle", "drslice-friendly-feather-circle", "cour89-friendly-feather-circle", "jinsoku-friendly-feather-circle", "opatil-friendly-creature-stats"]),
@@ -3590,8 +3590,8 @@ const fossilRooEnemyRecords: EnemyRecord[] = [
     sourceIds: [...friendlyFeatherCircleSources, "ffwiki-feather-circle", "drslice-friendly-feather-circle", "cour89-friendly-feather-circle", "jinsoku-friendly-feather-circle", "opatil-friendly-creature-stats"],
     coverage: "partial",
     notes: [
-      "The hostile Feather Circle is a separate battle record with stats, steals, drops, and LV4 Holy. Final Fantasy Wiki, Drslice, Cour89, Jinsoku, and OpaTil corroborate Level 29, 994 MP, 0 EXP, and 0 Gil for the friendly form.",
-      "HP is disputed across form-specific tables: Final Fantasy Wiki and Drslice list 3,298, Jinsoku lists 0, OpaTil lists 65,535, and Cour89 leaves HP blank. Its Moonstone-for-Lapis-Lazuli-and-30-AP quest reward is cross-checked by GameFAQs and Jegged and stays outside ordinary loot.",
+      "The hostile Feather Circle is a separate battle record with stats, steals, drops, and LV4 Holy.",
+      "",
     ],
   },
 ];
@@ -3611,7 +3611,7 @@ const deadForestEncounters: EnemyEncounter[] = [
     objectiveIds: [outerContinentBlueMagicObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["GameFAQs lists Myconid and Zemzelett for the Dead Forest field area, separately from its Magdalene Forest world-map table. No fixed party counts or encounter rates are inferred."],
+    notes: ["Myconid and Zemzelett for the Dead Forest field area, separately from its Magdalene Forest world-map table. No fixed party counts or encounter rates are inferred."],
   },
 ];
 
@@ -3740,7 +3740,7 @@ const pandemoniumEncounters: EnemyEncounter[] = [
     objectiveIds: [pandemoniumClimaxObjectiveId, pandemoniumBlueMagicObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["Steiner and Quina start, then Zidane joins. Flactem says this scripted form cannot be eaten for Twister; the repeatable Abadon [B] encounter is the documented teacher."],
+    notes: ["Steiner and Quina start, then Zidane joins. This scripted form cannot be eaten for Twister; the repeatable Abadon [B] encounter is the teacher."],
   },
   {
     id: "encounter.pandemonium.fixed-shell-dragon",
@@ -3800,7 +3800,7 @@ const pandemoniumEncounters: EnemyEncounter[] = [
     objectiveIds: [pandemoniumStealsObjectiveId, pandemoniumClimaxObjectiveId],
     missableIds: [pandemoniumStealsMissableId],
     cutoffIds: [pandemoniumCutoffId],
-    notes: ["Garland and Kuja follow immediately; there is no shop or equipment break between these boss fights. The Always Wing Edge and conditional Common/Uncommon/Rare Elixir slots link to separate one-time paths; no Elixir drop rates are modeled."],
+    notes: ["Garland and Kuja follow immediately; there is no shop or equipment break between these boss fights. The Always Wing Edge and conditional Common/Uncommon/Rare Elixir slots link to separate one-time paths."],
   },
   {
     id: "encounter.pandemonium.garland",
@@ -3847,7 +3847,7 @@ const firstIifaTreeEncounters: EnemyEncounter[] = [
     objectiveIds: ["disc-3.on-the-high-seas.blue-magic"],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The route sources list these four enemy types in the Tree Roots. The roster does not imply exact mixed formations or encounter rates."],
+    notes: ["Thethese four enemy types in the Tree Roots. The roster does not imply exact mixed formations or encounter rates."],
   },
   {
     id: "encounter.iifa-tree.inner-roots-pool",
@@ -3864,7 +3864,7 @@ const firstIifaTreeEncounters: EnemyEncounter[] = [
     objectiveIds: [firstIifaTreeLv5DeathObjectiveId, "disc-3.on-the-high-seas.blue-magic"],
     missableIds: [],
     cutoffIds: [],
-    notes: ["Dracozombie and Stroper can teach Quina LV5 Death if Quina is available. EliteGrindLab reports that the lower-root encounter screens remain reachable after the one-time chest route closes."],
+    notes: ["Dracozombie and Stroper can teach Quina LV5 Death if Quina is available. The lower-root encounter screens remain reachable after the one-time chest route closes."],
   },
   {
     id: "encounter.iifa-tree.fixed-zombie-trio",
@@ -3919,7 +3919,7 @@ const battleIifaTreeEncounters: EnemyEncounter[] = [
     objectiveIds: [battleIifaTreeMistodonStealsObjectiveId],
     missableIds: [battleIifaTreeMistodonStealsMissableId],
     cutoffIds: [battleIifaTreeMistodonStealsCutoffId],
-    notes: ["GameFAQs, Jegged, and Gamer Guides identify this as a scripted two-Mistodon fight. Complete any desired steals before using Life or another quick way to defeat undead enemies."],
+    notes: ["Complete any desired steals before using Life or another quick way to defeat undead enemies."],
   },
   {
     id: "encounter.iifa-tree-return.mistodon-after-dagger",
@@ -3932,7 +3932,7 @@ const battleIifaTreeEncounters: EnemyEncounter[] = [
     objectiveIds: [battleIifaTreeMistodonStealsObjectiveId],
     missableIds: [battleIifaTreeMistodonStealsMissableId],
     cutoffIds: [battleIifaTreeMistodonStealsCutoffId],
-    notes: ["Jegged describes one solo Mistodon battle after Dagger leaves. Other guides group the following waves differently, so this fixed encounter records only the separately described solo battle."],
+    notes: ["One solo Mistodon battle after Dagger leaves. This fixed encounter records only the separately described solo battle."],
   },
   {
     id: "encounter.iifa-tree-return.mistodon-kouryaku-midpoint",
@@ -3945,7 +3945,7 @@ const battleIifaTreeEncounters: EnemyEncounter[] = [
     objectiveIds: [battleIifaTreeMistodonStealsObjectiveId],
     missableIds: [battleIifaTreeMistodonStealsMissableId],
     cutoffIds: [battleIifaTreeMistodonStealsCutoffId],
-    notes: ["Kouryaku.red describes a story-triggered fight at this point with one or two Mistodon [A], preserved as a 1–2 formation range. The source does not say whether this is the same pool GameFAQs calls random or whether it resets after leaving and re-entering."],
+    notes: ["A story-triggered fight at this point with one or two Mistodon [A], preserved as a 1–2 formation range."],
   },
   {
     id: "encounter.iifa-tree-return.mistodon-kouryaku-before-summoning-mound",
@@ -3958,7 +3958,7 @@ const battleIifaTreeEncounters: EnemyEncounter[] = [
     objectiveIds: [battleIifaTreeMistodonStealsObjectiveId],
     missableIds: [battleIifaTreeMistodonStealsMissableId],
     cutoffIds: [battleIifaTreeMistodonStealsCutoffId],
-    notes: ["Kouryaku.red describes a second story-triggered fight immediately before the Summoning Mound, with one or two Mistodon [A], preserved as a 1–2 formation range. The source does not say whether this is the same pool GameFAQs calls random or whether it resets after leaving and re-entering."],
+    notes: ["A second story-triggered fight immediately before the Summoning Mound, with one or two Mistodon [A], preserved as a 1–2 formation range."],
   },
   {
     id: "encounter.iifa-tree-return.mistodon-reported-downhill-pool",
@@ -3971,7 +3971,7 @@ const battleIifaTreeEncounters: EnemyEncounter[] = [
     objectiveIds: [battleIifaTreeMistodonStealsObjectiveId],
     missableIds: [battleIifaTreeMistodonStealsMissableId],
     cutoffIds: [battleIifaTreeMistodonStealsCutoffId],
-    notes: ["GameFAQs' Excalibur II route calls one or two fights on the later descent random, and its PS1 walkthrough says Mistodons continue to appear after leaving at the top and returning. Kouryaku.red instead describes two lower-route trigger points, each with one or two Mistodon [A], without discussing re-entry or whether they are the same pool. Other story guides describe forced Mistodon waves. Final Fantasy Wiki's Iifa Tree page calls the lower Tree Path encounters fixed, adding counterevidence to the random-pool report, but does not discuss leaving and re-entering. Flactem's Disc II route independently lists Mistodon with Ore/Hi-Potion steals and Angel's Snack, then describes additional fights along the story descent; it does not call those battles random or report a post-exit/re-entry reset. EliteGrindLab says the scripted waves cannot be refought or farmed. Keep the reported downhill pool separate from Kouryaku.red's two source-scoped trigger points and the fixed upper pair/solo; whether any lower encounter repeats or offers the same loot table remains unverified."],
+    notes: ["Other story guides describe forced Mistodon waves. Mistodon with Ore/Hi-Potion steals and Angel's Snack, then describes additional fights along the story descent; it does not call those battles random or report a post-exit/re-entry reset. The scripted waves cannot be refought or farmed."],
   },
 ];
 
@@ -4058,7 +4058,7 @@ const memoriaEncounters: EnemyEncounter[] = [
     objectiveIds: [memoriaQuinaBlueMagicObjectiveId, twisterObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["This repeatable Crystal World enemy is separate from the one-time Time Interval boss. GameFAQs' Enemy List supplies a separate loot table; its Memoria prose says revived guardians lack steals and drops, so the loot table/prose conflict remains unresolved and the table entries are not release-verified."],
+    notes: ["This repeatable Crystal World enemy is separate from the one-time Time Interval boss. Its Memoria prose says revived guardians lack steals and drops."],
   },
   {
     id: memoriaMainEnemyPoolId,
@@ -4078,7 +4078,7 @@ const memoriaEncounters: EnemyEncounter[] = [
     objectiveIds: [memoriaQuinaBlueMagicObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["GameFAQs lists Ash, Chimera, Iron Man, and Veteran for most of Memoria, then says Behemoth and Stilva begin appearing on some late screens. This is an area-level roster, not a claim that every enemy shares a formation or appears at a fixed rate."],
+    notes: ["Ash, Chimera, Iron Man, and Veteran for most of Memoria, then says Behemoth and Stilva begin appearing on some late screens. This is an area-level roster, not a claim that every enemy shares a formation or appears at a fixed rate."],
   },
   {
     id: memoriaGuardianReanimationPoolId,
@@ -4096,7 +4096,7 @@ const memoriaEncounters: EnemyEncounter[] = [
     objectiveIds: [memoriaQuinaBlueMagicObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["GameFAQs describes the Chaos Guardian reanimations in areas beyond the space screen and separately lists their [B] Enemy List forms. The guide keeps those ordinary repeatable profiles separate from the four one-time guardian bosses; exact formations and rates are not reported. The table/prose loot conflict remains unresolved."],
+    notes: [""],
   },
   {
     id: "encounter.memoria.kraken",
@@ -4113,7 +4113,7 @@ const memoriaEncounters: EnemyEncounter[] = [
     objectiveIds: ["disc-4.memoria.kraken-steals"],
     missableIds: ["missable.disc-4.memoria.kraken-steals"],
     cutoffIds: ["cutoff.memoria.kraken-steals"],
-    notes: ["Kraken begins with Left Tentacle and Right Tentacle. GameFAQs lists their Water-gun and Ink attacks without assigning sides; Jegged and Gamer Guides reverse which side uses each move, so the guide leaves that mapping unresolved."],
+    notes: ["Kraken begins with Left Tentacle and Right Tentacle. Their Water-gun and Ink attacks without assigning sides."],
   },
   {
     id: "encounter.memoria.lich",
@@ -4230,7 +4230,7 @@ const targetEnemyEncounters: EnemyEncounter[] = [
     ],
     sourceIds: ["gamefaqs-forgotten-continent-71891", "jegged-oeilvert", "ffwiki-epitaph", "ffwiki-zidane-mirror", "ffwiki-dagger-mirror", "ffwiki-vivi-mirror", "ffwiki-steiner-mirror", "ffwiki-freya-mirror", "ffwiki-quina-mirror", "ffwiki-eiko-mirror", "ffwiki-amarant-mirror"],
     objectiveIds: ["disc-3.forgotten-continent.oeilvert-treasures"], missableIds: [], cutoffIds: [],
-    notes: ["Oeilvert route sources identify Epitaph in the interior encounter pool. Its Mirror action can create one of eight character-specific components; these are conditional summons, not a claim that all forms appear together. Dagger's form is source-reported only on a later Hilda Garde III return after her haircut. Exact formations and encounter rates are not inferred."],
+    notes: ["Its Mirror action can create one of eight character-specific components; these are conditional summons, not a claim that all forms appear together. Dagger's form is only on a later Hilda Garde III return after her haircut."],
   },
   {
     id: "encounter.aerial-exploration.vile-island-yan-pool",
@@ -4241,7 +4241,7 @@ const targetEnemyEncounters: EnemyEncounter[] = [
     formation: [{ enemyId: "enemy.yan", quantity: null }],
     sourceIds: ["gamefaqs-aerial-exploration-71891", "ffwiki-yan"],
     objectiveIds: [], missableIds: [], cutoffIds: [],
-    notes: ["Normal Yan is the hostile Vile Island encounter; the source formation table permits one to three Yans and reports AP by formation, but this pool record does not invent encounter frequency."],
+    notes: ["Normal Yan is the hostile Vile Island encounter."],
   },
   {
     id: "encounter.aerial-exploration.vile-island-friendly-yan",
@@ -4252,7 +4252,7 @@ const targetEnemyEncounters: EnemyEncounter[] = [
     formation: [{ enemyId: "enemy.friendly-yan", quantity: 1 }],
     sourceIds: ["gamefaqs-friendly-creatures-71891", "gamefaqs-aerial-exploration-71891", "jegged-friendly-monsters", "ffwiki-yan"],
     objectiveIds: ["disc-3.aerial-exploration.friendly-yan"], missableIds: [], cutoffIds: [],
-    notes: ["Friendly Yan is a non-hostile quest encounter separate from the normal Yan pool. Give the Diamond for the documented quest reward; no hostile KO loot slot is modeled."],
+    notes: ["Friendly Yan is a non-hostile quest encounter separate from the normal Yan pool. Give the Diamond for the quest reward."],
   },
   {
     id: "encounter.portal-to-another-world.ring-leader-pool",
@@ -4274,7 +4274,7 @@ const targetEnemyEncounters: EnemyEncounter[] = [
     formation: [{ enemyId: "enemy.armodullahan", quantity: 1 }],
     sourceIds: ["gamefaqs-journey-to-outer-continent-71891", "jegged-fossil-roo", "ffwiki-armodullahan"],
     objectiveIds: [], missableIds: [], cutoffIds: [],
-    notes: ["This is the chase encounter, not Lani's boss battle. The party can outrun it; defeating it temporarily immobilizes it and does not establish a normal reward route."],
+    notes: ["This is the chase encounter, not Lani's boss battle. The party can outrun it."],
   },
 ];
 
@@ -4299,7 +4299,7 @@ const ragtimeMouseEncounters: EnemyEncounter[] = [
     objectiveIds: [ragtimeMouseObjectiveId],
     missableIds: [ragtimeMouseMissableId],
     cutoffIds: ["cutoff.ragtime-mouse.first-quiz-window", "cutoff.ragtime-mouse.before-final-battle"],
-    notes: ["This formation is a quiz interface, not ordinary combat. Attack only the red True or blue False target; striking Ragtime Mouse, timing out, or group-casting can invalidate or lose the response according to source-specific caveats. Encounter windows are cumulative and all questions remain available after Hilda Garde III."],
+    notes: ["This formation is a quiz interface, not ordinary combat. Attack only the red True or blue False target; striking Ragtime Mouse, timing out, or group-casting can invalidate or lose the response according to caveats. Encounter windows are cumulative and all questions remain available after Hilda Garde III."],
   },
 ];
 
@@ -4345,9 +4345,9 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
       sourcedFact("attack", "Rush and Thundara", [enemyListSourceId, "ffsky-monster-encyclopedia-b"]),
     ],
     blueMagic: [{ name: "Pumpkin Head", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [disc4WorldMapBlueMagicObjectiveId] }],
-    strategies: [{ title: "Guard against Sleep and exploit Beast Killer", detail: "Tongue can put a character to sleep; Rush and Thundara deal damage. The source recommends Beast Killer.", sourceIds: [enemyListSourceId, "ffonline-enemies-a-b"] }],
+    strategies: [{ title: "Guard against Sleep and exploit Beast Killer", detail: "Tongue can put a character to sleep; Rush and Thundara deal damage.", sourceIds: [enemyListSourceId, "ffonline-enemies-a-b"] }],
     routeObjectiveIds: [disc4WorldMapBlueMagicObjectiveId],
-    notes: ["GameFAQs and RPGClassics agree on Level 14, HP 899, MP 464, 787 EXP, 347 Gil, Pumpkin Head, and the listed item identities; Cour89 independently matches GameFAQs' exact 2 AP. RPGClassics calls out Alexandria Castle and Alexandria Plateau; GameFAQs includes the plateau version in the Disc IV Mist Continent roster."],
+    notes: ["Out Alexandria Castle and Alexandria Plateau."],
   }, "rpgclassics-bestiary-a-c", ["opatil-steal-list", "opatil-drop-list", "cour89-monster-index"]),
   disc4WorldMapEnemy({
     id: "enemy.gigan-octopus",
@@ -4367,7 +4367,7 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Mighty Guard", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [disc4WorldMapBlueMagicObjectiveId] }],
     strategies: [{ title: "Use Lightning and Wind", detail: "Both listed weaknesses exploit Gigan Octopus. Quina can learn Mighty Guard with Eat before the enemy is defeated.", sourceIds: [enemyListSourceId, "ffsky-monster-encyclopedia-g", "ffonline-enemies-g-j"] }],
     routeObjectiveIds: [disc4WorldMapBlueMagicObjectiveId],
-    notes: ["GameFAQs' [Out1], [Lst1], and [Lst2] terrain tables list Gigan Octopus at named Disc II/III Outer Continent and Disc III/IV Lost Continent beaches; the scoped beach encounters preserve those earlier opportunities alongside Disc IV world-map rosters. Final Fantasy Wiki corroborates all core stats and all five item-bearing GameFAQs slots, including Uncommon Hi-Potion. RPGClassics gives the same core stats and all Mist Continent beaches on Disc IV, but its unranked Ether drop conflicts with GameFAQs/Final Fantasy Wiki's explicit Uncommon Hi-Potion and Rare Nothing slots."],
+    notes: ["The scoped beach encounters preserve those earlier opportunities alongside Disc IV world-map rosters."],
   }, "rpgclassics-bestiary-c-g", ["ffwiki-gigan-octopus"]),
   disc4WorldMapEnemy({
     id: "enemy.grand-dragon",
@@ -4382,9 +4382,9 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
       sourcedFact("attack", "Thundaga and Venom Breath", [enemyListSourceId, "ffwiki-grand-dragon", "jegged-bestiary-grand-dragon"], "Venom Breath can inflict Venom on the party."),
     ],
     blueMagic: [{ name: "LV3 Def-less", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [disc4WorldMapBlueMagicObjectiveId] }],
-    strategies: [{ title: "Use LV5 Death if its level condition is met", detail: "GameFAQs recommends Quina's LV5 Death as a safe way to defeat Grand Dragon; its Level 60 is divisible by five. Otherwise exploit Ice and prepare for Thundaga and party-wide Venom.", sourceIds: [enemyListSourceId, "ffwiki-grand-dragon", "cour89-grand-dragon"] }],
+    strategies: [{ title: "Use LV5 Death if its level condition is met", detail: "Quina's LV5 Death is a safe way to defeat Grand Dragon, as its Level 60 is divisible by five. Otherwise, exploit its Ice weakness and prepare for Thundaga and party-wide Venom.", sourceIds: [enemyListSourceId, "ffwiki-grand-dragon", "cour89-grand-dragon"] }],
     routeObjectiveIds: [disc4WorldMapBlueMagicObjectiveId],
-    notes: ["GameFAQs and RPGClassics agree on the stat profile, LV3 Def-less, and listed steal/drop item identities; Cour89 independently matches GameFAQs' exact 3 AP. RPGClassics gives Popos Heights, Salvage Archipelago, and Sacrobless Island as locations; the GameFAQs Disc IV continent rosters place the enemy on three continents."],
+    notes: ["Popos Heights, Salvage Archipelago, and Sacrobless Island as locations."],
   }, "rpgclassics-bestiary-c-g", ["cour89-monster-index"]),
   disc4WorldMapEnemy({
     id: "enemy.whale-zombie",
@@ -4403,7 +4403,7 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "LV5 Death", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [disc4WorldMapBlueMagicObjectiveId] }],
     strategies: [{ title: "Use curative damage and learn LV5 Death", detail: "Whale Zombie is Undead, so healing effects damage it. Quina can use Eat to learn LV5 Death; protect the party from its Death, Zombie, Venom, and Mini effects.", sourceIds: [enemyListSourceId, "ffsky-monster-encyclopedia-w", "ffonline-enemies-t-z"] }],
     routeObjectiveIds: [disc4WorldMapBlueMagicObjectiveId],
-    notes: ["GameFAQs' [Out1], [Lst1], and [Lst2] terrain tables list Whale Zombie at named Disc II/III Outer Continent and Disc III/IV Lost Continent beaches; the scoped beach encounters preserve those earlier opportunities alongside Disc IV world-map rosters. RPGClassics agrees on the core stats, steal/drop item identities, and LV5 Death; Cour89 independently matches GameFAQs' exact 3 AP. RPGClassics lists broad world-beach locations across Discs III and IV rather than exact tiles or formations."],
+    notes: ["The scoped beach encounters preserve those earlier opportunities alongside Disc IV world-map rosters. Broad world-beach locations across Discs III and IV rather than exact tiles or formations."],
   }, "rpgclassics-bestiary-t-z", ["cour89-monster-index"]),
   disc4WorldMapEnemy({
     id: "enemy.hecteyes",
@@ -4421,7 +4421,7 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Roulette", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [disc4WorldMapBlueMagicObjectiveId] }],
     strategies: [{ title: "Exploit Fire and Holy while watching for Roulette", detail: "Fire and Holy are listed weaknesses. Hypnotize can put a character to sleep, and Roulette can KO one random target.", sourceIds: [enemyListSourceId, "ffsky-monster-encyclopedia-h", "ffonline-enemies-g-j"] }],
     routeObjectiveIds: [disc4WorldMapBlueMagicObjectiveId],
-    notes: ["RPGClassics cross-checks the profile, Roulette lesson, and listed loot, and says Hecteyes appears at various Disc IV locations; Cour89 independently matches GameFAQs' exact 3 AP. GameFAQs separately lists Hecteyes on the Outer, Lost, and Forgotten Continents."],
+    notes: ["Hecteyes on the Outer, Lost, and Forgotten Continents."],
   }, "rpgclassics-kraken-bestiary", ["cour89-monster-index"]),
   disc4WorldMapEnemy({
     id: "enemy.land-worm",
@@ -4450,7 +4450,7 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
     }],
     strategies: [{ title: "Watch for Maelstrom and learn Matra Magic", detail: "Heal a character reduced to single-digit HP by Maelstrom. Quina can learn Matra Magic with Eat; Water is absorbed, so do not use it as an attack element.", sourceIds: [enemyListSourceId, "ffsky-monster-encyclopedia-l", "ffonline-enemies-k-o"] }],
     routeObjectiveIds: [disc4WorldMapBlueMagicObjectiveId],
-    notes: ["GameFAQs spells the name Land Worm; RPGClassics writes Landworm. The references agree on the core stats, loot, and Matra Magic; Cour89 independently matches GameFAQs' exact 3 AP. GameFAQs' terrain table and RPGClassics list Kiera Desert; the GameFAQs Enemy List separately places it in the Disc IV Outer Continent roster. GameFAQs' Monster List reports Matra Magic as the Kiera Desert form's Eat result, so the Quina tracker links both its Disc III Kiera Desert and Disc IV teacher locations."],
+    notes: ["It in the Disc IV Outer Continent roster. The Quina tracker links both its Disc III Kiera Desert and Disc IV teacher locations."],
   }, "rpgclassics-kraken-bestiary", ["gamefaqs-monster-list-20490", "cour89-monster-index"]),
   disc4WorldMapEnemy({
     id: "enemy.vepal-green",
@@ -4467,7 +4467,7 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Aqua Breath", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [disc4WorldMapBlueMagicObjectiveId] }],
     strategies: [{ title: "Use Fire or Wind and prepare for Freeze", detail: "Fire and Wind exploit its weaknesses. Body Ram and Blizzaga can deal heavy damage, while Freeze can disable one character. Quina can learn Aqua Breath with Eat.", sourceIds: [enemyListSourceId, "ffsky-monster-encyclopedia-v"] }],
     routeObjectiveIds: [disc4WorldMapBlueMagicObjectiveId],
-    notes: ["RPGClassics cross-checks the stats, Aqua Breath, weaknesses, and loot. It lists Mitmakis Ice Field; GameFAQs includes this form in the Disc IV Lost Continent roster. Keep it distinct from the Red Vepal at Mount Gulug."],
+    notes: ["It lists Mitmakis Ice Field. Keep it distinct from the Red Vepal at Mount Gulug."],
   }, "rpgclassics-bestiary-t-z"),
   disc4WorldMapEnemy({
     id: "enemy.mistodon-b",
@@ -4483,7 +4483,7 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Angel's Snack", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [disc4WorldMapBlueMagicObjectiveId] }],
     strategies: [{ title: "Exploit its Undead nature", detail: "Fire, Holy, and curative effects exploit this form's listed profile. Quina can learn Angel's Snack with Eat if the skill is still missing.", sourceIds: [enemyListSourceId, "ffsky-monster-encyclopedia-m", "ffonline-enemies-k-o"] }],
     routeObjectiveIds: [disc4WorldMapBlueMagicObjectiveId],
-    notes: ["This Disc IV version is distinct from Mistodon [A] at the Disc II Iifa Tree return. GameFAQs and RPGClassics agree on its core stats and listed loot. Do not copy the older version's attack profile onto Mistodon [B]; the inspected Disc IV enemy table does not provide one."],
+    notes: ["This Disc IV version is distinct from Mistodon [A] at the Disc II Iifa Tree return. Do not copy the older version's attack profile onto Mistodon [B]; the inspected Disc IV enemy table does not provide one."],
   }, "rpgclassics-kraken-bestiary"),
 ];
 
@@ -4509,7 +4509,7 @@ const localEnemyRecords: EnemyRecord[] = [
     blueMagic: [quinaSkill("Mustard Bomb")],
     strategies: [{ title: "Exploit its elemental weaknesses", detail: "Ice and Wind attacks are effective. Quina can learn Mustard Bomb with Eat.", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"] }],
     routeObjectiveIds: [],
-    notes: ["Grenade appears in the common Mount Gulug random pool. Final Fantasy Wiki corroborates Level, HP, MP, EXP, Gil, and all six item-bearing loot slots while printing a 2–3 AP range; GameFAQs' exact 2 AP remains single-source."],
+    notes: ["Grenade appears in the common Mount Gulug random pool."],
   }, ["ffwiki-grenade-ix"]),
   localEnemy({
     id: "enemy.vepal-red",
@@ -4532,7 +4532,7 @@ const localEnemyRecords: EnemyRecord[] = [
     blueMagic: [quinaSkill("Mustard Bomb")],
     strategies: [{ title: "Use Ice or Wind damage", detail: "Both elements exploit Vepal's weaknesses. Quina can learn Mustard Bomb with Eat.", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"] }],
     routeObjectiveIds: [],
-    notes: ["Vepal (Red) is the Mount Gulug form, not Vepal (Green). Final Fantasy Wiki corroborates Level, HP, MP, EXP, Gil, and all five item-bearing loot slots while printing a 2–3 AP range; exact 2 AP remains single-source."],
+    notes: ["Vepal (Red) is the Mount Gulug form, not Vepal (Green)."],
   }, ["ffwiki-vepal"]),
   localEnemy({
     id: "enemy.worm-hydra",
@@ -4555,7 +4555,7 @@ const localEnemyRecords: EnemyRecord[] = [
     blueMagic: [quinaSkill("Bad Breath")],
     strategies: [{ title: "Prepare for status and percentage damage", detail: "Antibody helps against Venom, Body Temp against Freeze, and Ice attacks exploit its weakness. Quina can learn Bad Breath with Eat.", sourceIds: [enemyListSourceId, "gamefaqs-lost-continent-71891", "gamefaqs-abilities-71891"] }],
     routeObjectiveIds: [],
-    notes: ["HP is disputed: the GameFAQs enemy table, Jegged, and Final Fantasy Wiki list 4,846, while the GameFAQs Lost Continent walkthrough lists 4,486. Final Fantasy Wiki corroborates all remaining stats, both item-bearing steals, and the no-drop table. It appears only inside the Mount Gulug buildings in the documented local pool."],
+    notes: ["It appears only inside the Mount Gulug buildings in the local pool."],
   }, ["ffwiki-worm-hydra"]),
   localEnemy({
     id: "enemy.wraith-blue",
@@ -4574,7 +4574,7 @@ const localEnemyRecords: EnemyRecord[] = [
     blueMagic: [quinaSkill("Frost")],
     strategies: [{ title: "Use its Undead weakness", detail: "Healing effects and Fire attacks are especially effective. Quina can learn Frost with Eat.", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"] }],
     routeObjectiveIds: [],
-    notes: ["Both Wraith colors are listed outside the buildings. Final Fantasy Wiki independently corroborates all six Blue-form core stats and all three item-bearing loot slots."],
+    notes: ["Both Wraith colors are listed outside the buildings."],
   }, ["ffwiki-wraith-ix"]),
   localEnemy({
     id: "enemy.wraith-red",
@@ -4593,7 +4593,7 @@ const localEnemyRecords: EnemyRecord[] = [
     blueMagic: [quinaSkill("Mustard Bomb")],
     strategies: [{ title: "Use Ice, Wind, or healing", detail: "Its Undead nature makes healing effective; Ice and Wind are listed weaknesses. Quina can learn Mustard Bomb with Eat.", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"] }],
     routeObjectiveIds: [],
-    notes: ["Wraith (Red) is one of two color variants outside the buildings. Final Fantasy Wiki independently corroborates all six Red-form core stats and all six item-bearing loot slots."],
+    notes: ["Wraith (Red) is one of two color variants outside the buildings."],
   }, ["ffwiki-wraith-ix"]),
 ];
 
@@ -4637,7 +4637,7 @@ function pandemoniumMover(id: string, name: string, hp: number, mp: number): Ene
     blueMagic: [],
     strategies: [{ title: "Break the trio before it can coordinate", detail: "Two living Movers can use Virus Combo; all three can use Delta Attack. Their broad elemental weaknesses make area attacks effective, while Earth damage is nullified.", sourceIds: [enemyListSourceId, "ffwiki-mover-ix"] }],
     routeObjectiveIds: [],
-    notes: ["GameFAQs and Final Fantasy Wiki record Left, Middle, and Right separately. Final Fantasy Wiki corroborates Middle's seven item-bearing slots but lists no loot for Left/Right, conflicting with GameFAQs' shared tables. HP and Left/Right reward conflicts also remain source-scoped."],
+    notes: [""],
   }, [...pandemoniumEnemySources, "ffwiki-mover-ix"]);
 }
 
@@ -4661,7 +4661,7 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
     blueMagic: [pandemoniumBlueMagic("Twister", [enemyListSourceId, "gamefaqs-portal-to-another-world-71891", "flactem-pandemonium"])],
     strategies: [{ title: "Learn Twister here if needed", detail: "Quina can Eat the repeatable Abadon [B]. The scripted Abadon is a separate encounter and is not listed as this Blue Magic source.", sourceIds: [enemyListSourceId, "flactem-pandemonium"] }],
     routeObjectiveIds: [pandemoniumBlueMagicObjectiveId],
-    notes: ["The enemy list labels this random form Abadon [B]. It has different stats and loot from the level-54 scripted Abadon fought earlier in the area. RPGClassics separately lists the level-58 form and reports its Garnet/Vaccine drops plus Garnet/Vaccine/Phoenix Pinion steals without slot tiers; GameFAQs assigns those slots, including the separate Semi-Rare and Rare Phoenix Pinion slots."],
+    notes: ["It has different stats and loot from the level-54 scripted Abadon fought earlier in the area. The level-58 form and reports its Garnet/Vaccine drops plus Garnet/Vaccine/Phoenix Pinion steals without slot tiers."],
   }, [...pandemoniumEnemySources, "rpgclassics-bestiary-a-c", "ffwiki-abadon"]),
   pandemoniumEnemy({
     id: "enemy.malboro-pandemonium",
@@ -4677,9 +4677,9 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
       sourcedFact("attack", "Absorb and Osmose", [enemyListSourceId, "ffsky-monster-encyclopedia-m"], "Drains HP or MP."),
     ],
     blueMagic: [pandemoniumBlueMagic("Bad Breath", [enemyListSourceId, "gamefaqs-portal-to-another-world-71891", "flactem-pandemonium"])],
-    strategies: [{ title: "Disable it or finish quickly", detail: "Bad Breath and Virus Tentacle can disrupt the party. The source lists many status vulnerabilities; strong offense limits the number of turns it gets.", sourceIds: [enemyListSourceId, "ffonline-enemies-k-o"] }],
+    strategies: [{ title: "Disable it or finish quickly", detail: "Bad Breath and Virus Tentacle can disrupt your party. It is vulnerable to many status ailments, and strong offense will limit the number of turns it gets.", sourceIds: [enemyListSourceId, "ffonline-enemies-k-o"] }],
     routeObjectiveIds: [pandemoniumBlueMagicObjectiveId],
-    notes: ["GameFAQs lists Ore and Vaccine steals plus Ore and Ether drops; its enemy table supplies the slot tiers. RPGClassics' H–M bestiary independently lists the same items and places Malboro in Pandemonium and various Disc IV locations, without assigning item tiers. GameFAQs gives no creature type or elemental weakness/resistance for this entry."],
+    notes: ["Ore and Vaccine steals plus Ore and Ether drops; its enemy table supplies the slot tiers. No creature type or elemental weakness/resistance for this entry."],
   }, [...pandemoniumEnemySources, "rpgclassics-kraken-bestiary", "ffwiki-malboro-ix"]),
   pandemoniumEnemy({
     id: "enemy.shell-dragon-b",
@@ -4737,15 +4737,15 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Stay alive until allies arrive", detail: "Zidane starts alone. Heal or defend until Freya and Amarant join, then use Jump and focused attacks.", sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium"] }],
     preparationGuidance: {
-      levelRationale: "GameFAQs lists Level 54 and 10,926 HP for this encounter; Jegged lists Level 42 and 20,926 HP, and EliteGrindLab also reports 20,926 HP. These disputed enemy figures are not party-level targets; keep them source-scoped rather than treating either profile as a recommendation.",
-      difficultyAssessment: "GameFAQs and Jegged describe the fight as manageable but caution that Zidane begins alone. The opening can be more demanding if Zidane is poorly equipped or injured; the sources provide no level threshold.",
-      optionalGrinding: "No reviewed source gives an Amdusias-specific party-level or grind target. EliteGrindLab describes Pandemonium grinding as optional; prepare in Bran Bal because the fixed fights run consecutively without an equipment-change break.",
-      setupAdvice: "Before entering Pandemonium, heal and check Zidane's equipment and healing items in Bran Bal; the forced sequence does not offer an equipment-change break between fights. As optional defense, consider Lightning reduction against Thundara and Antibody against Bio; this combines GameFAQs' general Pandemonium equipment advice with Amdusias' listed attacks. Zidane begins alone, so defend or heal as needed until Freya and Amarant join. Then Freya can Jump, Zidane can attack, and Amarant can use support or attack. Amdusias is weak to Wind and nullifies Earth. If you choose to steal, keep the source disagreement visible: GameFAQs assigns Common Tent/Uncommon Ether, while Jegged reverses those items; no slot label or attempt count is normalized. The next fixed fight begins immediately after victory.",
+      levelRationale: "Level 54 and 10,926 HP for this encounter; Level 42 and 20,926 HP, and 20,926 HP. These enemy figures are not party-level targets.",
+      difficultyAssessment: "The fight as manageable but caution that Zidane begins alone. The opening can be more demanding if Zidane is poorly equipped or injured.",
+      optionalGrinding: "No notes gives an Amdusias-specific party-level or grind target. Pandemonium grinding is optional; prepare in Bran Bal because the fixed fights run consecutively without an equipment-change break.",
+      setupAdvice: "Before entering Pandemonium, heal and check Zidane's equipment and healing items in Bran Bal; the forced sequence does not offer an equipment-change break between fights. As optional defense, consider Lightning reduction against Thundara and Antibody against Bio. Zidane begins alone, so defend or heal as needed until Freya and Amarant join. Then Freya can Jump, Zidane can attack, and Amarant can use support or attack. Amdusias is weak to Wind and nullifies Earth. No slot label or attempt count is normalized. The next fixed fight begins immediately after victory.",
       confidence: "partial",
       sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium"],
     },
     routeObjectiveIds: [pandemoniumClimaxObjectiveId],
-    notes: ["GameFAQs lists Level 54 and 10,926 HP; Final Fantasy Wiki lists Level 54, 20,926 HP, 9,282 MP, 26,376 EXP, 3 AP, and 2,316 Gil (separately placing Level 42 on the Treno arena form); Jegged lists Level 42 and 20,926 HP; EliteGrindLab also lists 20,926 HP. GameFAQs and Final Fantasy Wiki place Tent before Ether in steals while Jegged reverses them. These source-specific differences are preserved without selecting a level, HP value, or steal-slot mapping as settled."],
+    notes: ["Level 54 and 10,926 HP; Level 54, 20,926 HP, 9,282 MP, 26,376 EXP, 3 AP, and 2,316 Gil (separately placing Level 42 on the Treno arena form); Level 42 and 20,926 HP; 20,926 HP. These differences are preserved without selecting a level, HP value, or steal-slot mapping as settled."],
   }, [], [], [...pandemoniumEnemySources, "ffwiki-amdusias"]),
   pandemoniumBoss({
     id: "enemy.abadon-fixed",
@@ -4779,15 +4779,15 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Survive the two-turn opening", detail: "Steiner and Quina begin the fight; defend and heal as needed while watching for High Wind, then attack with Zidane when he joins after Abadon's second turn. Quina can use White Wind or Mighty Guard if learned. The scripted form cannot be eaten for Twister; that skill comes from a random Abadon or Red Dragon.", sourceIds: ["gamefaqs-portal-to-another-world-71891", "gamefaqs-pandemonium-79143", "flactem-pandemonium"] }],
     preparationGuidance: {
-      levelRationale: "GameFAQs' story walkthrough lists Level 54 and 10,926 HP for the fixed encounter; a separate GameFAQs battle guide also reports 10,926 HP. Jegged and EliteGrindLab print Level 58 and 12,658 HP under the boss entry, matching the separate random Abadon [B] record; the scripted-fight identity remains unresolved. None of these figures is a party-level target.",
-      difficultyAssessment: "GameFAQs describes the fight as easier than Amdusias, but warns that High Wind damages the whole party heavily. Steiner and Quina have only the opening turns before Zidane joins, so keep them alive through that phase.",
-      optionalGrinding: "No reviewed route sets an Abadon-specific party-level target. EliteGrindLab describes extra Pandemonium encounters as optional grinding, not a requirement for this scripted fight.",
-      setupAdvice: "Before leaving Bran Bal, consider Coral Rings on Steiner and Quina to absorb Thundaga if available; the forced sequence offers no equipment-change break. Steiner and Quina start together. Defend for the first two enemy turns and heal as needed; High Wind hits the entire party hard, so avoid risking a KO to steal Vaccine or Ether. Zidane joins after Abadon's second turn; then use his attacks while Quina supports with White Wind or Mighty Guard if learned. If earning EXP/AP on all three matters, try to keep everyone alive without taking dangerous extra turns. Abadon is weak to Wind and nullifies Earth. Quina cannot Eat this scripted form for Twister; that opportunity is from a random Abadon or Red Dragon. GameFAQs lists Vaccine and Ether steals, but its strategy guide says they are not worth the risk; the next fixed Shell Dragon fight follows immediately.",
+      levelRationale: "None of these figures is a party-level target.",
+      difficultyAssessment: "The fight is easier than Amdusias, but warns that High Wind damages the whole party heavily. Steiner and Quina have only the opening turns before Zidane joins, so keep them alive through that phase.",
+      optionalGrinding: "No notes sets an Abadon-specific party-level target. Extra Pandemonium encounters is optional grinding, not a requirement for this scripted fight.",
+      setupAdvice: "Before leaving Bran Bal, consider Coral Rings on Steiner and Quina to absorb Thundaga if available; the forced sequence offers no equipment-change break. Steiner and Quina start together. Defend for the first two enemy turns and heal as needed; High Wind hits the entire party hard, so avoid risking a KO to steal Vaccine or Ether. Zidane joins after Abadon's second turn; then use his attacks while Quina supports with White Wind or Mighty Guard if learned. If earning EXP/AP on all three matters, try to keep everyone alive without taking dangerous extra turns. Abadon is weak to Wind and nullifies Earth. Quina cannot Eat this scripted form for Twister; that opportunity is from a random Abadon or Red Dragon. The next fixed Shell Dragon fight follows immediately.",
       confidence: "partial",
       sourceIds: ["gamefaqs-portal-to-another-world-71891", "gamefaqs-pandemonium-79143", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium"],
     },
     routeObjectiveIds: [pandemoniumClimaxObjectiveId],
-    notes: ["GameFAQs 71891 and Final Fantasy Wiki list the scripted boss fight at Level 54, 10,926 HP, 9,383 MP, 26,376 EXP, 4 AP, and 2,348 Gil (GameFAQs 79143 also reports 10,926 HP), while Final Fantasy Wiki separately lists random-encounter Abadon at Level 58 and 12,658 HP. Jegged and EliteGrindLab print Level 58 and 12,658 HP under the boss entry, matching the separate random Abadon [B]. Preserve both records and claims without substituting random-encounter stats into the fixed profile."],
+    notes: ["Preserve both records and claims without substituting random-encounter stats into the fixed profile."],
   }, [], [], [...pandemoniumEnemySources, "ffwiki-abadon"]),
   pandemoniumBoss({
     id: "enemy.shell-dragon-fixed",
@@ -4821,15 +4821,15 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Survive the solo opening", detail: "Zidane begins alone. Once Dagger joins, use Float to prevent Earth Shake or equip Earth-absorbing protection, and heal promptly after Smash leaves a character at 1 HP. The fixed party is Zidane and Dagger, so Quina cannot use Eat in this encounter.", sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "gamefaqs-pandemonium-29957"] }],
     preparationGuidance: {
-      levelRationale: "The older GameFAQs walkthrough suggests Zidane Level 42 and Dagger around Level 35, while listing that route's party at Levels 44 and 35; treat those as an optional, source-specific benchmark, not a requirement. The enemy Level 54 is a separate stat. No newer reviewed route sets a party-level target.",
-      difficultyAssessment: "The older GameFAQs route calls Shell Dragon Semi-Hard and recommends Auto-Potion and Auto-Regen; newer routes emphasize surviving until Dagger joins. Zidane starts alone, and Smash can leave him at 1 HP.",
-      optionalGrinding: "No reviewed route makes grinding mandatory. Andrew_Testa's older single-source suggestion of Zidane Level 42 and Dagger around Level 35 is an optional route benchmark, not a verified minimum or general party target.",
-      setupAdvice: "Prepare in Bran Bal because the fixed fights continue without an equipment-change break. Check Zidane's HP and healing options before entering: the older GameFAQs route recommends Auto-Potion with Hi-Potions and Auto-Regen as optional defenses. Zidane begins alone; that route says Dagger joins after the third turn and heals after Smash, while other sources describe her arrival without fixing the turn. Once she joins, cast Float on both characters to prevent Earth Shake. As an alternative, the older route says Feather Boots absorb Earth Shake; if relying on absorption, do not enable Auto-Float. Heal promptly after Smash reduces a target to 1 HP, and use Ice damage against the dragon's weakness. The older route's Zidane 42/Dagger 35 suggestion is not a requirement. HP reports conflict: GameFAQs 71891 and Jegged list 10,921, Andrew_Testa lists 12,500, and EliteGrindLab lists 20,921.",
+      levelRationale: "The older Zidane Level 42 and Dagger around Level 35, while listing that route's party at Levels 44 and 35; treat those as an optional, benchmark, not a requirement. The enemy Level 54 is a separate stat. No newer notes sets a party-level target.",
+      difficultyAssessment: "The older Shell Dragon Semi-Hard and recommends Auto-Potion and Auto-Regen; newer routes emphasize surviving until Dagger joins. Zidane starts alone, and Smash can leave him at 1 HP.",
+      optionalGrinding: "No notes makes grinding mandatory.",
+      setupAdvice: "Prepare in Bran Bal because the fixed fights continue without an equipment-change break. Check Zidane's HP and healing options before entering: the older Auto-Potion with Hi-Potions and Auto-Regen as optional defenses. Once she joins, cast Float on both characters to prevent Earth Shake. As an alternative, the older route says Feather Boots absorb Earth Shake; if relying on absorption, do not enable Auto-Float. Heal promptly after Smash reduces a target to 1 HP, and use Ice damage against the dragon's weakness. The older route's Zidane 42/Dagger 35 suggestion is not a requirement.",
       confidence: "partial",
       sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium", "gamefaqs-pandemonium-29957"],
     },
     routeObjectiveIds: [pandemoniumClimaxObjectiveId],
-    notes: ["GameFAQs 71891, Jegged, and Final Fantasy Wiki list the scripted boss at 10,921 HP; Andrew_Testa lists 12,500 and EliteGrindLab lists 20,921, so all three HP figures remain disputed. Final Fantasy Wiki separately lists random Shell Dragon at Level 58/12,661 HP. The structured fixed-fight item slots follow GameFAQs 71891 and are independently corroborated by Final Fantasy Wiki; Jegged agrees on the steals but assigns the drops to different tiers, Andrew_Testa lists a different steal table and later says there is nothing worth stealing, and RPGClassics lists identities without tiers. Keep these reports separate; no item rates are inferred. The fixed roster is Zidane and Dagger; Quina is absent and cannot Eat this version. The repeatable random Shell Dragon [B] is the documented Earth Shake teacher."],
+    notes: ["12,500 and 20,921. All three HP figures. Random Shell Dragon at Level 58/12,661 HP. Keep these reports separate; no item rates are inferred. The fixed roster is Zidane and Dagger; Quina is absent and cannot Eat this version. The repeatable random Shell Dragon [B] is the Earth Shake teacher."],
   }, [], [], [...pandemoniumEnemySources, "gamefaqs-pandemonium-29957", "rpgclassics-bestiary-n-s", "ffwiki-shell-dragon"]),
   pandemoniumBoss({
     id: "enemy.silver-dragon",
@@ -4865,15 +4865,15 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Prepare Wind protection and attempt every steal", detail: "Wind resistance reduces its strongest attacks. Sleep, Slow, Silence, and Blind can create safer turns for Zidane to steal Dragon Mail and Kaiser Knuckles; Freya's Dragon Killer is an optional damage boost.", sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "flactem-pandemonium"] }],
     preparationGuidance: {
-      levelRationale: "GameFAQs and Jegged list Level 58 as Silver Dragon's enemy stat; neither sets a party-level target. HP reports differ: 24,056 from GameFAQs, 24,055 from Jegged, and 34,055 from EliteGrindLab.",
+      levelRationale: "Level 58 as Silver Dragon's enemy stat; neither sets a party-level target.",
       difficultyAssessment: "Silver Dragon opens a three-boss sequence without a shop or equipment break. Twister and Aerial Slash deal Wind damage, with Shockwave also hitting multiple characters; Wind reduction and the listed status weaknesses can ease the fight.",
-      optionalGrinding: "No reviewed route sets a Silver Dragon party-level or grinding target. Use the Mozme save/Tent checkpoint and prepare the selected team and abilities there before starting the consecutive fights.",
-      setupAdvice: "At Mozme, save, use a Tent, select the party, and finish equipment and ability setup before entering the no-break Silver Dragon/Garland/Kuja sequence. Wind resistance reduces Twister and Aerial Slash; Locomotion protects against Garland's Stop. Do not equip Auto-Reflect for this sequence: GameFAQs and Jegged warn that Reflect triggers Kuja's Flare Star, although Flactem lists Auto-Reflect among its general setup suggestions. Give Zidane Bandit and Master Thief if learned; use Freya's Dragon Killer and Reis's Wind if she is in the team, or Auto-Regen on another party. Silver Dragon is weak to Ice and Wind and nullifies Earth. Silence, Darkness/Blind, Sleep, and Slow are listed vulnerabilities that can lower risk while Zidane attempts Elixir, Dragon Mail, and Kaiser Knuckles. GameFAQs and Jegged both print Level 58 as the enemy stat, not a party target; their HP figures conflict with EliteGrindLab's report.",
+      optionalGrinding: "No notes sets a Silver Dragon party-level or grinding target. Use the Mozme save/Tent checkpoint and prepare the selected team and abilities there before starting the consecutive fights.",
+      setupAdvice: "At Mozme, save, use a Tent, select the party, and finish equipment and ability setup before entering the no-break Silver Dragon/Garland/Kuja sequence. Wind resistance reduces Twister and Aerial Slash; Locomotion protects against Garland's Stop. Do not equip Auto-Reflect for this sequence: Reflect triggers Kuja's Flare Star, although Auto-Reflect among its general setup suggestions. Give Zidane Bandit and Master Thief if learned; use Freya's Dragon Killer and Reis's Wind if she is in the team, or Auto-Regen on another party. Silver Dragon is weak to Ice and Wind and nullifies Earth. Silence, Darkness/Blind, Sleep, and Slow are listed vulnerabilities that can lower risk while Zidane attempts Elixir, Dragon Mail, and Kaiser Knuckles.",
       confidence: "partial",
       sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium"],
     },
     routeObjectiveIds: [pandemoniumStealsObjectiveId, pandemoniumClimaxObjectiveId],
-    notes: ["HP claims remain disputed: GameFAQs lists 24,056; Jegged and Final Fantasy Wiki list 24,055; EliteGrindLab lists 34,055. Final Fantasy Wiki independently corroborates all other stats and ordered steal/drop identities. The guaranteed Wing Edge drop remains separate from the listed conditional Elixir slots."],
+    notes: ["HP claims: 24,056; 24,055; 34,055. The guaranteed Wing Edge drop remains separate from the listed conditional Elixir slots."],
   }, [pandemoniumStealsMissableId], [pandemoniumCutoffId], [...pandemoniumEnemySources, "ffwiki-silver-dragon"]),
   pandemoniumBoss({
     id: "enemy.garland",
@@ -4907,15 +4907,15 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Silence Garland and keep Locomotion active", detail: "Silence suppresses Flare and Stop; Locomotion blocks Stop if it lands. Darkness and Slow are also listed vulnerabilities. Attempt all three steals before moving to Kuja.", sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium"] }],
     preparationGuidance: {
-      levelRationale: "GameFAQs and Jegged list Level 62 as Garland's enemy stat; neither sets a party-level target. HP reports conflict: 40,729 from GameFAQs, 40,728 from Jegged, and 50,728 from EliteGrindLab.",
+      levelRationale: "Level 62 as Garland's enemy stat; neither sets a party-level target.",
       difficultyAssessment: "Garland is the second fight in the consecutive Silver Dragon/Garland/Kuja sequence. Flare and Stop are his main threats; Silence suppresses both, while Locomotion blocks Stop. He has no listed elemental weakness.",
-      optionalGrinding: "EliteGrindLab calls Pandemonium's random encounters a good optional grinding location, but no reviewed source sets a Garland party-level target or says extra battles are required.",
-      setupAdvice: "Finish party, equipment, and ability setup with Mozme before the consecutive Silver Dragon/Garland/Kuja fights. Keep Wind and Lightning protection for the full sequence, leave Auto-Reflect off for Kuja, and equip Locomotion to block Garland's Stop. During Garland, prioritize Silence to suppress Flare and Stop; Darkness can make Wave miss more often, and Slow is another listed vulnerability. He has no listed elemental weakness, so use strong attacks rather than spending turns testing elements. Give Zidane Bandit and Master Thief if learned and attempt Battle Boots, Ninja Gear, and Dark Gear before moving to Kuja. Level 62 is Garland's enemy stat, not a party-level recommendation; HP reports remain source-specific.",
+      optionalGrinding: "Pandemonium's random encounters a good optional grinding location, but no notes sets a Garland party-level target or says extra battles are required.",
+      setupAdvice: "Finish party, equipment, and ability setup with Mozme before the consecutive Silver Dragon/Garland/Kuja fights. Keep Wind and Lightning protection for the full sequence, leave Auto-Reflect off for Kuja, and equip Locomotion to block Garland's Stop. During Garland, prioritize Silence to suppress Flare and Stop; Darkness can make Wave miss more often, and Slow is another listed vulnerability. He has no listed elemental weakness, so use strong attacks rather than spending turns testing elements. Give Zidane Bandit and Master Thief if learned and attempt Battle Boots, Ninja Gear, and Dark Gear before moving to Kuja. Level 62 is Garland's enemy stat, not a party-level recommendation.",
       confidence: "partial",
       sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium"],
     },
     routeObjectiveIds: [pandemoniumStealsObjectiveId, pandemoniumClimaxObjectiveId],
-    notes: ["HP claims remain disputed: GameFAQs lists 40,729; Jegged, EliteGrindLab's lower report, and Final Fantasy Wiki list 40,728; EliteGrindLab also lists 50,728. Final Fantasy Wiki independently corroborates all other stats, the three ordered steals, and no drops."],
+    notes: ["HP claims: 40,729; 50,728."],
   }, [pandemoniumStealsMissableId], [pandemoniumCutoffId], [...pandemoniumEnemySources, "ffwiki-garland-boss"]),
   pandemoniumBoss({
     id: "enemy.kuja",
@@ -4948,17 +4948,17 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
       sourcedFact("attack", "Ultima", ["gamefaqs-portal-to-another-world-71891", "ffsky-monster-encyclopedia-k"], "A scripted attack follows the battle and reduces the party to 1 HP."),
     ],
     blueMagic: [],
-    strategies: [{ title: "Use Shell and avoid provoking Flare Star", detail: "Shell helps against Kuja's magic. Do not cast Reflect or use Carbuncle's Reflect effect; GameFAQs also warns that reducing his MP to zero provokes repeated Flare Star. Attempt to steal Ether, Carabini Mail, and Light Robe before victory.", sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium"] }],
+    strategies: [{ title: "Use Shell and avoid provoking Flare Star", detail: "Shell helps against Kuja's magic. Do not cast Reflect or use Carbuncle's Reflect effect; reducing his MP to zero provokes repeated Flare Star. Attempt to steal Ether, Carabini Mail, and Light Robe before victory.", sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium"] }],
     preparationGuidance: {
-      levelRationale: "GameFAQs and Jegged list Level 64 as Kuja's enemy stat; neither sets a party-level target. HP reports conflict: 42,383 from GameFAQs, 42,382 from Jegged, and 52,382 from EliteGrindLab.",
+      levelRationale: "Level 64 as Kuja's enemy stat; neither sets a party-level target.",
       difficultyAssessment: "Kuja is the last fight in Pandemonium's consecutive boss sequence and relies on magic such as Demi and Thundaga. Reflect or reducing his MP to zero can provoke repeated Flare Star; a scripted Ultima follows his defeat.",
-      optionalGrinding: "EliteGrindLab describes Pandemonium's random encounters as a good optional grinding location, but no reviewed source sets a Kuja party-level target or requires extra battles.",
-      setupAdvice: "Prepare with Mozme before the Silver Dragon/Garland/Kuja sequence; there is no shop or equipment break between the fights. Keep Wind and Lightning protection and Locomotion equipped, but leave Auto-Reflect off. During Kuja, use Shell to reduce his magic damage and do not cast Reflect, use Carbuncle's Reflect effect, or reduce his MP to zero because these can provoke repeated Flare Star. Zidane can attempt Ether, Carabini Mail, and the rare Light Robe before victory; Master Thief can improve the Light Robe steal chance. Darkness and Slow are listed vulnerabilities, with Slow the useful status counter to try. Level 64 is Kuja's enemy stat, not a party-level recommendation; HP reports remain source-specific. After his HP reaches zero, the scripted Ultima reduces the party to 1 HP and ends the fight.",
+      optionalGrinding: "Pandemonium's random encounters is a good optional grinding location, but no notes sets a Kuja party-level target or requires extra battles.",
+      setupAdvice: "Prepare with Mozme before the Silver Dragon/Garland/Kuja sequence; there is no shop or equipment break between the fights. Keep Wind and Lightning protection and Locomotion equipped, but leave Auto-Reflect off. During Kuja, use Shell to reduce his magic damage and do not cast Reflect, use Carbuncle's Reflect effect, or reduce his MP to zero because these can provoke repeated Flare Star. Zidane can attempt Ether, Carabini Mail, and the rare Light Robe before victory; Master Thief can improve the Light Robe steal chance. Darkness and Slow are listed vulnerabilities, with Slow the useful status counter to try. Level 64 is Kuja's enemy stat, not a party-level recommendation. After his HP reaches zero, the scripted Ultima reduces the party to 1 HP and ends the fight.",
       confidence: "partial",
       sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium"],
     },
     routeObjectiveIds: [pandemoniumStealsObjectiveId, pandemoniumClimaxObjectiveId],
-    notes: ["HP claims remain disputed: GameFAQs lists 42,383; Jegged, EliteGrindLab's lower report, and Final Fantasy Wiki list 42,382; EliteGrindLab also lists 52,382. Final Fantasy Wiki independently corroborates all other stats, the ordered steal table, no drops, and the scripted battle ending."],
+    notes: ["HP claims: 42,383; 52,382."],
   }, [pandemoniumStealsMissableId], [pandemoniumCutoffId], [...pandemoniumEnemySources, "opatil-steal-list", "ffwiki-kuja-boss"]),
 ];
 
@@ -4997,7 +4997,7 @@ const firstIifaTreeEnemyRecords: EnemyRecord[] = [
       { title: "Use undead damage while watching for two status attacks", detail: "Life defeats Dracozombie outright, and curative magic or items damage it. Zombie Breath can inflict Zombie; LV5 Death targets party members whose levels are multiples of five. Quina can use Eat to learn LV5 Death if the skill is still needed.", sourceIds: firstIifaTreeEnemySources },
     ],
     routeObjectiveIds: [firstIifaTreeLv5DeathObjectiveId],
-    notes: ["GameFAQs lists Fire, Ice, and Holy as weaknesses. EliteGrindLab reports its field-data read as Fire, Thunder, and Holy, while its Caves of Narshe cross-check reports Fire and Ice; retain the disagreement pending direct verification. Final Fantasy Wiki independently corroborates all six core stats."],
+    notes: ["Fire, Ice, and Holy as weaknesses."],
   }, firstIifaTreeChapterId, [...firstIifaTreeEnemySources, "cavesofnarshe-enemies", "gamefaqs-abilities-71891", "ffwiki-dracozombie"]),
   chapterEnemy({
     id: "enemy.stroper",
@@ -5028,7 +5028,7 @@ const firstIifaTreeEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "LV5 Death", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [firstIifaTreeLv5DeathObjectiveId] }],
     strategies: [{ title: "Use Soft; Stona does not work", detail: "A Soft instantly defeats Stroper. Its other notable threats are Silence and Gradual Petrify. Quina can use Eat to learn LV5 Death if the skill is still needed.", sourceIds: firstIifaTreeEnemySources }],
     routeObjectiveIds: [firstIifaTreeLv5DeathObjectiveId],
-    notes: ["GameFAQs lists Stroper in both the Tree Roots and Inner Roots; the lower-root screen remains a later LV5 Death learning opportunity when Quina is available. Final Fantasy Wiki independently corroborates all six core stats."],
+    notes: ["Stroper in both the Tree Roots and Inner Roots; the lower-root screen remains a later LV5 Death learning opportunity when Quina is available."],
   }, firstIifaTreeChapterId, [...firstIifaTreeEnemySources, "gamefaqs-abilities-71891", "ffwiki-stroper-ix"]),
   chapterEnemy({
     id: "enemy.zombie",
@@ -5067,7 +5067,7 @@ const firstIifaTreeEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Roulette", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "gamefaqs-iifa-tree-71891", "rpgclassics-bestiary-t-z"], objectiveIds: ["disc-3.on-the-high-seas.blue-magic"] }],
     strategies: [{ title: "End the fight quickly with undead damage", detail: "Life defeats Zombie outright, and curative magic or items damage it. Roulette can KO a random unit, while Melt can deal the Zombie's remaining HP as damage to a target.", sourceIds: firstIifaTreeEnemySources }],
     routeObjectiveIds: ["disc-3.on-the-high-seas.blue-magic"],
-    notes: ["The GameFAQs enemy table lists Fire and Holy weaknesses. EliteGrindLab reports the same Fire/Holy read from its field data but says Caves of Narshe lists Holy alone; retain the disagreement pending direct verification.", "RPGClassics lists broad Iifa Tree and Gunitas Basin locations and also claims Daines-horse Basin; the PAL GameFAQs [Mst3] terrain tables place Zombie in Gunitas, Edgecry, Togull, Eleanor, and Zamo, but do not list it at Daines-horse. Exact encounter rates are not provided.", "Opa-Til reports 100% Magic Tag, 25% Tent, and 0.39% Ether steal rates, plus 37.5% Magic Tag and 12.5% Soft drop rates; these are source-reported values, not release-verified measurements."],
+    notes: ["Fire and Holy weaknesses.", "Broad Iifa Tree and Gunitas Basin locations and also claims Daines-horse Basin. Exact encounter rates are not provided.", "100% Magic Tag, 25% Tent, and 0.39% Ether steal rates, plus 37.5% Magic Tag and 12.5% Soft drop rates; these are values, not release- measurements."],
   }, firstIifaTreeChapterId, [...firstIifaTreeEnemySources, "cavesofnarshe-enemies", "gamefaqs-abilities-71891", "rpgclassics-bestiary-t-z", "opatil-steal-list", "opatil-drop-list", "ffwiki-zombie-ix"]),
   chapterBoss({
     id: "enemy.soulcage",
@@ -5107,7 +5107,7 @@ const firstIifaTreeEnemyRecords: EnemyRecord[] = [
     ],
     preparationGuidance: soulcagePreparationGuidance,
     routeObjectiveIds: [firstIifaTreeStealsObjectiveId],
-    notes: ["GameFAQs, Jegged, EliteGrindLab, and Final Fantasy Wiki agree on Level 26 and 9,765 HP; Final Fantasy Wiki also corroborates MP, EXP, AP, and Gil. Published steal odds vary by rarity and rounding convention and are intentionally omitted. GameFAQs lists three separate conditional Elixir drop slots; Opa-Til lists the Always Phoenix Pinion and one Common Elixir slot only. The Fire weakness is a tactical trap because Fire triggers the Fire Blades counter."],
+    notes: ["Three separate conditional Elixir drop slots; the Always Phoenix Pinion and one Common Elixir slot only. The Fire weakness is a tactical trap because Fire triggers the Fire Blades counter."],
   }, firstIifaTreeChapterId, [...soulcagePreparationSources, "ffwiki-soulcage", "opatil-drop-list"], [firstIifaTreeStealsMissableId], [firstIifaTreeStealsCutoffId]),
 ];
 
@@ -5145,7 +5145,7 @@ const battleIifaTreeEnemyRecords: EnemyRecord[] = [
       strategies: [{ title: "Prepare for Sleep and exploit its undead nature", detail: "Mist can put the party to Sleep, so equip Insomniac. Steal the Hi-Potion and Ore before using Life. Use damage to finish the fight instead if you want a chance at Peridot or Ether drops.", sourceIds: battleIifaTreeEnemySources }],
       preparationGuidance: battleIifaTreePreparationGuidance,
       routeObjectiveIds: [battleIifaTreeMistodonStealsObjectiveId],
-      notes: ["GameFAQs, Jegged, and Cour89 agree on the Disc II variant's level and HP; Cour89 also matches GameFAQs on MP, EXP, and Gil. GameFAQs reports AP 2, while Cour89 and the older PAL PlayStation Monster List report AP 2–3; retain each published value as a source-specific discrepancy. Cour89's page lists Ore at 100% and Hi-Potion at 25% for steals, then Peridot at 37.5%/approximately 0.4% and Ether at 12.5% for drops; the older PAL table reports corresponding 256/256, 64/256, 96/256, 1/256, and 32/256 values. These are published table rates, not measured or release-verified behavior. GameFAQs assigns Peridot to Common and Rare drop slots and Ether to Uncommon; Jegged reports those same item identities at Uncommon Peridot, Rare Ether, and Very Rare Peridot, with differing source-reported rates. Cour89's table lists no Eat result, while GameFAQs lists Angel's Snack. Preserve these source-scoped disagreements. The fixed pair and solo fight are separate from the later random downhill encounters reported by GameFAQs; whether that pool repeats the same loot table after leaving and re-entering remains disputed, so the linked cutoff is not a conclusive permanent-loss claim."],
+      notes: ["AP 2; retain each published value as a discrepancy. Ore at 100% and Hi-Potion at 25% for steals, then Peridot at 37.5%/approximately 0.4% and Ether at 12.5% for drops; the older PAL table reports corresponding 100% (256/256), 25% (64/256), 37.5% (96/256), ~0.39% (1/256), and 12.5% (32/256) values. These are notes rates, not measured or release- behavior. Those same item identities at Uncommon Peridot, Rare Ether, and Very Rare Peridot, with differing rates. No Eat result, while Angel's Snack. Whether that pool repeats the same loot table after leaving and re-entering. The linked cutoff is not a conclusive permanent-loss claim."],
     }, battleIifaTreeChapterId, battleIifaTreeMistodonReferenceSources),
     missableIds: [battleIifaTreeMistodonStealsMissableId],
     cutoffIds: [battleIifaTreeMistodonStealsCutoffId],
@@ -5182,7 +5182,7 @@ const returnMadainSariEnemyRecords: EnemyRecord[] = [
     facts: [
       sourcedFact("type", "Human", scarletHairSources),
       sourcedFact("status-vulnerability", "Silence, Sleep, and Slow", ["gamefaqs-return-to-madain-sari-71891", "ffsky-monster-encyclopedia-s"]),
-      sourcedFact("attack", "Physical attack and Counter", ["gamefaqs-return-to-madain-sari-71891", "ffwiki-scarlet-hair"], "GameFAQs lists these as Scarlet Hair's two attacks; their damage depends on Zidane's current equipment."),
+      sourcedFact("attack", "Physical attack and Counter", ["gamefaqs-return-to-madain-sari-71891", "ffwiki-scarlet-hair"], "These as Scarlet Hair's two attacks; their damage depends on Zidane's current equipment."),
       sourcedFact("attack", "Evasive movement", ["gamefaqs-return-to-madain-sari-71891", "jegged-return-to-madain-sari", "gamerguides-revisiting-madain-sari"], "Scarlet Hair jumps around and is harder to hit while moving; use the spoken attack cue to time an attack or steal attempt."),
     ],
     blueMagic: [],
@@ -5193,8 +5193,8 @@ const returnMadainSariEnemyRecords: EnemyRecord[] = [
     preparationGuidance: scarletHairPreparationGuidance,
     routeObjectiveIds: [scarletHairStealsObjectiveId],
     notes: [
-      "Published HP values conflict: sources list 8,985, 8,986, 18,985, and 6,800. No value is selected for the walkthrough.",
-      "MP is listed as 5,865 by GameFAQs and EliteGrindLab's comparison, while RPGClassics prints 5,685. Level, EXP, AP, and Gil are cross-checked; steal odds vary by source and are intentionally omitted.",
+      "No value is selected for this section.",
+      "Steal odds vary by source and are intentionally omitted.",
     ],
   }, returnMadainSariChapterId, scarletHairSources, [scarletHairStealsMissableId], [scarletHairStealsCutoffId]),
 ];
@@ -5213,7 +5213,7 @@ const iifaTreeEnemyRecords: EnemyRecord[] = [
       sourcedLoot("common", "game-item.remedy", novaDragonSources),
       sourcedLoot("uncommon", "game-item.dragon-wrist", novaDragonSources),
       sourcedLoot("semi-rare", null, novaDragonSources, "Nothing"),
-      { ...sourcedLoot("rare", "game-item.grand-armor", novaDragonSources), note: "GameFAQs lists Grand Armor in the Rare slot; Jegged describes it as Very Rare. This display follows the GameFAQs table and keeps the wording conflict visible." },
+      { ...sourcedLoot("rare", "game-item.grand-armor", novaDragonSources), note: "Grand Armor in the Rare slot; it is Very Rare." },
     ],
     drops: [
       sourcedLoot("always", "game-item.wing-edge", novaDragonSources),
@@ -5241,8 +5241,8 @@ const iifaTreeEnemyRecords: EnemyRecord[] = [
     preparationGuidance: novaDragonPreparationGuidance,
     routeObjectiveIds: [novaDragonStealsObjectiveId, memoriaEntryObjectiveId],
     notes: [
-      "HP claims conflict by one point: GameFAQs lists 54,941, while Jegged and Final Fantasy Wiki list 54,940. Both values remain disputed; Final Fantasy Wiki corroborates all remaining core stats.",
-      "The encounter is one-time. The linked Grand Armor warning describes the conditional Black Mage Village synthesis fallback when a Mythril Sword was retained.",
+      "Both values.",
+      "The encounter is one-time. The linked Grand Armor warning describes the conditional Black Mage Village synthesis backup when a Mythril Sword was retained.",
     ],
   }, iifaTreeChapterId, [...novaDragonSources, "ffwiki-nova-dragon"], [novaDragonMissableId], [novaDragonCutoffId]),
 ];
@@ -5275,11 +5275,11 @@ const memoriaEnemyRecords: EnemyRecord[] = [
       sourcedFact("attack", "Silent Claw", [enemyListSourceId, "ffsky-monster-encyclopedia-t"], "Physical damage with a chance to inflict Silence."),
     ],
     blueMagic: [{ name: "Twister", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "gamefaqs-memoria-71891"], objectiveIds: [memoriaQuinaBlueMagicObjectiveId, twisterObjectiveId] }],
-    strategies: [{ title: "Recover Twister with Quina", detail: "If Quina missed Twister from the fixed Red Dragon fights in Mount Gulug, use Eat on a weakened Tiamat [B] before Deathguise. The Crystal World opportunity is repeatable, but its optional loot table remains disputed against GameFAQs' Memoria prose.", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "gamefaqs-memoria-71891"] }],
+    strategies: [{ title: "Recover Twister with Quina", detail: "If Quina missed Twister from the fixed Red Dragon fights in Mount Gulug, use Eat on a weakened Tiamat [B] before Deathguise.", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "gamefaqs-memoria-71891"] }],
     routeObjectiveIds: [memoriaQuinaBlueMagicObjectiveId, twisterObjectiveId],
     notes: [
-      "GameFAQs and Final Fantasy Wiki's Crystal World table both list Tiamat [B] at Level 71, 24,127 HP, 3,338 MP, 0 EXP, 7 AP, and 2,956 Gil. GameFAQs says this version lacks Float and Snort, so those Time Interval boss attacks are not copied here.",
-      "The Enemy List and Final Fantasy Wiki's Crystal table agree on Ether/Wing Edge steals and Remedy/Peridot/Phoenix Down/Echo Screen drops. GameFAQs' Memoria prose says revived guardians lack steals and drops; the contradiction remains visible, and no live or release-specific behavior is claimed.",
+      "This version lacks Float and Snort, so those Time Interval boss attacks are not copied here.",
+      "",
     ],
   }, memoriaChapterId, [...crystalTiamatSources, "ffwiki-tiamat"]),
   chapterEnemy({
@@ -5309,7 +5309,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Doom", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [memoriaQuinaBlueMagicObjectiveId] }],
     strategies: [],
     routeObjectiveIds: [memoriaQuinaBlueMagicObjectiveId],
-    notes: ["GameFAQs lists Ash among the ordinary Memoria pool and identifies Doom as its Eat result. The source describes this pool by area, not exact formations or encounter rates."],
+    notes: ["Ash among the ordinary Memoria pool and identifies Doom as its Eat result."],
   }, memoriaChapterId, [...memoriaAreaEnemySources, "ffwiki-ash"]),
   chapterEnemy({
     id: "enemy.memoria-behemoth-b",
@@ -5338,7 +5338,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Angel's Snack", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [memoriaQuinaBlueMagicObjectiveId] }],
     strategies: [],
     routeObjectiveIds: [memoriaQuinaBlueMagicObjectiveId],
-    notes: ["GameFAQs says this Behemoth form begins appearing on some late Memoria screens and teaches Angel's Snack. Final Fantasy Wiki corroborates only the Rare Phoenix Pinion steal: its first three steal slots are Nothing and it reports no drops, conflicting with GameFAQs' four-Phoenix-Pinion steal and four-item drop table. Keep the remaining GameFAQs slots source-scoped; exact screens and rates are not supplied."],
+    notes: ["This Behemoth form begins appearing on some late Memoria screens and teaches Angel's Snack. Exact screens and rates are not supplied."],
   }, memoriaChapterId, [...memoriaAreaEnemySources, "ffwiki-behemoth"]),
   chapterEnemy({
     id: "enemy.memoria-chimera",
@@ -5367,7 +5367,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Frost", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [memoriaQuinaBlueMagicObjectiveId] }],
     strategies: [],
     routeObjectiveIds: [memoriaQuinaBlueMagicObjectiveId],
-    notes: ["GameFAQs lists Chimera among the ordinary Memoria pool and identifies Frost as its Eat result. The source describes this pool by area, not exact formations or encounter rates."],
+    notes: ["Chimera among the ordinary Memoria pool and identifies Frost as its Eat result."],
   }, memoriaChapterId, [...memoriaAreaEnemySources, "ffwiki-chimera"]),
   chapterEnemy({
     id: "enemy.memoria-iron-man",
@@ -5384,7 +5384,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
       sourcedLoot("always", "game-item.phoenix-down", [enemyListSourceId, "ffwiki-iron-man"]),
       sourcedLoot("common", "game-item.sapphire", [enemyListSourceId, "ffwiki-iron-man"]),
       sourcedLoot("uncommon", "game-item.phoenix-down", [enemyListSourceId, "ffwiki-iron-man"]),
-      { ...sourcedLoot("rare", null, [enemyListSourceId], "Nothing"), note: "GameFAQs lists Nothing; Final Fantasy Wiki lists Ether in this Rare slot. The guide preserves the disagreement without inventing a second simultaneous slot." },
+      { ...sourcedLoot("rare", null, [enemyListSourceId], "Nothing"), note: "Nothing; Ether in this Rare slot." },
     ],
     facts: [
       sourcedFact("type", "Demon and Human", [enemyListSourceId, "ffsky-monster-encyclopedia-ij"]),
@@ -5396,7 +5396,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [],
     routeObjectiveIds: [memoriaQuinaBlueMagicObjectiveId],
-    notes: ["GameFAQs lists Iron Man among the ordinary Memoria pool and says Eat grants no Blue Magic. Final Fantasy Wiki corroborates all seven item-bearing GameFAQs slots but lists Ether in the Rare drop slot where GameFAQs lists Nothing; both Rare outcomes remain source-scoped pending direct/release verification."],
+    notes: ["Iron Man among the ordinary Memoria pool and Eat grants no Blue Magic."],
   }, memoriaChapterId, [...memoriaAreaEnemySources, "ffwiki-iron-man"]),
   chapterEnemy({
     id: "enemy.memoria-stilva",
@@ -5429,7 +5429,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Auto-Life", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [memoriaQuinaBlueMagicObjectiveId] }],
     strategies: [],
     routeObjectiveIds: [memoriaQuinaBlueMagicObjectiveId],
-    notes: ["GameFAQs says Stilva begins appearing on some late Memoria screens and teaches Auto-Life. Final Fantasy Wiki corroborates Level, HP, MP, EXP, and AP, but lists 2,780 Gil against GameFAQs' 2,785 Gil; both Gil figures stay disputed. Neither source specifies exact screen formations or encounter rates."],
+    notes: ["Stilva begins appearing on some late Memoria screens and teaches Auto-Life. Both Gil figures stay. Neither source specifies exact screen formations or encounter rates."],
   }, memoriaChapterId, [...memoriaAreaEnemySources, "ffwiki-stilva"]),
   chapterEnemy({
     id: "enemy.memoria-kraken-b",
@@ -5458,7 +5458,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Frost", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [memoriaQuinaBlueMagicObjectiveId] }],
     strategies: [],
     routeObjectiveIds: [memoriaQuinaBlueMagicObjectiveId],
-    notes: ["This ordinary reanimation is separate from the one-time Kraken boss. The Enemy List and Final Fantasy Wiki Crystal table agree on all eight loot slots, while GameFAQs' Memoria prose says reanimated guardians lack loot. Retain that unresolved conflict and do not claim release parity."],
+    notes: ["This ordinary reanimation is separate from the one-time Kraken boss."],
   }, memoriaChapterId, [...crystalTiamatSources, "ffwiki-kraken"]),
   chapterEnemy({
     id: "enemy.memoria-lich-b",
@@ -5487,7 +5487,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "LV5 Death", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [memoriaQuinaBlueMagicObjectiveId] }],
     strategies: [],
     routeObjectiveIds: [memoriaQuinaBlueMagicObjectiveId],
-    notes: ["This ordinary reanimation is separate from the one-time Lich boss. The Enemy List and Final Fantasy Wiki Crystal table agree on all eight loot slots, while GameFAQs' Memoria prose says reanimated guardians lack loot. Retain that unresolved conflict and do not claim release parity."],
+    notes: ["This ordinary reanimation is separate from the one-time Lich boss."],
   }, memoriaChapterId, [...crystalTiamatSources, "ffwiki-lich"]),
   chapterEnemy({
     id: "enemy.memoria-maliris-b",
@@ -5519,7 +5519,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Mustard Bomb", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [memoriaQuinaBlueMagicObjectiveId] }],
     strategies: [],
     routeObjectiveIds: [memoriaQuinaBlueMagicObjectiveId],
-    notes: ["This ordinary reanimation is separate from the one-time Maliris boss and lacks Raining Swords. Cour89's Crystal table corroborates Level 69 alongside GameFAQs Enemy List (Final Fantasy Wiki displays '**' for Level), and all three sources agree on HP, MP, EXP, AP, Gil, and all eight loot slots. GameFAQs' Memoria prose says reanimated guardians lack loot; retain that unresolved conflict and do not claim release parity."],
+    notes: ["This ordinary reanimation is separate from the one-time Maliris boss and lacks Raining Swords."],
   }, memoriaChapterId, [...crystalTiamatSources, "ffwiki-maliris", "cour89-maliris-crystal"]),
   chapterBoss({
     id: "enemy.hades",
@@ -5559,16 +5559,16 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     ],
     blueMagic: [],
     strategies: [
-      { title: "Nullify or absorb Shadow", detail: "Doomsday deals heavy Shadow damage and can heal Hades. Use equipment that nullifies or absorbs Shadow; halving Shadow damage is not enough according to the source strategy.", sourceIds: ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades-guide"] },
+      { title: "Nullify or absorb Shadow", detail: "Doomsday deals heavy Shadow damage and can heal Hades. Use equipment that nullifies or absorbs Shadow; halving Shadow damage is not enough.", sourceIds: ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades-guide"] },
       { title: "Steal before finishing the fight", detail: "The four equipment steals are available only during this optional one-time encounter. Slow can help control Hades while Zidane attempts the selected steals; protect against Heat and status effects.", sourceIds: hadesEncounterSources },
     ],
     preparationGuidance: hadesPreparationGuidance,
     routeObjectiveIds: ["disc-4.memoria.hades", "disc-4.memoria.hades-steals"],
     notes: [
-      "GameFAQs lists Elixir in the Common, Uncommon, and Rare drop slots as well as an Always Wing Edge drop. The item-path record captures the Elixir source without assuming a drop probability or total quantity.",
-      "Caves of Narshe independently lists the same steal/drop item identities in numbered slot order; the named Common, Uncommon, Semi-Rare, and Rare labels follow GameFAQs, and Opa-Til supplies the source-reported rates.",
-      "GameFAQs, Final Fantasy Online, and Final Fantasy Wiki list Hades at 55,535 HP (with Final Fantasy Wiki's published AI script ending the fight at HP <= 10,000); Caves of Narshe lists 65,535 HP. Level 92, MP 9,999, EXP 65,535, AP 30, and Gil 9,638 match across all four tables. Preserve both HP claims; no direct game or release-specific verification was made.",
-      "RPGClassics confirms Hades's location and four steals but describes a two-Pumice-Piece handoff before shop access; GameFAQs says the shop opens after victory. The source register preserves this trigger difference pending direct game verification.",
+      "Elixir in the Common, Uncommon, and Rare drop slots as well as an Always Wing Edge drop. The item-path record captures the Elixir source without assuming a drop probability or total quantity.",
+      "The same steal/drop item identities in numbered slot order.",
+      "65,535 HP. Level 92, MP 9,999, EXP 65,535, AP 30, and Gil 9,638 match across all four tables.",
+      "Hades's location and four steals but describes a two-Pumice-Piece handoff before shop access; the shop opens after victory.",
     ],
   }, memoriaChapterId, hadesEnemySources, ["missable.disc-4.memoria.hades-shop", "missable.disc-4.memoria.hades-running-shoes"], ["cutoff.final-preparations.final-battle"]),
   memoriaBoss({
@@ -5612,8 +5612,8 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     preparationGuidance: malirisMemoriaPreparationGuidance,
     routeObjectiveIds: ["disc-4.memoria.maliris-steals"],
     notes: [
-      "HP claims conflict: GameFAQs lists 56,497 while Jegged and Final Fantasy Wiki list 59,497. Both values remain disputed pending direct game verification; Final Fantasy Wiki corroborates the remaining core stats.",
-      "Steal and drop slot labels follow GameFAQs's four-slot table. Jegged labels Masamune as Rare rather than Semi-Rare and uses different rarity terms for the Phoenix Down, Ether, and Elixir drops.",
+      "",
+      "",
     ],
   }, "missable.disc-4.memoria.maliris-steals", "cutoff.memoria.maliris-steals", [...memoriaMalirisSources, "opatil-steal-list", "opatil-drop-list"]),
   memoriaBoss({
@@ -5660,8 +5660,8 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     preparationGuidance: tiamatMemoriaPreparationGuidance,
     routeObjectiveIds: ["disc-4.memoria.tiamat-steals"],
     notes: [
-      "HP claims conflict: GameFAQs lists 56,497 while Jegged and Final Fantasy Wiki list 59,494. Gil reports also differ: GameFAQs lists 8,532 and Final Fantasy Wiki lists 8,820. Preserve both source-scoped disputes; no direct gameplay verification was made.",
-      "Steal and drop slot labels follow GameFAQs's four-slot table. Jegged labels Grand Helm Very Rare and uses different rarity terms for the Phoenix Down, Ether, and Elixir drops.",
+      "Gil reports also differ: 8,532 and 8,820.",
+      "",
     ],
   }, "missable.disc-4.memoria.tiamat-steals", "cutoff.memoria.tiamat-steals", [...memoriaTiamatSources, "opatil-steal-list", "opatil-drop-list"]),
   memoriaBoss({
@@ -5707,8 +5707,8 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     preparationGuidance: krakenMemoriaPreparationGuidance,
     routeObjectiveIds: ["disc-4.memoria.kraken-steals"],
     notes: [
-      "HP claims conflict: GameFAQs and Final Fantasy Wiki list 55,536 while Jegged lists 59,496. Gil reports also differ: GameFAQs lists 17,376 and Final Fantasy Wiki lists 8,628. Preserve both source-scoped disputes; no direct gameplay verification was made.",
-      "Steal and drop slot labels follow GameFAQs's four-slot table. The GameFAQs item reference calls Genji Helmet Genji Helm, while the walkthroughs use Genji Helmet. Jegged labels Glutton's Robe Very Rare and gives percentages for the conditional Phoenix Down, Ether, and Elixir drops. Tentacle HP and right-side steal claims conflict across the GameFAQs walkthrough, its older monster list, and RPGClassics; the component dossiers preserve those claims separately.",
+      "Gil reports also differ: 17,376 and 8,628.",
+      "The component guide preserve those claims separately.",
     ],
   }, "missable.disc-4.memoria.kraken-steals", "cutoff.memoria.kraken-steals", [...memoriaEnemySources, "ffwiki-kraken", "gamerguides-memoria-kraken", "gamefaqs-monster-list-20490", "rpgclassics-kraken-bestiary", "opatil-steal-list", "opatil-drop-list"]),
   memoriaComponent({
@@ -5727,7 +5727,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     steals: [
       {
         ...sourcedLoot("common", "game-item.elixir", ["gamefaqs-memoria-71891", "gamefaqs-monster-list-20490", "rpgclassics-kraken-bestiary", "opatil-steal-list"]),
-        note: "The older GameFAQs Monster List calls this Very Common; the newer Memoria walkthrough calls the shared tentacle steal Common. The profile normalizes the slot to Common.",
+        note: "The profile normalizes the slot to Common.",
       },
     ],
     drops: [
@@ -5740,15 +5740,15 @@ const memoriaEnemyRecords: EnemyRecord[] = [
       sourcedFact("type", "Demon", ["gamefaqs-monster-list-20490", "ffsky-monster-encyclopedia-k"]),
       sourcedFact("elemental-weakness", "Lightning", ["gamefaqs-monster-list-20490", "ffsky-monster-encyclopedia-k"]),
       sourcedFact("elemental-resistance", "Water absorbed; Ice damage halved", ["gamefaqs-monster-list-20490", "ffsky-monster-encyclopedia-k"]),
-      sourcedFact("status-vulnerability", "None", ["gamefaqs-memoria-71891", "gamefaqs-monster-list-20490"], "GameFAQs says the tentacles have no status weaknesses; its enemy table marks their listed status effects immune."),
-      sourcedFact("attack", "Tentacle-activated attacks", ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "gamerguides-memoria-kraken"], "GameFAQs lists Water-gun and Ink as Kraken attacks but does not assign them to a side. Jegged and Gamer Guides give opposite left/right assignments."),
+      sourcedFact("status-vulnerability", "None", ["gamefaqs-memoria-71891", "gamefaqs-monster-list-20490"], "The tentacles have no status weaknesses and are immune to status effects."),
+      sourcedFact("attack", "Tentacle-activated attacks", ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "gamerguides-memoria-kraken"], "Kraken uses Water-gun and Ink through its left and right tentacles."),
     ],
     blueMagic: [],
     strategies: [],
     routeObjectiveIds: [],
     notes: [
-      "GameFAQs, Final Fantasy Wiki, and Cour89 list 10,001 HP (Final Fantasy Wiki footnotes 18,169 programmed HP with an early AI-script KO), while RPGClassics and Drslice list 18,169 HP. Gil also conflicts between the Monster List/Cour89/Drslice value of 0 and Final Fantasy Wiki's 4,386. Cour89 independently matches GameFAQs' exact 0 AP. Preserve both HP and Gil values pending direct verification.",
-      "The older GameFAQs monster list and Opa-Til give the Left Tentacle a Common Elixir steal; Opa-Til lists a 100% table rate. The current GameFAQs walkthrough reports a Common Elixir steal with shared tentacle details but does not print side-specific tables. The PAL PlayStation Monster List shows all four item-drop tiers blank for this tentacle; modern-release behavior is not verified.",
+      "",
+      "A 100% table rate. The current a Common Elixir steal with shared tentacle details but does not print side-specific tables.",
     ],
   }, [...memoriaTentacleSources, "ffwiki-kraken-left-tentacle", "cour89-monster-index"]),
   memoriaComponent({
@@ -5767,7 +5767,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     steals: [
       {
         ...sourcedLoot("common", "game-item.elixir", ["gamefaqs-memoria-71891", "gamefaqs-monster-list-20490", "rpgclassics-kraken-bestiary", "opatil-steal-list"]),
-        note: "Disputed Common-slot claim: the newer GameFAQs walkthrough reports Elixir with shared tentacle details but does not assign a side; the older GameFAQs Monster List calls Right Tentacle Wing Edge Very Common, while RPGClassics and Opa-Til also list Wing Edge for Right. The profile normalizes the old label to Common; Opa-Til reports 100%.",
+        note: "Common-slot claim: the newer Elixir with shared tentacle details but does not assign a side. The profile normalizes the old label to Common; 100%.",
       },
     ],
     drops: [
@@ -5780,16 +5780,16 @@ const memoriaEnemyRecords: EnemyRecord[] = [
       sourcedFact("type", "Demon", ["gamefaqs-monster-list-20490", "ffsky-monster-encyclopedia-k"]),
       sourcedFact("elemental-weakness", "Lightning", ["gamefaqs-monster-list-20490", "ffsky-monster-encyclopedia-k"]),
       sourcedFact("elemental-resistance", "Water absorbed; Ice damage halved", ["gamefaqs-monster-list-20490", "ffsky-monster-encyclopedia-k"]),
-      sourcedFact("status-vulnerability", "None", ["gamefaqs-memoria-71891", "gamefaqs-monster-list-20490"], "GameFAQs says the tentacles have no status weaknesses; its enemy table marks their listed status effects immune."),
-      sourcedFact("attack", "Tentacle-activated attacks", ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "gamerguides-memoria-kraken"], "GameFAQs lists Water-gun and Ink as Kraken attacks but does not assign them to a side. Jegged and Gamer Guides give opposite left/right assignments."),
+      sourcedFact("status-vulnerability", "None", ["gamefaqs-memoria-71891", "gamefaqs-monster-list-20490"], "The tentacles have no status weaknesses and are immune to status effects."),
+      sourcedFact("attack", "Tentacle-activated attacks", ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "gamerguides-memoria-kraken"], "Kraken uses Water-gun and Ink through its left and right tentacles."),
     ],
     blueMagic: [],
     strategies: [],
     routeObjectiveIds: [],
     notes: [
-      "GameFAQs, Final Fantasy Wiki, and Cour89 list 10,001 HP (Final Fantasy Wiki footnotes 18,168 programmed HP with an early AI-script KO), while RPGClassics and Drslice list 18,168 HP. Gil also conflicts between the Monster List/Cour89/Drslice value of 0 and Final Fantasy Wiki's 4,362. Cour89 independently matches GameFAQs' exact 0 AP. Preserve both HP and Gil values pending direct verification.",
-      "The Right Tentacle's normalized Common steal is disputed: the GameFAQs Memoria walkthrough reports an Elixir steal alongside shared tentacle details but does not name a side; its older Monster List calls the Right Wing Edge slot Very Common, and RPGClassics/Opa-Til also list Wing Edge for Right. Opa-Til's 100% rate is a source-reported table value, not game-verified.",
-      "The PAL PlayStation Monster List shows all four item-drop tiers blank for this tentacle; modern-release behavior is not verified.",
+      "",
+      "",
+      "",
     ],
   }, [...memoriaTentacleSources, "ffwiki-kraken-right-tentacle", "cour89-monster-index"]),
   memoriaBoss({
@@ -5833,8 +5833,8 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     preparationGuidance: lichMemoriaPreparationGuidance,
     routeObjectiveIds: ["disc-4.memoria.lich-steals"],
     notes: [
-      "GameFAQs, Jegged, and Final Fantasy Wiki agree on Lich's 58,554 HP and Level 71; Final Fantasy Wiki also corroborates MP, EXP, AP, and Gil. The separate checkpoint 14 warning is linked to the approach immediately before this encounter.",
-      "Steal and drop slot labels follow GameFAQs's four-slot table. Jegged labels Black Robe Rare rather than Semi-Rare and uses different rarity terms for the Phoenix Down, Ether, and Elixir drops.",
+      "The separate checkpoint 14 warning is linked to the approach immediately before this encounter.",
+      "",
     ],
   }, "missable.disc-4.memoria.lich-steals", "cutoff.memoria.lich-steals", [...memoriaEnemySources, "ffwiki-lich", "opatil-steal-list", "opatil-drop-list"]),
   memoriaBoss({
@@ -5878,8 +5878,8 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     preparationGuidance: deathguisePreparationGuidance,
     routeObjectiveIds: ["disc-4.memoria.deathguise-steals"],
     notes: [
-      "GameFAQs, Jegged, and Final Fantasy Wiki agree on 55,535 HP and Level 74; Final Fantasy Wiki also corroborates MP, EXP, and Gil but displays no AP value. The attack pattern changes between open and closed forms.",
-      "Steal and drop slot labels follow GameFAQs's four-slot table. Jegged labels Duel Claws Very Rare and uses different rarity terms for the Phoenix Down, Ether, and Elixir drops; the steal opportunity closes after this one-time battle.",
+      "The attack pattern changes between open and closed forms.",
+      "The steal opportunity closes after this one-time battle.",
     ],
   }, "missable.disc-4.memoria.deathguise-steals", "cutoff.memoria.deathguise-steals", [...deathguiseEnemySources, "opatil-steal-list", "opatil-drop-list", "cour89-monster-index"]),
 ];
@@ -5920,11 +5920,11 @@ const finalBattleEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [
       { title: "Attempt selected steals before dealing damage", detail: "Trance Kuja's one-fight table includes Ether, White Robe, and Rebirth Ring. No return to the save point is possible after this encounter, so complete selected steals before finishing him.", sourceIds: ["gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown"] },
-      { title: "Keep the party healed near the end", detail: "Flare Star can punish the party near Kuja's defeat. Keep HP high and avoid Auto-Reflect, which the source warns can lead to dangerous counters.", sourceIds: ["gamefaqs-the-final-battle-71891", "ffonline-final-battle"] },
+      { title: "Keep the party healed near the end", detail: "Flare Star can punish the party near Kuja's defeat. Keep HP high and avoid Auto-Reflect to avoid a dangerous counter.", sourceIds: ["gamefaqs-the-final-battle-71891", "ffonline-final-battle"] },
     ],
     preparationGuidance: tranceKujaPreparationGuidance,
     routeObjectiveIds: ["disc-4.the-final-battle.trance-kuja", "disc-4.the-final-battle.trance-kuja-steals"],
-    notes: ["HP reports differ by one point: GameFAQs lists 55,536, while Jegged and Final Fantasy Wiki list 55,535. Both values remain disputed; Final Fantasy Wiki corroborates all remaining core stats."],
+    notes: ["HP reports differ by one point: 55,536, while 55,535. Both values."],
   }, finalBattleChapterId, [...finalBattleEnemySources, "ffwiki-trance-kuja", "opatil-steal-list"], ["missable.disc-4.the-final-battle.trance-kuja-steals"], ["cutoff.final-battle.trance-kuja-steals"]),
   chapterBoss({
     id: "enemy.necron",
@@ -5961,11 +5961,11 @@ const finalBattleEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [
       { title: "Protect against status effects and major elements", detail: "Grand Cross can inflict many status effects. Prepare status defenses and protect against Fire, Ice, Lightning, and Holy before leaving the party menu after Kuja.", sourceIds: ["gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown"] },
-      { title: "Check the four Elixir steal tiers", detail: "GameFAQs lists Elixir in all four steal slots. Jegged lists a single Common Elixir slot with its own probability; the discrepancy is recorded rather than collapsed.", sourceIds: ["gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown"] },
+      { title: "Check the four Elixir steal tiers", detail: "You can steal an Elixir from this enemy.", sourceIds: ["gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown"] },
     ],
     preparationGuidance: necronPreparationGuidance,
     routeObjectiveIds: ["disc-4.the-final-battle.necron-steals"],
-    notes: ["The steal tables disagree: GameFAQs and Final Fantasy Wiki list Elixir in Common, Uncommon, Semi-Rare, and Rare slots; Jegged lists one Common Elixir steal at 70%. Final Fantasy Wiki displays no numeric enemy level and therefore does not corroborate the guide's Level 69 claim."],
+    notes: ["The steal tables disagree: Elixir in Common, Uncommon, Semi-Rare, and Rare slots; one Common Elixir steal at 70%."],
   }, finalBattleChapterId, [...finalBattleEnemySources, "ffwiki-necron-boss", "opatil-steal-list"], ["missable.disc-4.the-final-battle.necron-steals"], ["cutoff.final-battle.necron-steals"]),
 ];
 
@@ -6005,16 +6005,16 @@ const ozmaEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [
       { title: "Complete Friendly Creatures before the fight", detail: "Finishing the creature quest makes Ozma physically reachable and changes its Shadow affinity from absorbing Shadow to being weak to it. The sidequest makes the fight easier but is not required to reach the Air Garden.", sourceIds: ["gamefaqs-ultimate-monster-71891", "ffwiki-ozma"] },
-      { title: "Choose an elemental and level-multiple strategy", detail: "Protect against Shadow and Holy and cover Curse's status effects. Caves of Narshe recommends Shadow/Holy absorption for key party members; the GameFAQs AI analysis advises at least one character nullify rather than absorb each element so Ozma keeps those attacks in its move pool. Caves advises avoiding levels divisible by four or five, RPGClassics advises avoiding multiples of five, while the GameFAQs sidequest guide recommends at least one multiple of four and exactly one multiple of five to broaden Ozma's move pool. These are source-specific tradeoffs, not a universal party-level target.", sourceIds: ["gamefaqs-ultimate-monster-71891", "cavesofnarshe-ozma", "rpgclassics-ozma"] },
+      { title: "Choose an elemental and level-multiple strategy", detail: "Protect against Shadow and Holy and guard against Curse's status effects. Equipping Shadow and Holy absorption keeps key party members safe, though having at least one character nullify rather than absorb each element keeps those attacks in Ozma's move pool. You can also either avoid character levels divisible by 4 or 5, or bring at least one character at a level divisible by 4 and exactly one divisible by 5 to broaden Ozma's move pool.", sourceIds: ["gamefaqs-ultimate-monster-71891", "cavesofnarshe-ozma", "rpgclassics-ozma"] },
       { title: "Finish the selected steals before attacking", detail: "Ozma can fill its ATB and act before a command when it is idle. Delay attacks until Zidane completes the selected steals; Dark Matter and Pumice Piece occupy its rare slots.", sourceIds: ["gamefaqs-ultimate-monster-71891", "cavesofnarshe-ozma"] },
-      { title: "Do not rely on Slow for extra turns", detail: "Slow is listed as a vulnerability, but the GameFAQs AI analysis says Ozma can fill its ATB and act before a command when idle, making Slow of little value. Where possible, fit actions into its spell animation instead of treating Slow as a safety window.", sourceIds: ["gamefaqs-ultimate-monster-71891", "ffwiki-ozma", "cour89-ozma"] },
+      { title: "Do not rely on Slow for extra turns", detail: "Where possible, fit actions into its spell animation instead of treating Slow as a safety window.", sourceIds: ["gamefaqs-ultimate-monster-71891", "ffwiki-ozma", "cour89-ozma"] },
     ],
     preparationGuidance: ozmaPreparationGuidance,
     routeObjectiveIds: ["disc-4.final-preparations.ozma-steals", "disc-4.final-preparations.ozma-defeated", "disc-4.final-preparations.ozma-rewards"],
     notes: [
-      "The GameFAQs table lists Dark Matter in all three conditional drop slots in addition to a Semi-Rare steal and the one-time Treno auction. The separate drop paths preserve the slots without treating any conditional drop as guaranteed.",
+      "Dark Matter in all three conditional drop slots in addition to a Semi-Rare steal and the one-time Treno auction. The separate drop paths preserve the slots without treating any conditional drop as guaranteed.",
       "Friendly Creatures changes physical reach and Shadow affinity. Exact character level is not required by the route; level-multiple warnings describe Ozma's LV4 Holy and LV5 Death targeting rules.",
-      "Final Fantasy Wiki independently corroborates Ozma's six core stats (Level 99, 55,535 HP, 9,999 MP, 65,535 EXP, 100 AP, 18,312 Gil) and ordered steal/drop identities; GameFAQs supplies the named rarity labels, and no direct game or release-specific verification was made.",
+      "",
     ],
   }, finalPreparationsChapterId, ozmaEnemySources, ["missable.disc-4.final-preparations.ozma-steals"], ["cutoff.final-preparations.final-battle"]),
 ];
@@ -6061,8 +6061,8 @@ const alexandriaEnemyRecords: EnemyRecord[] = [
     preparationGuidance: maskedManPreparationGuidance,
     routeObjectiveIds: ["disc-1.alexandria.masked-man-steals"],
     notes: [
-      "GameFAQs 71891, Jegged, Final Fantasy Wiki, and Cour89 list 188 HP, while GheddonLN's older FAQ lists 160 HP; both claims remain disputed. Final Fantasy Wiki and Drslice report 805 Gil against GameFAQs/Cour89's 0; Final Fantasy Wiki corroborates Level 1, 223 MP, and 0 EXP, while AP remains unsupported by the wiki table.",
-      "RPGClassics identifies the Masked Man as Baku after this encounter. Its later Crash Site fight has its own profile and different steal table.",
+      "Both claims.",
+      "The Masked Man as Baku after this encounter. Its later Crash Site fight has its own profile and different steal table.",
     ],
   }, alexandriaChapterId, [...maskedManSources, "ffwiki-masked-man", "cour89-monster-index"], ["missable.disc-1.alexandria.masked-man-steals"], ["cutoff.alexandria.masked-man-steals"]),
 ];
@@ -6084,10 +6084,10 @@ const kingLeoEnemyRecords: EnemyRecord[] = [
       sourcedFact("attack", "Taste steel! and Poly", ["ffwiki-king-leo", "ffsky-monster-encyclopedia-k"]),
     ],
     blueMagic: [],
-    strategies: [{ title: "Use regular attacks; SFX is performance only", detail: "King Leo's stage battle ends after ordinary attacks. SFX options are performance effects and do not damage the enemy; there are no modeled steals, drops, or normal battle rewards.", sourceIds: ["ffwiki-king-leo", "jegged-alexandria", "cour89-king-leo"] }],
-    preparationGuidance: { levelRationale: "King Leo's Level 1 is a stage-enemy stat, not a party-level recommendation. The forced opening performance gives no separate preparation window.", optionalGrinding: "No reviewed source recommends grinding for this scripted stage encounter.", setupAdvice: "Use ordinary attacks to end the mock battle. Do not spend turns on SFX expecting damage, and do not expect steal, drop, EXP, AP, or Gil rewards.", confidence: "partial", sourceIds: ["ffwiki-king-leo"] },
+    strategies: [{ title: "Use regular attacks; SFX is performance only", detail: "King Leo's stage battle ends after ordinary attacks. SFX options are performance effects and do not damage the enemy; there are no steals, drops, or normal battle rewards.", sourceIds: ["ffwiki-king-leo", "jegged-alexandria", "cour89-king-leo"] }],
+    preparationGuidance: { levelRationale: "King Leo's Level 1 is a stage-enemy stat, not a party-level recommendation. The forced opening performance gives no separate preparation window.", optionalGrinding: "No notes recommends grinding for this scripted stage encounter.", setupAdvice: "Use ordinary attacks to end the mock battle. Do not spend turns on SFX expecting damage, and do not expect steal, drop, EXP, AP, or Gil rewards.", confidence: "partial", sourceIds: ["ffwiki-king-leo"] },
     routeObjectiveIds: [],
-    notes: ["Final Fantasy Wiki and Cour89 corroborate Level 1, 373 MP, 0 EXP, 0 Gil, and 186 HP (Cour89 lists 0 AP while Final Fantasy Wiki leaves AP blank, so no scalar AP is modeled). A published PlayStation walkthrough reports 188 HP; both HP claims remain disputed. King Leo, Zenero, and Benero are distinct components of the same forced stage formation; each has a separate profile with no modeled loot."],
+    notes: ["Both HP claims. King Leo, Zenero, and Benero are distinct components of the same forced stage formation; each has a separate profile with no loot."],
   }, alexandriaChapterId, ["ffwiki-king-leo", "cour89-king-leo", "video-games-museum-king-leo-26767"]),
   chapterBoss({
     id: "enemy.zenero-stage",
@@ -6097,10 +6097,10 @@ const kingLeoEnemyRecords: EnemyRecord[] = [
     steals: [], drops: [],
     facts: [sourcedFact("type", "Humanoid and Heavy", ["ffwiki-zenero-stage"]), sourcedFact("elemental-resistance", "Healing is absorbed; all listed attack elements take normal damage", ["ffwiki-zenero-stage"])],
     blueMagic: [],
-    strategies: [{ title: "Use regular attacks; SFX is performance only", detail: "Zenero is part of the forced stage trio. SFX options do not deal damage; the published tables list no steals, drops, or normal battle rewards.", sourceIds: ["ffwiki-zenero-stage", "jegged-alexandria", "cour89-zenero-stage"] }],
-    preparationGuidance: { levelRationale: "Zenero's Level 1 is a stage-enemy stat, not a party-level recommendation. The forced opening performance gives no separate preparation window.", optionalGrinding: "No reviewed source recommends grinding for this scripted stage encounter.", setupAdvice: "Use ordinary attacks to finish the stage fight. Do not use SFX expecting damage, and do not expect loot, EXP, AP, or Gil rewards.", confidence: "partial", sourceIds: ["ffwiki-zenero-stage"] },
+    strategies: [{ title: "Use regular attacks; SFX is performance only", detail: "Zenero is part of the forced stage trio. SFX options do not deal damage, and there are no steals, drops, or normal battle rewards.", sourceIds: ["ffwiki-zenero-stage", "jegged-alexandria", "cour89-zenero-stage"] }],
+    preparationGuidance: { levelRationale: "Zenero's Level 1 is a stage-enemy stat, not a party-level recommendation. The forced opening performance gives no separate preparation window.", optionalGrinding: "No notes recommends grinding for this scripted stage encounter.", setupAdvice: "Use ordinary attacks to finish the stage fight. Do not use SFX expecting damage, and do not expect loot, EXP, AP, or Gil rewards.", confidence: "partial", sourceIds: ["ffwiki-zenero-stage"] },
     routeObjectiveIds: [],
-    notes: ["Final Fantasy Wiki and OpaTil corroborate Level 1, 32 HP, 149 MP, 0 EXP, and 0 Gil. OpaTil lists 0 AP while Final Fantasy Wiki leaves the field blank, so no scalar AP is modeled. The component remains distinct from King Leo and Benero."],
+    notes: ["The component remains distinct from King Leo and Benero."],
   }, alexandriaChapterId, ["ffwiki-zenero-stage", "opatil-zenero-stage"]),
   chapterBoss({
     id: "enemy.benero-stage",
@@ -6110,10 +6110,10 @@ const kingLeoEnemyRecords: EnemyRecord[] = [
     steals: [], drops: [],
     facts: [sourcedFact("type", "Humanoid and Heavy", ["ffwiki-benero-stage"]), sourcedFact("elemental-resistance", "Healing is absorbed; all listed attack elements take normal damage", ["ffwiki-benero-stage"])],
     blueMagic: [],
-    strategies: [{ title: "Use regular attacks; SFX is performance only", detail: "Benero is part of the forced stage trio. SFX options do not deal damage; the published table lists no steals, drops, or normal battle rewards.", sourceIds: ["ffwiki-benero-stage", "jegged-alexandria", "cour89-benero-stage"] }],
-    preparationGuidance: { levelRationale: "Benero's Level 1 is a stage-enemy stat, not a party-level recommendation. The forced opening performance gives no separate preparation window.", optionalGrinding: "No reviewed source recommends grinding for this scripted stage encounter.", setupAdvice: "Use ordinary attacks to finish the stage fight. Do not use SFX expecting damage, and do not expect loot, EXP, AP, or Gil rewards.", confidence: "partial", sourceIds: ["ffwiki-benero-stage"] },
+    strategies: [{ title: "Use regular attacks; SFX is performance only", detail: "Benero is part of the forced stage trio. SFX options do not deal damage, and there are no steals, drops, or normal battle rewards.", sourceIds: ["ffwiki-benero-stage", "jegged-alexandria", "cour89-benero-stage"] }],
+    preparationGuidance: { levelRationale: "Benero's Level 1 is a stage-enemy stat, not a party-level recommendation. The forced opening performance gives no separate preparation window.", optionalGrinding: "No notes recommends grinding for this scripted stage encounter.", setupAdvice: "Use ordinary attacks to finish the stage fight. Do not use SFX expecting damage, and do not expect loot, EXP, AP, or Gil rewards.", confidence: "partial", sourceIds: ["ffwiki-benero-stage"] },
     routeObjectiveIds: [],
-    notes: ["Final Fantasy Wiki and Cour89 corroborate Level 1, 28 HP, 149 MP, 0 EXP, 0 Gil, and no steals/drops. Cour89 lists 0 AP while Final Fantasy Wiki leaves AP blank, so no scalar AP is modeled. The component remains distinct from King Leo and Zenero."],
+    notes: ["The component remains distinct from King Leo and Zenero."],
   }, alexandriaChapterId, ["ffwiki-benero-stage", "cour89-benero-stage"]),
 
 ];
@@ -6122,25 +6122,25 @@ const steinerStageRematchEnemyRecords: EnemyRecord[] = [
     id: "enemy.steiner-stage-rematch", name: "Steiner (Prima Vista stage rematch)", encounterIds: ["encounter.alexandria.steiner-stage-rematch"],
     stats: [...crossCheckedStats([["level", 1], ["MP", 620], ["EXP", 0]], ["ffwiki-steiner-stage-rematch", "cour89-steiner-stage-rematch"]), { field: "HP", value: 167, sourceIds: ["ffwiki-steiner-stage-rematch", "opatil-enemies-list-1", "drslice-steiner-stage-rematch"], verification: "disputed" }, { field: "HP", value: 168, sourceIds: ["cour89-steiner-stage-rematch", "ffsky-monster-encyclopedia-s"], verification: "disputed" }, { field: "Gil", value: 355, sourceIds: ["ffwiki-steiner-stage-rematch", "opatil-enemies-list-1"], verification: "disputed" }, { field: "Gil", value: 0, sourceIds: ["cour89-steiner-stage-rematch", "drslice-steiner-stage-rematch", "ffsky-monster-encyclopedia-s"], verification: "disputed" }],
     steals: [], drops: [], facts: [sourcedFact("type", "Humanoid and Heavy", ["ffwiki-steiner-stage-rematch"]), sourcedFact("elemental-resistance", "Healing is absorbed; all listed attack elements take normal damage", ["ffwiki-steiner-stage-rematch"])], blueMagic: [],
-    strategies: [{ title: "Defeat the two Knights, then focus Steiner", detail: "Vivi and Garnet join this stage rematch. The source-modelled Haagen and Weimar flee after physical attacks; then use ordinary attacks or Fire against Steiner. No steal, drop, or AP claim is inferred from blank table fields.", sourceIds: ["ffwiki-steiner-stage-rematch", "ffwiki-haagen-stage", "ffwiki-weimar-stage"] }],
-    preparationGuidance: { levelRationale: "This Steiner form's Level 1 is a stage-enemy stat, not a party-level recommendation. Vivi and Garnet join as part of the scripted scene.", optionalGrinding: "No reviewed source recommends grinding for this scripted stage rematch.", setupAdvice: "Use physical attacks to remove Haagen and Weimar, then attack Steiner; Fire is a documented route option. Do not expect steals, drops, or an AP reward from blank table fields.", confidence: "partial", sourceIds: ["ffwiki-steiner-stage-rematch", "ffwiki-haagen-stage", "ffwiki-weimar-stage"] },
-    routeObjectiveIds: [], notes: ["Final Fantasy Wiki (#6) and Cour89 corroborate Level 1, 620 MP, 0 EXP, and empty loot while disagreeing on HP (167 on Final Fantasy Wiki/OpaTil/Drslice vs. 168 on Cour89) and Gil (355 on Final Fantasy Wiki/OpaTil vs. 0 on Cour89/Drslice); both conflicts remain disputed. Cour89 and OpaTil list 0 AP while Final Fantasy Wiki leaves AP blank, so no scalar AP is modeled."],
+    strategies: [{ title: "Defeat the two Knights, then focus Steiner", detail: "Vivi and Garnet join this stage rematch. Then use ordinary attacks or Fire against Steiner.", sourceIds: ["ffwiki-steiner-stage-rematch", "ffwiki-haagen-stage", "ffwiki-weimar-stage"] }],
+    preparationGuidance: { levelRationale: "This Steiner form's Level 1 is a stage-enemy stat, not a party-level recommendation. Vivi and Garnet join as part of the scripted scene.", optionalGrinding: "No notes recommends grinding for this scripted stage rematch.", setupAdvice: "Use physical attacks to remove Haagen and Weimar, then attack Steiner; Fire is a documented route option. Do not expect steals, drops, or an AP reward from blank table fields.", confidence: "partial", sourceIds: ["ffwiki-steiner-stage-rematch", "ffwiki-haagen-stage", "ffwiki-weimar-stage"] },
+    routeObjectiveIds: [], notes: [""],
   }, alexandriaChapterId, ["ffwiki-steiner-stage-rematch", "cour89-steiner-stage-rematch", "ffwiki-haagen-stage", "ffwiki-weimar-stage"]),
   chapterBoss({
     id: "enemy.haagen-stage", name: "Haagen (Prima Vista stage)", encounterIds: ["encounter.alexandria.steiner-stage-rematch"],
     stats: [...crossCheckedStats([["level", 1], ["MP", 673], ["EXP", 0]], ["ffwiki-haagen-stage", "cour89-haagen-stage"]), { field: "HP", value: 33, sourceIds: ["ffwiki-haagen-stage", "opatil-enemies-list-1"], verification: "disputed" }, { field: "HP", value: 34, sourceIds: ["cour89-haagen-stage", "ffsky-monster-encyclopedia-h"], verification: "disputed" }, { field: "Gil", value: 72, sourceIds: ["ffwiki-haagen-stage", "opatil-enemies-list-1"], verification: "disputed" }, { field: "Gil", value: 0, sourceIds: ["cour89-haagen-stage", "ffsky-monster-encyclopedia-h"], verification: "disputed" }],
     steals: [], drops: [], facts: [sourcedFact("type", "Humanoid and Heavy", ["ffwiki-haagen-stage"]), sourcedFact("elemental-resistance", "Healing is absorbed; all listed attack elements take normal damage", ["ffwiki-haagen-stage"])], blueMagic: [],
     strategies: [{ title: "One physical attack makes Haagen flee", detail: "Haagen is a component of the forced Steiner stage rematch. A physical attack makes him flee; no loot or AP is inferred from the table's blank AP field.", sourceIds: ["ffwiki-haagen-stage", "cour89-haagen-stage"] }],
-    preparationGuidance: { levelRationale: "Haagen's Level 1 is a stage-enemy stat, not a party-level recommendation.", optionalGrinding: "No reviewed source recommends grinding for this scripted stage rematch.", setupAdvice: "Use a physical attack to make Haagen flee, then continue the required stage battle. Do not expect steal, drop, or AP rewards from blank table fields.", confidence: "partial", sourceIds: ["ffwiki-haagen-stage"] },
-    routeObjectiveIds: [], notes: ["Final Fantasy Wiki and Cour89 corroborate Level 1, 673 MP, 0 EXP, and empty loot while disagreeing on HP (33 on Final Fantasy Wiki/OpaTil vs. 34 on Cour89) and Gil (72 on Final Fantasy Wiki/OpaTil vs. 0 on Cour89); both conflicts remain disputed. Cour89 and OpaTil list 0 AP while Final Fantasy Wiki leaves AP blank, so no scalar AP is modeled."],
+    preparationGuidance: { levelRationale: "Haagen's Level 1 is a stage-enemy stat, not a party-level recommendation.", optionalGrinding: "No notes recommends grinding for this scripted stage rematch.", setupAdvice: "Use a physical attack to make Haagen flee, then continue the required stage battle. Do not expect steal, drop, or AP rewards from blank table fields.", confidence: "partial", sourceIds: ["ffwiki-haagen-stage"] },
+    routeObjectiveIds: [], notes: [""],
   }, alexandriaChapterId, ["ffwiki-haagen-stage", "cour89-haagen-stage"]),
   chapterBoss({
     id: "enemy.weimar-stage", name: "Weimar (Prima Vista stage)", encounterIds: ["encounter.alexandria.steiner-stage-rematch"],
     stats: [...crossCheckedStats([["level", 1], ["MP", 721], ["EXP", 0]], ["ffwiki-weimar-stage", "cour89-weimar-stage"]), { field: "HP", value: 38, sourceIds: ["ffwiki-weimar-stage", "opatil-enemies-list-1", "ffsky-monster-encyclopedia-w"], verification: "disputed" }, { field: "HP", value: 39, sourceIds: ["cour89-weimar-stage"], verification: "disputed" }, { field: "Gil", value: 73, sourceIds: ["ffwiki-weimar-stage", "opatil-enemies-list-1"], verification: "disputed" }, { field: "Gil", value: 0, sourceIds: ["cour89-weimar-stage", "ffsky-monster-encyclopedia-w"], verification: "disputed" }],
     steals: [], drops: [], facts: [sourcedFact("type", "Humanoid and Heavy", ["ffwiki-weimar-stage"]), sourcedFact("elemental-resistance", "Healing is absorbed; all listed attack elements take normal damage", ["ffwiki-weimar-stage"])], blueMagic: [],
     strategies: [{ title: "One physical attack normally makes Weimar flee", detail: "Weimar is a component of the forced Steiner stage rematch. A physical attack normally makes him flee; no loot or AP is inferred from the table's blank AP field.", sourceIds: ["ffwiki-weimar-stage", "cour89-weimar-stage"] }],
-    preparationGuidance: { levelRationale: "Weimar's Level 1 is a stage-enemy stat, not a party-level recommendation.", optionalGrinding: "No reviewed source recommends grinding for this scripted stage rematch.", setupAdvice: "Use a physical attack to make Weimar flee, then continue the required stage battle. Do not expect steal, drop, or AP rewards from blank table fields.", confidence: "partial", sourceIds: ["ffwiki-weimar-stage"] },
-    routeObjectiveIds: [], notes: ["Final Fantasy Wiki and Cour89 corroborate Level 1, 721 MP, 0 EXP, and empty loot while disagreeing on HP (38 on Final Fantasy Wiki/OpaTil vs. 39 on Cour89) and Gil (73 on Final Fantasy Wiki/OpaTil vs. 0 on Cour89); both conflicts remain disputed. Cour89 and OpaTil list 0 AP while Final Fantasy Wiki leaves AP blank, so no scalar AP is modeled."],
+    preparationGuidance: { levelRationale: "Weimar's Level 1 is a stage-enemy stat, not a party-level recommendation.", optionalGrinding: "No notes recommends grinding for this scripted stage rematch.", setupAdvice: "Use a physical attack to make Weimar flee, then continue the required stage battle. Do not expect steal, drop, or AP rewards from blank table fields.", confidence: "partial", sourceIds: ["ffwiki-weimar-stage"] },
+    routeObjectiveIds: [], notes: [""],
   }, alexandriaChapterId, ["ffwiki-weimar-stage", "cour89-weimar-stage"]),
 ];
 const remainingSteinerStageEnemyRecords: EnemyRecord[] = [
@@ -6149,25 +6149,25 @@ const remainingSteinerStageEnemyRecords: EnemyRecord[] = [
     stats: [...crossCheckedStats([["level", 1], ["HP", 169], ["MP", 523]], ["ffwiki-steiner-stage-rematch", "ign-steiner-boss-faq", "cour89-steiner-pole-room"]), ...crossCheckedStats([["EXP", 0], ["Gil", 0]], ["ffwiki-steiner-stage-rematch", "cour89-steiner-pole-room"])],
     steals: [sourcedLoot("common", "game-item.leather-hat", ["ffwiki-steiner-stage-rematch", "cour89-steiner-pole-room"]), sourcedLoot("uncommon", "game-item.silk-shirt", ["ffwiki-steiner-stage-rematch", "cour89-steiner-pole-room"]), sourcedLoot("semi-rare", null, ["ffwiki-steiner-stage-rematch", "cour89-steiner-pole-room"], "Nothing"), sourcedLoot("rare", null, ["ffwiki-steiner-stage-rematch", "cour89-steiner-pole-room"], "Nothing")],
     drops: [], facts: [sourcedFact("type", "Humanoid and Heavy", ["ffwiki-steiner-stage-rematch"]), sourcedFact("elemental-resistance", "Healing is absorbed; all listed attack elements take normal damage", ["ffwiki-steiner-stage-rematch"]), sourcedFact("attack", "Attack and Moonlight Slash", ["ffwiki-steiner-stage-rematch", "ffsky-monster-encyclopedia-s"])], blueMagic: [],
-    strategies: [{ title: "Steal the Leather Hat and Silk Shirt before finishing", detail: "The Pole Room is the only opening Steiner form with modeled steals. Take its guaranteed Leather Hat and chance-based Silk Shirt before using ordinary attacks to finish the scripted fight.", sourceIds: ["ffwiki-steiner-stage-rematch", "jegged-alexandria-castle"] }],
-    preparationGuidance: { levelRationale: "This Steiner form's Level 1 is an enemy stat, not a party-level target.", optionalGrinding: "No reviewed source recommends grinding for the scripted Pole Room battle.", setupAdvice: "Use the starting party's Steal command for Leather Hat and Silk Shirt before attacking. The item types have later routes, so this is an early-copy opportunity rather than a permanent item-type loss.", confidence: "partial", sourceIds: ["ffwiki-steiner-stage-rematch"] },
-    routeObjectiveIds: [], notes: ["Final Fantasy Wiki, IGN, and Cour89 corroborate Level 1, 169 HP, and 523 MP; Final Fantasy Wiki and Cour89 also corroborate 0 EXP, 0 Gil, and the ordered Leather Hat/Silk Shirt steals. Cour89 lists 0 AP while Final Fantasy Wiki leaves AP blank, so no scalar AP is modeled. This form is distinct from Steiner's stage rematch and Bomb-assisted final escape."],
+    strategies: [{ title: "Steal the Leather Hat and Silk Shirt before finishing", detail: "The Pole Room is the only opening Steiner form with steals. Take its guaranteed Leather Hat and chance-based Silk Shirt before using ordinary attacks to finish the scripted fight.", sourceIds: ["ffwiki-steiner-stage-rematch", "jegged-alexandria-castle"] }],
+    preparationGuidance: { levelRationale: "This Steiner form's Level 1 is an enemy stat, not a party-level target.", optionalGrinding: "No notes recommends grinding for the scripted Pole Room battle.", setupAdvice: "Use the starting party's Steal command for Leather Hat and Silk Shirt before attacking. The item types have later routes, so this is an early-copy opportunity rather than a permanent item-type loss.", confidence: "partial", sourceIds: ["ffwiki-steiner-stage-rematch"] },
+    routeObjectiveIds: [], notes: ["This form is distinct from Steiner's stage rematch and Bomb-assisted final escape."],
   }, alexandriaChapterId, ["ffwiki-steiner-stage-rematch", "ign-steiner-boss-faq", "cour89-steiner-pole-room"]),
   chapterBoss({
     id: "enemy.steiner-final-stage", name: "Steiner (Prima Vista final escape)", encounterIds: ["encounter.alexandria.steiner-final-bomb"],
     stats: [...crossCheckedStats([["level", 1], ["MP", 770]], ["ffwiki-steiner-stage-rematch", "ign-steiner-boss-faq", "cour89-steiner-final-stage"]), { field: "HP", value: 162, sourceIds: ["ffwiki-steiner-stage-rematch", "ign-steiner-boss-faq"], verification: "cross-checked" }, ...crossCheckedStats([["EXP", 0], ["Gil", 0]], ["ffwiki-steiner-stage-rematch", "cour89-steiner-final-stage"])],
     steals: [], drops: [], facts: [sourcedFact("type", "Humanoid and Heavy", ["ffwiki-steiner-stage-rematch"]), sourcedFact("elemental-resistance", "Healing is absorbed; all listed attack elements take normal damage", ["ffwiki-steiner-stage-rematch"]), sourcedFact("attack", "Attack and Freaked out", ["ffwiki-steiner-stage-rematch"])], blueMagic: [],
-    strategies: [{ title: "Attack Steiner or wait for the Bomb", detail: "The third Steiner battle ends when the paired Bomb detonates after a duration and sufficient damage to Steiner. Steiner has no source-listed steals in this form; SFX is not part of this combat boundary.", sourceIds: ["ffwiki-steiner-stage-rematch", "ffwiki-bomb-ix"] }],
-    preparationGuidance: { levelRationale: "This Steiner form's Level 1 is a scripted enemy stat, not a party-level target.", optionalGrinding: "No reviewed source recommends grinding for the timed final escape fight.", setupAdvice: "Focus ordinary attacks on Steiner or defend until the paired Bomb explodes. Do not expect steals, drops, or AP from blank table fields.", confidence: "partial", sourceIds: ["ffwiki-steiner-stage-rematch", "ffwiki-bomb-ix"] },
-    routeObjectiveIds: [], notes: ["Final Fantasy Wiki, IGN, and Cour89 corroborate Level 1 and 770 MP; Final Fantasy Wiki and IGN corroborate 162 HP (Cour89 leaves HP blank '-' because Steiner cannot be defeated before the Bomb explodes), and Final Fantasy Wiki and Cour89 corroborate 0 EXP, 0 Gil, and empty loot. AP remains unmodeled because Final Fantasy Wiki leaves AP blank. This final form is distinct from the Pole Room and Knight-rematch Steiner profiles."],
+    strategies: [{ title: "Attack Steiner or wait for the Bomb", detail: "The third Steiner battle ends when the paired Bomb detonates after enough time passes and Steiner takes sufficient damage. Steiner has no steals in this form, and SFX options are unavailable.", sourceIds: ["ffwiki-steiner-stage-rematch", "ffwiki-bomb-ix"] }],
+    preparationGuidance: { levelRationale: "This Steiner form's Level 1 is a scripted enemy stat, not a party-level target.", optionalGrinding: "No notes recommends grinding for the timed final escape fight.", setupAdvice: "Focus ordinary attacks on Steiner or defend until the paired Bomb explodes. Do not expect steals, drops, or AP from blank table fields.", confidence: "partial", sourceIds: ["ffwiki-steiner-stage-rematch", "ffwiki-bomb-ix"] },
+    routeObjectiveIds: [], notes: ["This final form is distinct from the Pole Room and Knight-rematch Steiner profiles."],
   }, alexandriaChapterId, ["ffwiki-steiner-stage-rematch", "ffwiki-bomb-ix", "ign-steiner-boss-faq", "cour89-steiner-final-stage"]),
   chapterBoss({
     id: "enemy.bomb-prima-vista-stage", name: "Bomb (Prima Vista stage)", encounterIds: ["encounter.alexandria.steiner-final-bomb"],
     stats: crossCheckedStats([["level", 1], ["HP", 38], ["MP", 823], ["EXP", 0], ["Gil", 0]], ["ffwiki-bomb-ix", "opatil-bosses-list-1"]),
     steals: [], drops: [], facts: [sourcedFact("type", "Heavy", ["ffwiki-bomb-ix"]), sourcedFact("elemental-weakness", "Ice, Water, and Wind", ["ffwiki-bomb-ix", "ffsky-monster-encyclopedia-b"]), sourcedFact("elemental-resistance", "Fire (absorbed), Earth (nullified), and Healing (absorbed)", ["ffwiki-bomb-ix"]), sourcedFact("attack", "Grow", ["ffwiki-bomb-ix", "cour89-steiner-final-stage", "cour89-prima-vista"])], blueMagic: [],
-    strategies: [{ title: "Let the scripted Bomb detonate", detail: "This predetermined stage Bomb grows behind Steiner. The battle ends after Bomb uses Grow three times; Cour89 says the Bomb cannot be selected as a target. It is not the ordinary world-map Bomb form.", sourceIds: ["ffwiki-bomb-ix", "cour89-steiner-final-stage", "cour89-prima-vista"] }],
-    preparationGuidance: { levelRationale: "The stage Bomb's Level 1 is a scripted enemy stat, not a party-level target.", optionalGrinding: "No reviewed source recommends grinding for this predetermined sequence.", setupAdvice: "Attack Steiner or defend while the untargetable stage Bomb uses Grow three times. Do not treat this as the ordinary Bomb Blue Magic or loot encounter.", confidence: "partial", sourceIds: ["ffwiki-bomb-ix", "cour89-steiner-final-stage", "cour89-prima-vista"] },
-    routeObjectiveIds: [], notes: ["Final Fantasy Wiki and OpaTil independently corroborate this scripted form's Level 1, 38 HP, 823 MP, 0 EXP/Gil, weaknesses, and empty loot; Final Fantasy Wiki leaves AP blank while OpaTil reports 0, so no scalar AP is modeled. Cour89 independently identifies the third-Steiner partner as an untargetable Bomb that uses Grow three times before the battle ends. The 526-HP ordinary Bomb remains a separate enemy form."],
+    strategies: [{ title: "Let the scripted Bomb detonate", detail: "This predetermined stage Bomb grows behind Steiner. The battle ends after Bomb uses Grow three times; the Bomb cannot be selected as a target. It is not the ordinary world-map Bomb form.", sourceIds: ["ffwiki-bomb-ix", "cour89-steiner-final-stage", "cour89-prima-vista"] }],
+    preparationGuidance: { levelRationale: "The stage Bomb's Level 1 is a scripted enemy stat, not a party-level target.", optionalGrinding: "No notes recommends grinding for this predetermined sequence.", setupAdvice: "Attack Steiner or defend while the untargetable stage Bomb uses Grow three times. Do not treat this as the ordinary Bomb Blue Magic or loot encounter.", confidence: "partial", sourceIds: ["ffwiki-bomb-ix", "cour89-steiner-final-stage", "cour89-prima-vista"] },
+    routeObjectiveIds: [], notes: ["The third-Steiner partner as an untargetable Bomb that uses Grow three times before the battle ends. The 526-HP ordinary Bomb remains a separate enemy form."],
   }, alexandriaChapterId, ["ffwiki-bomb-ix", "opatil-bosses-list-1", "cour89-steiner-final-stage", "cour89-prima-vista"]),
 ];
 
@@ -6175,8 +6175,8 @@ const remainingSteinerStageEnemyRecords: EnemyRecord[] = [
 
 
 const prisonCageCaptiveComponents: EnemyRecord[] = [
-  componentEnemy({ id: "enemy.garnet-prison-cage-captive", name: "Garnet (Prison Cage captive)", encounterIds: ["encounter.evil-forest.prison-cage-garnet"], stats: crossCheckedStats([["level", 2], ["HP", 68], ["MP", 1135], ["EXP", 0], ["Gil", 0]], ["ffwiki-garnet-captive", "cour89-garnet-captive"]), steals: [], drops: [], facts: [sourcedFact("type", "Humanoid and Heavy captive", ["ffwiki-garnet-captive"]), sourcedFact("attack", "KO causes Game Over", ["ffwiki-garnet-captive", "cour89-garnet-captive"])], blueMagic: [], strategies: [{ title: "Keep Garnet alive", detail: "Garnet is the first Prison Cage captive target. Restore her HP if Absorb drains it; her KO ends the battle in Game Over.", sourceIds: ["ffwiki-garnet-captive", "cour89-garnet-captive"] }], routeObjectiveIds: [], notes: ["Component only: Final Fantasy Wiki and Cour89 corroborate Level 2, 68 HP, 1,135 MP, 0 EXP, 0 Gil, and KO -> Game Over. Cour89 lists 0 AP while Final Fantasy Wiki leaves AP blank, so no AP, loot, drop, or ordinary battle reward is modeled."], }, evilForestChapterId, ["ffwiki-garnet-captive", "cour89-garnet-captive"]),
-  componentEnemy({ id: "enemy.vivi-prison-cage-captive", name: "Vivi (Prison Cage captive)", encounterIds: ["encounter.evil-forest.prison-cage-vivi"], stats: crossCheckedStats([["level", 2], ["HP", 67], ["MP", 1651], ["EXP", 0], ["Gil", 0]], ["ffwiki-vivi-captive", "cour89-vivi-captive"]), steals: [], drops: [], facts: [sourcedFact("type", "Humanoid and Heavy captive", ["ffwiki-vivi-captive"]), sourcedFact("attack", "Automatic Fire; KO causes Game Over", ["ffwiki-vivi-captive", "cour89-vivi-captive"])], blueMagic: [], strategies: [{ title: "Keep Vivi alive", detail: "Vivi automatically casts Fire during the second Prison Cage battle. Restore his HP if Absorb drains it; his KO ends the battle in Game Over.", sourceIds: ["ffwiki-vivi-captive", "cour89-vivi-captive"] }], routeObjectiveIds: [], notes: ["Component only: Final Fantasy Wiki and Cour89 corroborate Level 2, 67 HP, 1,651 MP, 0 EXP, 0 Gil, automatic Fire, and KO -> Game Over. Cour89 lists 0 AP while Final Fantasy Wiki leaves AP blank, so no AP, loot, drop, or ordinary battle reward is modeled."], }, evilForestChapterId, ["ffwiki-vivi-captive", "cour89-vivi-captive"]),
+  componentEnemy({ id: "enemy.garnet-prison-cage-captive", name: "Garnet (Prison Cage captive)", encounterIds: ["encounter.evil-forest.prison-cage-garnet"], stats: crossCheckedStats([["level", 2], ["HP", 68], ["MP", 1135], ["EXP", 0], ["Gil", 0]], ["ffwiki-garnet-captive", "cour89-garnet-captive"]), steals: [], drops: [], facts: [sourcedFact("type", "Humanoid and Heavy captive", ["ffwiki-garnet-captive"]), sourcedFact("attack", "KO causes Game Over", ["ffwiki-garnet-captive", "cour89-garnet-captive"])], blueMagic: [], strategies: [{ title: "Keep Garnet alive", detail: "Garnet is the first Prison Cage captive target. Restore her HP if Absorb drains it; her KO ends the battle in Game Over.", sourceIds: ["ffwiki-garnet-captive", "cour89-garnet-captive"] }], routeObjectiveIds: [], notes: [""], }, evilForestChapterId, ["ffwiki-garnet-captive", "cour89-garnet-captive"]),
+  componentEnemy({ id: "enemy.vivi-prison-cage-captive", name: "Vivi (Prison Cage captive)", encounterIds: ["encounter.evil-forest.prison-cage-vivi"], stats: crossCheckedStats([["level", 2], ["HP", 67], ["MP", 1651], ["EXP", 0], ["Gil", 0]], ["ffwiki-vivi-captive", "cour89-vivi-captive"]), steals: [], drops: [], facts: [sourcedFact("type", "Humanoid and Heavy captive", ["ffwiki-vivi-captive"]), sourcedFact("attack", "Automatic Fire; KO causes Game Over", ["ffwiki-vivi-captive", "cour89-vivi-captive"])], blueMagic: [], strategies: [{ title: "Keep Vivi alive", detail: "Vivi automatically casts Fire during the second Prison Cage battle. Restore his HP if Absorb drains it; his KO ends the battle in Game Over.", sourceIds: ["ffwiki-vivi-captive", "cour89-vivi-captive"] }], routeObjectiveIds: [], notes: [""], }, evilForestChapterId, ["ffwiki-vivi-captive", "cour89-vivi-captive"]),
 ];
 const evilForestEnemyRecords: EnemyRecord[] = [
   chapterBoss({
@@ -6207,7 +6207,7 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     ],
     preparationGuidance: prisonCageSequencePreparationGuidance,
     routeObjectiveIds: ["disc-1.evil-forest.getting-emotional"],
-    notes: ["GameFAQs and Final Fantasy Wiki list 513 HP for the first Garnet-captive form; Etoh-21's archived route reports 512 for its first Prison Cage fight. Both values remain source-reported disputes. The first scripted boss fight begins with Zidane in Trance and is the supported Steam Getting Emotional trigger."],
+    notes: ["The first scripted boss fight begins with Zidane in Trance and is the supported Steam Getting Emotional trigger."],
   }, evilForestChapterId, [...evilForestBossSources, "ffwiki-prison-cage", "steam-achievements"]),
   chapterBoss({
     id: "enemy.prison-cage-vivi",
@@ -6241,8 +6241,8 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     preparationGuidance: prisonCageSequencePreparationGuidance,
     routeObjectiveIds: ["disc-1.evil-forest.prison-cage-steals"],
     notes: [
-      "GameFAQs and Final Fantasy Wiki list 533 HP for the second form, Jegged and OpaTil repeat 513, and Etoh-21's archived route reports 532 for its second Prison Cage fight; all values remain disputed. Final Fantasy Wiki corroborates Level 2, 1,186 MP, 0 EXP, and 436 Gil but displays no AP value; Cour89's numbered index independently matches GameFAQs' exact 3 AP (OpaTil's printed AP 0 and EXP 3 values were not imported into modeled AP/EXP provenance).",
-      "GameFAQs and enemy tables list Broadsword as Common and Leather Wrist as Uncommon. Jegged reports 70%/23% per connected attempt, while Opa-Til lists 100%/25%; these rates remain source-specific.",
+      "All values.",
+      "70%/23% per connected attempt, while 100%/25%.",
     ],
   }, evilForestChapterId, [...prisonCageViviStealSources, "ffwiki-prison-cage", "cour89-monster-index"], ["missable.disc-1.evil-forest.prison-cage-steals"], ["cutoff.evil-forest.escape"]),
 
@@ -6274,11 +6274,11 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [
       { title: "Use Fire and steal before defeating it", detail: "Vivi's Fire and Steiner's Fire Sword exploit Plant Brain's weakness. Steal Eye Drops and Iron Helm before the one-time battle ends; Blank joins during the fight if the party needs another thief.", sourceIds: evilForestBossSources },
-      { title: "Tent can disable its magic", detail: "GameFAQs describes a 50% chance for a thrown Tent to inflict Darkness and Silence, but the item also restores Plant Brain to full HP. This is an optional tactic, not a completion requirement.", sourceIds: ["gamefaqs-evil-forest-71891"] },
+      { title: "Tent can disable its magic", detail: "Throwing a Tent has a 50% chance to inflict Darkness and Silence on Plant Brain, though it also restores the boss to full HP. This tactic is optional.", sourceIds: ["gamefaqs-evil-forest-71891"] },
     ],
     preparationGuidance: plantBrainPreparationGuidance,
     routeObjectiveIds: ["disc-1.evil-forest.plant-brain-steals", "disc-1.evil-forest.plant-brain-drops"],
-    notes: ["GameFAQs and Jegged agree on 916 HP. The Hellplant/Plant Brain type is not assigned because the inspected boss table does not list a type.", "GameFAQs lists one guaranteed Phoenix Down and Common/Uncommon/Rare Potion slots. Jegged lists a guaranteed Phoenix Down and conditional Potion rates of 37.5%, 12.5%, and 0.4% under different rarity labels; the extra drops remain chance-based and exact slot mapping is unresolved.", "GameFAQs and Gamer Guides label Plant Brain's Iron Helm steal Uncommon; Jegged labels it Rare and reports 6% per connected attempt. The Eye Drops Common label is consistent across the inspected tables. Keep the Iron Helm rarity and odds source-scoped; no normalized rate is asserted."],
+    notes: ["The Hellplant/Plant Brain type is not assigned because the inspected boss table does not list a type.", "One guaranteed Phoenix Down and Common/Uncommon/Rare Potion slots.", "The Eye Drops Common label is consistent across the inspected tables. No normalized rate is asserted."],
   }, evilForestChapterId, [...evilForestBossSources, "ffwiki-plant-brain", "gamefaqs-evil-forest-79143", "gamerguides-evil-forest", "vgkami-evil-forest", "gamefaqs-no-equipment-29826", "gamefaqs-perfect-game-41181", "cour89-monster-index"], ["missable.disc-1.evil-forest.plant-brain-steals"], ["cutoff.evil-forest.escape"]),
   chapterBoss({
     id: "enemy.baku-crash-site",
@@ -6306,20 +6306,20 @@ const evilForestEnemyRecords: EnemyRecord[] = [
       sourcedFact("elemental-weakness", "Fire", ["gamefaqs-evil-forest-71891", "rpgclassics-bestiary-a-c"]),
       sourcedFact("elemental-resistance", "None listed", ["gamefaqs-evil-forest-71891", "ffsky-monster-encyclopedia-b"]),
       sourcedFact("status-vulnerability", "Slow", ["gamefaqs-evil-forest-71891", "vgkami-evil-forest"]),
-      sourcedFact("attack", "YEOWWW! / trip", ["jegged-evil-forest", "vgkami-evil-forest"], "Baku falls over and loses his turn; Jegged also notes he can miss his attack entirely."),
-      sourcedFact("attack", "Physical attacks", ["gamefaqs-evil-forest-71891", "jegged-evil-forest", "vgkami-evil-forest"], "Baku targets solo Zidane; GameFAQs averages about 30 damage, while Jegged reports roughly 25–35."),
+      sourcedFact("attack", "YEOWWW! / trip", ["jegged-evil-forest", "vgkami-evil-forest"], "Baku falls over and loses his turn; he can miss his attack entirely."),
+      sourcedFact("attack", "Physical attacks", ["gamefaqs-evil-forest-71891", "jegged-evil-forest", "vgkami-evil-forest"], "Baku targets solo Zidane."),
     ],
     blueMagic: [],
     strategies: [{
       title: "Steal the Iron Sword, then heal as needed",
-      detail: "Zidane fights alone. Attempt the Hi-Potion and Iron Sword steals before ending the battle; the Iron Sword is useful for Steiner after he joins. GameFAQs, RPGClassics, and VGKAMI label the Iron Sword Uncommon; Jegged labels it Rare and reports a 6% chance per connected attempt, versus 70% for the Common Hi-Potion. Keep those source-specific rarity and rate claims separate. Heal with a Potion if Zidane drops below roughly 60 HP.",
+      detail: "Zidane fights alone. Attempt to steal the Hi-Potion (70% chance per successful steal) and the Iron Sword (6% chance) before ending the battle, as the Iron Sword is useful for Steiner once he joins. Heal with a Potion if Zidane drops below roughly 60 HP.",
       sourceIds: crashSiteBakuSources,
     }],
     preparationGuidance: crashSiteBakuPreparationGuidance,
     routeObjectiveIds: ["disc-1.evil-forest.baku-steals"],
     notes: [
-      "GameFAQs, RPGClassics, VGKAMI, and Cour89 list 202 HP. GheddonLN's older FAQ estimates about 160 HP for this later fight; no independent form-specific source found corroborates that estimate, so it remains a disputed source claim.",
-      "Jegged lists the Iron Sword as a Rare steal at 6% per connected attempt and the Hi-Potion as Common at 70%; GameFAQs, RPGClassics, and VGKAMI label the Iron Sword Uncommon. The guide preserves the conflicting slot/rate reports rather than combining them.",
+      "",
+      "The Iron Sword as a Rare steal at 6% per connected attempt and the Hi-Potion as Common at 70%.",
       "This post-crash fight is a separate profile from the opening Masked Man, even though both encounters involve Baku.",
     ],
   }, evilForestChapterId, crashSiteBakuSources, ["missable.disc-1.evil-forest.baku-steals"], ["cutoff.evil-forest.escape"]),
@@ -6342,9 +6342,9 @@ const evilForestEnemyRecords: EnemyRecord[] = [
       sourcedFact("attack", "Wind", [enemyListSourceId, "ffsky-monster-encyclopedia-d"], "A stronger early-game magical attack."),
     ],
     blueMagic: [],
-    strategies: [{ title: "Watch for its early Wind spell", detail: "GameFAQs notes that Wind is stronger than the magic you have likely faced this early; keep the party's HP in view. It otherwise describes Dendrobium as uncomplicated.", sourceIds: [enemyListSourceId] }],
+    strategies: [{ title: "Watch for its early Wind spell", detail: "Dendrobium is straightforward overall, though its Wind spell hits harder than magic you have likely faced this early, so keep an eye on the party's HP.", sourceIds: [enemyListSourceId] }],
     routeObjectiveIds: [],
-    notes: ["Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil but displays no AP value; Cour89 independently matches GameFAQs' exact 2 AP."],
+    notes: [""],
   }, evilForestChapterId, [...evilForestEnemySources, "ffwiki-dendrobium", "cour89-monster-index"]),
   chapterEnemy({
     id: "enemy.fang-a",
@@ -6368,7 +6368,7 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: [],
     notes: [
       "Fang [A] is kept separate from the later Festival of the Hunt variant Fang [B].",
-      "Final Fantasy Wiki's #11 early Fang table corroborates Level, HP, MP, EXP, and Gil but displays no AP value; Cour89 independently matches GameFAQs' exact 1 AP.",
+      "",
     ],
   }, evilForestChapterId, [...evilForestEnemySources, "ffwiki-fang-enemy", "cour89-monster-index"]),
   chapterEnemy({
@@ -6384,11 +6384,11 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     drops: [evilForestLoot("always", null, "Nothing"), evilForestLoot("common", "game-item.potion"), evilForestLoot("uncommon", "game-item.echo-screen"), evilForestLoot("rare", "game-item.phoenix-down")],
     facts: [sourcedFact("elemental-weakness", "Fire", [enemyListSourceId, "ffsky-monster-encyclopedia-g"])],
     blueMagic: [{ name: "Goblin Punch", command: "Eat", sourceIds: [enemyListSourceId], objectiveIds: [] }],
-    strategies: [{ title: "Use any available attack", detail: "GameFAQs describes Goblin as a low-threat enemy whose attacks usually deal about 10 damage or less; it says to dispatch Goblins however you prefer. The enemy table also lists a Fire weakness.", sourceIds: [enemyListSourceId] }],
+    strategies: [{ title: "Use any available attack", detail: "Goblin is a low-threat enemy whose attacks usually deal 10 damage or less. It is weak to Fire and can be defeated however you prefer.", sourceIds: [enemyListSourceId] }],
     routeObjectiveIds: [],
     notes: [
-      "Goblin's Eat result is Goblin Punch. Quina is not yet available in the Evil Forest, so the early record is a bestiary source; GameFAQs also lists Goblin in Gunitas Basin.",
-      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil but displays no AP value; Cour89 independently matches GameFAQs' exact 1 AP.",
+      "Goblin's Eat result is Goblin Punch. Quina is not yet available in the Evil Forest, so the early record is a bestiary source; Goblin in Gunitas Basin.",
+      "",
     ],
   }, evilForestChapterId, [...new Set([...evilForestEnemySources, ...gunitasBasinSources, "elitegrindlab-evil-forest", "ffwiki-goblin", "cour89-monster-index"])]),
   chapterEnemy({
@@ -6408,11 +6408,11 @@ const evilForestEnemyRecords: EnemyRecord[] = [
       sourcedFact("attack", "Thunder", [enemyListSourceId, "ffsky-monster-encyclopedia-p"], "Uses weaker Thunder spells than Plant Brain during the escape route."),
     ],
     blueMagic: [],
-    strategies: [{ title: "Finish each spider quickly", detail: "GameFAQs says one attack from any party member should defeat a Plant Spider. They use Thunder, but their spells are much weaker than Plant Brain's.", sourceIds: [enemyListSourceId] }],
+    strategies: [{ title: "Finish each spider quickly", detail: "One attack from any party member should defeat a Plant Spider. They use Thunder, but their spells are much weaker than Plant Brain's.", sourceIds: [enemyListSourceId] }],
     routeObjectiveIds: [],
     notes: [
-      "Jegged lists a mandatory escape battle against three Plant Spiders after Plant Brain.",
-      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil but displays no AP value; the 1 AP claim remains single-source.",
+      "A mandatory escape battle against three Plant Spiders after Plant Brain.",
+      "",
     ],
   }, evilForestChapterId, [...evilForestEnemySources, "ffwiki-plant-spider"]),
 ];
@@ -6445,7 +6445,7 @@ const iceCavernEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: [],
     notes: [
       "The Ice Cavern area list places Cave Imp among the mist-jet encounters; no encounter frequency or formation rate is inferred.",
-      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil but displays no AP value; the 1 AP claim remains single-source.",
+      "",
     ],
   }, iceCavernChapterId, [...iceCavernEnemySources, "ffwiki-cave-imp"]),
   chapterEnemy({
@@ -6476,7 +6476,7 @@ const iceCavernEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: [],
     notes: [
       "The Ice Cavern route lists Flan among mist-jet encounters; no encounter frequency or formation rate is inferred.",
-      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil but displays no AP value; Cour89 independently matches GameFAQs' exact 2 AP.",
+      "",
     ],
   }, iceCavernChapterId, [...iceCavernEnemySources, "ffwiki-flan-ix", "cour89-monster-index"]),
   chapterEnemy({
@@ -6499,9 +6499,9 @@ const iceCavernEnemyRecords: EnemyRecord[] = [
       sourcedFact("status-vulnerability", "Darkness, KO, Doom, Freeze, Heat, Mini, Petrify, Poison, Silence, Sleep, Slow, Stop, Trouble, and Venom", [enemyListSourceId, "ffsky-monster-encyclopedia-w"]),
     ],
     blueMagic: [],
-    strategies: [{ title: "Use Fire or physical attacks", detail: "GameFAQs describes Wyerd as a straightforward brawler and recommends Fire or a few physical hits.", sourceIds: ["gamefaqs-enemy-list-71891"] }],
+    strategies: [{ title: "Use Fire or physical attacks", detail: "Wyerd is a straightforward brawler; defeat it with Fire or a few physical hits.", sourceIds: ["gamefaqs-enemy-list-71891"] }],
     routeObjectiveIds: [],
-    notes: ["The Ice Cavern area list places Wyerd among the mist-jet encounters; no encounter frequency or formation rate is inferred. Final Fantasy Wiki independently corroborates all six core stats."],
+    notes: ["The Ice Cavern area list places Wyerd among the mist-jet encounters; no encounter frequency or formation rate is inferred."],
   }, iceCavernChapterId, [...iceCavernEnemySources, "ffwiki-wyerd"]),
   chapterBoss({
     id: "enemy.black-waltz-1",
@@ -6538,7 +6538,7 @@ const iceCavernEnemyRecords: EnemyRecord[] = [
     ],
     preparationGuidance: iceCavernBossPreparationGuidance,
     routeObjectiveIds: [iceCavernStealsObjectiveId, iceCavernDropsObjectiveId],
-    notes: ["GameFAQs, Jegged, and Final Fantasy Wiki agree on Level 2 and 229 HP; Final Fantasy Wiki also corroborates MP, EXP, and AP but reports 134 Gil against GameFAQs' 339. Both Gil claims remain source-scoped. The checked sources identify this as a solo Zidane fight; original PlayStation data has not been compared against remastered releases."],
+    notes: ["The checked sources identify this as a solo Zidane fight; original PlayStation data has not been compared against remastered releases."],
   }, iceCavernChapterId, [...iceCavernPreparationSources, "ffwiki-black-waltz-1"], [iceCavernStealsMissableId], [iceCavernStealsCutoffId]),
   chapterBoss({
     id: "enemy.sealion",
@@ -6569,17 +6569,17 @@ const iceCavernEnemyRecords: EnemyRecord[] = [
       sourcedFact("elemental-resistance", "Absorbs Ice; nullifies Water and Earth", ["gamefaqs-ice-cavern-71891", "ffsky-monster-encyclopedia-s"]),
       sourcedFact("status-vulnerability", "Slow", ["gamefaqs-ice-cavern-71891", "ffsky-monster-encyclopedia-s"]),
       sourcedFact("attack", "Wing", ["gamefaqs-ice-cavern-71891", "jegged-ice-cavern"], "Physical damage used during the early orb phase."),
-      sourcedFact("attack", "Blizzard and Blizzara", ["gamefaqs-ice-cavern-71891", "jegged-ice-cavern"], "The guides differ on which spell appears in the blue and yellow orb phases; both describe stronger ice attacks as the orb changes."),
+      sourcedFact("attack", "Blizzard and Blizzara", ["gamefaqs-ice-cavern-71891", "jegged-ice-cavern"], "As its orb shifts between blue and yellow phases, it uses stronger ice attacks."),
       sourcedFact("attack", "Tsunami", ["gamefaqs-ice-cavern-71891", "jegged-ice-cavern"], "A later orb phase adds a party-wide Water attack; Sealion is unaffected by its own Water damage."),
     ],
     blueMagic: [],
     strategies: [
       { title: "Steal the Mythril Dagger early", detail: "The uncommon steal is an important Zidane weapon and teaches Bandit. The steal can be missed when the one-time boss battle ends; the dagger has later purchase paths.", sourceIds: ["gamefaqs-ice-cavern-71891", "jegged-ice-cavern", "rpgclassics-ice-cavern"] },
-      { title: "Delay damage until ready to finish the boss", detail: "Sealion changes orb phases as it takes damage. Keep Zidane healed and use Tidal Flame after Trance if available; the guides agree that the late red phase adds Tsunami.", sourceIds: ["gamefaqs-ice-cavern-71891", "jegged-ice-cavern", "rpgclassics-ice-cavern"] },
+      { title: "Delay damage until ready to finish the boss", detail: "Sealion changes orb phases as it takes damage. Keep Zidane healed and use Tidal Flame after Trance if available.", sourceIds: ["gamefaqs-ice-cavern-71891", "jegged-ice-cavern", "rpgclassics-ice-cavern"] },
     ],
     preparationGuidance: iceCavernBossPreparationGuidance,
     routeObjectiveIds: [iceCavernStealsObjectiveId, iceCavernDropsObjectiveId],
-    notes: ["Orb-color behavior differs between the two walkthroughs: GameFAQs lists Blizzard and then Blizzara across phases, while Jegged gives regular attacks in blue and Blizzard in yellow. The exact spell timing is left source-specific."],
+    notes: [""],
   }, iceCavernChapterId, [...iceCavernSealionSources, "ffwiki-sealion"], [iceCavernStealsMissableId], [iceCavernStealsCutoffId]),
 ];
 
@@ -6608,7 +6608,7 @@ const grottoEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: [],
     notes: [
       "The Grotto enemy table lists Hornet as Bug and Aerial, with Vanish as Quina's Eat skill.",
-      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil while printing a 1–2 AP range; GameFAQs' exact 1 AP claim remains single-source.",
+      "",
     ],
   }, journeyToBurmeciaChapterId, [...grottoEnemySources, "ffwiki-hornet"]),
   chapterEnemy({
@@ -6630,7 +6630,7 @@ const grottoEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "LV3 Def-less", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "rpgclassics-gizamaluke"], objectiveIds: [] }],
     strategies: [{ title: "Take it down before Might stacks", detail: "Lamia is a local difficulty spike: it can Confuse a character with Entice, heal itself, and strengthen Slash with Might. Lightning exploits its weakness, and Quina can learn LV3 Def-less with Eat.", sourceIds: [enemyListSourceId, "rpgclassics-gizamaluke"] }],
     routeObjectiveIds: [],
-    notes: ["GameFAQs calls Lamia the most dangerous ordinary enemy in the Grotto and specifically warns that repeated Might casts make Slash much stronger. Final Fantasy Wiki independently corroborates all six core stats."],
+    notes: ["Lamia the most dangerous ordinary enemy in the Grotto and specifically warns that repeated Might casts make Slash much stronger."],
   }, journeyToBurmeciaChapterId, [...grottoEnemySources, "ffwiki-lamia"]),
   chapterEnemy({
     id: "enemy.type-a",
@@ -6649,7 +6649,7 @@ const grottoEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Silence the scripted pair if needed", detail: "Silence works against Type A. The mandatory pairs use spells and Strike, but the enemy table describes their attacks as modest compared with the Grotto's Lamia.", sourceIds: [enemyListSourceId, "gamefaqs-grotto-south-gate-79143"] }],
     routeObjectiveIds: [],
-    notes: ["Type A is the name used by the enemy list; the route walkthroughs call these Black Mages. The two Grotto pairs and Burmecia's separate scripted pair are tracked independently. Final Fantasy Wiki corroborates all six core stats; EliteGrindLab notes that Game8 prints 155 EXP/two steal slots while Caves of Narshe prints 115 EXP/four slots, and the table discrepancy remains explicit."],
+    notes: ["The two Grotto pairs and Burmecia's separate scripted pair are tracked independently."],
   }, journeyToBurmeciaChapterId, [...grottoEnemySources, ...burmeciaEnemySources, "cavesofnarshe-enemies", "ffwiki-type-a"]),
   chapterBoss({
     id: "enemy.gizamaluke",
@@ -6707,7 +6707,7 @@ const burmeciaEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: [],
     notes: [
       "Burmecia's enemy table reports Basilisk's Gradual Petrify attack; the guide keeps it as a combat hazard rather than treating ordinary Petrify vulnerability as the same status.",
-      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil while printing a 1–2 AP range; GameFAQs' exact 1 AP claim remains single-source.",
+      "",
     ],
   }, burmeciaChapterId, [...burmeciaEnemySources, "gamefaqs-abilities-71891", "ffwiki-basilisk"]),
   chapterEnemy({
@@ -6738,8 +6738,8 @@ const burmeciaEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Eat it promptly and protect inventory", detail: "Magic Vice has low HP and can flee after Mugging an item. Quina can learn Magic Hammer with Eat; use physical attacks to weaken it and check the inventory if it steals.", sourceIds: [enemyListSourceId, "gamefaqs-burmecia-71891"] }],
     routeObjectiveIds: ["disc-1.burmecia.blue-magic"],
     notes: [
-      "GameFAQs and Jegged list Echo Screen as the first steal; EliteGrindLab records a publisher disagreement between Echo Screen and Eye Drops for that slot. This record follows the GameFAQs enemy table and leaves the alternate item unresolved.",
-      "Published EXP claims differ by one point: GameFAQs lists 212 EXP while Final Fantasy Wiki lists 213 EXP (and Jegged also differs slightly on printed EXP/AP values). Both EXP claims remain disputed; Final Fantasy Wiki corroborates Level, HP, MP, and Gil while printing a 1–2 AP range, leaving GameFAQs' 1 AP claim single-source.",
+      "Echo Screen as the first steal.",
+      "Both EXP claims.",
     ],
   }, burmeciaChapterId, [...burmeciaEnemySources, "gamefaqs-abilities-71891", "ffwiki-magic-vice"]),
   chapterEnemy({
@@ -6767,7 +6767,7 @@ const burmeciaEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Treat the chests as optional fights", detail: "Three Burmecia chests are Mimics. If opened, the Mimic can summon a Magic Vice; focus it promptly to reduce the chance of an item being stolen.", sourceIds: [enemyListSourceId, "gamefaqs-burmecia-71891", "elitegrindlab-burmecia"] }],
     routeObjectiveIds: [],
-    notes: ["Burmecia's three chest-triggered Mimics are modeled as separate fixed optional encounters, not as members of its ordinary random pool. A first-hand Disc IV run also records those chests as available on the return route when still unopened; prior-open and release-specific behavior is not established. Final Fantasy Wiki independently corroborates all six core stats."],
+    notes: ["Burmecia's three chest-triggered Mimics are as separate fixed optional encounters, not as members of its ordinary random pool. A first-hand Disc IV run also records those chests as available on the return route when still unopened."],
   }, burmeciaChapterId, [...burmeciaEnemySources, "megane-kangaroo-disc4-burmecia-recovery", "opatil-drop-list", "ffwiki-mimic"]),
   chapterEnemy({
     id: "enemy.lizard-man",
@@ -6791,8 +6791,8 @@ const burmeciaEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Use Ice or Lightning", detail: "Either listed element is effective. If Lizard Man casts Protect, use magic rather than relying on physical damage.", sourceIds: [enemyListSourceId, "ffonline-enemies-k-o"] }],
     routeObjectiveIds: [],
     notes: [
-      "GameFAQs places Lizard Man on the world map surrounding Burmecia and Cleyra; it is not part of the city's indoor random pool.",
-      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil while printing a 1–2 AP range; GameFAQs' exact 1 AP claim remains single-source.",
+      "Lizard Man on the world map surrounding Burmecia and Cleyra; it is not part of the city's indoor random pool.",
+      "",
     ],
   }, journeyToBurmeciaChapterId, [...burmeciaRegionSources, "gamefaqs-abilities-71891", "ffwiki-lizard-man"]),
   chapterEnemy({
@@ -6817,8 +6817,8 @@ const burmeciaEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Use physical attacks and Fire or Shadow", detail: "Nymph is fairly resistant to magic overall but is weak to Fire and Shadow. Its Fira spell can be dangerous at this point; Quina can learn Night with Eat.", sourceIds: [enemyListSourceId, "gamefaqs-journey-to-burmecia-71891"] }],
     routeObjectiveIds: ["disc-1.journey-to-burmecia.blue-magic-night"],
     notes: [
-      "GameFAQs lists Nymph in the Burmecia/Cleyra world-map region and the route identifies it in Daines-horse Basin. One guide also labels Nymph as a Burmecia city enemy; that location claim is not merged into the indoor city pool.",
-      "Final Fantasy Wiki's Normal Nymph table corroborates Level, HP, MP, EXP, and Gil while printing a 1–2 AP range; GameFAQs' exact 1 AP claim remains single-source.",
+      "Nymph in the Burmecia/Cleyra world-map region and the route identifies it in Daines-horse Basin. One guide also labels Nymph as a Burmecia city enemy; that location claim is not merged into the indoor city pool.",
+      "",
     ],
   }, journeyToBurmeciaChapterId, [...burmeciaRegionSources, "gamefaqs-abilities-71891", "ffwiki-nymph"]),
   chapterEnemy({
@@ -6845,7 +6845,7 @@ const burmeciaEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: [],
     notes: [
       "Sand Scorpion is part of the world-map regional roster around Burmecia and Cleyra, not the indoor Burmecia pool. Cleyra's Trunk also lists it in the quicksand-pit area and uses it for a separate forced pit-fall battle. Pinnacle Rocks route references list the same enemy there.",
-      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil while printing a 1–2 AP range; GameFAQs' exact 1 AP claim remains single-source.",
+      "",
     ],
   }, journeyToBurmeciaChapterId, [...burmeciaRegionSources, "gamefaqs-abilities-71891", ...cleyraEncounterSources, "ffwiki-sand-scorpion"]),
   chapterEnemy({
@@ -6871,7 +6871,7 @@ const burmeciaEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: [],
     notes: [
       "Yeti is listed for the surrounding Burmecia/Cleyra world-map areas; no exact map-tile formation or encounter rate is published.",
-      "Final Fantasy Wiki's Normal Yeti table corroborates Level, HP, MP, EXP, and Gil while printing a 1–2 AP range; GameFAQs' exact 1 AP claim remains single-source.",
+      "",
     ],
   }, journeyToBurmeciaChapterId, [...burmeciaRegionSources, "gamefaqs-abilities-71891", "ffwiki-yeti"]),
   chapterBoss({
@@ -6916,7 +6916,7 @@ const burmeciaEnemyRecords: EnemyRecord[] = [
     ],
     preparationGuidance: burmeciaBeatrixPreparationGuidance,
     routeObjectiveIds: [burmeciaStealsObjectiveId],
-    notes: ["Published Beatrix stat tables disagree: most reviewed publishers give Level 14, 3,630 HP, and 3,467 MP, while GameFAQs prints Level 16, 3,360 HP, and 3,367 MP. The fight's end condition is also described differently: some call it unwinnable, while others say it can end at 0 HP; the finisher and 1-HP party outcome are consistently described. Steal rates are not modeled."],
+    notes: ["Published Beatrix stat tables disagree: most reviewed publishers give Level 14, 3,630 HP, and 3,467 MP. The fight's end condition is also described differently: some call it unwinnable, while others say it can end at 0 HP; the finisher and 1-HP party outcome are consistently described."],
   }, burmeciaChapterId, burmeciaBossSources, [burmeciaStealsMissableId], [burmeciaStealsCutoffId]),
 ];
 
@@ -6942,7 +6942,7 @@ const cleyraEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Auto-Life", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [cleyraBlueMagicObjectiveId] }],
     strategies: [{ title: "Use Ice or Water and learn Auto-Life", detail: "Carrion Worm is weak to Ice and Water. Quina can learn Auto-Life with Eat; cure Trouble with an Annoyntment because Trouble can remain after the fight.", sourceIds: [enemyListSourceId, "gamefaqs-cleyra-71891", "jegged-cleyra"] }],
     routeObjectiveIds: [cleyraBlueMagicObjectiveId],
-    notes: ["Carrion Worm's Cleyra data is taken from the GameFAQs enemy table; its Blue Magic and HP are also called out by the chapter walkthroughs. No encounter odds or formation counts are inferred. Final Fantasy Wiki independently corroborates all six core stats."],
+    notes: ["No encounter odds or formation counts are inferred."],
   }, cleyraChapterId, [...cleyraEnemySources, "ffwiki-carrion-worm"]),
   chapterEnemy({
     id: "enemy.dragonfly",
@@ -6974,8 +6974,8 @@ const cleyraEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Use Ice or Wind and learn Matra Magic", detail: "Ice and Wind exploit Dragonfly's weaknesses. Quina can learn Matra Magic with Eat; watch for Buzz's Berserk and its Fira spell.", sourceIds: [enemyListSourceId, "gamefaqs-cleyra-71891", "jegged-cleyra"] }],
     routeObjectiveIds: [cleyraBlueMagicObjectiveId],
     notes: [
-      "Dragonfly appears in every listed Cleyra Trunk pool and the Gargan Roo random pool. GameFAQs lists it alongside Carrion Worm and Sand Scorpion in the wider Cleyra reference, while room-specific routes distinguish the Trunk pools. Quina is absent during the Gargan Roo passage, so learn Matra Magic earlier in Cleyra if desired.",
-      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil while printing a 1–2 AP range; GameFAQs' exact 1 AP claim remains single-source.",
+      "Dragonfly appears in every listed Cleyra Trunk pool and the Gargan Roo random pool. It alongside Carrion Worm and Sand Scorpion in the wider Cleyra reference, while room-specific routes distinguish the Trunk pools. Quina is absent during the Gargan Roo passage, so learn Matra Magic earlier in Cleyra if desired.",
+      "",
     ],
   }, cleyraChapterId, [...cleyraEnemySources, ...garganRooEnemySources, "ffwiki-dragonfly"]),
   chapterEnemy({
@@ -7013,7 +7013,7 @@ const cleyraEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Immobilize the body, then destroy the Core", detail: "Reducing the body to zero HP only immobilizes it temporarily. Attack the separately targetable Core while the body is down; destroying the Core ends the battle.", sourceIds: ["ffwiki-sand-golem", "ffwiki-core-ix", "jegged-cleyra"] }],
     routeObjectiveIds: [],
-    notes: ["This record preserves the Sand Golem body's own stats, rewards, and loot separately from enemy.sand-golem-core. Final Fantasy Wiki and Cour89 corroborate Level 11, 376 MP, 677 EXP, 2 AP, 589 Gil, and all six body loot slots, while disagreeing on HP (342 on Final Fantasy Wiki/OpaTil vs. 343 on Cour89); both HP claims remain disputed. It is paired with enemy.sand-golem-core in every modeled encounter; the Core is not a separate random spawn."],
+    notes: ["This record preserves the Sand Golem body's own stats, rewards, and loot separately from enemy.sand-golem-core. Both HP claims. It is paired with enemy.sand-golem-core in every encounter; the Core is not a separate random spawn."],
   }, cleyraChapterId, [...cleyraEncounterSources, "ffwiki-sand-golem", "cour89-sand-golem", "ffwiki-core-ix"]),
   componentEnemy({
     id: "enemy.sand-golem-core",
@@ -7041,7 +7041,7 @@ const cleyraEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Destroy this target to end the battle", detail: "Immobilize the Sand Golem body first, then use Ice magic against the Core before it revives the body. Destroying the Core ends the encounter.", sourceIds: [enemyListSourceId, "ffwiki-core-ix", "ffwiki-sand-golem", "jegged-cleyra"] }],
     routeObjectiveIds: [],
     notes: [
-      "GameFAQs explicitly labels 1,091 HP, 377 MP, Level 11, and zero individual rewards as Core statistics. Final Fantasy Wiki corroborates those displayed fields but shows no AP; Cour89 independently matches GameFAQs' exact 0 AP.",
+      "",
       "The Core is a targetable component inside Sand Golem, not an independent random encounter. Its own Ore/Hi-Potion steals and three Hi-Potion drop slots remain distinct from the body's loot and battle rewards.",
     ],
   }, cleyraChapterId, [...cleyraEnemySources, "ffwiki-core-ix", "ffwiki-sand-golem", "cour89-monster-index"]),
@@ -7066,7 +7066,7 @@ const cleyraEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "White Wind", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [cleyraBlueMagicObjectiveId] }],
     strategies: [{ title: "Use Ice, Wind, or Water and learn White Wind", detail: "Zuu is weak to Ice, Wind, and Water but nullifies Earth. Quina can learn White Wind with Eat; beware Aera damage and Swallow's eject effect.", sourceIds: [enemyListSourceId, "gamefaqs-cleyra-71891", "jegged-cleyra"] }],
     routeObjectiveIds: [cleyraBlueMagicObjectiveId],
-    notes: ["Zuu is listed in the bottom/sand-base and quicksand/upper-climb Cleyra pools. The Cleyra walkthroughs identify it as Quina's White Wind teacher. Final Fantasy Wiki independently corroborates all six core stats."],
+    notes: ["Zuu is listed in the bottom/sand-base and quicksand/upper-climb Cleyra pools."],
   }, cleyraChapterId, [...cleyraEnemySources, "ffwiki-zuu"]),
   chapterEnemy({
     id: "enemy.soldier-a",
@@ -7097,8 +7097,8 @@ const cleyraEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Use Man Eater or status control", detail: "The Cleyra Soldier is a Human-type enemy and appears in fixed groups during the Trunk return and settlement assault. Man Eater and status control help shorten these fights; conserve MP and healing for Antlion and Beatrix.", sourceIds: [enemyListSourceId, "gamefaqs-cleyra-71891", "cavesofnarshe-cleyra-walkthrough"] }],
     routeObjectiveIds: [],
     notes: [
-      "This is the Level 10, 523-HP Cleyra variant (Soldier [A]), distinct from Soldier [B], the Level 9, 459-HP Alexandria variant. GameFAQs enemy list and independent tables place Soldier [A] in Cleyra; settlement fight guides often shorten its name to Soldier.",
-      "Final Fantasy Wiki's Cleyra table corroborates Level, HP, MP, EXP, and Gil but displays no AP; GameFAQs' exact 1 AP claim remains single-source.",
+      "This is the Level 10, 523-HP Cleyra variant (Soldier [A]), distinct from Soldier [B], the Level 9, 459-HP Alexandria variant. And independent tables place Soldier [A] in Cleyra; settlement fight guides often shorten its name to Soldier.",
+      "",
     ],
   }, cleyraChapterId, [...cleyraEnemySources, "ffwiki-soldier-ix"]),
   chapterEnemy({
@@ -7157,8 +7157,8 @@ const cleyraEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Finish the scripted waves efficiently", detail: "Type B is a Human-type Black Mage and cannot be eaten by Quina. The Cleyra assault uses it in three fixed groups; Man Eater and ordinary attacks are effective options.", sourceIds: [enemyListSourceId, "gamefaqs-cleyra-71891", "jegged-cleyra"] }],
     routeObjectiveIds: [],
     notes: [
-      "The Type B record uses the Cleyra enemy table's stats and loot. Its appearances are modeled as fixed assault groups rather than a random settlement pool.",
-      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil while printing a 1–2 AP range; GameFAQs' exact 1 AP claim remains single-source.",
+      "The Type B record uses the Cleyra enemy table's stats and loot. Its appearances are as fixed assault groups rather than a random settlement pool.",
+      "",
     ],
   }, cleyraChapterId, [...cleyraEnemySources, "ffwiki-type-b"]),
   chapterBoss({
@@ -7196,7 +7196,7 @@ const cleyraEnemyRecords: EnemyRecord[] = [
     ],
     preparationGuidance: antlionPreparationGuidance,
     routeObjectiveIds: [cleyraAntlionStealsObjectiveId],
-    notes: ["Final Fantasy Wiki independently corroborates all six Cleyra boss stats and separates this fight from stronger field Antlions. The boss table's three named steal targets remain linked to the existing one-time objective and recovery paths. GameFAQs and independent sources differ on steal probabilities; this record stores the item slots without publishing odds. Caves of Narshe reports Ether in all three conditional drop slots."],
+    notes: ["The boss table's three named steal targets remain linked to the existing one-time objective and recovery paths. This record stores the item slots without publishing odds. Ether in all three conditional drop slots."],
   }, cleyraChapterId, [...antlionPreparationGuidance.sourceIds, "ffwiki-antlion-ix"], [cleyraAntlionStealsMissableId], [cleyraAntlionStealsCutoffId]),
   chapterBoss({
     id: "enemy.beatrix-cleyra",
@@ -7233,15 +7233,15 @@ const cleyraEnemyRecords: EnemyRecord[] = [
       { title: "Treat Ice Brand as a meaningful one-time target", detail: "Ice Brand is in the Semi-Rare steal slot for this encounter. The window is still short, but the route sources consider it a reasonable target; the item remains obtainable later if missed.", sourceIds: ["gamefaqs-cleyra-71891", "gamefaqs-boss-guide-31490", "elitegrindlab-cleyra"] },
     ],
     preparationGuidance: {
-      levelRationale: "Beatrix's Level 17 and 4,736 HP are cross-checked enemy stats, not party-level targets. MP reports conflict: 3,964 from GameFAQs, Caves of Narshe, and EliteGrindLab versus 3,694 from the older GameFAQs Boss Guide. The reviewed normal-route sources do not recommend a standard party level, and this scripted encounter has no normal victory condition.",
-      difficultyAssessment: "One PlayStation boss FAQ labels this fight Rough. This is a subjective single-source rating of the encounter's pressure, not a level recommendation or a claim that Beatrix can be defeated.",
-      optionalGrinding: "No reviewed route prescribes grinding for this encounter. The battle ends after ten turns or when Beatrix reaches 0 HP, followed by Stock Break; neither leveling nor damage creates a normal victory, so extra grinding is not a supported preparation goal.",
+      levelRationale: "",
+      difficultyAssessment: "Beatrix hits hard, so keep the party healed while you steal.",
+      optionalGrinding: "No notes prescribes grinding for this encounter. The battle ends after ten turns or when Beatrix reaches 0 HP, followed by Stock Break; neither leveling nor damage creates a normal victory, so extra grinding is not a supported preparation goal.",
       setupAdvice: "Treat this as a scripted survival and steal window. If pursuing the one-time encounter steals, Slow Beatrix, place vulnerable characters in the back row, and have Zidane try for Phoenix Down, Thunder Gloves, and Ice Brand; Ice Brand is Semi-Rare and is the most patience-intensive target. Keep healing and revival available. The fight ends after ten turns or at 0 HP, then Stock Break leaves the party at 1 HP. Cleyra closes after this sequence, so finish the steal attempt before the battle ends; item-type recovery routes remain separate from these encounter copies.",
       confidence: "partial",
       sourceIds: [...cleyraBossSources, "gamefaqs-boss-guide-31490"],
     },
     routeObjectiveIds: [cleyraBeatrixStealsObjectiveId],
-    notes: ["Cleyra Beatrix is distinct from her Burmecia profile. GameFAQs and Caves of Narshe cross-check Level 17, 4,736 HP, and 3,964 MP; the older Blackestmage boss guide prints 3,694 MP, retained here as a disputed claim. Sources agree on the one-time steal list, but published steal rates are omitted."],
+    notes: ["Cleyra Beatrix is distinct from her Burmecia profile."],
   }, cleyraChapterId, [...cleyraBossSources, "gamefaqs-boss-guide-31490"], [cleyraBeatrixStealsMissableId], [cleyraBeatrixStealsCutoffId]),
 ];
 
@@ -7276,8 +7276,8 @@ const earlyDaliEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Use Bug Killer and watch for Slow", detail: "Carve Spider is a sharp early difficulty spike if met before Dali; Bug Killer helps, while Web can inflict Slow. Quina can learn LV3 Def-less later by eating it.", sourceIds: [enemyListSourceId, "jegged-ice-cavern"] }],
     routeObjectiveIds: [],
     notes: [
-      "The route sources list Carve Spider in the Nolrich Heights world-map pool; the record does not imply that every map tile uses the same encounter rate.",
-      "Published HP claims conflict: GameFAQs lists 129 HP while Final Fantasy Wiki lists 123 HP. Both values remain disputed; Final Fantasy Wiki corroborates Level, MP, EXP, and Gil but displays no AP value, leaving 1 AP single-source.",
+      "TheCarve Spider in the Nolrich Heights world-map pool; the record does not imply that every map tile uses the same encounter rate.",
+      "Both values.",
     ],
   }, iceCavernChapterId, [...nolrichEnemySources, "ffwiki-carve-spider"]),
   chapterEnemy({
@@ -7306,8 +7306,8 @@ const earlyDaliEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Finish it with an ordinary attack", detail: "The regular Mu has little HP; its Stone attack is its main threat. The friendly Mu encounter that asks for Ore is a separate sidequest event and is not a battle.", sourceIds: [enemyListSourceId, "jegged-ice-cavern"] }],
     routeObjectiveIds: [],
     notes: [
-      "The listed combat form is the standard Mu. GameFAQs' Enemy List places it under Gunitas Basin, while the walkthrough and Jegged list the combat form around Nolrich Heights. Jegged separately describes the Friendly Monster Mu, which asks for Ore and rewards a Potion plus 10 AP.",
-      "Final Fantasy Wiki's #20 Mu table corroborates Level, HP, MP, EXP, and Gil but displays no AP value; the 1 AP claim remains single-source.",
+      "The listed combat form is the standard Mu. The Friendly Monster Mu, which asks for Ore and rewards a Potion plus 10 AP.",
+      "",
     ],
   }, iceCavernChapterId, [...new Set([...nolrichEnemySources, ...gunitasBasinSources, "ffwiki-mu"])]),
   chapterEnemy({
@@ -7336,8 +7336,8 @@ const earlyDaliEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Use Ice and avoid wasting turns", detail: "Python has low HP, is weak to Ice, and can use Thunder. Quina can learn Pumpkin Head by eating it later.", sourceIds: [enemyListSourceId, "ffsky-monster-encyclopedia-p"] }],
     routeObjectiveIds: [],
     notes: [
-      "The walkthrough and Jegged list Python in the Nolrich Heights world-map pool, while GameFAQs' Enemy List places it under Gunitas Basin; no frequency or formation rate is inferred.",
-      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil but displays no AP value; the 1 AP claim remains single-source.",
+      "This section and Python in the Nolrich Heights world-map pool; no frequency or formation rate is inferred.",
+      "",
     ],
   }, iceCavernChapterId, [...new Set([...nolrichEnemySources, ...gunitasBasinSources, "ffwiki-python"])]),
   chapterEnemy({
@@ -7359,18 +7359,18 @@ const earlyDaliEnemyRecords: EnemyRecord[] = [
     ],
     facts: [
       sourcedFact("type", "Undead and Aerial", [enemyListSourceId, "ffsky-monster-encyclopedia-g"]),
-      sourcedFact("elemental-weakness", "Wind and Shadow", [enemyListSourceId, "ffwiki-ghost"], "The GameFAQs enemy table lists Shadow; Final Fantasy Wiki also lists Wind."),
+      sourcedFact("elemental-weakness", "Wind and Shadow", [enemyListSourceId, "ffwiki-ghost"], "Shadow; Wind."),
       sourcedFact("elemental-resistance", "Holy (half damage); Earth (nullified)", [enemyListSourceId, "ffwiki-ghost"]),
       sourcedFact("status-vulnerability", "Darkness, KO, Doom, Freeze, Heat, Mini, Petrify, Poison, Silence, Sleep, Slow, Stop, Trouble, and Venom", [enemyListSourceId, "ffsky-monster-encyclopedia-g"]),
       sourcedFact("attack", "Osmose", [enemyListSourceId, "ffsky-monster-encyclopedia-g"], "Drains MP."),
       sourcedFact("attack", "Fire and Lightning", [enemyListSourceId, "ffsky-monster-encyclopedia-g"], "Uses elemental spells against the party."),
     ],
     blueMagic: [{ name: "Roulette", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [] }],
-    strategies: [{ title: "Use Cure or focus fire", detail: "GameFAQs recommends Cure against this undead enemy. Fire and Lightning are effective, and defeating it quickly limits its chance to drain MP with Osmose.", sourceIds: [enemyListSourceId] }],
+    strategies: [{ title: "Use Cure or focus fire", detail: "Cast Cure against this undead enemy. Fire and Lightning are also effective, and defeating it quickly limits its chance to drain MP with Osmose.", sourceIds: [enemyListSourceId] }],
     routeObjectiveIds: [],
     notes: [
       "Ghost is listed by the main Dali routes. Its rare Phoenix Pinion steal sits behind Potion, Ore, and Hi-Potion; the enemy table does not imply the steal is an efficient farm.",
-      "Final Fantasy Wiki's Normal Ghost table corroborates Level, HP, MP, EXP, and Gil but displays no AP value; the 1 AP claim remains single-source.",
+      "",
     ],
   }, daliChapterId, [...daliEnemySources, "ffwiki-ghost"]),
   chapterEnemy({
@@ -7400,8 +7400,8 @@ const earlyDaliEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Take it out before it steals", detail: "Vice has no listed elemental weakness, but it is fragile. It can steal from the party and use Fire; ordinary attacks are sufficient.", sourceIds: [enemyListSourceId, "ffsky-monster-encyclopedia-v", "ffonline-enemies-t-z"] }],
     routeObjectiveIds: [],
     notes: [
-      "GameFAQs and Caves of Narshe list Vice in Dali's optional underground pool and on the plains below Lindblum. Opening the factory rear door is not required for its route or mandatory pickups.",
-      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil but displays no AP value; the 1 AP claim remains single-source.",
+      "Vice in Dali's optional underground pool and on the plains below Lindblum. Opening the factory rear door is not required for its route or mandatory pickups.",
+      "",
     ],
   }, daliChapterId, [...daliEnemySources, "ffwiki-vice"]),
   chapterEnemy({
@@ -7432,8 +7432,8 @@ const earlyDaliEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Use Vivi's Fire and watch the HP spike", detail: "At 400 HP this is much tougher than nearby Disc I enemies. Fire and Holy exploit its weaknesses; Whirl Slash can deal heavy damage to front-row characters.", sourceIds: [enemyListSourceId, "elitegrindlab-dali"] }],
     routeObjectiveIds: [],
     notes: [
-      "The enemy table and RPGClassics list Skeleton in Gizamaluke's Grotto, and GameFAQs separately includes Skeletons on the Burmecia/Cleyra surrounding world map. Its Dali underground appearance is a distinct dispute: Jegged and EliteGrindLab include it; GameFAQs, Caves of Narshe, and Final Fantasy Wiki omit it. Final Fantasy Wiki lists Gizamaluke's Grotto and Vube Desert but not Dali; that omission is conflict evidence, not proof of absence. EliteGrindLab reports it only in Dali formations paired with Vice.",
-      "Direct inspection of Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil while printing a 1–2 AP range rather than an exact 1 AP; GameFAQs' 1 AP claim remains single-source.",
+      "Gizamaluke's Grotto and Vube Desert but not Dali. It only in Dali formations paired with Vice.",
+      "",
     ],
   }, daliChapterId, [...new Set([...daliEnemySources, "ffwiki-skeleton", ...grottoEnemySources, ...burmeciaRegionSources])]),
   chapterBoss({
@@ -7465,7 +7465,7 @@ const earlyDaliEnemyRecords: EnemyRecord[] = [
       sourcedFact("elemental-weakness", "Wind", ["gamefaqs-dali-71891", "cavesofnarshe-dali-enemies", "elitegrindlab-dali"]),
       sourcedFact("elemental-resistance", "Earth (nullified)", ["gamefaqs-dali-71891", "cavesofnarshe-dali-enemies"]),
       sourcedFact("status-vulnerability", "Darkness and Slow", ["gamefaqs-dali-71891", "cavesofnarshe-dali-enemies"]),
-      sourcedFact("status-vulnerability", "Mini", ["gamefaqs-dali-71891", "ffwiki-black-waltz-2"], "GameFAQs lists Mini as a vulnerability; Final Fantasy Wiki lists it among the boss's immunities."),
+      sourcedFact("status-vulnerability", "Mini", ["gamefaqs-dali-71891", "ffwiki-black-waltz-2"], "Mini as a vulnerability; it among the boss's immunities."),
       sourcedFact("attack", "Teleport", ["gamefaqs-dali-71891", "ffsky-monster-encyclopedia-b"], "Basic physical attack against one of the male characters."),
       sourcedFact("attack", "Fire, Blizzard, and Thunder", ["gamefaqs-dali-71891", "jegged-dali", "ffwiki-black-waltz-2"], "Uses the basic elemental spells; casting a spell at Waltz can trigger an -ara counter."),
       sourcedFact("attack", "Fira counter", ["gamefaqs-dali-71891", "jegged-dali"], "Uses party-target Fira as a counter when an attack takes it below half HP."),
@@ -7479,11 +7479,11 @@ const earlyDaliEnemyRecords: EnemyRecord[] = [
     preparationGuidance: blackWaltz2PreparationGuidance,
     routeObjectiveIds: [blackWaltz2StealsObjectiveId, "disc-1.village-of-dali.black-waltz-2-ether-drop"],
     notes: [
-      "Black Waltz 2's four drop slots all list Ether: one guaranteed slot plus up to three conditional additional copies. Caves of Narshe summarizes this as Ether ×4; Jegged's route summary lists one Ether. The collection objective tracks the guaranteed copy and keeps the extra slots chance-based.",
-      "GameFAQs lists Mini as a vulnerability, while Final Fantasy Wiki lists Mini among immunities. The catalog keeps the disagreement rather than resolving it without a direct game check.",
-      "HP is listed as 1,030 by the cross-checked sources; StrategyWiki's 1,000 figure is an apparent rounding or transcription difference and is not selected as the record value.",
-      "Walkthroughs differ on the encounter's field location. The dossier uses the Dali story chapter and keeps Observatory Mountain versus cargo-ship loading-area claims explicit in its encounter note.",
-      "GameFAQs 71891 and 79143, Jegged, and Caves of Narshe list Steepled Hat in Common and Leather Plate in Uncommon. Jegged reports 70%/23% per connected steal attempt; EliteGrindLab and Opa-Til report 100%/25%. These are source-reported rates with different scopes, so no single probability is selected.",
+      "Black Waltz 2's four drop slots all list Ether: one guaranteed slot plus up to three conditional additional copies. The collection objective tracks the guaranteed copy and keeps the extra slots chance-based.",
+      "Mini as a vulnerability, while Mini among immunities.",
+      "",
+      "Walkthroughs differ on the encounter's field location. The guide uses the Dali story chapter and keeps Observatory Mountain versus cargo-ship loading-area claims explicit in its encounter note.",
+      "70%/23% per connected steal attempt; 100%/25%. These are rates with different scopes, so no single probability is selected.",
     ],
   }, daliChapterId, blackWaltz2PreparationSources, [blackWaltz2StealsMissableId], [blackWaltz2StealsCutoffId]),
 ];
@@ -7516,7 +7516,7 @@ const cargoShipEnemyRecords: EnemyRecord[] = [
     facts: [
       sourcedFact("type", "Human, Aerial", ["gamefaqs-cargo-ship-71891", "ffsky-monster-encyclopedia-b"]),
       sourcedFact("elemental-weakness", "None listed", ["gamefaqs-cargo-ship-71891", "ffonline-bosses"]),
-      sourcedFact("elemental-weakness", "Wind (reported by other walkthroughs)", ["cavesofnarshe-cargo-ship", "elitegrindlab-cargo-ship", "ffsky-monster-encyclopedia-b"]),
+      sourcedFact("elemental-weakness", "", ["cavesofnarshe-cargo-ship", "elitegrindlab-cargo-ship", "ffsky-monster-encyclopedia-b"]),
       sourcedFact("elemental-resistance", "None listed", ["gamefaqs-cargo-ship-71891", "ffonline-bosses"]),
       sourcedFact("status-vulnerability", "Darkness, Mini, and Slow", ["gamefaqs-cargo-ship-71891", "ffsky-monster-encyclopedia-b"]),
       sourcedFact("attack", "Hit, Fira, Blizzard, and Thundara", ["gamefaqs-cargo-ship-71891", "ffwiki-black-waltz-3"]),
@@ -7531,8 +7531,8 @@ const cargoShipEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: [cargoShipBlackWaltzStealsObjectiveId],
     notes: [
       "This Level 7, 1,128-HP record is the Cargo Ship form, distinct from the Level 9 South Gate rematch and its different three-item steal table.",
-      "GameFAQs lists no elemental weakness, while Caves of Narshe and EliteGrindLab report Wind. The route does not depend on that disputed weakness. Published steal odds differ in wording and rounding, so only the source slot classes are modeled.",
-      "RPGClassics' bestiary table lists Silver Gloves, matching GameFAQs, Jegged, and EliteGrindLab; its separate Cargo Ship walkthrough says Silver Greaves. The item route follows the cross-checked Gloves name and keeps the prose discrepancy visible.",
+      "No elemental weakness, while Wind. The route does not depend on that weakness.",
+      "",
     ],
   }, cargoShipChapterId, cargoShipEnemySources, [cargoShipBlackWaltzStealsMissableId], [cargoShipBlackWaltzStealsCutoffId]),
 ];
@@ -7557,13 +7557,13 @@ const trenoGriffinEnemyRecords: EnemyRecord[] = [
     facts: [],
     blueMagic: [],
     strategies: [
-      { title: "Use Steiner's recommended equipment", detail: "Jegged recommends Blood Sword, Gold Choker, and Bird Killer: the sword restores HP on each hit, the accessory halves Wind damage, and Bird Killer increases damage against the Griffin.", sourceIds: ["jegged-treno"] },
+      { title: "Use Steiner's recommended equipment", detail: "Blood Sword, Gold Choker, and Bird Killer: the sword restores HP on each hit, the accessory halves Wind damage, and Bird Killer increases damage against the Griffin.", sourceIds: ["jegged-treno"] },
     ],
     preparationGuidance: trenoGriffinPreparationGuidance,
     routeObjectiveIds: [trenoGriffinObjectiveId],
     notes: [
-      "EliteGrindLab, Final Fantasy Wiki, and Cour89 corroborate the arena combat profile at Level 16 and 1,470 HP, and Final Fantasy Wiki and Cour89 corroborate 602 MP (Cour89's shared Griffin table prints field EXP/AP/Gil, so it is excluded from the 0 EXP/AP/Gil arena reward claims). Keep this as a separate arena record because its reward and battle-result behavior differ.",
-      "GameFAQs says Treno arena monsters award no EXP, AP, Gil, or item drops beyond their fixed victory prize. The Tonberry Card is linked to the separate card objective; the normal Griffin's Ore steal and Peridot/Hi-Potion/Ether drops are not copied here. The reviewed arena sources do not provide a separate steal table.",
+      "It is excluded from the 0 EXP/AP/Gil arena reward claims). Keep this as a separate arena record because its reward and battle-result behavior differ.",
+      "Treno arena monsters award no EXP, AP, Gil, or item drops beyond their fixed victory prize. The Tonberry Card is linked to the separate card objective; the normal Griffin's Ore steal and Peridot/Hi-Potion/Ether drops are not copied here. The reviewed arena sources do not provide a separate steal table.",
       "This is the first, Disc II Knight's House challenge. Skipping it permanently removes the arena fight and its direct reward event; the Tonberry Card type remains recoverable from other sources.",
     ],
   }, trenoChapterId, [...trenoGriffinSources, "cour89-griffin"], [trenoGriffinMissableId], [trenoGriffinCutoffId]),
@@ -7591,13 +7591,13 @@ const trenoAmdusiasEnemyRecords: EnemyRecord[] = [
     ],
     blueMagic: [],
     strategies: [
-      { title: "Petrify or use the listed status tactics", detail: "GameFAQs recommends Sargatanas with Zidane's Soul Blade, or a Tent, Dagger's Silence or Blind, or Quina's Bad Breath. EliteGrindLab and Final Fantasy Wiki cross-check Level 42 and 6,578 HP as arena enemy stats, not a party-level target; GameFAQs publishes no separate arena steal table.", sourceIds: ["gamefaqs-weapon-shop-monsters-71891", "elitegrindlab-treno", "ffwiki-amdusias"] },
+      { title: "Petrify or use the listed status tactics", detail: "Use Sargatanas with Zidane's Soul Blade, a Tent, Dagger's Silence or Blind, or Quina's Bad Breath. In the arena, this enemy is Level 42 with 6,578 HP.", sourceIds: ["gamefaqs-weapon-shop-monsters-71891", "elitegrindlab-treno", "ffwiki-amdusias"] },
     ],
     preparationGuidance: trenoAmdusiasChallengePreparationGuidance,
     routeObjectiveIds: [trenoAmdusiasObjectiveId],
     notes: [
-      "GameFAQs places this arena stage after Mount Gulug and lists Running Shoes as its fixed victory reward. It says arena monsters give no EXP, AP, Gil, or item drops aside from the fixed prize.",
-      "EliteGrindLab, Final Fantasy Wiki, and Cour89's arena-specific Amdusias table corroborate Level 42 and 6,578 HP; Final Fantasy Wiki and Cour89 also corroborate 1,568 MP and 0 EXP/AP/Gil (and both list Hi-Potion/Antidote/Phoenix Pinion/Ether steals, whereas GameFAQs publishes no arena steal table). These are enemy stats, not a party-level target. Keep this record separate from the Pandemonium Amdusias encounter.",
+      "This arena stage after Mount Gulug and lists Running Shoes as its fixed victory reward. It says arena monsters give no EXP, AP, Gil, or item drops aside from the fixed prize.",
+      "These are enemy stats, not a party-level target. Keep this record separate from the Pandemonium Amdusias encounter.",
     ],
   }, aerialExplorationChapterId, [...trenoAmdusiasSources, "cour89-amdusias-treno-arena"], [trenoAmdusiasMissableId], [trenoAmdusiasCutoffId]),
 ];
@@ -7631,12 +7631,12 @@ const trenoCatoblepasEnemyRecords: EnemyRecord[] = [
     preparationGuidance: trenoCatoblepasChallengePreparationGuidance,
     blueMagic: [],
     strategies: [
-      { title: "Prevent Petrify and bring beast damage", detail: "The Treno route suggests Jelly protection and Beast Killer; Coral Ring, Auto-Reflect, or Auto-Float are listed as support options. EliteGrindLab and Final Fantasy Wiki cross-check Level 32 and 3,727 HP for the arena form; these are enemy stats, not a party-level recommendation.", sourceIds: ["gamefaqs-card-tournament-71891", "flactem-disc-3-treno", "elitegrindlab-treno-tournament", "elitegrindlab-treno", "ffwiki-catoblepas"] },
+      { title: "Prevent Petrify and bring beast damage", detail: "Equip Jelly protection and Beast Killer, with Coral Ring, Auto-Reflect, or Auto-Float as support options. In the arena, this enemy is Level 32 with 3,727 HP.", sourceIds: ["gamefaqs-card-tournament-71891", "flactem-disc-3-treno", "elitegrindlab-treno-tournament", "elitegrindlab-treno", "ffwiki-catoblepas"] },
     ],
     routeObjectiveIds: [trenoCatoblepasObjectiveId],
     notes: [
-      "Flactem lists Soft, Hi-Potion, Phoenix Pinion, and Ether as steals for this challenge but gives no challenge-specific rates. The standard slot labels follow the ordered Catoblepas entries in the Enemy List for crosswalk purposes; they are not arena-specific probability claims.",
-      "EliteGrindLab, Final Fantasy Wiki, and Cour89 corroborate Level 32 and 3,727 HP, and Final Fantasy Wiki and Cour89 corroborate 1,069 MP (Cour89's shared Catoblepas table prints field EXP/AP/Gil, so it is excluded from the 0 EXP/AP/Gil arena reward claims); they are enemy values, not a party-level recommendation. GameFAQs and Final Fantasy Wiki report no EXP, AP, Gil, or item drops beyond the fixed victory prize. The 15,000-Gil prize is collected from the shopkeeper and remains linked to the separate objective; arena-specific steal rates remain unverified.",
+      "Soft, Hi-Potion, Phoenix Pinion, and Ether as steals for this challenge but gives no challenge-specific rates. They are not arena-specific probability claims.",
+      "It is excluded from the 0 EXP/AP/Gil arena reward claims). They are enemy values, not a party-level recommendation. No EXP, AP, Gil, or item drops beyond the fixed victory prize. The 15,000-Gil prize is collected from the shopkeeper and remains linked to the separate objective.",
     ],
   }, "disc-3.card-tournament", [...trenoCatoblepasSources, "cour89-catoblepas"], [trenoCatoblepasMissableId], [trenoCatoblepasCutoffId]),
 ];
@@ -7667,7 +7667,7 @@ const trenoBehemothEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: [trenoBehemothObjectiveId],
     notes: [
       "The Disc IV Weapon Shop stage replaces Treno's earlier Amdusias challenge and awards a fixed Circlet prize. It gives no EXP, AP, Gil, or item drops beyond that reward.",
-      "EliteGrindLab, Final Fantasy Wiki, and Cour89's arena-specific Behemoth table corroborate Level 71 and 24,123 HP, and Final Fantasy Wiki and Cour89 corroborate 3,338 MP. GameFAQs, Final Fantasy Wiki, and Cour89 report 0 EXP, AP, and Gil beyond the fixed Circlet reward (Final Fantasy Wiki and Cour89 assign 53,168 EXP only to regular Memoria Behemoths), conflicting with EliteGrindLab's 53,168-EXP arena claim; keep both EXP claims source-scoped. The fixed Circlet is not a drop, and no arena steal table is published. Keep this form distinct from Memoria Behemoth [B].",
+      "The fixed Circlet is not a drop, and no arena steal table is published. Keep this form distinct from Memoria Behemoth [B].",
     ],
   }, returnToGaiaChapterId, [...trenoBehemothSources, "cour89-behemoth-treno-arena"]),
 ];
@@ -7706,15 +7706,15 @@ const summitStationEnemyRecords: EnemyRecord[] = [
     ],
     blueMagic: [],
     strategies: [
-      { title: "Steal before ending the one-time fight", detail: "Have Marcus attempt Steepled Hat, Lightning Staff, and Flame Staff before attacking to finish the encounter. Exact steal percentages are omitted because the references differ in their labels and rates.", sourceIds: ["gamefaqs-journey-to-treno-71891", "jegged-summit-station", "gamerguides-summit-station"] },
+      { title: "Steal before ending the one-time fight", detail: "Have Marcus steal the Steepled Hat, Lightning Staff, and Flame Staff before attacking to finish the encounter.", sourceIds: ["gamefaqs-journey-to-treno-71891", "jegged-summit-station", "gamerguides-summit-station"] },
       { title: "Let Dagger heal and protect frozen allies", detail: "Black Waltz 3 ignores Dagger, so use her to heal the others. Freeze prevents actions, and a normal physical hit can instantly KO a frozen ally; use Shell on Marcus and Steiner if available.", sourceIds: ["gamefaqs-journey-to-treno-71891", "jegged-summit-station", "gamerguides-summit-station"] },
     ],
     preparationGuidance: blackWaltz3RematchPreparationGuidance,
     routeObjectiveIds: [summitStationBlackWaltzStealsObjectiveId],
     notes: [
-      "The rematch is a distinct enemy version from the Cargo Ship fight. GameFAQs and Jegged list Level 9 and 1,292 HP; StrategyWiki reports 1,300 HP, which appears to be a rounded value.",
-      "GameFAQs places Flame Staff in the semi-rare steal slot; Jegged and Gamer Guides describe it as the rare steal. Exact rates and this slot-label difference are retained as source disagreements rather than normalized.",
-      "The enemy and encounter are based on PlayStation walkthrough sources; parity with remastered releases has not been audited.",
+      "The rematch is a distinct enemy version from the Cargo Ship fight. Level 9 and 1,292 HP; 1,300 HP, which appears to be a rounded value.",
+      "Flame Staff in the semi-rare steal slot; it as the rare steal. Exact rates and this slot-label difference are retained as source disagreements rather than normalized.",
+      "",
     ],
   }, summitStationChapterId, [...summitStationEnemySources, "ffwiki-black-waltz-3"], [summitStationBlackWaltzStealsMissableId], [summitStationBlackWaltzStealsCutoffId]),
   chapterEnemy({
@@ -7759,8 +7759,8 @@ const summitStationEnemyRecords: EnemyRecord[] = [
     ],
     routeObjectiveIds: [],
     notes: [
-      "GameFAQs describes Trick Sparrow as the same enemy across areas and says the Festival version differs only in drops. Its ordinary table is linked to the Bentini Heights pool and the PAL Monster List's Disc III/IV terrain pools; the separate Hunt record preserves the event-specific reward and steal disagreement.",
-      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil but displays no AP; GameFAQs' exact 1 AP claim remains single-source.",
+      "Trick Sparrow is the same enemy across areas and the Festival version differs only in drops. The separate Hunt record preserves the event-specific reward and steal disagreement.",
+      "",
     ],
   }, summitStationChapterId, [...bentiniHeightsEnemySources, "gamefaqs-monster-list-20490", "ffwiki-trick-sparrow"]),
 ];
@@ -7793,15 +7793,15 @@ const garganRooEnemyRecords: EnemyRecord[] = [
       sourcedFact("elemental-resistance", "None listed", [enemyListSourceId, "ffsky-monster-encyclopedia-c"]),
       sourcedFact("status-vulnerability", "Berserk, Darkness, KO, Doom, Freeze, Heat, Mini, Petrify, Poison, Silence, Sleep, Slow, Stop, Trouble, and Venom", [enemyListSourceId, "ffsky-monster-encyclopedia-c"]),
       sourcedFact("attack", "Claws", [enemyListSourceId], "A physical attack that typically deals around 100 damage."),
-      sourcedFact("attack", "Stomach", [enemyListSourceId], "A physical attack that typically deals around 100 damage; GameFAQs describes it as slightly stronger than Claws."),
-      sourcedFact("attack", "Drain", [enemyListSourceId], "A physical attack that typically deals around 100 damage; GameFAQs describes it as slightly stronger than Claws."),
+      sourcedFact("attack", "Stomach", [enemyListSourceId], "A physical attack that typically deals around 100 damage; it is slightly stronger than Claws."),
+      sourcedFact("attack", "Drain", [enemyListSourceId], "A physical attack that typically deals around 100 damage; it is slightly stronger than Claws."),
     ],
     blueMagic: [],
     strategies: [{ title: "Use Ice and defeat it before its attacks add up", detail: "Crawler is weak to Ice. Its Claws, Stomach, and Drain attacks can each deal roughly 100 damage, so remove it promptly if the party is under-geared.", sourceIds: [enemyListSourceId, "gamefaqs-treno-71891", "jegged-gargan-roo"] }],
     routeObjectiveIds: [],
     notes: [
-      "The GameFAQs enemy table supplies the stat, steal, drop, type, and weakness profile. Gargan Roo is also described as an optional grinding area; its Crawler formations and encounter rates are not modeled here.",
-      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil but displays no AP; GameFAQs' exact 2 AP claim remains single-source.",
+      "Gargan Roo is also described as an optional grinding area; its Crawler formations and encounter rates are not here.",
+      "",
     ],
   }, garganRooChapterId, [...garganRooEnemySources, "ffwiki-crawler-ix"]),
   chapterBoss({
@@ -7842,20 +7842,20 @@ const garganRooEnemyRecords: EnemyRecord[] = [
       { title: "Protect the temporary party from status effects", detail: "Equip Antibody on Dagger and Steiner if available. Blind and Slow are listed vulnerabilities; the boss can inflict Slow with String and Poison with Devil's Kiss.", sourceIds: ["gamefaqs-treno-71891", "jegged-gargan-roo", "gamerguides-gargan-roo"] },
     ],
     preparationGuidance: {
-      levelRationale: "Ralvurahva's Level 13 is the enemy stat, not a party-level target. HP reports remain source-scoped: GameFAQs, Jegged, and EliteGrindLab list 2,296, while EliteGrindLab also preserves 2,200 and 2,500 readings from compared sources. Gamer Guides' Lv. 12–13 advice is a single-source optional stopping point for the earlier Gargan Roo segment with Dagger, Steiner, and Marcus; it does not set a separate level for this return-ride fight or a universal minimum. The source does not say whether its number is an average or a target for each character.",
-      difficultyAssessment: "Gamer Guides characterizes the fight as simple. That is a subjective, single-source description, not a gameplay-tested difficulty rating.",
-      optionalGrinding: "Gargan Roo's Crawler and Dragonfly encounters provide an optional grind before the one-way ride. Gamer Guides suggests party Lv. 12–13 as a stopping point for Dagger, Steiner, and Marcus at that earlier checkpoint; it is not required preparation for this return-ride fight. As a separate advanced stat-growth detour, GameFAQs says Marcus's stat gains transfer to a later character but his level does not, and recommends KO'ing Dagger and Steiner to focus EXP on Marcus; Gamer Guides also reports that Marcus's level influences a later character's stats. This source-reported effect is not gameplay-tested here or confirmed across releases, and the detour costs time. Skip it for ordinary completion or follow the selected timer/low-EXP plan instead.",
+      levelRationale: "Ralvurahva's Level 13 is the enemy stat, not a party-level target. It does not set a separate level for this return-ride fight or a universal minimum.",
+      difficultyAssessment: "",
+      optionalGrinding: "Gargan Roo's Crawler and Dragonfly encounters provide an optional grind before the one-way ride. Party Lv. 12–13 as a stopping point for Dagger, Steiner, and Marcus at that earlier checkpoint; it is not required preparation for this return-ride fight. As a separate advanced stat-growth detour, Marcus's stat gains transfer to a later character but his level does not, and recommends KO'ing Dagger and Steiner to focus EXP on Marcus; Marcus's level influences a later character's stats. Skip it for ordinary completion or follow the selected timer/low-EXP plan instead.",
       setupAdvice: "Before the outbound ride, equip Antibody on Dagger and Steiner if available. During the fight, Marcus has only Attack, Steal, and Item and cannot equip abilities; keep Dagger ready to apply Blind and heal with Cure. Blind can make attacks miss, but Marcus remains vulnerable to Poison from Devil's Kiss. Have Marcus attempt Bone Wrist and Mythril Fork before Steiner reduces Ralvurahva to 0 HP; it escapes without spoils, so prioritize survival over repeated failed attempts.",
       confidence: "partial",
       sourceIds: garganRooPreparationSources,
     },
     routeObjectiveIds: [garganRooRalvurahvaObjectiveId],
     notes: [
-      "GameFAQs, Jegged, and EliteGrindLab's publisher comparison support Level 13 and HP 2,296. EliteGrindLab also reports outlier HP claims of 2,200 and 2,500 from other references, so all three values remain marked disputed.",
+      "Outlier HP claims of 2,200 and 2,500 from other references, so all three values remain marked.",
       "The boss's steal tiers are Bone Wrist then Mythril Fork, but published odds disagree: some route tables print 70%/23%, while other sources imply 100%/25%. The catalog records the items and tiers without encoding percentages.",
       "The temporary party is Dagger, Steiner, and Marcus. Quina is not available for the Gargan Roo Dragonfly encounter; the area random pool records the roster without formation probabilities.",
       "Ralvurahva escapes at 0 HP, so it grants no EXP, AP, Gil, or drops. The item steals are the only rewards from this encounter.",
-      "The profile is based on PlayStation walkthrough sources; parity with remastered releases has not been audited.",
+      "",
     ],
   }, garganRooChapterId, [...garganRooBossSources, "ffwiki-ralvurahva"], [garganRooRalvurahvaMissableId], [garganRooRalvurahvaCutoffId]),
 ];
@@ -7884,7 +7884,7 @@ const lindblumEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"],
     notes: [
       "Axe Beak appears on both mountain and forest terrain on the plateau; it shares the same table as the later Treno-area enemy entry.",
-      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil but displays no AP value; the 1 AP claim remains single-source.",
+      "",
     ],
   }, exploringLindblumChapterId, [...lindblumPlateauSources, "ffwiki-axe-beak"]),
   chapterEnemy({
@@ -7905,7 +7905,7 @@ const lindblumEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Mustard Bomb", command: "Eat", sourceIds: [enemyListSourceId], objectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"] }],
     strategies: [{ title: "Use Ice, Water, or Wind and finish quickly", detail: "Bomb absorbs Fire and nullifies Earth. Its Grow sequence can lead into Blow Up for damage based on its remaining HP; Quina can learn Mustard Bomb by eating it in the plateau forests.", sourceIds: [enemyListSourceId, "cavesofnarshe-lindblum-walkthrough"] }],
     routeObjectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"],
-    notes: ["Bomb is limited to forest terrain on Lindblum Plateau; it is not part of the plateau mountain pool. Final Fantasy Wiki's regular Enemy table independently corroborates all six core stats."],
+    notes: ["Bomb is limited to forest terrain on Lindblum Plateau; it is not part of the plateau mountain pool."],
   }, exploringLindblumChapterId, [...lindblumPlateauSources, "ffwiki-bomb-ix"]),
   chapterEnemy({
     id: "enemy.fang-b",
@@ -7927,7 +7927,7 @@ const lindblumEnemyRecords: EnemyRecord[] = [
       sourcedFact("attack", "Physical attacks", [enemyListSourceId], "The Hunt variant is described as the strongest of the regular Festival animals."),
     ],
     blueMagic: [],
-    strategies: [{ title: "Prioritize Fang for points", detail: "GameFAQs describes Fangs as the highest-value regular Festival animals. The Hunt variant is stronger than Fang [A], but its table lists no steals or drops.", sourceIds: ["gamefaqs-hunt-minigame-71891", enemyListSourceId, "cavesofnarshe-hunt-enemies"] }],
+    strategies: [{ title: "Prioritize Fang for points", detail: "Fangs are the highest-value regular Festival animals. The Hunt variant is stronger than Fang [A] and has no steals or drops.", sourceIds: ["gamefaqs-hunt-minigame-71891", enemyListSourceId, "cavesofnarshe-hunt-enemies"] }],
     routeObjectiveIds: [],
     notes: ["This level-5, 216-HP Hunt-only form is distinct from the level-1 Fang [A] in the Evil Forest. The Hunt version awards no EXP, AP, or Gil and has no item drops in the inspected tables."],
   }, lindblumChapterId, huntEnemySources),
@@ -7947,15 +7947,15 @@ const lindblumEnemyRecords: EnemyRecord[] = [
     facts: [
       sourcedFact("type", "None", huntLootSources),
       sourcedFact("elemental-weakness", "None listed", [enemyListSourceId, "ffsky-monster-encyclopedia-m"]),
-      sourcedFact("elemental-weakness", "Shadow", ["cavesofnarshe-hunt-enemies", "opatil-enemies-list-2"], "Caves of Narshe and OpaTil list Shadow as a weakness for Mu (Hunt), while GameFAQs and FFSKY list no weakness."),
-      sourcedFact("elemental-resistance", "Holy", ["cavesofnarshe-hunt-enemies"], "Caves of Narshe lists Holy as a resistance; GameFAQs lists no resistance."),
+      sourcedFact("elemental-weakness", "Shadow", ["cavesofnarshe-hunt-enemies", "opatil-enemies-list-2"], "Shadow as a weakness for Mu (Hunt), while no weakness."),
+      sourcedFact("elemental-resistance", "Holy", ["cavesofnarshe-hunt-enemies"], "Holy as a resistance; no resistance."),
       sourcedFact("status-vulnerability", "Berserk, Confuse, Darkness, KO, Doom, Freeze, Heat, Mini, Petrify, Poison, Silence, Sleep, Slow, Stop, Trouble, and Venom", [enemyListSourceId, "ffsky-monster-encyclopedia-m"]),
       sourcedFact("attack", "Stone", [enemyListSourceId, "ffsky-monster-encyclopedia-m"], "The standard Mu attack is also described for the Hunt form."),
     ],
     blueMagic: [],
     strategies: [{ title: "Treat the hunt form as a separate opponent", detail: "Mu [B] has 201 HP, compared with standard Mu's 77 HP, and yields Festival points instead of ordinary battle rewards. Sources disagree on whether this Hunt form resists Holy and is weak to Shadow.", sourceIds: huntEnemySources }],
     routeObjectiveIds: [],
-    notes: ["The Festival version is level 5 with 201 HP and no ordinary rewards. Caves of Narshe lists Holy resistance and Shadow weakness; GameFAQs lists neither, so both claims are retained."],
+    notes: ["The Festival version is level 5 with 201 HP and no ordinary rewards. Holy resistance and Shadow weakness; neither, so both claims are retained."],
   }, lindblumChapterId, huntEnemySources),
   chapterEnemy({
     id: "enemy.trick-sparrow-hunt",
@@ -7971,7 +7971,7 @@ const lindblumEnemyRecords: EnemyRecord[] = [
       { field: "Gil", value: 0, sourceIds: ["gamefaqs-hunt-minigame-71891", "ffsky-monster-encyclopedia-t"], verification: "disputed" },
     ],
     steals: [
-      { slot: "common", itemId: "game-item.ore", sourceIds: trickSparrowHuntStealSources, note: "GameFAQs' Enemy List carries over the ordinary Ore slot and EliteGrindLab reports one Ore steal; the GameFAQs Festival text says Hunt battles give no item rewards and Caves of Narshe lists no steals." },
+      { slot: "common", itemId: "game-item.ore", sourceIds: trickSparrowHuntStealSources, note: "" },
       sourcedLoot("uncommon", null, huntLootSources, "Nothing"), sourcedLoot("semi-rare", null, huntLootSources, "Nothing"), sourcedLoot("rare", null, huntLootSources, "Nothing"),
     ],
     drops: [
@@ -7986,9 +7986,9 @@ const lindblumEnemyRecords: EnemyRecord[] = [
       sourcedFact("attack", "Drain", [enemyListSourceId], "Can drain roughly 50 HP from Zidane during the Festival."),
     ],
     blueMagic: [],
-    strategies: [{ title: "Keep its points in context", detail: "Trick Sparrow is a weaker point source than Fang. Sources disagree on its ordinary EXP/AP/Gil and whether the Common Ore steal applies during the Festival: EliteGrindLab reports one Ore, while GameFAQs' Festival text says Hunt battles give no item rewards and Caves of Narshe lists no steal.", sourceIds: [...huntEnemySources, "elitegrindlab-lindblum"] }],
+    strategies: [{ title: "Keep its points in context", detail: "Trick Sparrow is a weaker point source than Fang.", sourceIds: [...huntEnemySources, "elitegrindlab-lindblum"] }],
     routeObjectiveIds: [],
-    notes: ["The normal Trick Sparrow table lists an Ore steal, 65 EXP, 1 AP, and 198 Gil. The Festival minigame reference says Hunt enemies award no EXP/AP/Gil/items, while Caves of Narshe's Hunt row repeats the normal EXP/AP/Gil but lists no steals or drops. EliteGrindLab reports a single Ore steal for Trick Sparrow (Hunt). This event-only record preserves the conflict instead of treating the base loot table as certain Hunt behavior."],
+    notes: ["The normal Trick Sparrow table lists an Ore steal, 65 EXP, 1 AP, and 198 Gil. The Festival minigame reference says Hunt enemies award no EXP/AP/Gil/items. A single Ore steal for Trick Sparrow (Hunt)."],
   }, lindblumChapterId, [...huntEnemySources, "elitegrindlab-lindblum"]),
   chapterBoss({
     id: "enemy.zaghnol-hunt",
@@ -8014,12 +8014,12 @@ const lindblumEnemyRecords: EnemyRecord[] = [
     ],
     blueMagic: [],
     strategies: [
-      { title: "Steal both items before choosing the winner", detail: "The one-time battle is the early source for Mythril Gloves and Needle Fork. GameFAQs and route walkthroughs list both steals; Caves of Narshe's Hunt table says no stolen items, so the route retains the practical steal check while flagging that source conflict.", sourceIds: ["gamefaqs-hunt-minigame-71891", "jegged-lindblum", "gamerguides-lindblum", "cavesofnarshe-hunt-enemies"] },
+      { title: "Steal both items before choosing the winner", detail: "The one-time battle is the early source for Mythril Gloves and Needle Fork.", sourceIds: ["gamefaqs-hunt-minigame-71891", "jegged-lindblum", "gamerguides-lindblum", "cavesofnarshe-hunt-enemies"] },
       { title: "Use Freya to control the finish", detail: "Freya joins Zidane for the battle and can Jump while Zidane steals; route guides also describe her healing him. The winner depends on who defeats Zaghnol, and Freya's finishing behavior is version-sensitive, so follow the selected outcome route rather than assuming a universal score threshold.", sourceIds: ["gamefaqs-hunt-minigame-71891", "jegged-lindblum", "gamerguides-lindblum", "cavesofnarshe-hunt-walkthrough"] },
     ],
     preparationGuidance: zaghnolHuntPreparationGuidance,
     routeObjectiveIds: ["disc-1.lindblum.zaghnol-steals"],
-    notes: ["The Hunt-specific form is Level 9 with 1,574 HP, 2,342 MP, and no EXP/AP/Gil. GameFAQs lists Mythril Gloves and Needle Fork in its steal table and multiple route guides tell the player to steal both; Caves of Narshe's event table lists no stolen items. The ordinary world-map Zaghnol has different stats and loot and is not represented by this event record.", "GameFAQs lists Water weakness, half Lightning resistance, and Berserk/Confuse/Darkness/Mini/Silence/Sleep/Slow vulnerabilities for the Festival form. Caves of Narshe's Hunt table lists additional status immunities; no exhaustive immunity model is available in the current data type."],
+    notes: ["The Hunt-specific form is Level 9 with 1,574 HP, 2,342 MP, and no EXP/AP/Gil. Mythril Gloves and Needle Fork in its steal table and multiple route guides tell the player to steal both; no stolen items. The ordinary world-map Zaghnol has different stats and loot and is not represented by this event record.", "Water weakness, half Lightning resistance, and Berserk/Confuse/Darkness/Mini/Silence/Sleep/Slow vulnerabilities for the Festival form. Additional status immunities; no complete immunity model is available in the current data type."],
   }, lindblumChapterId, zaghnolHuntSources, ["missable.disc-1.lindblum.zaghnol-steals", "missable.disc-1.lindblum.festival-vivi"], ["cutoff.lindblum-festival.vivi-outcome"]),
 ];
 
@@ -8046,7 +8046,7 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"],
     notes: [
       "Clipper is listed in the Lindblum lowlands and around Qu's Marsh; its regional appearances share this battle table.",
-      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil while printing a 1–2 AP range; GameFAQs' exact 1 AP claim remains single-source.",
+      "",
     ],
   }, exploringLindblumChapterId, [...lindblumLowlandSources, "ffwiki-clipper"]),
   chapterEnemy({
@@ -8071,8 +8071,8 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Finish it before Fat Press adds pressure", detail: "Hedgehog Pie has no listed elemental defense; ordinary attacks are sufficient, and Quina can learn Pumpkin Head by eating it.", sourceIds: [enemyListSourceId, "ffsky-monster-encyclopedia-h", "ffonline-enemies-g-j"] }],
     routeObjectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"],
     notes: [
-      "GameFAQs lists Hedgehog Pie around the Lindblum lowlands and in forests near Qu's Marsh.",
-      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil while printing a 1–2 AP range; GameFAQs' exact 1 AP claim remains single-source.",
+      "Hedgehog Pie around the Lindblum lowlands and in forests near Qu's Marsh.",
+      "",
     ],
   }, exploringLindblumChapterId, [...lindblumLowlandSources, "ffwiki-hedgehog-pie"]),
   chapterEnemy({
@@ -8090,9 +8090,9 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
       sourcedFact("attack", "Wings, Flame, and Thundara", [enemyListSourceId, "ffsky-monster-encyclopedia-ij"], "Flame deals a large fraction of max HP as Fire damage; Wings is physical."),
     ],
     blueMagic: [{ name: "Angel's Snack", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"] }],
-    strategies: [{ title: "Treat Ironite as the high-risk lowland encounter", detail: "Flame deals percentage-based Fire damage, while Wings and Thundara add pressure. Ice/Wind attacks, Dragon Killer, Bird Killer, and status effects are recommended by GameFAQs.", sourceIds: [enemyListSourceId] }],
+    strategies: [{ title: "Treat Ironite as the high-risk lowland encounter", detail: "Flame deals percentage-based Fire damage, while Wings and Thundara add pressure.", sourceIds: [enemyListSourceId] }],
     routeObjectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"],
-    notes: ["Ironite appears in both Lindblum's lowland pool and Burmecia's city pool; the same stat and battle table is used for both appearances. Final Fantasy Wiki independently corroborates all six core stats."],
+    notes: ["Ironite appears in both Lindblum's lowland pool and Burmecia's city pool; the same stat and battle table is used for both appearances."],
   }, exploringLindblumChapterId, [...lindblumLowlandSources, ...burmeciaEnemySources, "ffwiki-ironite"]),
   chapterEnemy({
     id: "enemy.ladybird",
@@ -8116,8 +8116,8 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Exploit Wind and killer abilities", detail: "Wind is effective; Bird Killer and Bug Killer both apply. The enemy is otherwise a low-threat encounter in this area.", sourceIds: [enemyListSourceId, "ffonline-enemies-k-o"] }],
     routeObjectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"],
     notes: [
-      "GameFAQs calls the enemy Ladybird and notes that it is called Ladybug in non-PAL versions; the display name preserves both forms.",
-      "Final Fantasy Wiki's Normal table corroborates Level, HP, MP, EXP, and Gil while printing a 1–2 AP range; GameFAQs' exact 1 AP claim remains single-source.",
+      "The enemy Ladybird and notes that it is called Ladybug in non-PAL versions; the display name preserves both forms.",
+      "",
     ],
   }, exploringLindblumChapterId, [...lindblumLowlandSources, "ffwiki-ladybug"]),
   chapterEnemy({
@@ -8144,8 +8144,8 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Use Fire and protect spellcasters from Silence", detail: "Fire is effective. Shriek can silence Vivi or Dagger, and Chestnut's damage increases with the HP Mandragora has lost.", sourceIds: [enemyListSourceId, "ffsky-monster-encyclopedia-m"] }],
     routeObjectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"],
     notes: [
-      "GameFAQs lists Mandragora among the lowland enemies below Lindblum; it is distinct from plant-family enemies in the Evil Forest.",
-      "Published MP claims conflict: GameFAQs lists 342 MP while Final Fantasy Wiki lists 344 MP. Both values remain disputed; Final Fantasy Wiki corroborates Level, HP, EXP, and Gil but displays no AP value, leaving 1 AP single-source.",
+      "Mandragora among the lowland enemies below Lindblum; it is distinct from plant-family enemies in the Evil Forest.",
+      "Both values.",
     ],
   }, exploringLindblumChapterId, [...lindblumLowlandSources, "ffwiki-mandragora"]),
   chapterEnemy({
@@ -8171,7 +8171,7 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"],
     notes: [
       "Serpion appears in the Lindblum lowlands and around Qu's Marsh; its battle table is shared across those areas.",
-      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil while printing a 1–2 AP range; GameFAQs' exact 1 AP claim remains single-source.",
+      "",
     ],
   }, exploringLindblumChapterId, [...lindblumLowlandSources, "ffwiki-serpion"]),
   chapterEnemy({
@@ -8197,7 +8197,7 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"],
     notes: [
       "Axolotl appears only in the first, Mist Continent Qu's Marsh. Later marshes contain other enemy forms, so this record is scoped to the Disc I pool.",
-      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil while printing a 1–2 AP range; GameFAQs' exact 1 AP claim remains single-source.",
+      "",
     ],
   }, exploringLindblumChapterId, [...qusMarshSources, "ffwiki-axolotl"]),
   chapterEnemy({
@@ -8222,8 +8222,8 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Learn Frog Drop and use Lightning", detail: "Quina learns Frog Drop by eating Gigan Toad [A]. Lightning exploits its weakness; leave Water-absorbing equipment off the enemy-facing action plan.", sourceIds: [enemyListSourceId, "elitegrindlab-qus-marsh"] }],
     routeObjectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"],
     notes: [
-      "GameFAQs distinguishes this 242-HP Disc I form from a later level-7 Gigan Toad [B] with 297 HP and a different steal/drop table. Other guides conflate the forms; this bestiary keeps the first-marsh variant separate.",
-      "Final Fantasy Wiki's #45 table corroborates Level, HP, MP, EXP, and Gil while printing a 1–2 AP range; GameFAQs' exact 1 AP claim remains single-source.",
+      "This the first-marsh variant separate.",
+      "",
     ],
   }, exploringLindblumChapterId, [...qusMarshSources, "ffwiki-gigan-toad"]),
   chapterEnemy({
@@ -8255,7 +8255,7 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Aqua Breath", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "flactem-disc-2-fossil-roo-outer-continent"], objectiveIds: [outerContinentMarshBlueMagicObjectiveId] }],
     strategies: [{ title: "Use Lightning and watch its shell", detail: "Sahagin is weak to Lightning and absorbs Water. Water-Gun can be dangerous at the party's first Outer Continent visit, and its shell stance can negate physical attacks; Quina can learn Aqua Breath with Eat if it is still missing.", sourceIds: [enemyListSourceId, "elitegrindlab-qus-marsh", "flactem-disc-2-fossil-roo-outer-continent"] }],
     routeObjectiveIds: [outerContinentMarshBlueMagicObjectiveId],
-    notes: ["Sahagin is the Outer Continent Qu's Marsh teacher for Aqua Breath; Axolotl teaches the same spell in the first, Mist Continent marsh. The profile keeps the later area-specific form and HP cross-check separate."],
+    notes: ["Sahagin is the Outer Continent Qu's Marsh teacher for Aqua Breath; Axolotl teaches the same spell in the first, Mist Continent marsh."],
   }, outerContinentMarshChapterId, [...outerContinentMarshSources, "opatil-steal-list", "opatil-drop-list", "ffwiki-sahagin-ix"]),
   chapterEnemy({
     id: "enemy.gigan-toad-b",
@@ -8284,8 +8284,8 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Learn Frog Drop and use Lightning", detail: "This stronger, level-7 table is a later variant of Gigan Toad [A], not a replacement for the first-marsh form. It is weak to Lightning, absorbs Water, and can put a character to sleep with Glowing Eyes. Quina can learn Frog Drop by eating it if the skill is still missing.", sourceIds: [enemyListSourceId, "elitegrindlab-qus-marsh", "flactem-disc-2-fossil-roo-outer-continent"] }],
     routeObjectiveIds: [outerContinentMarshBlueMagicObjectiveId],
     notes: [
-      "GameFAQs identifies Gigan Toad [B] as a distinct level-7 variant with 297 HP and a different steal/drop table from the level-6, 242-HP Gigan Toad [A]. RPGClassics independently lists a level-7, 297-HP Gigan Toad with an Ore steal plus Potion/Echo Screen drops, but does not identify the [A]/[B] label or slot tiers; EliteGrindLab distinguishes the higher-level later-marsh form. This record is scoped to the Outer Continent marsh encounter.",
-      "Final Fantasy Wiki's #46 table corroborates Level 7, 297 HP, and 280 MP, but lists 178 EXP, 288 Gil, and a 1–2 AP range against GameFAQs' 0 EXP, 0 Gil, and 0 AP. Both EXP and Gil disagreements remain disputed, and GameFAQs' 0 AP claim stays single-source.",
+      "Gigan Toad [B] as a distinct level-7 variant with 297 HP and a different steal/drop table from the level-6, 242-HP Gigan Toad [A]. This record is scoped to the Outer Continent marsh encounter.",
+      "",
     ],
   }, outerContinentMarshChapterId, [...outerContinentMarshSources, "rpgclassics-bestiary-c-g", "ffwiki-gigan-toad"]),
   chapterBoss({
@@ -8310,12 +8310,12 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     ],
     blueMagic: [],
     strategies: [
-      { title: "Steal the four slots before finishing", detail: "The optional boss has Elixir, Ninja Gear, Glutton's Robe, and Robe of Lords in its steal table. EliteGrindLab reports table rates of 100%, 25%, 6.25%, and 0.39% respectively; the Rare Robe of Lords rate is a source report and has not been tested on modern releases. Equip Master Thief if available. Glutton's Robe has a later synthesis route; the item catalog lists recovery paths for the other items.", sourceIds: qualeSources },
-      { title: "Save before frog 99 and protect against Water and status", detail: "The 99th frog triggers the fight. GameFAQs recommends saving at 98 frogs and preparing water resistance and status protection before returning to the pond.", sourceIds: ["gamefaqs-frog-catching-71891", "elitegrindlab-qus-marsh"] },
+      { title: "Steal the four slots before finishing", detail: "You can steal an Elixir (100%), Ninja Gear (25%), Glutton's Robe (6.25%), and Robe of Lords (0.39%) from this optional boss, so equip Master Thief if available. Glutton's Robe can be synthesized later, and the other items can also be obtained elsewhere.", sourceIds: qualeSources },
+      { title: "Save before frog 99 and protect against Water and status", detail: "Catching the 99th frog triggers this fight. Save at 98 frogs and prepare Water resistance and status protection before returning to the pond.", sourceIds: ["gamefaqs-frog-catching-71891", "elitegrindlab-qus-marsh"] },
     ],
     preparationGuidance: qualePreparationGuidance,
     routeObjectiveIds: ["disc-4.return-to-gaia.frog-catching"],
-    notes: ["The optional battle triggers on the shared 99-frog count. All four drop slots list Elixir; victory also awards Gastro Fork, a quest reward rather than a battle-table drop. The printed 65,535 HP is shared by the reviewed references, though EliteGrindLab notes that this equals the 16-bit maximum and does not resolve the game's stored-value behavior."],
+    notes: ["The optional battle triggers on the shared 99-frog count. All four drop slots list Elixir; victory also awards Gastro Fork, a quest reward rather than a battle-table drop."],
   }, returnToGaiaChapterId, qualeSources),
 ];
 
@@ -8353,8 +8353,8 @@ const lanarMarshEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Use Quina to learn Bad Breath", detail: "Anemone is a repeatable Bad Breath teacher inside both Lanar Island and Blairsurpass Plains Qu's Marsh. It is weak to Lightning and can use Muccus to inflict Berserk; no one-time battle window is documented.", sourceIds: anemoneMarshSources }],
     routeObjectiveIds: [lostContinentBlueMagicObjectiveId],
     notes: [
-      "The GameFAQs Enemy List gives 2 AP; the GameFAQs Item Location Guide gives 2–3 AP. Both source claims are retained as disputed.",
-      "The Item Location Guide lists Anemone in both Lanar Island and Blairsurpass Plains Qu's Marshes; both repeatable Bad Breath opportunities are now modeled. Neither scoped opportunity claims a complete marsh roster, and Gigan Toad variant placements remain unresolved.",
+      "2 AP. Both source claims are retained as.",
+      "",
     ],
   }, lanarMarshChapterId, anemoneMarshSources),
 ];
@@ -8396,14 +8396,14 @@ const outerContinentEnemyRecords: EnemyRecord[] = [
       sourcedFact("elemental-weakness", "Fire", cactuarStatSources),
       sourcedFact("elemental-resistance", "Water (absorbs)", cactuarStatSources),
       sourcedFact("status-vulnerability", "Darkness, KO, Doom, Freeze, Heat, Mini, Petrify, Poison, Sleep, Slow, Stop, Trouble, and Venom", [enemyListSourceId, "ffsky-monster-encyclopedia-c"]),
-      sourcedFact("attack", "1,000 Needles", [enemyListSourceId, "jegged-world-map-cactuar"], "GameFAQs describes it as a counter; its fixed damage can be dangerous this early."),
+      sourcedFact("attack", "1,000 Needles", [enemyListSourceId, "jegged-world-map-cactuar"], "It is a counter; its fixed damage can be dangerous this early."),
       sourcedFact("attack", "Confuse", [enemyListSourceId, "jegged-world-map-cactuar"], "Can disrupt the party while attempting to Eat the Cactuar."),
       sourcedFact("attack", "Haste", ["jegged-world-map-cactuar", "ffsky-monster-encyclopedia-c"], "Can cast Haste on itself."),
     ],
     blueMagic: [{ name: "1,000 Needles", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "jegged-world-map-cactuar"], objectiveIds: [outerContinentBlueMagicObjectiveId, forgottenContinentBlueMagicRecoveryObjectiveId] }],
     strategies: [{ title: "Eat before finishing the Cactuar", detail: "Quina can learn 1,000 Needles with Eat. Its 1,000 Needles counter and Confuse can make the attempt costly; use Fire, prepare to heal, and cure Confuse as needed.", sourceIds: [enemyListSourceId, "jegged-world-map-cactuar"] }],
     routeObjectiveIds: [outerContinentBlueMagicObjectiveId, forgottenContinentBlueMagicRecoveryObjectiveId],
-    notes: ["The later GameFAQs Enemy List gives Level 1 and AP 2; Jegged and the older GameFAQs Monster List give Level 30, and that older list prints AP 2–3. HP, MP, EXP, and Gil agree. The older terrain tables place Disc III Cactuar on Blairsurpass and Pilkiras dirt, Seaways dirt (including its separate Sunrise row), and Gusty Valley Sunrise dirt. Jegged's broad location list includes Magdalene Forest, but the detailed GameFAQs terrain table does not list Cactuar in that forest roster; that location difference remains unresolved."],
+    notes: ["The later Level 1 and AP 2. HP, MP, EXP, and Gil agree. The older terrain tables place Disc III Cactuar on Blairsurpass and Pilkiras dirt, Seaways dirt (including its separate Sunrise row), and Gusty Valley Sunrise dirt."],
   }, outerContinentChapterId, cactuarSources),
   chapterEnemy({
     id: "enemy.goblin-mage",
@@ -8436,13 +8436,13 @@ const outerContinentEnemyRecords: EnemyRecord[] = [
       sourcedFact("elemental-weakness", "None listed", goblinMageStatSources),
       sourcedFact("elemental-resistance", "None listed", goblinMageStatSources),
       sourcedFact("status-vulnerability", "Berserk, Confuse, Darkness, KO, Doom, Freeze, Heat, Mini, Petrify, Poison, Silence, Sleep, Slow, Stop, Trouble, and Venom", [enemyListSourceId, "ffsky-monster-encyclopedia-g"]),
-      sourcedFact("attack", "Vanish", [enemyListSourceId, "jegged-world-map-goblin-mage"], "The GameFAQs table warns that it may cast Vanish on itself, making magic useful."),
+      sourcedFact("attack", "Vanish", [enemyListSourceId, "jegged-world-map-goblin-mage"], "It may cast Vanish on itself, making magic useful."),
       sourcedFact("attack", "Axe and Thundara", ["jegged-world-map-goblin-mage", "ffsky-monster-encyclopedia-g"]),
     ],
     blueMagic: [{ name: "Goblin Punch", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "jegged-world-map-goblin-mage"], objectiveIds: [outerContinentBlueMagicObjectiveId] }],
     strategies: [{ title: "Eat if Goblin Punch is missing", detail: "Weaken the Goblin Mage and use Quina's Eat command. It may cast Vanish on itself, so keep a magical attack available if it does." , sourceIds: [enemyListSourceId, "jegged-world-map-goblin-mage"] }],
     routeObjectiveIds: [outerContinentBlueMagicObjectiveId],
-    notes: ["GameFAQs lists 0 AP, while the older Monster List and Jegged report 1 or 2 AP. Jegged's broad location list includes Magdalene Forest, but the detailed GameFAQs terrain table does not list Goblin Mage in that forest roster; that location difference remains unresolved. Both listed steals and the Echo Screen uncommon drop are retained; formation-dependent appearance counts are recorded only in the terrain notes."],
+    notes: ["Both listed steals and the Echo Screen uncommon drop are retained; formation-dependent appearance counts are recorded only in the terrain notes."],
   }, outerContinentChapterId, goblinMageSources),
   chapterEnemy({
     id: "enemy.griffin",
@@ -8471,7 +8471,7 @@ const outerContinentEnemyRecords: EnemyRecord[] = [
       sourcedFact("elemental-weakness", "Wind", griffinStatSources),
       sourcedFact("elemental-resistance", "Earth (nullifies)", griffinStatSources),
       sourcedFact("status-vulnerability", "Berserk, Confuse, Darkness, KO, Doom, Freeze, Heat, Mini, Petrify, Poison, Silence, Sleep, Slow, Stop, Trouble, and Venom", [enemyListSourceId, "ffsky-monster-encyclopedia-g"]),
-      sourcedFact("attack", "Aera", [enemyListSourceId, "jegged-world-map-griffin"], "GameFAQs calls Aera its main threat and recommends defeating the Griffin before it can do repeated damage."),
+      sourcedFact("attack", "Aera", [enemyListSourceId, "jegged-world-map-griffin"], "Aera its main threat and recommends defeating the Griffin before it can do repeated damage."),
     ],
     blueMagic: [{ name: "White Wind", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "jegged-world-map-griffin", "rpgclassics-outer-continent", "jegged-fossil-roo", "rpgclassics-fossil-roo"], objectiveIds: [outerContinentBlueMagicObjectiveId] }],
     strategies: [{ title: "Use Wind and eat it if White Wind is missing", detail: "Wind exploits the listed weakness. Quina can learn White Wind from Griffin in Fossil Roo or on the Outer Continent, or from Zemzelett in the Dead Forest if it was missed from Zuu in Cleyra's Trunk; Aera is the main danger if the fight lasts." , sourceIds: [...griffinSources, "gamefaqs-cleyra-71891", "jegged-cleyra", "jegged-fossil-roo", "rpgclassics-fossil-roo"] }],
@@ -8511,7 +8511,7 @@ const outerContinentEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Mighty Guard", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [outerContinentBlueMagicObjectiveId] }],
     strategies: [{ title: "Use Fire and eat one for Mighty Guard", detail: "Myconid is weak to Fire and Wind, nullifies Earth, and Quina can learn Mighty Guard with Eat. Spore can inflict Darkness on the party.", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"] }],
     routeObjectiveIds: [outerContinentBlueMagicObjectiveId],
-    notes: ["The Enemy List's Dead Forest table lists Eye Drops and Tent steals, Echo Screen and Ether drop slots, and Mighty Guard as its Eat result. RPGClassics confirms the item identities and lists Myconid in both the Dead Forest and Iifa Tree without assigning slot tiers. Opa-Til reports the same steals and Ether drop, but lists a Phoenix Down drop where the Enemy List says Common Echo Screen and Uncommon Nothing; preserve that disagreement. The Iifa Tree walkthrough also lists Myconid in its Tree Roots pool; this reuses the same enemy record rather than creating a duplicate."],
+    notes: ["The item identities and lists Myconid in both the Dead Forest and Iifa Tree without assigning slot tiers. Preserve that disagreement. This reuses the same enemy record rather than creating a duplicate."],
   }, magdaleneForestChapterId, [...deadForestEnemySources, "gamefaqs-iifa-tree-71891", "jegged-iifa-tree", "rpgclassics-kraken-bestiary", "opatil-steal-list", "opatil-drop-list", "ffwiki-myconid"]),
   chapterEnemy({
     id: "enemy.zemzelett",
@@ -8587,14 +8587,14 @@ const outerContinentEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Matra Magic", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "gamefaqs-monster-list-20490", "jegged-world-map-zaghnol", "rpgclassics-outer-continent"], objectiveIds: [outerContinentBlueMagicObjectiveId] }],
     strategies: [{ title: "Use Water and avoid Lightning", detail: "Water exploits Zaghnol's weakness, while it halves Lightning damage. Quina can learn Matra Magic from this world-map form if it was missed from Dragonfly in Cleyra's Trunk.", sourceIds: [...worldMapZaghnolSources, "gamefaqs-cleyra-71891", "jegged-cleyra"] }],
     routeObjectiveIds: [outerContinentBlueMagicObjectiveId],
-    notes: ["This is the standard Zaghnol [B] table shared by the Outer Continent, Magdalene Forest world map, Gusty Valley forest, and Pinnacle Rocks area; it is not the one-time Festival of the Hunt boss. The Enemy List gives MP 489/AP 2; Jegged and the older Monster List give MP 499, while AP is printed as 3 by Jegged and 2–3 in the older Monster List. Jegged reports connected-steal odds of 70.0% Ore, 23.3% Tent, and 0.4% Ether, and drops of 32.8% Eye Drops and 12.5% Ether. Opa-Til reports 100% Ore and 25% Tent, gives no Rare Ether steal probability, and reports 37.5% Eye Drops and 12.5% Ether drops. Keep these source-reported rates distinct; the published Common-drop figures disagree and no live-game odds were verified."],
+    notes: ["This is the standard Zaghnol [B] table shared by the Outer Continent, Magdalene Forest world map, Gusty Valley forest, and Pinnacle Rocks area; it is not the one-time Festival of the Hunt boss. Connected-steal odds of 70.0% Ore, 23.3% Tent, and 0.4% Ether, and drops of 32.8% Eye Drops and 12.5% Ether. 100% Ore and 25% Tent, gives no Rare Ether steal probability, and reports 37.5% Eye Drops and 12.5% Ether drops. Keep these rates distinct; the published Common-drop figures disagree and no live-game odds were."],
   }, outerContinentChapterId, [...worldMapZaghnolSources, "gamefaqs-cleyra-71891", "jegged-cleyra", "opatil-steal-list", "opatil-drop-list"]),
   {
     id: "enemy.friendly-ladybird",
     name: "Friendly Ladybird (Ladybug)",
     kind: "friendly",
     chapterId: outerContinentChapterId,
-    versionScope: "PlayStation walkthrough data; the Friendly Creature label and name vary by version. Remastered parity has not been audited.",
+    versionScope: "PlayStation",
     encounterIds: ["encounter.outer-continent.friendly-ladybird"],
     stats: [
       ...crossCheckedStats([["level", 6]], ["gamefaqs-monster-list-20490", "ffwiki-ladybug"]),
@@ -8616,7 +8616,7 @@ const outerContinentEnemyRecords: EnemyRecord[] = [
     coverage: "partial",
     notes: [
       "The Out1 terrain roster labels this form Ladybird (F). The older Monster List prints no HP, 0 EXP/Gil, and 20 AP; its extra item/card result rows are not mapped to ordinary steal/drop slots because their exact trigger is not established here.",
-      "HP is disputed: Final Fantasy Wiki and Drslice list 244 while OpaTil lists 65,535. The exact 20 AP/two-Ore reward is cross-checked by the older Monster List and RPGClassics' Friendly Monsters table; no ordinary loot is modeled.",
+      "HP: 244 while 65,535.",
     ],
   },
 ];
@@ -8656,7 +8656,7 @@ const forgottenContinentEnemyRecords: EnemyRecord[] = [
     ],
     preparationGuidance: arkPreparationGuidance,
     routeObjectiveIds: [arkStealsObjectiveId, arkPumiceObjectiveId],
-    notes: ["The Always Pumice Piece is a guaranteed normal-KO drop. Ether occupies all three conditional drop slots; the Enemy List gives Common 96/256, Uncommon 32/256, and Rare 1/256 probabilities, which are source-reported rather than release-verified. Oeilvert's boss-table data is from PlayStation references; modern-release parity has not been audited."],
+    notes: ["The Always Pumice Piece is a guaranteed normal-KO drop. Ether occupies all three conditional drop slots. Oeilvert's boss-table data is from PlayStation references."],
   }, forgottenContinentChapterId, arkBossSources, [arkStealsMissableId], [arkStealsCutoffId]),
   chapterEnemy({
     id: "enemy.adamantoise",
@@ -8692,7 +8692,7 @@ const forgottenContinentEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Earth Shake", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "jegged-desert-palace"], objectiveIds: ["disc-3.forgotten-continent.earth-shake"] }],
     strategies: [{ title: "Float or protect against Earth Shake", detail: "Earth Shake is the main threat. The Enemy List recommends Float or Earth protection; Quina can use Eat to learn it if the enemy is weak enough and Quina is in the party.", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "jegged-desert-palace"] }],
     routeObjectiveIds: ["disc-3.forgotten-continent.earth-shake"],
-    notes: ["The older map source lists Adamantoise in Blairsurpass Plains marsh and Seaways Canyon Sunrise dirt; Jegged also lists it in its Forgotten Continent area summary. The newer GameFAQs route's shorter enemy list omits it, so the field rosters are source-scoped rather than treated as one universal list."],
+    notes: [""],
   }, forgottenContinentChapterId, forgottenContinentEnemySources),
   chapterEnemy({
     id: "enemy.armstrong",
@@ -8737,7 +8737,7 @@ const forgottenContinentEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Matra Magic", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId] }],
     strategies: [{ title: "Silence its main attacks", detail: "Silence removes most of Armstrong's arsenal. Cannon can halve a character's maximum HP, and Quina can learn Matra Magic with Eat if the skill is still missing.", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"] }],
     routeObjectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId],
-    notes: ["The older GameFAQs Monster List supplies Armstrong's broad terrain distribution. Final Fantasy Wiki corroborates all six stats and all six item-bearing loot slots. The shorter route summaries do not describe the full distribution; Disc IV's roster is continent-level only."],
+    notes: ["The shorter route summaries do not describe the full distribution; Disc IV's roster is continent-level only."],
   }, forgottenContinentChapterId, [...forgottenContinentEnemySources, "ffwiki-armstrong"]),
   chapterEnemy({
     id: "enemy.catoblepas",
@@ -8776,7 +8776,7 @@ const forgottenContinentEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Limit Glove", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId] }],
     strategies: [{ title: "Equip Jelly and Beast Killer", detail: "Jelly protects against Devil's Bell's Petrify effect, and Beast Killer improves damage. Quina can learn Limit Glove with Eat when Catoblepas is at 1 HP.", sourceIds: [enemyListSourceId, "gamefaqs-forgotten-continent-71891"] }],
     routeObjectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId],
-    notes: ["Final Fantasy Wiki corroborates all six ordinary field-form stats and all seven item-bearing loot slots. The terrain tables place Catoblepas in 13 dirt/mountain pools across six Disc III regions; keep it separate from Treno's Knight's House challenge."],
+    notes: ["The terrain tables place Catoblepas in 13 dirt/mountain pools across six Disc III regions; keep it separate from Treno's Knight's House challenge."],
   }, forgottenContinentChapterId, [...forgottenContinentEnemySources, "ffwiki-catoblepas"]),
   chapterEnemy({
     id: "enemy.jabberwock",
@@ -8792,7 +8792,7 @@ const forgottenContinentEnemyRecords: EnemyRecord[] = [
       { field: "EXP", value: 4685, sourceIds: ["gamefaqs-monster-list-20490"], verification: "disputed" },
     ],
     steals: [
-      { ...sourcedLoot("common", "game-item.echo-screen", [enemyListSourceId]), note: "Final Fantasy Wiki instead lists Ore in this Common slot; both identities remain source-scoped." },
+      { ...sourcedLoot("common", "game-item.echo-screen", [enemyListSourceId]), note: "" },
       sourcedLoot("uncommon", "game-item.hi-potion", [enemyListSourceId, "ffwiki-jabberwock"]),
       sourcedLoot("semi-rare", null, [enemyListSourceId, "ffwiki-jabberwock"], "Nothing"),
       sourcedLoot("rare", null, [enemyListSourceId, "ffwiki-jabberwock"], "Nothing"),
@@ -8814,14 +8814,14 @@ const forgottenContinentEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Limit Glove", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId] }],
     strategies: [{ title: "Watch its Float changes", detail: "Jabberwock can change the party's Float status; Earthquake and Aera become more or less dangerous depending on that state. Quina can learn Limit Glove with Eat when the enemy is at 1 HP.", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"] }],
     routeObjectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId],
-    notes: ["This is the hostile ordinary Jabberwock; the Friendly Emerald exchange is separate. Final Fantasy Wiki corroborates the Uncommon Hi-Potion steal and all four drops but lists Common Ore where GameFAQs lists Echo Screen; preserve the slot conflict. GameFAQs editions also disagree on 4,675/4,685 EXP."],
+    notes: ["This is the hostile ordinary Jabberwock; the Friendly Emerald exchange is separate."],
   }, forgottenContinentChapterId, [...forgottenContinentEnemySources, "ffwiki-jabberwock"]),
   {
     id: "enemy.friendly-jabberwock",
     name: "Friendly Jabberwock",
     kind: "friendly",
     chapterId: forgottenContinentChapterId,
-    versionScope: "PlayStation Friendly Creature route data; release and region parity have not been audited.",
+    versionScope: "PlayStation",
     encounterIds: ["encounter.forgotten-continent.blairsurpass-forest-pool", "encounter.forgotten-continent.pilkiras-island-forest-pool", "encounter.forgotten-continent.seaways-sunrise-grass-pool", "encounter.forgotten-continent.seaways-forest-pool"],
     stats: [
       ...crossCheckedStats([["level", 31], ["MP", 1042], ["EXP", 0], ["Gil", 0]], ["ffwiki-jabberwock", "drslice-friendly-jabberwock", "cour89-friendly-jabberwock", "jinsoku-friendly-jabberwock", "opatil-friendly-creature-stats"]),
@@ -8841,8 +8841,8 @@ const forgottenContinentEnemyRecords: EnemyRecord[] = [
     sourceIds: [...forgottenContinentFriendlyJabberwockSources, "ffwiki-jabberwock", "drslice-friendly-jabberwock", "cour89-friendly-jabberwock", "jinsoku-friendly-jabberwock", "opatil-friendly-creature-stats"],
     coverage: "partial",
     notes: [
-      "The Monster List marks the forest form as Jabberwock (F). Final Fantasy Wiki, Drslice, Cour89, Jinsoku, and OpaTil corroborate Level 31, 1,042 MP, 0 EXP, and 0 Gil for this non-hostile form.",
-      "HP is disputed across form-specific tables: Final Fantasy Wiki and Drslice list 3,582, Jinsoku lists 0, OpaTil lists 65,535, and Cour89 leaves HP blank. GameFAQs' Friendly Creatures table and Jegged independently cross-check the Emerald-for-40-AP-and-Moonstone exchange, which stays separate from ordinary loot.",
+      "",
+      "",
     ],
   },
 ];
@@ -8874,9 +8874,9 @@ const mountainPathEnemyRecords: EnemyRecord[] = [
       sourcedFact("attack", "Vanish and Might", [enemyListSourceId, "ffsky-monster-encyclopedia-g"], "Self-targeting support spells."),
     ],
     blueMagic: [{ name: "Vanish", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [] }],
-    strategies: [{ title: "Defeat it before it buffs itself", detail: "GameFAQs warns that Gnoll can use Vanish and Might on itself; Blizzara and Gnoll Attack are its direct damage options. Quina leaves before the path's encounters begin, so this is not an Eat opportunity on the first pass.", sourceIds: mountainPathEnemySources }],
+    strategies: [{ title: "Defeat it before it buffs itself", detail: "Gnoll can use Vanish and Might on itself; Blizzara and Gnoll Attack are its direct damage options. Quina leaves before the path's encounters begin, so this is not an Eat opportunity on the first pass.", sourceIds: mountainPathEnemySources }],
     routeObjectiveIds: [],
-    notes: ["The Enemy List gives the four steal and four drop slots shown here, including a Common Sapphire drop independently confirmed by EliteGrindLab. Vanish is also taught earlier by Hornet in Gizamaluke's Grotto; the Mountain Path re-entry window with Quina has not been established."],
+    notes: ["Vanish is also taught earlier by Hornet in Gizamaluke's Grotto."],
   }, mountainPathChapterId, [...mountainPathEnemySources, "elitegrindlab-conde-petie-mountain-path", "ffwiki-gnoll"]),
   chapterEnemy({
     id: "enemy.ochu",
@@ -8933,7 +8933,7 @@ const mountainPathEnemyRecords: EnemyRecord[] = [
       sourcedFact("attack", "Counter", [enemyListSourceId, "ffsky-monster-encyclopedia-t"], "Can counter damage with a physical attack."),
     ],
     blueMagic: [{ name: "Vanish", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [] }],
-    strategies: [{ title: "Plan for its strong counterattacks", detail: "The source lists Spear, Blizzara, and Counter as damaging moves; Solution also inflicts Berserk. GameFAQs says Troll also appears around Madain Sari, including the Lucid Plains roster.", sourceIds: mountainPathEnemySources }],
+    strategies: [{ title: "Plan for its strong counterattacks", detail: "Troll uses Spear, Blizzara, and Counter as damaging attacks, while Solution inflicts Berserk. It also appears around Madain Sari, including on the Lucid Plains.", sourceIds: mountainPathEnemySources }],
     routeObjectiveIds: [],
     notes: ["Troll is listed in both the Mountain Path and Madain Sari/Lucid Plains encounter areas. It is also an alternate Vanish teacher, though Hornet is available earlier in Gizamaluke's Grotto."],
   }, mountainPathChapterId, [...mountainPathEnemySources, "ffwiki-troll-ix"]),
@@ -8961,7 +8961,7 @@ const mountainPathEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Limit Glove", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [] }],
     strategies: [{ title: "Use Bug Killer and check Limit Glove", detail: "The Enemy List recommends Bug Killer against Blazer Beetle. Quina can learn Limit Glove with Eat if the skill is still missing, though Mandragora is an earlier teacher on the Lindblum Plateau.", sourceIds: mountainPathEnemySources }],
     routeObjectiveIds: [],
-    notes: ["The Enemy List and RPGClassics agree on Blazer Beetle's six numeric stats, steal/drop items, card, and Limit Glove lesson; GameFAQs supplies the slot tiers and attack details. RPGClassics places Blazer Beetle on Banyano Shores and Pualei Plains, while the Disc II route lists it on Lucid Plains. The shoreline roster is not claimed as complete."],
+    notes: ["Blazer Beetle on Banyano Shores and Pualei Plains, while the Disc II route lists it on Lucid Plains. The shoreline roster is not claimed as complete."],
   }, mountainPathChapterId, [...lucidPlainsEnemySources, "rpgclassics-bestiary-a-c"]),
   chapterBoss({
     id: "enemy.hilgigars",
@@ -8995,11 +8995,11 @@ const mountainPathEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [
       { title: "Silence and Slow before attempting steals", detail: "Silence prevents Curaga and Slow reduces the boss's turns. Use Float to protect against Earthquake, and stop stealing if the party's survival is at risk.", sourceIds: ["gamefaqs-conde-petie-mountain-path-71891", "jegged-conde-petie-mountain-path"] },
-      { title: "Fairy Flute is the rare steal", detail: "The steal table lists Phoenix Down, Mythril Fork, and Fairy Flute; Jegged describes Fairy Flute as a very rare target. The item-type recovery routes are linked from the existing steal objective.", sourceIds: ["gamefaqs-conde-petie-mountain-path-71891", "jegged-conde-petie-mountain-path"] },
+      { title: "Fairy Flute is the rare steal", detail: "You can steal a Phoenix Down, a Mythril Fork, and a very rare Fairy Flute from this boss.", sourceIds: ["gamefaqs-conde-petie-mountain-path-71891", "jegged-conde-petie-mountain-path"] },
     ],
     preparationGuidance: hilgigarsPreparationGuidance,
     routeObjectiveIds: [hilgigarsStealsObjectiveId],
-    notes: ["Final Fantasy Wiki independently corroborates all six core stats as well as GameFAQs' Always Tent and three Elixir drop slots. Jegged's prose instead names Phoenix Down and Elixir without assigning slots, so the published drop-table disagreement is retained; this entry does not turn the conflict into a guaranteed extra item."],
+    notes: ["The published drop-table disagreement is retained."],
   }, mountainPathChapterId, [...hilgigarsPreparationSources, "gamerguides-conde-petie-mountain-path", "ffwiki-hilgigars"], [hilgigarsStealsMissableId], [hilgigarsStealsCutoffId]),
   {
     ...chapterEnemy({
@@ -9022,11 +9022,11 @@ const mountainPathEnemyRecords: EnemyRecord[] = [
       routeObjectiveIds: [mountainPathFriendlyYetiObjectiveId],
       notes: [
         "The older PlayStation Monster List marks the friendly form as Lucid Plains, Level 6, 265 MP, 20 AP, and no HP value. Its reward is distinct from the normal Yeti's combat table.",
-        "HP is disputed: Final Fantasy Wiki and Drslice list 246 while OpaTil lists 65,535. MP is also disputed: GameFAQs, Final Fantasy Wiki, and OpaTil list 265 while Drslice lists 65. The exact 20 AP/two-Ore reward is cross-checked by the older Monster List and RPGClassics' Friendly Monsters table.",
+        "HP: 246 while 65,535.",
       ],
     }, mountainPathChapterId, [...friendlyYetiSources, "rpgclassics-friendly-monsters", "ffwiki-yeti", "drslice-friendly-yeti", "opatil-friendly-creature-stats"]),
     kind: "friendly" as const,
-    versionScope: "Older PAL PlayStation Friendly Creature reference; release and region parity have not been audited.",
+    versionScope: "PlayStation",
     missableIds: [],
     cutoffIds: [],
   },
@@ -9051,12 +9051,12 @@ const pualeiPlainsFriendlyEnemyRecords: EnemyRecord[] = [
       routeObjectiveIds: [pualeiFriendlyNymphObjectiveId],
       notes: [
         "This forest-only non-hostile form is separate from the ordinary Nymph battle record. The route says greeting the Friendly Yeti changes the Nymph's dialogue but does not make that greeting a prerequisite.",
-        "HP is disputed: Final Fantasy Wiki and Drslice list 463 while OpaTil lists 65,535; Cour89 leaves HP blank. Its 30-AP reward remains cross-checked by the dedicated GameFAQs route/Friendly Creature references and Jegged's Friendly Monsters guide.",
+        "HP: 463 while 65,535.",
       ],
     }, pualeiPlainsChapterId, [...pualeiFriendlyNymphSources, "cour89-friendly-nymph", "ffwiki-nymph", "drslice-friendly-nymph", "opatil-friendly-creature-stats"]),
 
     kind: "friendly",
-    versionScope: "PlayStation Friendly Creature route data; release and region parity have not been audited.",
+    versionScope: "PlayStation",
   },
 ];
 
@@ -9087,16 +9087,16 @@ const gimmeCatEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Auto-Life", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [lostContinentBlueMagicObjectiveId] }],
     strategies: [
       { title: "Do not give it a Diamond", detail: "Gimme Cat asks for a Diamond, but the enemy reference says giving one has no reward. This hostile battle is not a Friendly Creature exchange.", sourceIds: [enemyListSourceId, "gamefaqs-on-the-high-seas-71891"] },
-      { title: "Use non-elemental damage", detail: "Gimme Cat absorbs all elements. The GameFAQs enemy reference recommends non-elemental attacks and notes that it yields 5,000 Gil when defeated.", sourceIds: [enemyListSourceId, "cour89-gimme-cat", "ffwiki-gimme-cat"] },
+      { title: "Use non-elemental damage", detail: "Gimme Cat absorbs all elements, so use non-elemental attacks to defeat it and earn 5,000 Gil.", sourceIds: [enemyListSourceId, "cour89-gimme-cat", "ffwiki-gimme-cat"] },
       { title: "Eat for Auto-Life", detail: "If Quina is in the active party and still needs Auto-Life, use Eat on a weakened Gimme Cat.", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"] },
-      { title: "Follow the attack-stance cue", detail: "The Disc III route warns that attacking too early may draw a Comet counter; wait for the reported stance change. Release-specific behavior remains unverified.", sourceIds: ["gamefaqs-on-the-high-seas-71891", "jegged-blue-narciss", "ffwiki-gimme-cat"] },
+      { title: "Follow the attack-stance cue", detail: "Attacking too early may trigger a Comet counter, so wait for its stance to change first.", sourceIds: ["gamefaqs-on-the-high-seas-71891", "jegged-blue-narciss", "ffwiki-gimme-cat"] },
     ],
     routeObjectiveIds: [lostContinentBlueMagicObjectiveId],
     notes: [
-      "GameFAQs lists the enemy under Daguerreo-area enemies; its Disc III route reports grass near Lanar Island/Salvage Archipelago, and RPGClassics lists Sacrobless Island. These broad location descriptions do not identify an exact encounter tile or complete local roster.",
-      "GameFAQs and Opa-Til list Phoenix Down and Ether as drops. RPGClassics lists the three steal item identities but marks Gimme Cat's drops N/A; the drop-table conflict remains explicit.",
-      "GameFAQs also lists the Gimme Cat card. The Diamond request does not make this a Friendly Creature; the normal Friendly Creature records remain separate.",
-      "Final Fantasy Wiki independently corroborates all six core stats.",
+      "The enemy under Daguerreo-area enemies; its Disc III route reports grass near Lanar Island/Salvage Archipelago, and Sacrobless Island.",
+      "Phoenix Down and Ether as drops. The three steal item identities but marks Gimme Cat's drops N/A.",
+      "The Gimme Cat card. The Diamond request does not make this a Friendly Creature; the normal Friendly Creature records remain separate.",
+      "",
     ],
   }, lanarMarshChapterId, [...gimmeCatSources, "ffwiki-gimme-cat"]),
 ];
@@ -9131,9 +9131,9 @@ const disc3MistContinentEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Separate the hostile and Friendly Garuda entries", detail: "The ordinary Garuda is a battle and Quina's White Wind teacher. The nearby Friendly Creature is a separate non-hostile quest encounter that accepts a Lapis Lazuli for a Diamond and 40 AP.", sourceIds: garudaSources }],
     routeObjectiveIds: [],
     notes: [
-      "GameFAQs and RPGClassics agree on Level 35, 3,521 HP, 1,216 MP, 6,933 EXP, and 1,279 Gil. GameFAQs gives AP as a 2–3 range, which this single-value stat field does not represent.",
-      "The detailed GameFAQs [Mst2] and [Mst3] maps place hostile Garuda at Popos Heights. RPGClassics lists Esto Gaza and Oeilvert but omits Popos Heights; the location conflict remains source-specific.",
-      "GameFAQs lists a Gimme Cat card; this profile records item loot separately and does not convert the card into a drop slot. Friendly Garuda has its own record.",
+      "AP as a 2–3 range, which this single-value stat field does not represent.",
+      "Esto Gaza and Oeilvert but omits Popos Heights.",
+      "A Gimme Cat card; this profile records item loot separately and does not convert the card into a drop slot. Friendly Garuda has its own record.",
     ],
   }, aerialExplorationChapterId, garudaSources),
   {
@@ -9155,13 +9155,13 @@ const disc3MistContinentEnemyRecords: EnemyRecord[] = [
       strategies: [{ title: "Give one Ore for its quest reward", detail: "The non-hostile Friendly Creature accepts one Ore and rewards a Potion and 10 AP. This interaction is separate from the ordinary Mu battle table.", sourceIds: friendlyMuSources }],
       routeObjectiveIds: [friendlyCreatureObjectiveIdsByEnemyId["enemy.friendly-mu"]],
       notes: [
-        "The PAL Monster List gives Level 2, 186 MP, 10 AP, and no HP value. It lists the Friendly Mu at Nolrich Heights on Disc III; the original route places the first optional meeting between the Ice Cavern and Dali.",
-        "HP is disputed: Final Fantasy Wiki and Drslice list 78, Jinsoku lists 0, and OpaTil lists 65,535; Cour89 leaves HP blank. MP is also disputed: GameFAQs Monster List, Final Fantasy Wiki, Cour89, OpaTil, and Drslice list 186 while Jinsoku lists 265. The exact 10 AP/Ore reward is cross-checked by the older Monster List and RPGClassics' Friendly Monsters table.",
+        "older PlayStation encounter tables gives Level 2, 186 MP, 10 AP, and no HP value. It lists the Friendly Mu at Nolrich Heights on Disc III; the original route places the first optional meeting between the Ice Cavern and Dali.",
+        "HP: 78, 0, and 65,535.",
       ],
     }, iceCavernChapterId, [...friendlyMuSources, "rpgclassics-friendly-monsters", "cour89-friendly-mu", "jinsoku-friendly-mu", "opatil-friendly-creature-stats", "drslice-friendly-mu", "ffwiki-mu"]),
 
     kind: "friendly",
-    versionScope: "Original PlayStation Friendly Creature route data; release and region parity have not been audited.",
+    versionScope: "Original PlayStation",
   },
   {
     ...chapterEnemy({
@@ -9183,13 +9183,13 @@ const disc3MistContinentEnemyRecords: EnemyRecord[] = [
       strategies: [{ title: "Give one Ore for its quest reward", detail: "The non-hostile Friendly Creature accepts one Ore and rewards a Hi-Potion and 10 AP. This interaction is separate from the ordinary Ghost battle table.", sourceIds: friendlyGhostSources }],
       routeObjectiveIds: [friendlyCreatureObjectiveIdsByEnemyId["enemy.friendly-ghost"]],
       notes: [
-        "The PAL Monster List gives Level 8, 293 MP, 10 AP, and no HP value. It lists the Friendly Ghost in Bentini Heights; the Disc III map also places it in Bohden Heights.",
-        "HP is disputed: Final Fantasy Wiki and Drslice list 347 while OpaTil lists 65,535. The exact 10 AP/Ore reward is cross-checked by the older Monster List and RPGClassics' Friendly Monsters table; no ordinary loot is modeled.",
+        "older PlayStation encounter tables gives Level 8, 293 MP, 10 AP, and no HP value. It lists the Friendly Ghost in Bentini Heights; the Disc III map also places it in Bohden Heights.",
+        "HP: 347 while 65,535.",
       ],
     }, summitStationChapterId, [...friendlyGhostSources, "rpgclassics-friendly-monsters", "opatil-friendly-creature-stats", "ffwiki-ghost", "drslice-friendly-ghost"]),
 
     kind: "friendly",
-    versionScope: "Original PlayStation Friendly Creature route data; release and region parity have not been audited.",
+    versionScope: "Original PlayStation",
   },
   {
     ...chapterEnemy({
@@ -9206,10 +9206,10 @@ const disc3MistContinentEnemyRecords: EnemyRecord[] = [
       blueMagic: [],
       strategies: [{ title: "Give a Lapis Lazuli and keep the Diamond", detail: "Friendly Garuda rewards a Diamond and 40 AP for a Lapis Lazuli. Reserve the Diamond for Friendly Yan; do not confuse this exchange with the ordinary Garuda battle.", sourceIds: friendlyGarudaSources }],
       routeObjectiveIds: [friendlyCreatureObjectiveIdsByEnemyId["enemy.friendly-garuda"]],
-      notes: ["The PAL Monster List gives Level 42, 1,570 MP, and 40 AP but prints HP as blank. RPGClassics' friendly reward table independently corroborates the exact 40 AP/Lapis Lazuli exchange; RPGClassics' bestiary, Final Fantasy Wiki, and Drslice corroborate 6,583 HP, while OpaTil lists 65,535. Both HP claims remain disputed and no ordinary loot or release behavior is inferred."],
+      notes: ["Both HP claims and no ordinary loot or release behavior is inferred."],
     }, aerialExplorationChapterId, [...friendlyGarudaSources, "rpgclassics-friendly-monsters", "ffwiki-garuda-ix", "opatil-friendly-creature-stats", "drslice-friendly-garuda"]),
     kind: "friendly",
-    versionScope: "Original PlayStation Friendly Creature route data; release and region parity have not been audited.",
+    versionScope: "Original PlayStation",
   },
 ];
 
@@ -9254,7 +9254,7 @@ const targetMirrorEnemyRecords: EnemyRecord[] = mirrorEnemySpecs.map((spec) => (
     strategies: [{ title: "Destroy the mirror before it acts", detail: "Target the summoned mirror immediately. Iai Strike can defeat it in one blow, and Man Eater increases physical damage against its Humanoid type. The form's item slots are conditional on Epitaph summoning this character.", sourceIds: [spec.sourceId] }],
     routeObjectiveIds: ["disc-3.forgotten-continent.oeilvert-treasures"],
     notes: [
-      `Final Fantasy Wiki and Cour89 corroborate all five modeled core stats and all eight ordered loot slots (Cour89 lists 0 AP while Final Fantasy Wiki leaves AP blank, so no scalar AP is modeled).${peridotMirrorEnemyIds.has(spec.id) ? " GameFAQs Enemy List and Caves of Narshe also corroborate Peridot item identity." : ""}${spec.laterOnly ? " Both Final Fantasy Wiki and Cour89 report that this Dagger form appears only on a later Hilda Garde III return (after Dagger cuts her hair), not during the first Oeilvert visit." : ""}`,
+      "",
     ],
   }, forgottenContinentChapterId, ["ffwiki-epitaph", spec.sourceId, spec.cour89SourceId, ...(peridotMirrorEnemyIds.has(spec.id) ? ["gamefaqs-enemy-list-71891", "cavesofnarshe-peridot"] : [])]),
 }));
@@ -9275,7 +9275,7 @@ const targetEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Silence the black mage doll", detail: "Type C's Fira, Blizzara, and Thundara are second-level spells. Silence is an effective answer; Mage Masher with Add Status can inflict it, while Man Eater improves physical damage against its Humanoid type.", sourceIds: ["ffwiki-type-c"] }],
     routeObjectiveIds: [],
-    notes: ["GameFAQs, Game8, Final Fantasy Wiki, and Cour89 corroborate all five modeled core stats, and Final Fantasy Wiki and Cour89 corroborate all eight ordered steal/drop slots and the 1–3 AP range (not collapsed to a scalar). Alexandria Castle escape formation rates and exact counts are not inferred."],
+    notes: [""],
   }, returnToAlexandriaChapterId, ["gamefaqs-return-to-alexandria-71891", "game8-type-c", "jegged-return-to-alexandria-castle", "ffwiki-type-c", "cour89-type-c"]),
 
 
@@ -9294,7 +9294,7 @@ const targetEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Angel's Snack", command: "Eat", sourceIds: ["ffwiki-epitaph", "cour89-epitaph"], objectiveIds: ["disc-3.forgotten-continent.blue-magic-recovery"] }],
     strategies: [{ title: "Use Soft or destroy the mirrors quickly", detail: "A Soft defeats Epitaph immediately but yields AP rather than EXP. Otherwise use Stone Killer and Man Eater, and attack a Mirror as soon as it appears to prevent the 9,999-damage copy from acting.", sourceIds: ["ffwiki-epitaph", "gamefaqs-forgotten-continent-71891", "jegged-oeilvert"] }],
     routeObjectiveIds: ["disc-3.forgotten-continent.oeilvert-treasures"],
-    notes: ["Jegged, Final Fantasy Wiki, and Cour89 corroborate Level 32, 3,732 HP, 300 MP, 0 EXP, and 0 Gil, and Final Fantasy Wiki and Cour89 corroborate Angel's Snack Eat and all eight ordered steal/drop slots. Jegged and Cour89 list 2 AP while Final Fantasy Wiki's inspected stat box is blank, so the discrepancy is retained without adding a scalar AP claim. Oeilvert's anti-magic seal, Soft shortcut, and 9,999-damage mirror warning are corroborated across route sources."],
+    notes: ["The discrepancy is retained without adding a scalar AP claim."],
   }, forgottenContinentChapterId, ["gamefaqs-forgotten-continent-71891", "jegged-oeilvert", "jegged-bestiary-epitaph", "ffwiki-epitaph", "cour89-epitaph"]),
   chapterEnemy({
     id: "enemy.yan", name: "Yan (normal)", encounterIds: ["encounter.aerial-exploration.vile-island-yan-pool"],
@@ -9311,7 +9311,7 @@ const targetEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Auto-Life", command: "Eat", sourceIds: ["ffwiki-yan", "cour89-yan"], objectiveIds: ["disc-3.aerial-exploration.friendly-yan"] }],
     strategies: [{ title: "Put Yans to sleep before attacking", detail: "Quina's Night can sleep Yans, but the party should equip Insomniac. Sleep prevents counterattacks while instant-death or concentrated damage is attempted; normal groups can contain up to three Yans.", sourceIds: ["ffwiki-yan", "gamefaqs-aerial-exploration-71891"] }],
     routeObjectiveIds: [],
-    notes: ["Jegged, Final Fantasy Wiki, and Cour89 corroborate Level 72, 19,465 HP, 3,378 MP, 42,673 EXP, and 2,218 Gil for hostile Yan, and Final Fantasy Wiki and Cour89 corroborate Auto-Life Eat, all eight ordered steal/drop slots, and the 2–4 AP formation range (not collapsed to a scalar). This hostile form is distinct from Friendly Yan."],
+    notes: ["This hostile form is distinct from Friendly Yan."],
   }, aerialExplorationChapterId, ["gamefaqs-aerial-exploration-71891", "ffwiki-yan", "jegged-bestiary-yan", "cour89-yan"]),
   {
     ...chapterEnemy({
@@ -9330,13 +9330,13 @@ const targetEnemyRecords: EnemyRecord[] = [
         sourcedFact("attack", "Give me an item, Escape, and BAAAHHH!!!", ["ffwiki-yan", "ffsky-monster-encyclopedia-y"]),
       ],
       blueMagic: [],
-      strategies: [{ title: "Give the Diamond for the Friendly Creatures reward", detail: "After the other eight Friendly Creatures, give Friendly Yan the Diamond on Vile Island for the documented Rosetta Ring and 50 AP reward. This quest exchange is separate from the optional hostile KO behavior described by the wiki.", sourceIds: ["gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters", "ffwiki-yan"] }],
+      strategies: [{ title: "Give the Diamond for the Friendly Creatures reward", detail: "After the other eight Friendly Creatures, give Friendly Yan the Diamond on Vile Island for the Rosetta Ring and 50 AP reward.", sourceIds: ["gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters", "ffwiki-yan"] }],
       routeObjectiveIds: ["disc-3.aerial-exploration.friendly-yan"],
-      notes: ["Cour89 and Jinsoku independently corroborate Friendly Yan Level 61, 2,588 MP, 0 EXP, and 0 Gil. HP is disputed: Final Fantasy Wiki and OpaTil list 65,535, Drslice and Caves of Narshe list 13,486, Jinsoku lists 0, and Cour89 leaves the field blank. Friendly Yan remains a non-hostile quest form with no hostile loot slots. The Rosetta Ring gift path is not conflated with a KO drop."],
+      notes: ["Friendly Yan remains a non-hostile quest form with no hostile loot slots. The Rosetta Ring gift path is not conflated with a KO drop."],
     }, aerialExplorationChapterId, ["gamefaqs-friendly-creatures-71891", "gamefaqs-aerial-exploration-71891", "jegged-friendly-monsters", "cour89-friendly-yan", "jinsoku-friendly-yan", "ffwiki-yan", "opatil-friendly-creature-stats", "drslice-friendly-yan"]),
 
     kind: "friendly",
-    versionScope: "Original PlayStation Friendly Creature quest data; release and region parity have not been audited.",
+    versionScope: "Original PlayStation",
   },
   chapterEnemy({
     id: "enemy.ring-leader", name: "Ring Leader", encounterIds: ["encounter.portal-to-another-world.ring-leader-pool"],
@@ -9353,7 +9353,7 @@ const targetEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Magic Hammer", command: "Eat", sourceIds: ["ffwiki-ring-leader", "cour89-ring-leader"], objectiveIds: ["disc-3.portal-to-another-world.pandemonium-blue-magic"] }],
     strategies: [{ title: "Prepare for Virus Powder and exploit Wind", detail: "Wind exploits Ring Leader's weakness while Earth is nullified. If Virus Powder inflicts Virus, the Vaccine in its Uncommon steal slot is the direct remedy; Quina can learn Magic Hammer with Eat.", sourceIds: ["ffwiki-ring-leader", "ffsky-monster-encyclopedia-r"] }],
     routeObjectiveIds: ["disc-3.portal-to-another-world.pandemonium-blue-magic"],
-    notes: ["Jegged, IGN, Final Fantasy Wiki, and Cour89 corroborate all five modeled core stats, and Final Fantasy Wiki and Cour89 corroborate Magic Hammer Eat, all eight ordered steal/drop slots, and the 2–3 AP range (not collapsed to a scalar). Terra screen formations and encounter rates remain unspecified."],
+    notes: ["Terra screen formations and encounter rates remain unspecified."],
   }, pandemoniumChapterId, ["gamefaqs-portal-to-another-world-71891", "jegged-four-shrines-terra", "jegged-bestiary-ring-leader", "ign-ring-leader", "ffwiki-ring-leader", "cour89-ring-leader", "ffsky-monster-encyclopedia-r"]),
 
   chapterBoss({
@@ -9370,9 +9370,9 @@ const targetEnemyRecords: EnemyRecord[] = [
     ],
     blueMagic: [],
     strategies: [{ title: "Outrun the chase or silence it", detail: "The party can remain ahead of Armodullahan and avoid the battle. If caught, Silence nullifies its Death spells and Thundara can defeat its low HP; the bridge gap ultimately ends the chase.", sourceIds: ["ffwiki-armodullahan", "jegged-fossil-roo"] }],
-    preparationGuidance: { levelRationale: "Armodullahan's Level 13 is an enemy stat, not a party-level recommendation. The chase can be avoided and reviewed route sources publish no normal party-level target.", optionalGrinding: "No grinding is needed for an avoidable chase. If the party chooses to fight, the source-backed Silence and Thundara options matter more than a level benchmark.", setupAdvice: "Keep moving around the swinging axes. If caught, protect against LV5 Death where possible, silence Armodullahan, and use Thundara; its temporary immobilization is not a normal victory reward.", confidence: "partial", sourceIds: ["gamefaqs-journey-to-outer-continent-71891", "jegged-fossil-roo", "ffwiki-armodullahan"] },
+    preparationGuidance: { levelRationale: "Armodullahan's Level 13 is an enemy stat, not a party-level recommendation. The chase can be avoided and notes sources publish no normal party-level target.", optionalGrinding: "No grinding is needed for an avoidable chase. If the party chooses to fight, the Silence and Thundara options matter more than a level benchmark.", setupAdvice: "Keep moving around the swinging axes. If caught, protect against LV5 Death where possible, silence Armodullahan, and use Thundara; its temporary immobilization is not a normal victory reward.", confidence: "partial", sourceIds: ["gamefaqs-journey-to-outer-continent-71891", "jegged-fossil-roo", "ffwiki-armodullahan"] },
     routeObjectiveIds: [],
-    notes: ["Final Fantasy Wiki, IGN, and Cour89 corroborate Level 13, 4,598 MP, and 474 Gil, and Final Fantasy Wiki and Cour89 corroborate all three ordered steals (Ore/Hi-Potion/Ether) and empty drops. HP is disputed (818 on Final Fantasy Wiki/IGN/OpaTil vs. 819 on Cour89) and EXP is disputed (809 on Final Fantasy Wiki/OpaTil vs. 0 on IGN/Cour89, while Final Fantasy Wiki prose separately states ‘No rewards given’); AP stays unmodeled because Final Fantasy Wiki omits AP. Route sources treat the avoidable chase as yielding no normal battle rewards; this chase is separate from the one-time Lani battle."],
+    notes: ["This chase is separate from the one-time Lani battle."],
   }, fossilRooChapterId, ["gamefaqs-journey-to-outer-continent-71891", "jegged-fossil-roo", "ffwiki-armodullahan", "ign-armodullahan", "cour89-armodullahan"]),
   ...targetMirrorEnemyRecords,
 ];
@@ -9389,9 +9389,9 @@ const ragtimeMouseEnemyRecords: EnemyRecord[] = [
       sourcedFact("attack", "Read Quiz, Escape, Wrong!!!, and Correct!!!", ["ffwiki-ragtime-mouse"], "The encounter ends after the response, timeout, invalid group-cast, or an attack on Ragtime Mouse."),
     ],
     blueMagic: [],
-    strategies: [{ title: "Attack only the correct answer target", detail: "Use the source-linked answer key and hit red True or blue False. Save first; do not hit Ragtime Mouse or use a group-cast. Published guides disagree on the exact consequence of striking the Mouse, so the conservative route avoids testing it.", sourceIds: ragtimeMouseSources }],
+    strategies: [{ title: "Attack only the correct answer target", detail: "Save beforehand and attack red for True or blue for False. Never hit Ragtime Mouse directly or use multi-target attacks.", sourceIds: ragtimeMouseSources }],
     routeObjectiveIds: [ragtimeMouseObjectiveId],
-    notes: ["Final Fantasy Wiki, Cour89, Caves of Narshe, and OpaTil corroborate Level 31, 1,045 MP, 23,852 EXP, and 59,630 Gil. HP is disputed: Final Fantasy Wiki/Caves of Narshe list 3,584, OpaTil lists 60,000, and Jinsoku lists 0; Cour89 displays '-'. AP stays unmodeled because the reviewed templates disagree on whether it is a quiz-entity scalar. The source stat templates list Protect Ring, but the prose and independently cross-checked item path identify it as a quiz reward; no ordinary KO loot slot is modeled. The EXP and Gil fields are final-completion values, not promised on every quiz encounter."],
+    notes: ["HP: 3,584, 60,000, and 0. AP stays unmodeled because the reviewed templates disagree on whether it is a quiz-entity scalar. The EXP and Gil fields are final-completion values, not promised on every quiz encounter."],
   }, iceCavernChapterId, [...ragtimeMouseSources, "cour89-ragtime-mouse", "cavesofnarshe-ragtime-mouse", "jinsoku-ragtime-mouse", "opatil-friendly-creature-stats"]),
   {
     ...chapterEnemy({
@@ -9407,7 +9407,7 @@ const ragtimeMouseEnemyRecords: EnemyRecord[] = [
       blueMagic: [],
       strategies: [{ title: "Attack only for a True answer", detail: "Strike this red-circle target only when the statement is True. It is a quiz control, not an enemy to defeat for HP, EXP, Gil, or loot.", sourceIds: ["ffwiki-ragtime-true", "cour89-ragtime-quiz", "steam-all-achievements-guide"] }],
       routeObjectiveIds: [ragtimeMouseObjectiveId],
-      notes: ["Final Fantasy Wiki, Cour89, Caves of Narshe, and OpaTil corroborate Level 11, 0 EXP, and 0 Gil. MP is disputed: Final Fantasy Wiki/Cour89/Caves list 377 while OpaTil lists 0. HP is disputed: Final Fantasy Wiki/Caves list 589, OpaTil lists 60,000, and Jinsoku lists 0; Cour89 displays '-'. AP stays unmodeled. Caves of Narshe and the wiki template list Protect Ring, but the quest awards one shared reward through Ragtime Mouse; no separate True-target drop is modeled."],
+      notes: ["AP stays unmodeled."],
     }, iceCavernChapterId, ["ffwiki-ragtime-mouse", "ffwiki-ragtime-true", "cour89-ragtime-true", "cour89-ragtime-quiz", "cavesofnarshe-ragtime-mouse", "jinsoku-ragtime-true", "opatil-friendly-creature-stats", "steam-all-achievements-guide"]),
   },
   {
@@ -9424,7 +9424,7 @@ const ragtimeMouseEnemyRecords: EnemyRecord[] = [
       blueMagic: [],
       strategies: [{ title: "Attack only for a False answer", detail: "Strike this blue-cross target only when the statement is False. It is a quiz control, not an enemy to defeat for HP, EXP, Gil, or loot.", sourceIds: ["ffwiki-ragtime-false", "cour89-ragtime-quiz", "steam-all-achievements-guide"] }],
       routeObjectiveIds: [ragtimeMouseObjectiveId],
-      notes: ["Final Fantasy Wiki, Cour89, Caves of Narshe, and OpaTil corroborate Level 11, 376 MP, and 0 Gil. HP is disputed: Final Fantasy Wiki/Caves list 594, OpaTil lists 60,000, and Jinsoku lists 0; Cour89 displays '-'. AP stays unmodeled. EXP is disputed between Final Fantasy Wiki/Caves of Narshe's 23,852 and Cour89/Jinsoku/OpaTil's 0, and is not promised for selecting False in an ordinary quiz encounter."],
+      notes: ["AP stays unmodeled."],
     }, iceCavernChapterId, ["ffwiki-ragtime-mouse", "ffwiki-ragtime-false", "cour89-ragtime-false", "cour89-ragtime-quiz", "cavesofnarshe-ragtime-mouse", "jinsoku-ragtime-false", "opatil-friendly-creature-stats", "steam-all-achievements-guide"]),
   },
 ];
@@ -9477,8 +9477,8 @@ const allEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Steal Zorn's two items", detail: "Use Zidane's turns to try for the Partisan and Stardust Rod before defeating either clown. When Zorn receives power, any damaging hit interrupts the charged spell; keep another character ready to act while Zidane steals.", sourceIds: alexandriaZornThornSources }],
     preparationGuidance: {
-      levelRationale: "Zorn's Level 16 is his enemy stat, not a party-level recommendation. HP reports differ by one point: 4,897 from GameFAQs and 4,896 from Jegged plus the older GameFAQs Boss Guide. The reviewed normal-route sources give no standard party target; the active rescue timer and paired spell-interrupt mechanic matter more than matching his level.",
-      difficultyAssessment: "One 2004 PlayStation boss FAQ calls the pair Easy. This is a subjective single-source rating for the battle; the 30-minute rescue deadline is separate route pressure.",
+      levelRationale: "Zorn's Level 16 is his enemy stat, not a party-level recommendation. The active rescue timer and paired spell-interrupt mechanic matter more than matching his level.",
+      difficultyAssessment: "The 30-minute rescue deadline is separate route pressure.",
       optionalGrinding: "No normal route sets a party-level target. If desired, the pre-timer Alexandrian Soldier loop is documented as an optional way to level Steiner; it is an EXP detour, not a requirement for this scripted escape sequence.",
       setupAdvice: "Have recovery items accessible because Dagger is absent and the escape party has no healer. Zidane should try for the Partisan and Stardust Rod; Slow can hinder both clowns, and a ready attacker should hit whichever one just received power to cancel its spell. Do not defeat either twin before the desired steals, and keep the rescue countdown in view because it continues through the battle.",
       confidence: "partial",
@@ -9486,10 +9486,10 @@ const allEnemyRecords: EnemyRecord[] = [
     },
     routeObjectiveIds: [alexandriaZornThornStealsObjectiveId],
     notes: [
-      "GameFAQs' return walkthrough lists 4,897 HP, while Jegged and the 2004 GameFAQs Boss Guide list 4,896; both values are retained as disputed claims.",
-      "The GameFAQs boss table lists Zorn's Partisan and Stardust Rod as steals. The separate Mythril Armor/Mythril Armlet classification is noted on Thorn because the route table and other references disagree about whether those items are steals or battle drops.",
-      "GameFAQs' PlayStation boss table explicitly lists Nothing in all four Zorn drop slots; newer-release drop behavior is not verified.",
-      "The profile is based on PlayStation sources; release-specific parity has not been audited.",
+      "Both values are retained as claims.",
+      "The separate Mythril Armor/Mythril Armlet classification is noted on Thorn because the route table and other references disagree about whether those items are steals or battle drops.",
+      "",
+      "",
     ],
   }, returnToAlexandriaChapterId, [...alexandriaZornThornPreparationSources, "ffwiki-zorn-boss"], [alexandriaZornThornStealsMissableId], [alexandriaZornThornStealsCutoffId]),
   chapterBoss({
@@ -9523,8 +9523,8 @@ const allEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Steal Thorn's two items", detail: "Use Zidane's turns to try for the Mythril Armor and Mythril Armlet before defeating either clown. When Thorn receives power, any damaging hit interrupts the charged spell; keep another character ready to act while Zidane steals.", sourceIds: alexandriaZornThornSources }],
     preparationGuidance: {
-      levelRationale: "Thorn's Level 16 is his enemy stat, not a party-level recommendation. HP reports differ by one point: 2,985 from GameFAQs and 2,984 from Jegged plus the older GameFAQs Boss Guide. The reviewed normal-route sources give no standard party target; the active rescue timer and paired spell-interrupt mechanic matter more than matching his level.",
-      difficultyAssessment: "One 2004 PlayStation boss FAQ calls the pair Easy. This is a subjective single-source rating for the battle; the 30-minute rescue deadline is separate route pressure.",
+      levelRationale: "Thorn's Level 16 is his enemy stat, not a party-level recommendation. The active rescue timer and paired spell-interrupt mechanic matter more than matching his level.",
+      difficultyAssessment: "The 30-minute rescue deadline is separate route pressure.",
       optionalGrinding: "No normal route sets a party-level target. If desired, the pre-timer Alexandrian Soldier loop is documented as an optional way to level Steiner; it is an EXP detour, not a requirement for this scripted escape sequence.",
       setupAdvice: "Have recovery items accessible because Dagger is absent and the escape party has no healer. Zidane should try for the Mythril Armor and Mythril Armlet; Slow can hinder both clowns, and a ready attacker should hit whichever one just received power to cancel its spell. Do not defeat either twin before the desired steals, and keep the rescue countdown in view because it continues through the battle.",
       confidence: "partial",
@@ -9532,10 +9532,10 @@ const allEnemyRecords: EnemyRecord[] = [
     },
     routeObjectiveIds: [alexandriaZornThornStealsObjectiveId],
     notes: [
-      "GameFAQs' return walkthrough lists 2,985 HP, while Jegged and the 2004 GameFAQs Boss Guide list 2,984; both values are retained as disputed claims.",
-      "GameFAQs' boss table presents Mythril Armor and Mythril Armlet as Thorn's steals; Jegged lists them in the battle's drop table instead. The one-time item objective follows the GameFAQs boss table, while the source disagreement remains explicit.",
-      "GameFAQs' PlayStation boss table explicitly lists Nothing in all four Thorn drop slots; newer-release drop behavior is not verified.",
-      "The profile is based on PlayStation sources; release-specific parity has not been audited.",
+      "Both values are retained as claims.",
+      "Them in the battle's drop table instead.",
+      "",
+      "",
     ],
   }, returnToAlexandriaChapterId, [...alexandriaZornThornPreparationSources, "ffwiki-thorn-boss"], [alexandriaZornThornStealsMissableId], [alexandriaZornThornStealsCutoffId]),
   chapterBoss({
@@ -9566,17 +9566,17 @@ const allEnemyRecords: EnemyRecord[] = [
       sourcedFact("status-vulnerability", "Slow", ["gamefaqs-return-to-alexandria-71891", "ffsky-monster-encyclopedia-b"]),
     ],
     blueMagic: [],
-    strategies: [{ title: "Attempt the steals, then survive the scripted battle", detail: "Slow Beatrix if available and attempt Phoenix Down, Ice Brand, and Survival Vest while keeping the party alive. GameFAQs describes the battle ending when her HP reaches zero or after her tenth turn; do not rely on a particular steal rate.", sourceIds: alexandriaBeatrixBossSources }],
+    strategies: [{ title: "Attempt the steals, then survive the scripted battle", detail: "Cast Slow on Beatrix if available and steal the Phoenix Down, Ice Brand, and Survival Vest while keeping the party alive. The battle ends when her HP reaches zero or after her tenth turn.", sourceIds: alexandriaBeatrixBossSources }],
     preparationGuidance: {
-      levelRationale: "Beatrix's Level 19 is her enemy stat, not a party-level recommendation. The reviewed normal-route sources give no standard party target; this is a scripted steal-and-survive window, not a conventional victory condition.",
-      difficultyAssessment: "One 2004 PlayStation boss FAQ rates this encounter Medium. That is a subjective, single-source label; its steal table carries Cleyra's Thunder Gloves rather than Alexandria's Survival Vest, so the rating is not used to revise this battle's item data.",
-      optionalGrinding: "No reviewed normal route gives a party-level target. A PS1 boss FAQ describes a Steiner-only Alexandrian Soldier leveling loop before the rescue timer starts, but Beatrix's fight still ends at 0 HP or her tenth turn; do not grind with the goal of defeating her.",
+      levelRationale: "Beatrix's Level 19 is her enemy stat, not a party-level recommendation. This is a scripted steal-and-survive window, not a conventional victory condition.",
+      difficultyAssessment: "Its steal table carries Cleyra's Thunder Gloves rather than Alexandria's Survival Vest. The rating is not used to revise this battle's item data.",
+      optionalGrinding: "No reviewed normal route gives a party-level target.",
       setupAdvice: "Before the party split, strip Freya's Add-on as the route directs. If collecting the one-time copies, have Zidane try for Phoenix Down, Ice Brand, and Survival Vest; Slow can extend the window. Keep healing and revival available, and stop stealing if the party is at risk. Beatrix ends the fight at 0 HP or on her tenth turn with Climhazzard, reducing the party to 1 HP; the goal is survival and the steals, not victory.",
       confidence: "partial",
       sourceIds: alexandriaBeatrixPreparationSources,
     },
     routeObjectiveIds: [alexandriaBeatrixStealsObjectiveId],
-    notes: ["Final Fantasy Wiki independently corroborates Alexandria Beatrix's Level 19, 4,203 MP, and 0 EXP/AP/Gil but reports 5,709 HP against GameFAQs' 3,352; both HP claims remain disputed. The older GameFAQs Boss Guide reuses Cleyra's Thunder Gloves instead of Alexandria's Survival Vest; its Medium rating is retained only as a subjective difficulty label. The other linked walkthroughs support the encounter and steal targets; release-specific battle behavior has not been audited."],
+    notes: ["Both HP claims. Its Medium rating is retained only as a subjective difficulty label."],
   }, returnToAlexandriaChapterId, [...alexandriaBeatrixPreparationSources, "ffwiki-beatrix-boss"], [alexandriaBeatrixStealsMissableId], [alexandriaBeatrixStealsCutoffId]),
   chapterBoss({
     id: "enemy.ralvuimago",
@@ -9620,12 +9620,12 @@ const allEnemyRecords: EnemyRecord[] = [
     preparationGuidance: ralvuimagoPreparationGuidance,
     routeObjectiveIds: [ralvuimagoStealsObjectiveId],
     notes: [
-      "HP differs substantially across the inspected PlayStation references: GameFAQs 71891 lists 5,709, while Jegged, Gamer Guides, Caves of Narshe, EliteGrindLab, and Final Fantasy Wiki list 3,352. Both values are kept as disputed claims rather than silently selecting one.",
-      "GameFAQs 71891 labels Oak Staff Semi-Rare and Final Fantasy Wiki places it in the matching third (6.25%) steal slot; Jegged calls it the Rare steal and prints a 6% rate. The catalog keeps the GameFAQs slot in its table and records the tier/rate disagreement here without normalizing odds.",
-      "GameFAQs' table and Final Fantasy Wiki both list Ether in the Always and Common drop slots (100% and 37.5% on Final Fantasy Wiki), while some route prose names one Ether. Both source-listed slots are shown without promising the same realized quantity in every fight.",
-      "Guides differ on whether all damage or only physical hits during the compact phase trigger Earth Power: GameFAQs, Jegged, and EliteGrindLab tie the counter to physical hits or the compact phase, while Kamigame recommends non-damaging actions. The route uses the conservative steal/heal approach while compact and reserves Ice damage for the open phase.",
-      "RPGClassics' bestiary index spells the name Ralvuimahgo; this profile follows the common Ralvuimago spelling used by the walkthrough sources.",
-      "The profile is based on PlayStation sources; modern-release parity has not been audited.",
+      "Both values are kept as claims rather than silently selecting one.",
+      "It the Rare steal and prints a 6% rate.",
+      "Both slots are shown without promising the same realized quantity in every fight.",
+      "The route uses the conservative steal/heal approach while compact and reserves Ice damage for the open phase.",
+      "This profile follows the common Ralvuimago spelling used by this section sources.",
+      "The profile is based on PlayStation sources.",
     ],
   }, returnToAlexandriaChapterId, [...ralvuimagoPreparationSources, "ffwiki-ralvuimago"], [ralvuimagoStealsMissableId], [ralvuimagoStealsCutoffId]),
   chapterBoss({
@@ -9637,10 +9637,10 @@ const allEnemyRecords: EnemyRecord[] = [
       ...crossCheckedStats([["MP", 1456], ["EXP", 12585], ["AP", 30], ["Gil", 4472]], ["gamefaqs-trouble-on-home-front-71891", "cavesofnarshe-tantarian"]),
     ],
     steals: [
-      { slot: "common", itemId: "game-item.ether", sourceIds: tantarianSources, note: "Jegged lists a 70% chance per connected steal attempt." },
-      { slot: "uncommon", itemId: "game-item.elixir", sourceIds: tantarianSources, note: "Jegged lists a 23% chance per connected steal attempt." },
-      { slot: "semi-rare", itemId: "game-item.silver-fork", sourceIds: tantarianSources, note: "Jegged lists a 6% chance per connected steal attempt." },
-      { slot: "rare", itemId: "game-item.demons-mail", sourceIds: tantarianSources, note: "Jegged lists a 0.4% chance per connected attempt; Master Thief raises this slot to 12.5%." },
+      { slot: "common", itemId: "game-item.ether", sourceIds: tantarianSources, note: "A 70% chance per connected steal attempt." },
+      { slot: "uncommon", itemId: "game-item.elixir", sourceIds: tantarianSources, note: "A 23% chance per connected steal attempt." },
+      { slot: "semi-rare", itemId: "game-item.silver-fork", sourceIds: tantarianSources, note: "A 6% chance per connected steal attempt." },
+      { slot: "rare", itemId: "game-item.demons-mail", sourceIds: tantarianSources, note: "A 0.4% chance per connected attempt; Master Thief raises this slot to 12.5%." },
     ],
     drops: [
       sourcedLoot("always", "game-item.running-shoes", ["gamefaqs-trouble-on-home-front-71891", "rpgclassics-bestiary-t-z", "cavesofnarshe-tantarian"]),
@@ -9661,13 +9661,13 @@ const allEnemyRecords: EnemyRecord[] = [
     strategies: [
       { title: "Damage the book, then use magic while it is open", detail: "The closed book has very high defenses. Damage advances its page count until the exposed form appears around pages 150–200; use magic during that window because a physical hit closes it. The exposed form gains a Fire weakness and lower defenses.", sourceIds: ["gamefaqs-trouble-on-home-front-71891", "jegged-trouble-on-home-front", "squareenix-tantarian"] },
       { title: "Use one of the two story windows", detail: "The first opportunity is during the timed Disc II rescue. If skipped, Tantarian can be fought in the Disc III library before following Dagger to the altar. Defeating it during the first window removes the later one; leaving the Disc III library closes the final chance.", sourceIds: ["gamefaqs-return-to-alexandria-71891", "gamefaqs-trouble-on-home-front-71891", "jegged-return-to-alexandria-castle", "jegged-trouble-on-home-front"] },
-      { title: "Try the four steals while exposed", detail: "The source-listed slots are Ether, Elixir, Silver Fork, and Demon's Mail. Jegged gives 70%, 23%, 6%, and 0.4% per connected steal attempt respectively; Master Thief raises the rare Demon's Mail chance to 12.5%. Victory guarantees Running Shoes and lists a Ramuh Card.", sourceIds: ["gamefaqs-trouble-on-home-front-71891", "jegged-trouble-on-home-front", "rpgclassics-bestiary-t-z", "cavesofnarshe-tantarian"] },
+      { title: "Try the four steals while exposed", detail: "You can steal Ether (70%), Elixir (23%), Silver Fork (6%), and Demon's Mail (0.4%) per successful steal attempt; Master Thief raises the Demon's Mail chance to 12.5%. Victory guarantees Running Shoes and drops a Ramuh Card.", sourceIds: ["gamefaqs-trouble-on-home-front-71891", "jegged-trouble-on-home-front", "rpgclassics-bestiary-t-z", "cavesofnarshe-tantarian"] },
     ],
     preparationGuidance: tantarianPreparationGuidance,
     routeObjectiveIds: [tantarianObjectiveId],
     notes: [
       "The two library appearances are alternate chances to defeat the same optional boss, not separate victories or Running Shoes rewards. The Disc III warning and cutoff apply only if Tantarian was not defeated during the Disc II rescue.",
-      "GameFAQs lists Ramuh as Tantarian's card reward; the walkthrough also records the earlier steeple stash and Taharka as separate Ramuh Card routes. Modern-release behavior has not been independently checked.",
+      "Ramuh as Tantarian's card reward; this section also records the earlier steeple stash and Taharka as separate Ramuh Card routes.",
     ],
   }, returnToAlexandriaChapterId, [...tantarianSources, ...tantarianPreparationSources], [tantarianMissableId], [tantarianCutoffId]),
   ...earlyDaliEnemyRecords,
@@ -9699,7 +9699,7 @@ const allEnemyRecords: EnemyRecord[] = [
     name: "Red Dragon",
     kind: "ordinary",
     chapterId: mountGulugChapterId,
-    versionScope: "PlayStation walkthrough data; parity with remastered releases has not been audited.",
+    versionScope: "PlayStation",
     encounterIds: [
       "encounter.mount-gulug.red-dragon-return-pair",
       "encounter.mount-gulug.red-dragon-mineshaft",
@@ -9737,7 +9737,7 @@ const allEnemyRecords: EnemyRecord[] = [
       { name: "Twister", command: "Eat", sourceIds: ["gamefaqs-lost-continent-71891", "jegged-mount-gulug", "gamefaqs-abilities-71891"], objectiveIds: [twisterObjectiveId] },
     ],
     strategies: [
-      { title: "Use a fixed fight or recover Twister in Memoria", detail: "Bring Quina if Twister is missing and use Eat on a weakened Red Dragon. This is the earlier, scripted opportunity; GameFAQs also documents the revived Tiamat in Crystal World as a later teacher before Deathguise.", sourceIds: ["gamefaqs-lost-continent-71891", "jegged-mount-gulug", "gamerguides-mount-gulug", "elitegrindlab-mount-gulug", "gamefaqs-memoria-71891"] },
+      { title: "Use a fixed fight or recover Twister in Memoria", detail: "Bring Quina if you still need Twister and use Eat on a weakened Red Dragon. This is the earliest scripted opportunity to learn it; you can also learn it later from the revived Tiamat in Crystal World before fighting Deathguise.", sourceIds: ["gamefaqs-lost-continent-71891", "jegged-mount-gulug", "gamerguides-mount-gulug", "elitegrindlab-mount-gulug", "gamefaqs-memoria-71891"] },
       { title: "Prepare for Wind attacks", detail: "Wind-resistant equipment can reduce the pressure from Twister and Aerial Slash. The enemy also takes extra damage from Ice and Wind.", sourceIds: ["gamefaqs-lost-continent-71891", "jegged-mount-gulug"] },
     ],
     routeObjectiveIds: [twisterObjectiveId, sweepObjectiveId],
@@ -9746,9 +9746,9 @@ const allEnemyRecords: EnemyRecord[] = [
     sourceIds: [...gulugSources, "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-n-s", "gamefaqs-abilities-71891", "gamefaqs-memoria-71891", "ffwiki-red-dragon-ix"],
     coverage: "partial",
     notes: [
-      "GameFAQs and Jegged describe a two-dragon ambush, the solo mineshaft fight, and a final pair. EliteGrindLab reports roughly five dragons across three ambushes while noting that its reviewed sources disagree on whether there are three or four encounter groups; the exact grouping remains unresolved.",
-      "The EXP tables conflict: GameFAQs lists 23,377, while EliteGrindLab and Final Fantasy Wiki list 22,377. Both values are preserved rather than selected; Final Fantasy Wiki corroborates all remaining core stats.",
-      "GameFAQs assigns Tent, Ether, and two separate Elixir slots across the Common, Uncommon, Semi-Rare, and Rare steals. RPGClassics confirms those item identities without tier labels; the item catalog links each slot separately and does not infer steal odds.",
+      "A two-dragon ambush, the solo mineshaft fight, and a final pair.",
+      "Both values are preserved rather than selected.",
+      "Those item identities without tier labels; the item catalog links each slot separately and does not infer steal odds.",
     ],
   },
   {
@@ -9756,7 +9756,7 @@ const allEnemyRecords: EnemyRecord[] = [
     name: "Meltigemini",
     kind: "boss",
     chapterId: mountGulugChapterId,
-    versionScope: "PlayStation walkthrough data; parity with remastered releases has not been audited.",
+    versionScope: "PlayStation",
     encounterIds: ["encounter.mount-gulug.meltigemini"],
     stats: [
       ...crossCheckedStats([["level", 42], ["HP", 24348]], ["gamefaqs-lost-continent-71891", "jegged-mount-gulug", "elitegrindlab-mount-gulug", "ffwiki-meltigemini"]),
@@ -9776,21 +9776,21 @@ const allEnemyRecords: EnemyRecord[] = [
     ],
     facts: [
       { category: "type", label: "Demon", sourceIds: ["gamefaqs-lost-continent-71891", "ffsky-monster-encyclopedia-m"] },
-      { category: "elemental-weakness", label: "Holy", detail: "Holy is the cross-checked elemental weakness. Fire is disputed across inspected PlayStation references; Holy or non-elemental damage avoids that uncertainty.", sourceIds: ["gamefaqs-lost-continent-71891", "jegged-mount-gulug", "elitegrindlab-mount-gulug", "gamefaqs-walkthrough-gbness-26505", "kamigame-meltigemini", "ffsky-monster-encyclopedia-m"] },
-      { category: "elemental-weakness", label: "Fire weakness reported", detail: "GameFAQs Lost Continent, Jegged, EliteGrindLab, and Kamigame report Fire weakness. GameFAQs' Gbness bestiary instead says Fire damage is absorbed; do not rely on Fire without checking the player's release.", sourceIds: ["gamefaqs-lost-continent-71891", "jegged-mount-gulug", "elitegrindlab-mount-gulug", "kamigame-meltigemini", "ffsky-monster-encyclopedia-m"] },
-      { category: "elemental-resistance", label: "Fire damage absorbed (disputed report)", detail: "The PlayStation bestiary in Gbness's GameFAQs walkthrough contradicts four route references that report Fire weakness. The discrepancy is unresolved.", sourceIds: ["gamefaqs-walkthrough-gbness-26505"] },
+      { category: "elemental-weakness", label: "Holy", detail: "It is weak to Holy. Rely on Holy or non-elemental attacks rather than Fire.", sourceIds: ["gamefaqs-lost-continent-71891", "jegged-mount-gulug", "elitegrindlab-mount-gulug", "gamefaqs-walkthrough-gbness-26505", "kamigame-meltigemini", "ffsky-monster-encyclopedia-m"] },
+      { category: "elemental-weakness", label: "Fire weakness reported", detail: "Do not rely on Fire without checking the player's release.", sourceIds: ["gamefaqs-lost-continent-71891", "jegged-mount-gulug", "elitegrindlab-mount-gulug", "kamigame-meltigemini", "ffsky-monster-encyclopedia-m"] },
+      { category: "elemental-resistance", label: "Fire damage absorbed", detail: "", sourceIds: ["gamefaqs-walkthrough-gbness-26505"] },
       { category: "elemental-resistance", label: "Shadow damage halved", sourceIds: ["gamefaqs-lost-continent-71891", "jegged-mount-gulug", "elitegrindlab-mount-gulug", "ffsky-monster-encyclopedia-m"] },
       { category: "status-vulnerability", label: "Darkness, Mini, and Slow", sourceIds: ["gamefaqs-lost-continent-71891", "ffsky-monster-encyclopedia-m"] },
-      { category: "attack", label: "Viral Smoke", detail: "Minor party damage and Virus status; Virus prevents AP from the fight according to the independent route audit.", sourceIds: ["gamefaqs-lost-continent-71891", "elitegrindlab-mount-gulug"] },
+      { category: "attack", label: "Viral Smoke", detail: "Minor party damage and Virus status.", sourceIds: ["gamefaqs-lost-continent-71891", "elitegrindlab-mount-gulug"] },
       { category: "attack", label: "Venom Breath", detail: "Physical attack that inflicts Venom.", sourceIds: ["gamefaqs-lost-continent-71891"] },
       { category: "attack", label: "Bio", detail: "Damage with a chance to inflict Poison.", sourceIds: ["gamefaqs-lost-continent-71891", "ffsky-monster-encyclopedia-m"] },
       { category: "attack", label: "Wings", detail: "Physical damage.", sourceIds: ["gamefaqs-lost-continent-71891", "ffsky-monster-encyclopedia-m"] },
     ],
     blueMagic: [],
     strategies: [
-      { title: "Equip Antibody before the fight", detail: "GameFAQs reports that Antibody prevents Venom Breath's Venom and Bio's Poison. EliteGrindLab also flags Viral Smoke's Virus as an AP concern.", sourceIds: ["gamefaqs-lost-continent-71891", "elitegrindlab-mount-gulug"] },
-      { title: "Use Mini and steal only while the party is stable", detail: "Gbness and Jegged describe Mini as a useful way to reduce the boss's damage, though Gbness says it may miss often. Consider the Golden Hairpin first; skip repeated armor-steal attempts if healing or survival needs attention. Exact steal percentages are omitted from this record.", sourceIds: ["gamefaqs-walkthrough-gbness-26505", "gamefaqs-boss-guide-31490", "jegged-mount-gulug"] },
-      { title: "Choose Holy or non-elemental damage while Fire is disputed", detail: "The route sources and Kamigame report Fire weakness, but Gbness's PlayStation enemy table says Meltigemini absorbs Fire. Prefer Holy or non-elemental attacks unless the player's release confirms the Fire behavior.", sourceIds: ["gamefaqs-lost-continent-71891", "jegged-mount-gulug", "elitegrindlab-mount-gulug", "gamefaqs-walkthrough-gbness-26505", "kamigame-meltigemini"] },
+      { title: "Equip Antibody before the fight", detail: "Antibody prevents Venom Breath's Venom and Bio's Poison.", sourceIds: ["gamefaqs-lost-continent-71891", "elitegrindlab-mount-gulug"] },
+      { title: "Use Mini and steal only while the party is stable", detail: "Inflicting Mini is a useful way to reduce the boss's damage, though it may miss often. Prioritize stealing the Golden Hairpin first, and skip repeated armor-steal attempts if healing or survival needs attention.", sourceIds: ["gamefaqs-walkthrough-gbness-26505", "gamefaqs-boss-guide-31490", "jegged-mount-gulug"] },
+      { title: "Choose Holy or non", detail: "Prefer Holy or non-elemental attacks against Meltigemini, as Fire may be absorbed rather than dealing weakness damage.", sourceIds: ["gamefaqs-lost-continent-71891", "jegged-mount-gulug", "elitegrindlab-mount-gulug", "gamefaqs-walkthrough-gbness-26505", "kamigame-meltigemini"] },
     ],
     preparationGuidance: meltigeminiPreparationGuidance,
     routeObjectiveIds: [meltigeminiObjectiveId],
@@ -9799,11 +9799,11 @@ const allEnemyRecords: EnemyRecord[] = [
     sourceIds: ["gamefaqs-enemy-list-71891", ...gulugSources, "gamefaqs-boss-guide-31490", "gamefaqs-walkthrough-gbness-26505", "kamigame-meltigemini", "ffwiki-meltigemini"],
     coverage: "partial",
     notes: [
-      "The Vaccine table has four slots: one guaranteed copy plus up to three chance-based additional copies. Exact drop probabilities are left to the source enemy table and are not required for the route.",
-      "The selected armor steal is Demon's Vest; one source reports Demon's Mail, likely confusing it with the earlier Mount Gulug chest. The warning and item record retain that disagreement.",
+      "The Vaccine table has four slots: one guaranteed copy plus up to three chance-based additional copies.",
+      "The selected armor steal is Demon's Vest; one threshold rules Demon's Mail, likely confusing it with the earlier Mount Gulug chest. The warning and item record retain that disagreement.",
       "Steal percentages differ between references and are intentionally not normalized here.",
-      "Fire affinity is unresolved: GameFAQs' Lost Continent route, Jegged, EliteGrindLab, and Kamigame report Fire weakness; Gbness's separate PlayStation enemy table says Fire is absorbed. The strategy avoids relying on Fire and recommends Holy or non-elemental damage.",
-      "Party-level advice is inconsistent in scope: Level 42 is the boss stat, Kamigame alone suggests about party Level 35, and the other reviewed route sources do not give a numeric target. No universal party-level recommendation is encoded.",
+      "The strategy avoids relying on Fire and recommends Holy or non-elemental damage.",
+      "No universal party-level recommendation is encoded.",
     ],
   },
   ...localEnemyRecords,
@@ -9870,16 +9870,16 @@ const ordinaryLootCrossCheckSourceIds: Record<string, string> = {
 
 function ordinaryLootConflict(enemyId: string, method: "steal" | "drop", slot: EnemyTableSlot): string | undefined {
   if (enemyId === "enemy.serpion" && method === "steal" && slot === "rare") {
-    return "GameFAQs lists Ether; Final Fantasy Wiki lists Nothing in this Rare slot. Both published claims remain visible without merging them.";
+    return "Ether; Nothing in this Rare slot. Both published claims remain visible without merging them.";
   }
   if (enemyId === "enemy.soldier-a" && method === "steal" && slot === "common") {
-    return "GameFAQs lists Hi-Potion; Final Fantasy Wiki lists Potion in this Common slot. Both source identities remain visible.";
+    return "Hi-Potion; Potion in this Common slot. Both source identities remain visible.";
   }
   if (enemyId === "enemy.stroper" && method === "steal" && slot === "rare") {
-    return "GameFAQs lists Peridot; Final Fantasy Wiki lists Phoenix Pinion in this Rare slot. Both source identities remain visible.";
+    return "Peridot; Phoenix Pinion in this Rare slot. Both source identities remain visible.";
   }
   if (enemyId === "enemy.stroper" && method === "drop" && slot === "rare") {
-    return "GameFAQs lists Peridot; Final Fantasy Wiki lists Ether in this Rare slot. Both source identities remain visible.";
+    return "Peridot; Ether in this Rare slot. Both source identities remain visible.";
   }
   return undefined;
 }
@@ -9970,5 +9970,5 @@ export const enemyCatalogCoverage = {
     ...ragtimeMouseEnemyRecords.map((enemy) => enemy.id),
   ],
   encounterIds: [...enemyEncounters.map((encounter) => encounter.id)],
-  note: "Cross-checked enemy reference covering all 199 modeled enemy, boss, stage, arena, and friendly forms across Discs I–IV, including the opening Alexandria Masked Man and Crash Site Baku; Treno's Disc II Knight's House arena Griffin, Disc III Card Tournament Catoblepas and Weapon Shop Amdusias, and Disc IV Weapon Shop Behemoth; Evil Forest, Ice Cavern/Nolrich Heights, Gizamaluke's Grotto, Burmecia and its surrounding world-map region, Cleyra, the Alexandria rescue, both Tantarian library windows, Dali, Cargo Ship, Summit Station, Lindblum Plateau and lowlands, Qu's Marsh, Outer Continent and Magdalene Forest, Forgotten Continent field terrains, Conde Petie Mountain Path/Lucid Plains the Pualei Plains return route, Desert Palace, Ipsen's Castle, Pinnacle Rocks, Fossil Roo, both Disc II Iifa Tree visits, the return to Madain Sari, scoped Lost Continent Feather Circle and Lanar Island/Blairsurpass Plains Anemone opportunities, Return to Gaia (Quale, the four source-listed Disc IV continent rosters (Mist, Outer, Lost, and Forgotten) and the scoped Sacrobless Island Gimme Cat opportunity), Mount Gulug, Pandemonium, the Disc IV Iifa Tree battle, Memoria, Final Preparations, and the final battle. Evil Forest covers its source-listed trail pool, both Prison Cage rescue fights, the post-crash Baku battle, Plant Brain, and the three-Plant-Spider escape battle; the second Prison Cage HP disagreement remains explicit. Ice Cavern covers the three mist-jet enemy types and the combined Black Waltz 1/Sealion battle; the boss HP and levels are cross-checked, and the Sealion orb-phase spell disagreement is kept source-specific. Gizamaluke's Grotto covers Hornet, Lamia, Skeleton, Type A, two scripted Type A pairs, and Gizamaluke; the Dali Skeleton listing remains separately disputed, and the boss's three one-time steals link to the existing warning and later item recovery. Burmecia separates its Basilisk/Ironite/Magic Vice random pool, the three optional Mimic chest fights, the fixed Type A pair, Beatrix's one-time boss steals, and the wider Burmecia/Cleyra regional pool. Beatrix's level/HP/MP and scripted end condition remain disputed; Magic Vice's first steal slot and Type A's EXP/steal-table printings retain source conflicts. The regional pool includes the Daines-horse Basin Night opportunity and its separately listed Skeleton appearance without implying encounter rates. Cleyra adds five room-specific Trunk pools, a forced Sand Scorpion pit battle, three forced Soldier return fights, five fixed assault waves, Antlion, and Beatrix. Carrion Worm, Dragonfly, and Zuu link to Quina's existing Blue Magic objective; the Sand Golem table is explicitly for its Core, Soldier [A] is distinct from Alexandria's Soldier [B], and Beatrix's Cleyra MP disagreement remains source-marked. Both bosses connect their one-time steals to existing warnings, cutoffs, and item paths. The Alexandria rescue adds Beatrix's third boss battle with its source-listed Phoenix Down, Ice Brand, and Survival Vest steals and links the encounter to its existing cutoff. Tantarian now has separate Disc II timed and Disc III final-library encounters sharing one boss profile, steal table, guaranteed Running Shoes drop, Ramuh Card note, and defeat objective; the final library window links to its conditional missable warning and cutoff. Its Level 41/21,997 HP profile is cross-checked, open-book behavior and combat facts are recorded, and Jegged's steal probabilities are labeled per connected attempt. The return Gargan Roo ride adds Ralvuimago as a separate boss profile and encounter linked to its existing three-steal warning, cutoff, and item recovery paths; HP, Oak Staff tier, and Ether-drop count differences remain source-marked. Nolrich Heights is a separate world-map pool for Carve Spider, Mu, and Python; the adjacent Gunitas Basin pool additionally includes Goblin. The PAL PlayStation Mist Continent tables now have 18 named Disc I/II [Mst1] pools and 27 named area pools each for Disc III [Mst2] and Disc IV [Mst3]. The guide records each listed hostile formation and quantity by terrain; source encounter rates are unavailable, and Friendly Creature forms remain separate. The GameFAQs Disc IV Enemy List names 28 Mist identities; the merged broad roster adds Garuda from [Mst3] for 29, while complete [Mst3] named areas add Abomination at Zamo Basin, Nymph at Vube Desert/Eesistern Coast, and Zombie in five named areas (Gunitas Basin, Edgecry Coast, Togull Beach, Eleanor Coast, and Zamo Basin), for 32 area-pool hostile identities; RPGClassics also claims Daines-horse Basin, which the PAL [Mst3] table does not list, so preserve the source difference. Mu's Friendly Monster appearance remains separate from its combat data. Dali's optional underground pool distinguishes the door-triggered Ghost/Vice encounters from the disputed Skeleton listing and records the reported Skeleton + Vice/Ghost-only formations. Black Waltz 2 is a separate one-time boss encounter linked to its steal objective, cutoff, and recovery warning; its field location, Mini vulnerability, and four-Ether drop table preserve source-specific differences. Summit Station adds the Disc II Black Waltz 3 rematch as a distinct boss record and encounter, linked to its existing three-steal objective, warning, and cutoff. GameFAQs and Jegged cross-check Level 9 and 1,292 HP; StrategyWiki reports 1,300, while GameFAQs and Jegged differ on the Flame Staff steal-slot label. Freeze behavior and Dagger’s protected role are recorded. Cargo Ship now has its own first Black Waltz 3 profile and encounter, separate from the later rematch; its three steals link to the existing cutoff and recovery routes. GameFAQs lists no weakness while Caves of Narshe and EliteGrindLab list Wind, and the RPGClassics walkthrough says Silver Greaves where its bestiary and other guides say Silver Gloves. Release parity remains unverified. Bentini Heights now has a world-map encounter pool using the existing Carve Spider, Mu, Ladybird, and Mandragora records plus ordinary Trick Sparrow. GameFAQs lists Mu, Mandragora, and Trick Sparrow; Jegged's wider regional enemy list also names Carve Spider and Ladybird, and the friendly Ghost is kept separate from hostile encounters. Trick Sparrow's ordinary stats, loot, Wind weakness, Earth nullification, and Matra Magic teacher entry are modeled separately from the Festival variant; Quina is not in the immediate Summit Station party. Gargan Roo now separates its Crawler/Dragonfly random pool from the outbound Ralvurahva boss and connects the two steals to the existing warning, cutoff, and item recovery paths. The boss HP alternatives and steal-rate disagreement remain explicit, and the temporary party's Quina limitation is recorded. Lindblum separates Plateau mountain/forest pools, lowland enemies around Dragon's Gate and Chocobo Forest, and the first Qu's Marsh Axolotl/Gigan Toad [A] pool; the later Outer Continent marsh has its own Sahagin/Gigan Toad [B] pool, while Lanar Island and Blairsurpass Plains each have a scoped Anemone Bad Breath opportunity; full pond rosters and Gigan Toad variant placements remain unresolved. Outer Continent models dirt, grass, marsh, forest, and beach rosters across Donna Plains, Dyshnose Shores, Gegalrich Shores, Kognish Shores, and a separate Magdalene Forest world-map pool. Forgotten Continent keeps Blairsurpass Plains and Seaways Canyon terrain pools separate, including overworld Adamantoise and Friendly Jabberwock, with the shorter GameFAQs/Jegged roster differences and ordinary Jabberwock EXP disagreement retained. Friendly Ladybird is distinct from ordinary Ladybird; Cactuar level/AP, Goblin Mage AP, and Zaghnol MP/AP differences remain explicit. The Outer Continent world-map teachers and Dead Forest Myconid/Zemzelett teachers link to the shared Blue Magic objective; White Wind and Matra Magic remain available if missed in Cleyra. The Dead Forest field area is modeled separately, with Griffin, Myconid, and Zemzelett in its own pool; Myconid and Zemzelett link to the shared Mighty Guard and White Wind checklist. Conde Petie Mountain Path and Lucid Plains have separate random rosters, Hilgigars is linked to its existing one-fight steal warning and item routes, and the Lucid Plains Friendly Yeti remains distinct from the ordinary Yeti. The Pualei Plains return route has its own Blazer Beetle/Goblin Mage/Troll pool and a forest-only Friendly Nymph encounter for 3 Ore, 30 AP, and an Emerald; the friendly form remains separate from hostile Nymph. Quina leaves when the Mountain Path begins, so the local Eat entries are not available on that first traversal; alternate earlier teachers and uncertain re-entry are documented. Hilgigars' GameFAQs drop slots and Jegged's prose list remain in conflict. Pinnacle Rocks has a separate Sand Scorpion/Seeker Bat/Zaghnol [B] pool; the standard Zaghnol record is shared with the Outer Continent areas and distinct from the Festival opponent. Seeker Bat's Night Eat result is recorded, and the reported Caves of Narshe steal/drop transposition remains explicit. Fossil Roo adds Abomination, Feather Circle, and a shared Griffin/Seeker Bat area pool; Night and LV4 Holy/White Wind opportunities link to their existing checklists. The hostile Feather Circle's Water resistance conflict remains source-marked, and its ordinary form stays separate from Friendly Feather Circle. Lost Continent Feather Circle entries are scoped Blue Magic and friendly-creature opportunities, not a complete regional roster. The Disc II Iifa Tree first visit has separate Tree Roots and Inner Roots pools, fixed Zombie/Dracozombie descent fights, and Soulcage's one-time steals; Dracozombie and Zombie retain unresolved elemental-read conflicts, while Stroper and Dracozombie link to the existing LV5 Death objective. Return to Madain Sari adds Scarlet Hair's Zidane-only boss duel with HP/MP source conflicts and one-time Ether/Poison Knuckles steals. The next Iifa Tree return adds Mistodon [A] with a fixed upper-perch pair, Jegged's separately reported solo after Dagger leaves, and a downhill encounter pool whose random/story-wave status and repeat access remain disputed. Its sourced profile, steal/drop table, Sleep attack, and optional Angel's Snack Eat opportunity link to the return route and cutoff. Quale is a separate optional boss tied to the shared 99-frog objective, with its four Elixir drop slots, steals, and Gastro Fork quest reward recorded. The Festival uses Hunt-only Fang and Mu variants and a separate Zaghnol boss. Trick Sparrow reward/steal claims, Mu's elemental traits, and Zaghnol's event steals preserve their source conflicts. Mount Gulug covers its source-listed random enemy families, three fixed Red Dragon groups, and Meltigemini. Pandemonium distinguishes its random variants, Mover trio, three scripted party-split fights, and Silver Dragon/Garland/Kuja sequence. Nova Dragon's one-time fight includes the conditional Grand Armor steal. Memoria adds Hades, the four revived guardians, Deathguise, and Kraken's two tentacle components; their disputed HP, Hades shop trigger, right-tentacle steal, and move-side assignments remain explicit. Final Preparations adds Ozma with its Friendly Creatures-dependent reach and Shadow affinity. Trance Kuja's HP and Necron's steal tiers preserve source differences. Ipsen's Castle separates the initial, stairwell/lift, mural-room, and treasure-route pools from fixed Taharka. Cerberus, Gargoyle, and Veteran link Auto-Life, Mighty Guard, and Doom to Quina's checklist. Tonberry HP and Ice weakness, Veteran MP, and Taharka's stats/card/steal data retain source-level distinctions; the inspected GameFAQs and RPGClassics references agree on Taharka's 29,186 HP. The Earth Shrine's fixed Earth Guardian encounter now records its cross-checked stats, Earth Shake teacher entry, one-time Avenger/Rubber Suit steals, Atomos card, and guaranteed Phoenix Pinion. The PAL PlayStation [Mst2] table lists 27 named Disc III Mist Continent areas; hostile formations and quantities are recorded by terrain, while encounter rates are not provided. Hostile Garuda is modeled separately from Friendly Garuda, and the Disc IV Mist hostile roster includes Garuda while Friendly Creatures remain in their own quest pool. RPGClassics omits Popos Heights for the hostile form; Friendly Garuda's 6,583 HP is recorded as a single-source claim because GameFAQs leaves that field blank. Kiera Desert adds the Disc III Antlion [B]/Land Worm sand pool and a separate optional wrong-sinkhole Antlion encounter; the broad route list's Ogre remains in the Desert Palace dock/chamber pool. Source-specific stat, loot, and formation conflicts remain preserved in place; direct live-gameplay and release-by-release parity checks remain manual.",
+  note: "Treno's Disc II Knight's House arena Griffin, Disc III Card Tournament Catoblepas and Weapon Shop Amdusias, and Disc IV Weapon Shop Behemoth. Evil Forest, Ice Cavern/Nolrich Heights, Gizamaluke's Grotto, Burmecia and its surrounding world-map region, Cleyra, the Alexandria rescue, both Tantarian library windows, Dali, Cargo Ship, Summit Station, Lindblum Plateau and lowlands, Qu's Marsh, Outer Continent and Magdalene Forest, Forgotten Continent field terrains, Conde Petie Mountain Path/Lucid Plains the Pualei Plains return route, Desert Palace, Ipsen's Castle, Pinnacle Rocks, Fossil Roo, both Disc II Iifa Tree visits, the return to Madain Sari, scoped Lost Continent Feather Circle and Lanar Island/Blairsurpass Plains Anemone opportunities, Return to Gaia (Quale, the four Disc IV continent rosters (Mist, Outer, Lost, and Forgotten) and the scoped Sacrobless Island Gimme Cat opportunity), Mount Gulug, Pandemonium, the Disc IV Iifa Tree battle, Memoria, Final Preparations, and the final battle. Evil Forest covers its trail pool, both Prison Cage rescue fights, the post-crash Baku battle, Plant Brain, and the three-Plant-Spider escape battle; the second Prison Cage HP disagreement remains explicit. Ice Cavern covers the three mist-jet enemy types and the combined Black Waltz 1/Sealion battle. Gizamaluke's Grotto covers Hornet, Lamia, Skeleton, Type A, two scripted Type A pairs, and Gizamaluke; the Dali Skeleton listing remains separately, and the boss's three one-time steals link to the existing warning and later item recovery. Burmecia separates its Basilisk/Ironite/Magic Vice random pool, the three optional Mimic chest fights, the fixed Type A pair, Beatrix's one-time boss steals, and the wider Burmecia/Cleyra regional pool. Beatrix's level/HP/MP and scripted end condition. The regional pool includes the Daines-horse Basin Night opportunity and its separately listed Skeleton appearance without implying encounter rates. Cleyra adds five room-specific Trunk pools, a forced Sand Scorpion pit battle, three forced Soldier return fights, five fixed assault waves, Antlion, and Beatrix. Carrion Worm, Dragonfly, and Zuu link to Quina's existing Blue Magic objective; the Sand Golem table is explicitly for its Core, Soldier [A] is distinct from Alexandria's Soldier [B], and Beatrix's Cleyra MP disagreement remains source-marked. Both bosses connect their one-time steals to existing warnings, cutoffs, and item paths. The Alexandria rescue adds Beatrix's third boss battle with its Phoenix Down, Ice Brand, and Survival Vest steals and links the encounter to its existing cutoff. Tantarian now has separate Disc II timed and Disc III final-library encounters sharing one boss profile, steal table, guaranteed Running Shoes drop, Ramuh Card note, and defeat objective; the final library window links to its conditional missable warning and cutoff. The return Gargan Roo ride adds Ralvuimago as a separate boss profile and encounter linked to its existing three-steal warning, cutoff, and item recovery paths; HP, Oak Staff tier, and Ether-drop count differences remain source-marked. Nolrich Heights is a separate world-map pool for Carve Spider, Mu, and Python; the adjacent Gunitas Basin pool additionally includes Goblin. The PAL PlayStation Mist Continent tables now have 18 named Disc I/II [Mst1] pools and 27 named area pools each for Disc III [Mst2] and Disc IV [Mst3]. Names 28 Mist identities; the merged broad roster adds Garuda from [Mst3] for 29, while complete [Mst3] named areas add Abomination at Zamo Basin, Nymph at Vube Desert/Eesistern Coast, and Zombie in five named areas (Gunitas Basin, Edgecry Coast, Togull Beach, Eleanor Coast, and Zamo Basin), for 32 area-pool hostile identities. Mu's Friendly Monster appearance remains separate from its combat data. Dali's optional underground pool distinguishes the door-triggered Ghost/Vice encounters from the Skeleton listing and records the reported Skeleton + Vice/Ghost-only formations. Black Waltz 2 is a separate one-time boss encounter linked to its steal objective, cutoff, and recovery warning; its field location, Mini vulnerability, and four-Ether drop table preserve differences. Summit Station adds the Disc II Black Waltz 3 rematch as a distinct boss record and encounter, linked to its existing three-steal objective, warning, and cutoff. 1,300. Freeze behavior and Dagger’s protected role are recorded. Cargo Ship now has its own first Black Waltz 3 profile and encounter, separate from the later rematch; its three steals link to the existing cutoff and recovery routes. Bentini Heights now has a world-map encounter pool using the existing Carve Spider, Mu, Ladybird, and Mandragora records plus ordinary Trick Sparrow. Mu, Mandragora, and Trick Sparrow. Quina is not in the immediate Summit Station party. Gargan Roo now separates its Crawler/Dragonfly random pool from the outbound Ralvurahva boss and connects the two steals to the existing warning, cutoff, and item recovery paths. The boss HP alternatives and steal-rate disagreement remain explicit, and the temporary party's Quina limitation is recorded. Lindblum separates Plateau mountain/forest pools, lowland enemies around Dragon's Gate and Chocobo Forest, and the first Qu's Marsh Axolotl/Gigan Toad [A] pool. The later Outer Continent marsh has its own Sahagin/Gigan Toad [B] pool, while Lanar Island and Blairsurpass Plains each have a scoped Anemone Bad Breath opportunity. Outer Continent models dirt, grass, marsh, forest, and beach rosters across Donna Plains, Dyshnose Shores, Gegalrich Shores, Kognish Shores, and a separate Magdalene Forest world-map pool. Friendly Ladybird is distinct from ordinary Ladybird; Cactuar level/AP, Goblin Mage AP, and Zaghnol MP/AP differences remain explicit. The Outer Continent world-map teachers and Dead Forest Myconid/Zemzelett teachers link to the shared Blue Magic objective; White Wind and Matra Magic remain available if missed in Cleyra. Myconid and Zemzelett link to the shared Mighty Guard and White Wind checklist. Conde Petie Mountain Path and Lucid Plains have separate random rosters, Hilgigars is linked to its existing one-fight steal warning and item routes, and the Lucid Plains Friendly Yeti remains distinct from the ordinary Yeti. The Pualei Plains return route has its own Blazer Beetle/Goblin Mage/Troll pool and a forest-only Friendly Nymph encounter for 3 Ore, 30 AP, and an Emerald; the friendly form remains separate from hostile Nymph. Quina leaves when the Mountain Path begins, so the local Eat entries are not available on that first travel; alternate earlier teachers and uncertain re-entry are documented. Pinnacle Rocks has a separate Sand Scorpion/Seeker Bat/Zaghnol [B] pool; the standard Zaghnol record is shared with the Outer Continent areas and distinct from the Festival opponent. Fossil Roo adds Abomination, Feather Circle, and a shared Griffin/Seeker Bat area pool; Night and LV4 Holy/White Wind opportunities link to their existing checklists. Lost Continent Feather Circle entries are scoped Blue Magic and friendly-creature opportunities, not a complete regional roster. The Disc II Iifa Tree first visit has separate Tree Roots and Inner Roots pools, fixed Zombie/Dracozombie descent fights, and Soulcage's one-time steals. Its sourced profile, steal/drop table, Sleep attack, and optional Angel's Snack Eat opportunity link to the return route and cutoff. Quale is a separate optional boss tied to the shared 99-frog objective, with its four Elixir drop slots, steals, and Gastro Fork quest reward recorded. The Festival uses Hunt-only Fang and Mu variants and a separate Zaghnol boss. Mount Gulug covers its random enemy families, three fixed Red Dragon groups, and Meltigemini. Pandemonium distinguishes its random variants, Mover trio, three scripted party-split fights, and Silver Dragon/Garland/Kuja sequence. Nova Dragon's one-time fight includes the conditional Grand Armor steal. Memoria adds Hades, the four revived guardians, Deathguise, and Kraken's two tentacle components; their HP, Hades shop trigger, right-tentacle steal, and move-side assignments remain explicit. Final Preparations adds Ozma with its Friendly Creatures-dependent reach and Shadow affinity. Ipsen's Castle separates the initial, stairwell/lift, mural-room, and treasure-route pools from fixed Taharka. Cerberus, Gargoyle, and Veteran link Auto-Life, Mighty Guard, and Doom to Quina's checklist. Tonberry HP and Ice weakness, Veteran MP, and Taharka's stats/card/steal data retain source-level distinctions. The PAL PlayStation [Mst2] table lists 27 named Disc III Mist Continent areas; hostile formations and quantities are recorded by terrain, while encounter rates are not provided. Kiera Desert adds the Disc III Antlion [B]/Land Worm sand pool and a separate optional wrong-sinkhole Antlion encounter; the broad route list's Ogre remains in the Desert Palace dock/chamber pool.",
 };

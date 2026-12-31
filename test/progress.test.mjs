@@ -1,11 +1,18 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createDefaultLibrary, deleteProfile, isProfileNameAvailable, mergeMarks, normalizeLibrary, objectiveAppliesToProfile, parseProgressBackup, renameProfile, setMark, setWarningAcknowledgement } from "../src/domain/progress.ts";
-import { excalibur2Checkpoints, excalibur2CollectionCompatibility, excalibur2StatPathBudgets, EXCALIBUR_II_CUTOFF_SECONDS, formatClock, parseClock } from "../src/data/excalibur2.ts";
+import { excalibur2Checkpoints, excalibur2CollectionCompatibility as excalibur2CollectionCompatibilityData, excalibur2StatPathBudgets as excalibur2StatPathBudgetsData, EXCALIBUR_II_CUTOFF_SECONDS, formatClock, parseClock } from "../src/data/excalibur2.ts";
 import { guideAreas, objectiveCategories, objectives } from "../src/data/guide.ts";
-import { walkthroughChapters as disc1WalkthroughChapters } from "../src/data/walkthroughDisc1.ts";
-import { walkthroughChapters } from "../src/data/walkthroughDisc3.ts";
-import { walkthroughChapters as disc4WalkthroughChapters } from "../src/data/walkthroughDisc4.ts";
+import { walkthroughChapters as disc1WalkthroughChaptersData } from "../src/data/walkthroughDisc1.ts";
+import { walkthroughChapters as walkthroughChaptersData } from "../src/data/walkthroughDisc3.ts";
+import { walkthroughChapters as disc4WalkthroughChaptersData } from "../src/data/walkthroughDisc4.ts";
+import { withVerificationEvidence } from "../scripts/verification-evidence.mjs";
+
+const excalibur2CollectionCompatibility = withVerificationEvidence("excalibur2CollectionCompatibility", excalibur2CollectionCompatibilityData);
+const excalibur2StatPathBudgets = withVerificationEvidence("excalibur2StatPathBudgets", excalibur2StatPathBudgetsData);
+const disc1WalkthroughChapters = withVerificationEvidence("walkthroughChapters", disc1WalkthroughChaptersData);
+const walkthroughChapters = withVerificationEvidence("walkthroughChapters", walkthroughChaptersData);
+const disc4WalkthroughChapters = withVerificationEvidence("walkthroughChapters", disc4WalkthroughChaptersData);
 
 test("every objective has at least one valid guide chapter pointer", () => {
   const chapterIds = new Set(guideAreas.map((area) => area.id));

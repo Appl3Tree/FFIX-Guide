@@ -388,7 +388,7 @@ export function useCloudSync(
     void import("../lib/firebase.ts").then(({ firebaseAuth }) => {
       if (!active) return;
       if (!firebaseAuth) {
-        handleInitFailure("config-incomplete", "Firebase could not initialize. Progress remains saved on this device.");
+        handleInitFailure("config-incomplete", "Cloud sign-in is unavailable. Your progress is still saved on this device.");
         return;
       }
       const auth = firebaseAuth;
@@ -651,7 +651,7 @@ export function useCloudSync(
         const cloudConfirmed = Boolean(savedAfter && sameProgress(saveRef.current.library, savedAfter.base));
         if (!cloudConfirmed) {
           if (!navigator.onLine) setStatus("offline");
-          setMessage("Sign-out paused because your latest edits are not confirmed in the cloud yet. Reconnect and sync first, or export a JSON backup.");
+          setMessage("Your latest changes haven't reached your cloud account. Reconnect and sync before signing out, or save a backup file first.");
           return;
         }
       }
@@ -1058,12 +1058,18 @@ function broadcastSuiteSso(uid: string | null) {
 
 function errorText(error: unknown) {
   if (error instanceof CloudProgressError) {
-    if (error.code === "permission-denied") return "Cloud access was denied. Check the Firebase Authentication setup and Firestore rules.";
-    return error.message;
+    switch (error.code) {
+      case "permission-denied": return "Your account couldn't access the cloud save. Check that you're signed in to the right account.";
+      case "invalid-data": return "The cloud copy couldn't be read. Your progress on this device hasn't been replaced.";
+      case "too-large": return "Your progress is too large to sync. You can still save a backup file from this device.";
+      case "revision-conflict": return "Your progress changed on another device. Review the latest copy before syncing.";
+      case "not-configured": return "Cloud sign-in is unavailable. You can still use this guide on this device.";
+      case "unavailable": return "Cloud sync couldn't finish. Check your connection and try again.";
+    }
   }
   if (error instanceof Error && "code" in error && typeof error.code === "string") {
     if (error.code === "auth/popup-closed-by-user") return "Google sign-in was canceled.";
-    if (error.code === "auth/unauthorized-domain") return "This site is not enabled as an authorized Firebase sign-in domain.";
+    if (error.code === "auth/unauthorized-domain") return "Sign-in isn't available from this address. Open the guide from FF Guides and try again.";
     if (error.code === "auth/invalid-credential" || error.code === "auth/wrong-password" || error.code === "auth/user-not-found") {
       return "Email or password did not match an existing account.";
     }
@@ -1071,9 +1077,7 @@ function errorText(error: unknown) {
     if (error.code === "auth/weak-password") return "Password must be at least 6 characters.";
     if (error.code === "auth/invalid-email") return "Enter a valid email address.";
     if (error.code === "auth/too-many-requests") return "Too many attempts. Wait a moment and try again.";
-    if (error.code === "permission-denied") return "Cloud access was denied. Check the deployed Firestore rules.";
+    if (error.code === "permission-denied") return "Your account couldn't access the cloud save. Check that you're signed in to the right account.";
   }
-  return error instanceof Error
-    ? error.message.replace(/^Firebase:\s*/i, "").replace(/\s*\(auth\/[^)]+\)\.?$/i, "").trim()
-    : "Cloud sync could not complete.";
+  return "Cloud sync or sign-in couldn't finish. Check your connection and try again.";
 }

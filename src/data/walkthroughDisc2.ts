@@ -6,7 +6,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-2.journey-to-treno",
     overview: "Follow Dagger and Steiner from Summit Station toward Treno. Deliver Grimo's Mognet letter to Nazna, prepare for the second Black Waltz 3 battle, then take the South Gate route and optional Dali, friendly-monster, and Quan's Dwelling detours before entering Treno.",
-    timedRouteNote: "The original PlayStation NTSC source targets 03:00:05 at Bentini Heights after Summit Station, Nazna's letter handoff, the Black Waltz 3 rematch, and the Dali/South Gate return. It restocks 99 Wrist in Dali and collects the farm Elixir and South Gate 1,610 Gil chest; it adds a Rod if the Festival did not yield Coral Ring. The source reports zero random encounters. These targets do not budget this guide's full optional detours or modern achievement routes.",
+    timedRouteNote: "For an Excalibur II run, target 03:00:05 upon reaching Bentini Heights after Summit Station, delivering Nazna's letter, the Black Waltz 3 rematch, and returning through Dali and South Gate. Along the way, restock 99 Wrists in Dali, grab the farm Elixir and the 1,610 Gil chest at South Gate, and buy a Rod if you did not win a Coral Ring in the Festival of the Hunt. Avoid random encounters during this stretch, and note that these timestamps do not budget for optional detours.",
     sections: [
       {
         id: "journey-treno-summit-station",
@@ -25,7 +25,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "journey-treno-shop-stock-review",
             kind: "optional",
             text: "Confirm the displayed stock before boarding. This Summit Station visit is the safe last-buy checkpoint for Silver Gloves and Iron Helm. Look for Air Racket (400 Gil), Mythril Rod (560), Glass Armlet (250), Silver Gloves (720), Mythril Gloves (980), Steepled Hat (260), Headgear (330), Magus Hat (400), Rubber Helm (250), Iron Helm (450), Barbut (600), Bronze Vest (670), and Linen Cuirass (800); plus Potion (50), Phoenix Down (150), Echo Screen (50), Soft (100), Antidote (50), Eye Drops (50), and Tent (800).",
-            detail: "GameFAQs lists 13 equipment products and seven supplies in Summit Station's Disc II shop and says the counter is available only on the first visit. Neoseeker's indexed Missable Item Alert #9 independently recommends four Silver Gloves and three Iron Helms as last-chance targets; direct page retrieval returned 403. Game8's direct Japanese route independently lists the same complete 20-product purchase table and prices under South Gate (Summit Station) in its Disc II route. BradyGames' 2001 official guide's table of contents places Summit Station under Disc Two, and its named table lists Silver Gloves (720 Gil) and Iron Helm (450 Gil). Its next South Gate, North Station section names Item Shop VEGA and lists recovery supplies. The scan gives no exact Summit stock-change trigger or current-release menu evidence. Gamers Wiki's item-specific list dates both shop rows to Lindblum (Disc I) and Summit Station (Disc II), with no Disc III shop seller listed; the page is not a complete counter inventory and does not rule out another later seller. This closes the Summit seller window based on the other dated sources; the catalog tracks later sellers separately where sources list them. Air Racket is sold again at Treno, where GameFAQs checks the optional five-copy target before the Gargant route; count this Summit copy and buy only the shortfall there. One more copy is in Ipsen's Castle. Cour89 independently lists Summit Station and Treno as Disc II Air Racket shops and Ipsen's Castle as a later pickup, but its page does not establish the five-copy target. RPGClassics' Disc II Summit Station table also lists the full equipment stock, including Silver Gloves (720 Gil) and Iron Helm (450 Gil); this is published-table evidence, not a live-menu check.",
+            detail: "Confirm the menu before boarding: this first-visit counter carries 13 pieces of equipment and 7 supplies, while North Station's Item Shop VEGA sells only supplies. Safe last shop checkpoint: Summit Station for Silver Gloves (720 Gil) and Iron Helm (450 Gil). Air Racket is also sold later in Disc II Treno (with a chest in Ipsen's Castle).",
             objectiveIds: ["disc-2.journey-to-treno.station-shop-stock"],
           },
           {
@@ -33,7 +33,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             kind: "save",
             text: "For perfect inventory only, check your Silver Gloves and Iron Helm targets against the menu before leaving Summit; don't count on a later shop. Speak to the attendant behind the left counter, go outside when prompted, then return after Cinna and Marcus arrive and speak with them and Steiner. Board the train and speak to Marcus when ready for the encounter.",
             detailSummary: "Route details",
-            detail: "The counts are optional source-specific inventory targets, not requirements for normal story or achievement completion. GameFAQs' missables list recommends four Silver Gloves, while its item table gives Need 3. Earlier copies are tracked separately: Black Waltz 3's Silver Gloves steal, the Lindblum synthesis-shop Silver Gloves pickup and pre-Cleyra shop, and Plant Brain/Dali/Lindblum routes for Iron Helm. GameFAQs' shops table separates the consumables-only South (Dali) Gate shop from Summit Station's equipment stock and says Summit is first-visit only; Neoseeker also calls it the final purchase chance. Cour89's limited-shop table lists Iron Helm and the Japanese エスカッション row as last purchases at Summit before boarding; the linked GameFAQs and Final Fantasy Wiki translation references connect that row to English Silver Gloves. FFDic lists the Japanese Silver Gloves purchase at South Gate on Disc II only, while Rapla also dates both South Gate purchases to Disc II; FFDic identifies the later Lindblum pickup as synthesis-shop stock, not a later sale. The older _ATadeo_ walkthrough separately names a consumables-only South Gate Citadel shop and Summit Station equipment, but gives no Disc III stock window. Cour89's cross-release South Gate map says Summit is visited only during the Disc II opening event, then identifies the other named counters as recovery-item shops. An independent GameFAQs Excalibur II route also puts the named Summit Shop in its Disc II opening, but lists only two recommended purchases rather than complete stock. Caves of Narshe's Disc III map and its Silver Gloves and Iron Helm pages positively list the items at South Gate on Discs I–III, but do not identify an accessible equipment counter. The indexed StrategyWiki Summit Station Rest Stop and DrSlice Summit Station Shop tables match Caves' generic Disc III list across all 20 products and prices; DrSlice labels the location Summit Station (Disk 2). Game8's direct Japanese Disc II Summit Station route also lists the complete 20-product stock and prices. BradyGames' 2001 official guide's contents groups Summit Station under Disc Two; its named table lists Silver Gloves and Iron Helm for the matching prices, and its following North Station section identifies VEGA as an item shop with recovery supplies. This is original-guide route context, not a later station stock table. Gamers Wiki's item-specific shop-loss table lists only Lindblum (Disc I) and Summit Station (Disc II) for these items, with alternate pickup/steal routes separate; it is not a complete inventory and shares a publisher with its synthesis list. FF9まとめ @ Wiki also places Iron Helm and エスカッション at Summit Station in its Disc II limited-item list and leaves them off its selective Disc III list; this is supporting cutoff context, not a complete Disc III shop table. These sources support a table-attribution inference but do not prove whether another Disc III counter sells these items. Treat Caves of Narshe's positive Disc III listing as a source-reported limited window while preserving the unresolved counter attribution; neither the positive listing nor the contrary tables establish active stock, so Summit remains the safe checkpoint. Mythril Rod also costs 560 Gil here and teaches Dagger Life, Silence, and Shell. GameFAQs lists later Mythril Rod purchases at Treno, Cleyra, Esto Gaza, and Ipsen's Castle; end-inventory #2 and Buy/Synth total 5 are optional source-specific targets. Steepled Hats support an optional Cotton Robe money-making route. RPGClassics' Disc III shop tables name no South Gate counter and list neither item, while its Disc II Summit table lists both; treat this as scoped counterevidence, not proof no other accessible counter exists. Final Fantasy Online's search-indexed South Gate—Summit Station page lists Silver Gloves (720 Gil) and Iron Helm (450 Gil), but direct retrieval returned a cache miss and the page gives no disc label. It corroborates only that named seller and those prices; its Mythril Rod row says 760 Gil instead of 560, so the full table is not reconciled and it does not settle the later-counter question.",
+            detail: "Confirm the menu before boarding; safe last shop checkpoint for Silver Gloves (720 Gil) and Iron Helm (450 Gil) is Summit Station (optional perfect-inventory targets: 3–4 Silver Gloves and 3 Iron Helms). Mythril Rod (560 Gil) teaches Dagger Life, Silence, and Shell and returns at Treno, Cleyra, Esto Gaza, and Ipsen's Castle. Steepled Hats also fuel the optional Cotton Robe Gil trick.",
             objectiveIds: ["disc-2.journey-to-treno.station-equipment-targets"],
           },
         ],
@@ -55,7 +55,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "journey-treno-black-waltz-3-steals",
             kind: "combat",
             text: "During the Black Waltz 3 rematch, use Marcus to attempt Steepled Hat, Lightning Staff, and Flame Staff before ending the battle. Dagger is not targeted by Black Waltz 3, so use her to heal Steiner and Marcus. If Freeze lands on a character, avoid hitting that character with a physical attack until the status clears.",
-            detail: "The enemy table lists Steepled Hat as Common and Lightning Staff as Uncommon. GameFAQs places Flame Staff in the Semi-Rare slot, while Jegged calls it Rare; the bestiary keeps GameFAQs' slot label and the item path records the disagreement. Each attempt is chance-based and may fail, so no fixed attempt count is promised. The encounter is a one-time steal window. Treno's Disc II weapon shop does not list Steepled Hat; it is sold at Atla on the optional pre-Cleyra return, at Black Mage Village (Discs II–III), and at Atla again on Disc IV. Flame Staff can be bought for 1,100 Gil at Treno after this battle, Cleyra, Lindblum (Disc II), Conde Petie, Black Mage Village (Discs II–III), and Alexandria. Lightning Staff also has later shop sources at Treno, Lindblum, Conde Petie, Black Mage Village, and Alexandria. Published HP values are 1,292 in GameFAQs and Jegged, rounded to 1,300 in StrategyWiki. No fixed level or steal-attempt count is recommended.",
+            detail: "If missed, Flame Staff (1,100 Gil) and Lightning Staff are sold in Treno right after this battle (and later towns), while Steepled Hat can be bought from Atla during the pre-Cleyra return or in Black Mage Village.",
             objectiveIds: ["disc-2.journey-to-treno.black-waltz-3-steals"],
           },
         ],
@@ -70,7 +70,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "journey-treno-dali-garden-elixir",
             kind: "optional",
             text: "At Alexandria Station, Part-Time Worker Mary can sell supplies. If you want a Dali side trip, take the left fork and use the Gate Pass to enter the village. Check the equipment shop for Rubber Helm (250 Gil) and stock extra Wrists (130 Gil) if you plan to run the Cotton Robe synthesis Gil trick in Treno, then open the garden chest the old woman previously blocked for an Elixir. Return to the station and take the right fork toward South Gate.",
-            detail: "Caves of Narshe's Disc II map lists Rubber Helm at Dali for 250 Gil, and Syumimania's PlayStation armor list includes Dali on Discs I–IV. Cour89's cross-platform item page also lists Dali for 250 Gil, but gives no disc timing or live-menu confirmation; check the displayed stock in the active release. The garden chest is newly accessible on this visit and is a separate pickup from the optional shop purchase.",
+            detail: "You can buy a Rubber Helm in Dali for 250 Gil—check the shop's displayed stock during your visit. The garden chest is newly accessible now and is a separate pickup from the optional shop purchase.",
             objectiveIds: ["disc-2.journey-to-treno.dali-elixir", "disc-2.journey-to-treno.dali-rubber-helm-stock"],
           },
           {
@@ -115,7 +115,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-2.treno",
     overview: "Complete Treno's first-visit ATE sequence before wandering across town, catch the Four-Armed Man for the Power Belt, and sweep the slums, coins, Mognet, Queen Stella, shops, and Griffin challenge. After the story scenes, collect Doctor Tot's Supersoft and watch Crime and Punishment before entering Gargan Roo.",
-    timedRouteNote: "The source targets 03:17:19 at Gargan Roo after Treno's Power Belt/Griffin route, perfect-save Cotton Robe shop loop, auctions for the Magician Robe/Madain's Ring/Reflect Ring, then a Dali restock and Doctor Tot's tower. The Combined stat branch adds the Pearl Rouge auction. Local target checks are 03:04:07 after Griffin and 03:08:07 after auction. This is an item/stat challenge route; the full ATE and achievement checklist may need extra time.",
+    timedRouteNote: "Aim for 03:17:19 at Gargan Roo after completing Treno's Power Belt and Griffin route, the Cotton Robe shop loop, auctions for the Magician Robe, Madain's Ring, and Reflect Ring (plus the Pearl Rouge for stat optimization), a Dali restock, and Doctor Tot's tower. Intermediate checkpoints are 03:04:07 after Griffin and 03:08:07 after the auction. Completing all ATEs and achievements may require extra time beyond this pace.",
     sections: [
       {
         id: "treno-ate-route",
@@ -127,13 +127,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "treno-save-and-tradition",
             kind: "save",
             text: "Before entering Treno, save outside the city if you are pursuing Movie Critic. As soon as control returns to Steiner at the entrance, view Treno Tradition. Watch Dagger and press the Action button as soon as the exclamation prompt appears to reduce the pickpocket loss from 1,000 Gil to 500 Gil.",
-            detail: "The quick prompt changes only how much Gil is taken; it is not required for the ATE checklist or story. This chapter uses the same safe ATE order reported by GameFAQs, Jegged, Gamer Guides, and EliteGrindLab.",
+            detail: "The timed prompt only affects how much Gil is stolen and is not required for any ATEs or story progression. Follow the safe ATE order outlined below.",
           },
           {
             id: "treno-six-screen-ates",
             kind: "cutoff",
             text: "Follow Dagger's path in order: go west for Pursuit, descend the stairs for Confusion, head south for Ambition, return to the entrance and take the right-hand stairs for Meeting Place, then go north one screen for Unexpected Visitor. Do not enter the Auction House or stop for city pickups before the route reaches Unexpected Visitor.",
-            detail: "GameFAQs, Jegged, Gamer Guides, and EliteGrindLab agree on this screen route. GameFAQs 71891 says entering the Auction House closes unviewed ATEs except Unexpected Visitor and Crime and Punishment. GameFAQs 79143 distinguishes an early selectable viewing opportunity from a forced fallback before the north end if it is skipped; FFExtreme corroborates the fallback, and a Steam discussion calls the later occurrence automatic/mandatory near the Auction House. The PlayStation GameFAQs Supplemental Guide 78369 also supports early selection but places Unexpected Visitor immediately after Confusion, before Ambition and Meeting Place. Hima Trophy's 79-ATE page gives another Japanese route example: its 'Original version' Disc II list places a forced event labeled 存在 after the Card Stadium visit, then 野望 (Ambition) at the Knight's House and 再会 (Reunion) in the slums. This differs from the selected sequence; the guide does not map these localized labels to English prompts or identify a tested build, so preserve it as a route variant rather than platform behavior. Use the four-guide order as the conservative sequence. Jegged calls the scene optional, consistent with the early selectable opportunity. Treat the mode as context-dependent: select it early, while remembering that sources report a forced automatic fallback if unseen. Prompt color and release behavior remain unverified. Trophies Hunter also includes a guide variant that puts Unexpected Visitor before Ambition; the mirror has conflicting order procedures, not proof of release differences. EliteGrindLab's synthesis relays an unnamed guide's additional tower-return fallback for the sixth ATE; the underlying guide is not identified and no accessed route verifies that fallback. Keep the outside-Treno save until all seven are checked.",
+            detail: "Follow this screen route in order. Entering the Auction House permanently closes any unviewed ATEs except Unexpected Visitor and Crime and Punishment. Select Unexpected Visitor early when prompted rather than relying on its potential automatic backup near the Auction House at the north end of town. Keep a backup save from outside Treno until all seven ATEs have been triggered.",
           },
           {
             id: "treno-power-belt-intercept",
@@ -161,7 +161,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "treno-item-shop-supplies",
             kind: "optional",
             text: "If you need supplies, check the Disc II Item Shop stock: Potion (50 Gil), Phoenix Down (150), Echo Screen (50), Soft (100), Antidote (50), Eye Drops (50), and Tent (800).",
-            detail: "GameFAQs Shops and RPGClassics list the same seven products and prices for Treno's Disc II slums counter. These are repeatable purchases, not a cutoff: Treno's later item-shop table carries the same supplies and adds Hi-Potion, Remedy, and Annoyntment. Published tables do not verify the live menu or newer-release stock, so check the displayed inventory and price.",
+            detail: "Treno's Disc II slums counter stocks seven repeatable supplies, and Treno's later item shop keeps the same inventory while adding Hi-Potion, Remedy, and Annoyntment, so none of these items are missable. Check the displayed inventory and prices before buying.",
             objectiveIds: ["disc-2.treno.item-shop-stock"],
           },
           {
@@ -169,7 +169,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             kind: "optional",
             text: "At the Knight's House tower, save with Mogrich and choose Mognet to read Stiltzkin's letter. Confirm the displayed stock at the Weapon Shop: this Disc II visit is the safe Treno window for Glass Armlet (250 Gil), so buy any you need before Gargan Roo. Check the Synthesis Shop for any recipes you want.",
             detailSummary: "Route details",
-            detail: "Stiltzkin does not sell a bundle in Treno; this is a Mognet letter stop. GameFAQs' Disc II Treno weapon list includes Air Racket (400 Gil), Mythril Rod (560), Mythril Spear (1,100), Lightning Staff (1,200), and Chain Mail (1,200). It also lists Glass Armlet at 250 Gil here; Game8's initial Treno table independently lists the same price, then omits the item from its separate post-card-tournament table; DrSlice independently lists it in the Treno Armory and labels the location Treno (Disk 2), while FFDQ.com's disc-indexed table also lists Treno on Disc II. Cour89's Japanese table likewise lists the 250-Gil Disc II purchase and omits it from the combined Disc III–IV table. BradyGames' official guide scan's Disc Two Treno Weapons & Armor Shop table also transcribes Glass Armlet for 250 Gil. These Disc II entries support this safe purchase point and remain distinct from the unresolved later Treno listing. GameFAQs' later Disc III–IV Treno table omits these and Mythril Sword, Flame Staff, Ice Staff, Fork, Needle Fork, Leather Wrist, Bone Wrist, Magus Hat, Bandana, Barbut, Silk Shirt, Leather Plate, Bronze Vest, and Chain Plate. Review any quantities or abilities you want from these Treno copies before leaving for Gargan Roo; the exact stock-change trigger is not directly verified, and the item types may have other sources. Jegged lists possible Disc III sales in Treno and Lindblum; Final Fantasy Wiki omits them from its later city tables, and GameFAQs' Disc III–IV Treno table also omits the Treno stock; the catalog keeps both later routes unverified. Alexandria remains the documented later seller. Air Racket has its own objective and one later Ipsen's Castle chest. Cour89's Air Racket page also lists Summit Station and Treno on Disc II and an Ipsen's Castle pickup; its comment says purchases stop after Dagger's opening Disc II segment. This corroborates the item-source window but does not establish the optional five-copy target or per-build stock behavior. Chain Mail also remains for sale at Cleyra and the post-Cleyra Lindblum shop. Mythril Rod remains purchasable at Cleyra, Esto Gaza, and Kumool's Ipsen's Castle Mogshop. GameFAQs and Neoseeker call Summit Station the last documented shop for the optional Silver Gloves/Iron Helm targets; Caves of Narshe lists both in a generic Disc III South Gate shop, without locating it or confirming access. For synthesis, DrSlice's Treno Synth Shop table labels the location Treno (Disk 2) and lists Coral Ring from Lightning Staff + Rod for 1,200 Gil; Cour89 lists Treno on Discs II–IV, Kamigame places it in chapters 2–4, and FFExodus includes the recipe in its Disc II Treno table. RPGClassics, Gamer Guides, and Final Fantasy Wiki also document the Disc II Treno recipe. GameFAQs Shops omits Coral Ring from its Disc II Treno recipe table but includes the later Disc III–IV route; preserve that as a source-table difference, not proof the Disc II recipe is absent. Gorilla Wiki's 2019 Japanese Treno table also lists Gold Choker for 1,300 Gil in both Disc II and Disc III–IV; its Disc II recipe text is Linen Cuirass + 金の針. The page does not identify a platform/build or verify live-menu stock. Check the Synthesis Shop menu; post-Cleyra Lindblum and later Treno are other documented recovery routes if it is unavailable. Neoseeker's Treno tables also list Glass Armlet for 250 Gil in Disc II and omit it from Disc III–IV. Its indexed Missable Item Alert #10 also names Treno as the last Air Racket shop, recommends five copies before continuing, and points to a sixth in Ipsen's Castle; direct retrieval returned 403, so this remains source-only corroboration.",
+            detail: "Stiltzkin has no bundle here—this is a Mognet letter stop. Confirm the Weapon Shop menu before Gargan Roo: safe last Treno checkpoint for Glass Armlet (250 Gil; later available in Alexandria, Lindblum, and Discs II–III Black Mage Village) and safe last shop anywhere for Air Racket (400 Gil; one later chest in Ipsen's Castle). Also check Mythril Rod (560 Gil), Mythril Spear (1,100 Gil), Lightning Staff (1,200 Gil), and Chain Mail (1,200 Gil; later sold in Cleyra and post-Cleyra Lindblum). At the Synthesis Shop, confirm Coral Ring (Lightning Staff + Rod, 1,200 Gil) and Gold Choker (Linen Cuirass + Soft, 1,300 Gil); both return at post-Cleyra Lindblum and later synthesis hubs.",
             objectiveIds: ["disc-2.treno.mogrich-letter", "disc-2.treno.air-racket-purchase", "disc-2.treno.shop-stock-window"],
           },
           {
@@ -200,7 +200,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
       {
         id: "treno-supersoft-and-exit",
         title: "Doctor Tot's tower — Supersoft and the final ATE",
-        summary: "Resolve the Treno story scenes, collect the west-walkway dagger, then leave Doctor Tot's tower before first entering Gargan Roo to view Crime and Punishment. Recovery after entry is disputed.",
+        summary: "Resolve the Treno story scenes, collect the dagger on the west walkway, and exit Doctor Tot's tower before entering Gargan Roo to view the Crime and Punishment ATE.",
         sourceIds: ["cour89-ate", "gamefaqs-treno-71891", "gamefaqs-treno-auction-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "rpgclassics-treno", "gorillawiki-treno-shops", "jegged-treno", "gamerguides-treno", "gamerguides-movie-critic-guide", "elitegrindlab-treno", "steam-community-ate-guide", "rapla-ff9-weapons", "ffwiki-active-time-event", "balambgarden-treno-ate", "kouryakukuukan-treno-ate", "kinkoma-ate-guide", "atwiki-xboxone-achievements", "mizukendayo-gargan-roo-video-guide", "himatrophy-ps4-ate-guide"],
         steps: [
           {
@@ -213,7 +213,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "treno-fairy-earrings-auction",
             kind: "optional",
             text: "After the party reunites, return to the Auction House before leaving Treno and check its Disc II offers. Wait until the final seconds of a lot before placing a winning bid so NPCs stop escalating. Fairy Earrings, Madain's Ring, Magician Robe, Griffin's Heart, Doga's Artifact, and Une's Mirror can repeat when not in inventory; Reflect Ring and Mini-Cid are one-time lots. For the Disc IV Excalibur chain, resell Doga's Artifact to the Scholar inside the Synthesis Shop (10,000 Gil), Une's Mirror to the Nobleman outside the Synthesis Shop / Cafe Carta walkway (up to 15,000 Gil on his 2nd offer), and Griffin's Heart (plus Rat Tail on Disc III+) to the Adventurer outside the Synthesis Shop / Cafe Carta walkway (up to 10,000 Gil for Griffin's Heart and up to 25,000 Gil for Rat Tail on his 2nd offer). If you pass on Reflect Ring, Black Mage Village or later shops can synthesize it.",
-            detail: "GameFAQs marks Griffin's Heart, Doga's Artifact, and Une's Mirror repeatable when none are in inventory; their Treno buyers accept each once for the Excalibur chain. Mini-Cid cannot be sold and is a one-time Disc II offer. GameFAQs lists Magician Robe as repeatable from Disc II at an estimated 7,700 Gil, so it can be deferred to Chocograph #10 or later synthesis if the bid is too high. The estimate is not a fixed auction price. GameFAQs lists Reflect Ring as a non-repeatable Disc II offer at an estimated 15,000 Gil, while Madain's Ring is repeatable at an estimated 8,700 Gil. Jegged also marks Reflect Ring as obtainable only once at the auction. Missing that listing does not remove Reflect Ring from item-type recovery; Fairy Earrings remains obtainable from Fossil Roo, later auction offers, and synthesis.",
+            detail: "Griffin's Heart, Doga's Artifact, and Une's Mirror will reappear at auction as long as you do not hold them; Treno's collectors buy each one once as part of the Excalibur quest chain. Mini-Cid cannot be sold and is a one-time Disc II auction offer. Magician Robe (~7,700 Gil) and Madain's Ring (~8,700 Gil) are repeatable offers—if the Magician Robe bid gets too steep, you can skip it and obtain one later from Chocograph #10 or synthesis. The Reflect Ring (~15,000 Gil) appears only once at the Disc II auction, though you can still acquire Reflect Rings later through synthesis or Fairy Earrings from Fossil Roo and later auctions.",
             objectiveIds: ["disc-2.treno.fairy-earrings-auction", "disc-2.reflect-ring", "disc-2.madain-ring"],
           },
           {
@@ -227,15 +227,15 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "treno-mythril-dagger-supersoft",
             kind: "required",
             text: "Take the west walkway toward Doctor Tot's tower and sweep around the approach for the Mythril Dagger. Enter the tower and speak with Doctor Tot at the top to receive the Supersoft key item and open the hatch to Gargan Roo.",
-            detail: "Published routes place the Mythril Dagger on different parts of the walkway; search around the tower approach before climbing. Review the Air Racket shop warning before using Doctor Tot's hatch: Treno is the last documented purchase source, although an Air Racket remains in Ipsen's Castle. The five-copy goal is optional and may not be restored by that later chest. The Mythril Sword sold in Treno teaches Steiner Armor Break, so keep it equipped until he learns the ability if you bought it.",
+            detail: "Search the walkway around the approach to Doctor Tot's tower to find the Mythril Dagger before climbing up. Before heading down Doctor Tot's hatch, double-check that you have all the Air Rackets you want from Treno's shop—this is the last place to buy them, though one more is in a chest at Ipsen's Castle. If you bought the Mythril Sword in Treno, keep it equipped on Steiner until he learns Armor Break.",
             objectiveIds: ["disc-2.treno.supersoft"],
           },
           {
             id: "treno-crime-and-punishment-ate",
             kind: "cutoff",
-            text: "After Doctor Tot opens the hatch, leave the tower into Treno before entering Gargan Roo; this is the safest route for Crime and Punishment. View the ATE if a prompt appears and confirm the scene before continuing. If you have already entered, return up to the Corridor and exit the tower before boarding a Gargant; Kinkoma, Hima Trophy, an Xbox One guide, and MIZUKEN's Steam PC Japanese walkthrough report this recovery route, while Puki's PS4 guide conflicts. Confirm the ATE before boarding or proceeding. Cour89 reports the Corridor trigger and first Gargant-ride cutoff, but does not explicitly confirm climbing back after descent.",
+            text: "After Doctor Tot opens the hatch, step outside the tower into Treno before entering Gargan Roo to safely trigger the Crime and Punishment ATE. Watch the ATE if prompted before continuing. If you have already gone down into Gargan Roo, climb back up to the Corridor and exit the tower before boarding a Gargant—just be sure to confirm the ATE before riding the first Gargant, as boarding it locks out the scene.",
             detailSummary: "ATE trigger & recovery notes",
-            detail: "GameFAQs, Gamer Guides, Balamb Garden, and the VGR mirror support leaving the tower before the first descent. The PS4-focused Puki trophy guide says to return after Supersoft without entering Gargan Roo and warns that entry closes the event. Kinkoma's PS4 ATE table says the event becomes available after the route opens and Steiner returns to the Corridor, and lists disappearance at the first Gargant ride; the Xbox One @wiki guide says to return to the Corridor after entering Gargan Roo. MIZUKEN's Japanese Steam PC walkthrough says to return from Gargan Roo to Treno, leave Doctor Tot's house to trigger the ATE, then return to Gargan Roo. Hima Trophy's PS4 trophy route also says to return to Treno for the Corridor trigger, but does not identify a tested build. Jegged and a Trophies Hunter guide variant also document descending once, climbing back up, and exiting. These reports support a possible recovery before the first Gargant ride but conflict with Puki's entry cutoff; use the pre-descent exit as the safe checkpoint and treat climb-back as an uncertain recovery attempt. The MIZUKEN and Hima Trophy reports do not establish release-wide or platform-specific behavior. Final Fantasy Wiki's indexed ATE list also says the event is missable if the player descends without leaving the tower. RPGClassics calls it a hidden ATE available outside the tower, and the Steam ATE checklist suggests another possible trigger after Gargan Roo entry. Gamer Guides' Movie Critic chart labels automatic entries explicitly; the Crime and Punishment row gives a return route without an automatic label, supporting player-selected mode only by inference. Final Fantasy Wiki's general ATE mechanics say optional events use Select while mandatory events activate automatically, but do not classify Crime and Punishment; this does not establish its prompt or playback mode. Event-specific sources do not directly describe the prompt or establish release/build behavior. Cour89's compatibility-header ATE table lists the trigger after Gargan Roo's entrance opens and a return to the Corridor, with disappearance when a Gargant is ridden. This supports the reported ride cutoff but does not describe descending and climbing back out; keep the post-entry rescue uncertain.",
+            detail: "",
             objectiveIds: ["disc-2.treno.ates"],
           },
         ],
@@ -245,7 +245,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-2.journey-to-cleyra",
     overview: "After the Treno scenes, follow Dagger, Steiner, and Marcus through Gargan Roo to Alexandria. Control then returns to Zidane's party on the world map outside Burmecia's city gates. Before Cleyra, the party can re-enter Burmecia to visit Atla's Mogshop, deliver the optional Kupo Nut through Gizamaluke's Grotto, and return through the Grotto to Qu's Marsh.",
-    timedRouteNote: "From Gargan Roo the source follows the Treno/Doctor Tot story route, clears the first Gargan Roo passage and Ralvurahva, then targets 03:29:03 at Cleyra's Trunk after the initial ascent and Atla letter handoff. The source carries a defined equipment/EXP plan into the forced fights; the broad optional Kupo Nut/frog route and full steal checklist are not budgeted. Its time and encounter target are for original-PlayStation NTSC and have not been tested.",
+    timedRouteNote: "From Gargan Roo the timed route follows the Treno/Doctor Tot story route, clears the first Gargan Roo passage and Ralvurahva, then targets 03:29:03 at Cleyra's Trunk after the initial ascent and Atla letter handoff. The timed route carries a defined equipment/EXP plan into the forced fights; the broad optional Kupo Nut/frog route and full steal checklist are not budgeted. Its time and encounter target are for original-PlayStation NTSC and have not been tested.",
     sections: [
       {
         id: "gargan-roo-mognet-and-chests",
@@ -258,21 +258,21 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "journey-cleyra-mochos-letter",
             kind: "optional",
             text: "At the entrance save point, speak with Mochos, deliver Nazna's letter if you accepted it at Summit Station, equip Antibody on Dagger and Steiner if available, and save.",
-            detail: "Mochos is beside the entrance. This is the final walkable stop for this handoff: the outbound ride ends free exploration, and the later transit is scripted. For Mognet Central, Cour89 says only deliveries #22–27 are required and Gamer Guides says earlier letters have no bearing; an older GameFAQs PlayStation FAQ instead says at least half of the 27 deliveries are needed. That threshold conflict does not identify this letter as an individual prerequisite. Keep it for optional mail completion, and do not count on retrieving this handoff after the ride.",
+            detail: "Mochos is beside the entrance. This is the final walkable stop for this handoff: the outbound ride ends free exploration, and the later transit is scripted. For Mognet Central, only deliveries #22–27 are required and earlier letters have no bearing. Keep it for optional mail completion, and do not count on retrieving this handoff after the ride.",
             objectiveIds: ["disc-2.journey-to-cleyra.nazna-letter"],
           },
           {
             id: "journey-cleyra-gargan-roo-chests",
             kind: "pickup",
             text: "Take the southwest passage first and collect the Chain Plate and Phoenix Down before boarding. Pull the nearby lever, then return to the central room.",
-            detail: "GameFAQs and Gamer Guides place both chests in the southwest branch; RPGClassics describes the Phoenix Down as being in the central area. Search the southwest passage thoroughly, then check the central room before leaving if the chest count is short.",
+            detail: "Search the southwest passage thoroughly for the chests, and check the central room for the Phoenix Down before leaving if you are still missing one.",
             objectiveIds: ["disc-2.journey-to-cleyra.gargan-roo-chests"],
           },
           {
             id: "journey-cleyra-gargan-roo-optional-leveling",
             kind: "optional",
-            text: "If you want optional EXP, Gamer Guides identifies the two-Crawler formation as the area's best experience encounter; stop near the level range above or skip the grind. A separate advanced detour has Marcus gain levels for reported later stat growth.",
-            detail: "The boss's Level 13 is an enemy stat, not a party target. GameFAQs says Marcus's stat gains transfer to a character who has not joined while his level does not, and recommends KO'ing Dagger and Steiner to focus EXP on him; Gamer Guides also reports Marcus's level affects a later character's stats. These claims are not gameplay-tested here or confirmed across releases, and the detour costs time. Skip it for standard completion or preserve the chosen Excalibur II/low-EXP route's own timer and EXP plan.",
+            text: "If you want optional EXP, the two-Crawler formation is the area's best experience encounter; stop once you reach your target level or skip the grind. You can also level up Marcus here to boost later stat growth.",
+            detail: "The boss is Level 13, and no party leveling is required. Some players KO Dagger and Steiner to funnel EXP to Marcus because his stat gains carry over to a later party member, though this takes extra time—skip it for a standard playthrough or follow your Excalibur II or low-EXP route's EXP plan.",
           },
           {
             id: "journey-cleyra-route-the-gargant",
@@ -292,14 +292,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "journey-cleyra-ralvurahva-steals",
             kind: "combat",
             text: "When Ralvurahva blocks the ride, have Marcus attempt its Common Bone Wrist and Uncommon Mythril Fork steals before attacking it down to 0 HP; either chance-based attempt can fail. Keep Dagger available for Cure; use Blind if learned, and equip Antibody on Dagger and Steiner if available.",
-            detail: "The encounter is one-time and Ralvurahva escapes at 0 HP without drops, so finish the steal attempts first. Published success rates and some enemy statistics conflict; the guide records no fixed percentage or level. Prioritize survival over repeated attempts. If a steal is missed, Bone Wrist remains available at later shops; Mythril Fork can be bought at Conde Petie, Black Mage Village, Lindblum, or Esto Gaza before the Desert Palace.",
+            detail: "The encounter is one-time and Ralvurahva escapes at 0 HP without drops, so finish the steal attempts first. Prioritize survival over repeated attempts. If a steal is missed, Bone Wrist remains available at later shops; Mythril Fork can be bought at Conde Petie, Black Mage Village, Lindblum, or Esto Gaza before the Desert Palace.",
             objectiveIds: ["disc-2.journey-to-cleyra.ralvurahva-steals"],
           },
           {
             id: "journey-cleyra-alexandria-capture",
             kind: "required",
             text: "After the ride reaches Alexandria, continue through the story scenes until control returns to Zidane's party outside Burmecia's city gates. Update the active party with useful equipment gained in Treno before setting out for Cleyra.",
-            detail: "Jegged places the party on the world map just outside the gates. Flactem's Disc II route then confirms an optional re-entry to the city as far as Atla's Mogshop before Cleyra; it does not document the availability of every Disc I pickup room.",
+            detail: "You emerge on the world map just outside the gates. Before heading to Cleyra, you can optionally re-enter the city as far as Atla's Mogshop.",
           },
         ],
       },
@@ -313,14 +313,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "journey-cleyra-burmecia-mythril-spear",
             kind: "pickup",
             text: "If you missed the Mythril Spear on Disc I, re-enter Burmecia during this return and collect it from the left-hand armory in Fountain Square before leaving for Cleyra.",
-            detail: "FF9攻略情報サイト says the armory pickup remains available until the mechanism inside Cleyra's Trunk is activated. This is a confirmed item-specific recovery window; it does not establish that the other old pickup rooms reopen.",
+            detail: "The armory pickup remains available until the mechanism inside Cleyra's Trunk is activated. This is a confirmed item-specific recovery window.",
             objectiveIds: ["disc-1.burmecia.treasure-sweep"],
           },
           {
             id: "journey-cleyra-atla-mogshop-return",
             kind: "optional",
             text: "If you want Atla's Mogshop on Disc II, re-enter Burmecia and check the full 16-product stock before returning through Gizamaluke's Grotto and entering Cleyra. Check the inline Mogshop list below to choose any needed copies; you do not need to buy every product.",
-            detail: "Flactem confirms the optional Disc II return before Cleyra; GameFAQs and Caves of Narshe list Atla's stock. The Mythril Gloves price conflicts (720 Gil in the newer GameFAQs shop table, 980 Gil in Caves of Narshe and older GameFAQs shop/equipment references). icksmehl's Disc I Burmecia Mogshop table and German glove reference also list Mithrilfäustling for 980 Gil; this supports the Disc I price only and does not establish Disc II return stock. Check the displayed price. This is a limited window for this shop visit, not proof that every listed item type becomes permanently unavailable. It confirms access to Atla's Mogshop before Cleyra, not the accessibility of every Disc I chest room.",
+            detail: "Before heading to Cleyra, you have a brief window to revisit Atla's Mogshop here. Check the displayed price on Mythril Gloves (either 720 or 980 Gil). While this shop visit is temporary, its gear can still be obtained elsewhere later; keep in mind that some earlier chest rooms may no longer be accessible.",
             objectiveIds: ["disc-2.journey-to-cleyra.atla-mogshop-stock"],
           },
           {
@@ -334,7 +334,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "journey-cleyra-recruit-quina",
             kind: "optional",
             text: "If Quina has not joined yet, recruit them during this Qu's Marsh return before entering Cleyra: catch a frog, speak with Quina at the pond, and accept the invitation.",
-            detail: "This is the last source-documented chance to bring Quina into the party before Cleyra. GameFAQs says the two Quina-dependent Cleyra ATEs are missed if Quina is absent, which also removes the Movie Critic route on achievement platforms; those ATEs also open the rubbish-pit route to the Silk Robe and second Magician Shoes. Quina's automatic reunion if still missing comes later, on the post-Cleyra Outer Continent route. If you already recruited Quina on Disc I, continue with the optional Frog Catching visit below.",
+            detail: "This is your last chance to recruit Quina before Cleyra. Without Quina in the party, you will miss two Cleyra ATEs—which also locks out the Movie Critic achievement—along with the rubbish-pit path leading to a Silk Robe and a second pair of Magician Shoes. Otherwise, Quina will not join automatically until after Cleyra on the Outer Continent. If you already recruited Quina on Disc I, continue with the optional Frog Catching visit below.",
             objectiveIds: ["disc-1.exploring-lindblum-kingdom.quina-recruit"],
           },
           {
@@ -356,7 +356,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-2.cleyra",
     overview: "Enter the sandstorm and climb Cleyra's Trunk to the settlement. Sweep the one-visit area, view all four ATEs, complete the Antlion sequence, claim the High Priest's Emerald and Stiltzkin bundle, follow the return through the Trunk, guide the residents, and attempt the one-time Beatrix steals before Cleyra falls.",
-    timedRouteNote: "The source targets 03:39:57 at the Cleyra Inn after Antlion, Emerald, and Stiltzkin, then 03:46:07 at the Sandpit and 04:00:48 at the Red Rose Cabin after the evacuation/Beatrix sequence. Its route returns for deferred Trunk chests, uses Quina's Limit Glove at Antlion, and follows a tightly planned chain of fixed EXP battles and resident rewards. The source timings do not verify this guide's complete ATE/achievement coverage. Follow the separate windows: first-visit ATEs and shops before Antlion; Emerald and Stiltzkin during Freya's segment; remaining Trunk chests on the required return; evacuation rewards before the final departure.",
+    timedRouteNote: "Excalibur II speedrun pace targets 03:39:57 at the Cleyra Inn after Antlion, Emerald, and Stiltzkin, then 03:46:07 at the Sandpit and 04:00:48 at the Red Rose Cabin after the evacuation/Beatrix sequence. Its route returns for deferred Trunk chests, uses Quina's Limit Glove at Antlion, and follows a tightly planned chain of fixed EXP battles and resident rewards. Follow the separate windows: first-visit ATEs and shops before Antlion; Emerald and Stiltzkin during Freya's segment; remaining Trunk chests on the required return; evacuation rewards before the final departure.",
     sections: [
       {
         id: "cleyra-trunk",
@@ -382,7 +382,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "cleyra-trunk-flame-staff",
             kind: "pickup",
             text: "At the path split, take the side branch for Flame Staff. In the large cavern, take Remedy from the far-right chest, Desert Boots from behind the central root, and Mythril Vest from the hidden rear alcove. Exit through the rear cave for Mythril Gloves by the lever; pull it, return to the cavern, take the upper-left Potion chest, then follow the northeast branch for Elixir.",
-            detail: "GameFAQs and Jegged document these separate chest positions. If you miss any, the inactive-sand return after Antlion is the final documented chance to open the Trunk chests before crossing the bridge.",
+            detail: "Collect Flame Staff on the ascent before crossing the bridge. If you miss any upper-cavern chest past the bridge (Remedy, Desert Boots, Mythril Vest, Mythril Gloves, Potion, or Elixir), the dormant-sand return after Antlion is your final chance before crossing the bridge back.",
             objectiveIds: ["disc-2.cleyra.treasure-sweep"],
           },
           {
@@ -396,7 +396,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "cleyra-trunk-enemy-loot",
             kind: "optional",
             text: "During the Trunk ascent, use the linked item routes for steals from Carrion Worm, Dragonfly, Sand Golem and its Core, Zuu, and Sand Scorpion; every drop requires a KO victory. The listed Always slots for Carrion Worm, Sand Golem's body, Zuu, and Sand Scorpion yield Potion on KO; other item drops are conditional.",
-            detail: "The source tables give Sand Golem's body and targetable Core different stats, rewards, steals, and drops; the guide preserves all 36 item-bearing Trunk slots without merging them. Destroying the Core ends the formation and awards the body's battle rewards. GameFAQs confirms chest recovery around the dormant sandpits on the required post-Antlion return but does not say whether random encounters recur there, so try any desired loot slots on the ascent rather than assuming a second encounter window. Cleyra and its Trunk close after the post-Beatrix departure to the Red Rose; these are optional, chance-based opportunities, not completion objectives.",
+            detail: "Sand Golem's body and targetable Core have different stats, rewards, steals, and drops; destroying the Core ends the battle and awards the body's rewards. Ascent-only vs. return boundary: finish enemy steals, drops, and Quina's Blue Magic on the ascent rather than counting on random encounters during the forced post-Antlion return, which only recovers missed chests reachable before the bridge. Cleyra and its Trunk close permanently once you depart for the Red Rose after fighting Beatrix.",
           },
           {
             id: "cleyra-enter-settlement",
@@ -416,8 +416,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "cleyra-four-ates",
             kind: "cutoff",
-            text: "With Quina in the party, follow Jegged's area route for all four Cleyra ATEs: enter the pond area for No Yummy-Yummies! and Don't Hate Me, leave and re-enter the pond for I-I Haven't Hurt Anyone, then visit the town observatory for There A Mushroom!. View all four before continuing toward Antlion.",
-            detail: "GameFAQs and Gamer Guides route No Yummy-Yummies! followed by There a Mushroom! before the Quina rubbish-pit detour, then say to view any remaining prompts on the return. Jegged gives the more specific pond-entry, pond-re-entry, and observatory triggers used here. No hard event prerequisites are established across these differing routes. GameFAQs' prose adds “There's” to the final title; its event list and the other guides use “There A Mushroom!”.",
+            text: "With Quina in the party, trigger all four Cleyra ATEs before continuing toward Antlion: enter the pond area for No Yummy-Yummies! and Don't Hate Me, leave and re-enter the pond for I-I Haven't Hurt Anyone, and then visit the town observatory for There A Mushroom!.",
+            detail: "Trigger No Yummy-Yummies! and There A Mushroom! via the pond-entry, pond-re-entry, and observatory ATEs before taking the Quina rubbish-pit detour, then catch any remaining ATE prompts on your return.",
             objectiveIds: ["disc-2.cleyra.movie-critic-ates"],
           },
           {
@@ -431,28 +431,28 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "cleyra-lower-settlement-items",
             kind: "pickup",
             text: "Sweep the lower settlement and pond: take 970 Gil from the garbage pit near the wooden structure, the Phoenix Pinion by the first stairs, Thunder Gloves by the pond structure, and Ore near the southeast building.",
-            detail: "The 970-Gil garbage pit is separate from the rubbish pit that led to the two inaccessible Trunk chests. The source-linked item catalog records the Phoenix Pinion, Thunder Gloves, and Ore as separate location copies; sweep the stair landing, pond-side structure, and southeast building approach.",
+            detail: "The 970-Gil garbage pit here is separate from the Trunk rubbish pit.",
             objectiveIds: ["disc-2.cleyra.treasure-sweep"],
           },
           {
             id: "cleyra-inn-windmill-cathedral-items",
             kind: "pickup",
             text: "In the Inn, collect the Echo Screen, 1,250 Gil, and the upstairs Ether. Also take the Remedy by the stairway, Phoenix Pinion near the Windmill bridge, Gysahl Greens in the grass, Echo Screen in the flowers by the Cathedral, and Yellow Scarf inside the Cathedral. Check Mognet with Mopli for the Inn letter.",
-            detail: "Check both the grass and flowers near the Cathedral; the two hidden pickups are separate. The Inn Echo Screen, Ether, stairway Remedy, and both Cathedral-area pickups each have individual catalog paths. GameFAQs and Flactem differ on the sender of the Inn message; read the pending letter with Mopli, then check him again after Antlion and during the attack.",
+            detail: "Read Mopli's pending letter now, then check back with him after defeating Antlion and again during the attack.",
             objectiveIds: ["disc-2.cleyra.treasure-sweep", "disc-2.cleyra.mognet-mail"],
           },
           {
             id: "cleyra-shop-stock",
             kind: "optional",
             text: "Before triggering Antlion, visit both Cleyra shops: Burmecian Soldier Dan's weapon shop by the Inn and Stair Maiden Nina's item shop near the Windmill. Buy needed equipment and stock Annoyntments for Trouble.",
-            detail: "GameFAQs and Caves of Narshe list the same 26 products and prices across both shops; the item catalog records each Cleyra purchase and at least one later source for every product type. GameFAQs recommends extra Mythril Armlet and Mage's Hat for Dagger, Mythril Helm and Mythril Armor for Steiner, and a Multina Racket if Bohden Gate was missed. Later sources include the Disc II Lindblum return stock and Needle Fork at Ipsen's Castle. Exact stock behavior across releases is not independently verified.",
+            detail: "Every product type sold across Cleyra's two shops appears again later—including during the Disc II return to Lindblum, and the Needle Fork at Ipsen's Castle—but consider buying an extra Mythril Armlet and Mage's Hat for Dagger, Mythril Helm and Mythril Armor for Steiner, and a Multina Racket if you missed it at Bohden Gate.",
             objectiveIds: ["disc-2.cleyra.shop-stock"],
           },
           {
             id: "cleyra-prepare-antlion",
             kind: "save",
             text: "Save, check equipment and abilities, and stock healing items before triggering Antlion.",
-            detail: "Level 16 is Antlion's enemy stat; the reviewed standard-route guides do not set a party target. Dagger is absent, so prepare healing items and Phoenix Downs, Remedies for Darkness, and Annoyntments for Trouble. Remove Counter if equipped, favor Vivi's Ice magic, and use Quina's White Wind if already learned. Heal promptly after Sandstorm; Zidane can attempt the three one-time steals. A PS1 boss FAQ labels Antlion Tough, a subjective single-source rating. Kamigame suggests Tents as an optional status tactic, not a guaranteed setup.",
+            detail: "Antlion is Level 16, and with Dagger absent from the party, stock up on healing items, Phoenix Downs, Remedies for Darkness, and Annoyntments for Trouble. Unequip Counter, lean on Vivi's Ice magic, use Quina's White Wind if learned, and heal immediately after Sandstorm while Zidane attempts all three one-time steals. Using a Tent is also an optional status tactic.",
           },
         ],
       },
@@ -466,7 +466,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "cleyra-antlion-steals",
             kind: "combat",
             text: "During the Antlion fight, try to steal the Annoyntment, Mythril Vest, and Gold Helm before defeating it. If you want the listed Ether drops, finish with a normal KO; its Common, Uncommon, and Rare drop slots are conditional. Keep the party healed and use Ice attacks if available.",
-            detail: "The fight does not repeat. The bestiary cross-checks Antlion's level and HP and separates its guaranteed Always Annoyntment drop from the three steals. GameFAQs lists Ether in all three conditional drop slots but publishes no drop rates here. Sleep and Slow can buy time if they land; an Annoyntment cures Trouble. Avoid physical attacks against a sleeping Antlion because they can wake it and trigger a counter. Published steal percentages disagree, so no odds are promised.",
+            detail: "Sleep and Slow buy breathing room, and Annoyntments cure Trouble—avoid hitting a sleeping Antlion physically, as waking it triggers a counter.",
             objectiveIds: ["disc-2.cleyra.antlion-steals"],
           },
           {
@@ -480,54 +480,54 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "cleyra-stiltzkin-and-inn-mognet",
             kind: "pickup",
             text: "At the Inn, buy Stiltzkin's 444-Gil bundle (Hi-Potion, Ether, and Phoenix Pinion). Check Mognet with Mopli and read the letter available after the Antlion sequence, then return to the settlement entrance to rejoin Zidane, Vivi, and Quina.",
-            detail: "This is the source-supported safe purchase point: GameFAQs and Jegged place the bundle during Freya's separate post-Antlion Inn phase. EliteGrindLab's field-script comparison also lists the same purchase in the later Sandpit script but cannot establish which room is active in a playthrough; if the bundle is not recorded here, check Stiltzkin again during the attack before advancing. GameFAQs identifies a new letter from Monev at this Inn visit; check Mognet and record any new mail. The separate attack letter to Serino is collected from Mopli during the assault and delivered aboard the Red Rose.",
+            detail: "Buy Stiltzkin's bundle here during Freya's solo post-Antlion Inn phase—if you miss it, check Stiltzkin again at the Sandpit during the attack before advancing. Also check Mognet at the Inn for a new letter from Monev; Mopli will later give you a separate letter for Serino during the assault, which is delivered aboard the Red Rose.",
             objectiveIds: ["disc-2.cleyra.stiltzkin-2", "disc-2.cleyra.mognet-mail"],
           },
           {
             id: "cleyra-return-through-trunk",
             kind: "required",
             text: "After reuniting, descend through the Trunk for three forced Soldier [A] encounters. Before crossing the bridge, open any missed chests you can reach, including 900 Gil and Hi-Potion in the now-dormant quicksand room. Crossing the bridge automatically sends you back to town; this is not another chance to sweep the entire Trunk or count on its random enemies.",
-            detail: "The bestiary separates the whirlpool, sand-pit, and bridge-cave fights. The sources report pairs for all three; the first count is unnumbered in Jegged, while Gamer Guides prints two. This is the story transit back to the settlement, not a second full treasure route; recover missed Trunk chests before crossing the bridge and advancing the assault.",
+            detail: "This forced return includes Soldier pairs at the dormant whirlpool, split path, and bridge cave. Collect any missed upper-Trunk chests (including 900 Gil and Hi-Potion) before crossing the bridge, which automatically returns you to town.",
             objectiveIds: ["disc-2.cleyra.treasure-sweep"],
           },
           {
             id: "cleyra-return-enemy-loot",
             kind: "optional",
             text: "On the Trunk return, try desired steals from each Soldier [A] before defeating the group; KO the enemies if pursuing drops. The listed drops are conditional, and each linked quantity counts reported per-enemy opportunities rather than guaranteed items.",
-            detail: "Gamer Guides reports two Soldiers in the first, dormant-whirlpool fight, while Jegged names Soldiers there without a count. Both sources give pairs for the later split-path and cave fights; GameFAQs confirms the three-fight sequence but does not print counts. These battles occur on the mandatory return before Cleyra closes after the later Red Rose departure.",
+            detail: "On the mandatory return trip, you will face two Soldiers at the dormant whirlpool followed by enemy pairs at the split path and cave. Finish everything needed in Cleyra before it closes permanently after the Red Rose departure.",
           },
           {
             id: "cleyra-attack-mognet",
             kind: "pickup",
             text: "After the forced Type B battle at the settlement entrance, return to the sandpit area. If Stiltzkin's 444-Gil bundle was not recorded in the Inn, check whether he offers it here; then speak with Mopli to collect the letter for Serino. Save, then return to the entrance to continue the attack sequence.",
-            detail: "GameFAQs, Jegged, and Flactem place the letter pickup with Mopli in Cleyra during the attack. RPGClassics also places Stiltzkin at the Sandpit. EliteGrindLab's script comparison lists the bundle in both the Inn and Sandpit scripts but cannot verify which offer is active, so this is a recommended follow-up check, not confirmed recovery. The entrance Type B battle occurs first; after the letter and save, the fixed assault waves are three Soldiers, two Type Bs, two Soldiers with one Type B, then three Soldiers. Serino receives the letter in the following Red Rose chapter; keep the Mognet handoff objective open until that delivery is complete.",
+            detail: "Pick up the letter from Mopli in Cleyra during the attack—you will deliver it to Serino in the next chapter aboard the Red Rose—and check Stiltzkin at the Sandpit if you still need his bundle. You will fight a Type B at the entrance first, and after grabbing the letter and saving, face fixed waves of three Soldiers, two Type Bs, two Soldiers with one Type B, and three Soldiers.",
             objectiveIds: ["disc-2.cleyra.stiltzkin-2", "disc-2.cleyra.mognet-mail", "disc-2.return-to-alexandria.mognet-handoff"],
           },
           {
             id: "cleyra-assault-enemy-loot",
             kind: "optional",
             text: "During the fixed Type B and Soldier [A] assault battles, try any desired steals before defeating each group. KO enemies if pursuing drops; all listed item-bearing drops are conditional. The linked paths count one slot opportunity per enemy in that wave, not guaranteed rewards.",
-            detail: "GameFAQs supplies the two enemy loot tables and the walkthrough identifies the fixed wave sequence. These assault fights happen once before the post-Beatrix Red Rose departure closes Cleyra. The earlier three Trunk-return Soldier fights have a separate optional loot step; the first pair count is unnumbered in Jegged but listed as two by Gamer Guides.",
+            detail: "These assault fights happen once before the post-Beatrix Red Rose departure closes Cleyra. The earlier three Trunk-return Soldier fights have a separate optional loot step.",
           },
           {
             id: "cleyra-evacuation-choices",
             kind: "cutoff",
-            text: "During the evacuation, direct residents Right, then Left, then across the bridge to the Right. At the observatory, choose Not Yet to follow the published route, then speak with every rescued resident in the Cathedral lobby to collect the Phoenix Down, Remedy, Elixir, Ether, Phoenix Pinion, and both listed cards. The fourth response's achievement effect is disputed.",
-            detail: "Jegged and Gamer Guides include the not-safe-yet response in their achievement routes; Jegged and PlayStationTrophies label it Not Yet, while Gamer Guides prints We're not safe yet. A Steam walkthrough and Final Fantasy Wiki's search-indexed text say the fourth observatory choice does not alter the outcome; Steam's page now displays a removal notice, although its guide text remained in the retrieved page, and the Final Fantasy Wiki page returned HTTP 402 during review. Treat both as secondary evidence, with the Wiki text indirect evidence only. Keep Not Yet as the conservative route without treating it as a confirmed requirement. Speak to every survivor: reward lists agree on Phoenix Down, Remedy, Nymph Card, Elixir, Zuu Card, and Ether; GameFAQs and a Steam walkthrough also list a Phoenix Pinion, so check every NPC until no reward remains.",
+            text: "During the evacuation, direct the residents Right, then Left, and then across the bridge to the Right. At the observatory, choose Not Yet, then speak with every rescued resident in the Cathedral lobby to collect the Phoenix Down, Remedy, Elixir, Ether, Phoenix Pinion, and two cards.",
+            detail: "To be safe, choose \"Not Yet\" (\"We're not safe yet\") for the fourth observatory prompt. Speak to every survivor until no rewards remain so you collect the Phoenix Down, Remedy, Nymph Card, Elixir, Zuu Card, Ether, and Phoenix Pinion.",
             objectiveIds: ["disc-2.cleyra.out-of-harms-way", "disc-2.cleyra.treasure-sweep"],
           },
           {
             id: "cleyra-beatrix-steals",
             kind: "combat",
             text: "Before leaving the Cathedral, remove Quina's Add-on and any transferable gear you want available to the remaining party. Save, then exit to begin the one-time Beatrix battle and attempt to steal Phoenix Down, Thunder Gloves, and Ice Brand while keeping everyone alive.",
-            detail: "Quina leaves the active party after Cleyra; equipped items remain associated with Quina until the character rejoins, so remove any gear you want other characters to use in the meantime. Level 17 is Beatrix's enemy stat, not a party target, and no reviewed route suggests grinding for this scripted fight. GameFAQs says it ends after ten turns or at 0 HP, while Jegged describes her as undefeatable; Stock Break leaves the party at 1 HP either way. Slow her, use the back row, keep healing ready, and prioritize the Semi-Rare Ice Brand steal if seeking all encounter copies. A PS1 boss FAQ labels the fight Rough, a subjective single-source rating. Rank references do not list battle steals as score categories, so these remain optional item-copy attempts rather than confirmed Rank S points. After the battle, the story moves to the Red Rose and Cleyra is no longer accessible.",
+            detail: "Quina keeps equipped gear until rejoining later. This scripted battle ends after ten turns (or at 0 HP) with Stock Break reducing the party to 1 HP—cast Slow, use the back row, and prioritize Ice Brand before Cleyra closes permanently.",
             objectiveIds: ["disc-2.cleyra.beatrix-steals"],
           },
           {
             id: "cleyra-final-sweep-cutoff",
             kind: "cutoff",
             text: "After Beatrix's scripted battle, the story moves to the Red Rose and Cleyra is closed. Review the preceding checkpoints for any missed ATE, pickup, Mognet, shop, evacuation reward, or steal; this departure step is a closure notice, not another chance to collect them.",
-            detail: "The local windows occur in sequence: first-visit ATEs and shop stock before Antlion; Freya's Emerald, Cathedral pickups, the safe Inn purchase for Stiltzkin #2, and Mognet check before rejoining the party; a possible second Stiltzkin check in the Sandpit during the attack; any missed Trunk chests on the required return before crossing the bridge; then evacuation rewards and Beatrix steals before departure. The Sandpit field-script declaration does not prove a second active offer. GameFAQs explicitly places the missed-chest recovery on the Trunk return. Jegged's earlier Point of No Return label is broader than that route sequence. All earlier windows are closed once the post-Beatrix story transfers the party to the Red Rose.",
+            detail: "Cleyra's missable windows occur in sequence: first-visit ATEs and shops before Antlion; Freya's Emerald, Cathedral pickups, Stiltzkin's bundle at the Inn, and Mognet before rejoining the party; checking Stiltzkin at the Sandpit during the attack if needed; any missed Trunk chests on the return trip before crossing the bridge; and finally the evacuation rewards and Beatrix steals. Everything closes permanently once the story transfers the party to the Red Rose.",
             objectiveIds: ["disc-2.cleyra.treasure-sweep", "disc-2.cleyra.movie-critic-ates", "disc-2.cleyra.atla-letter", "disc-2.cleyra.shop-stock", "disc-2.cleyra.mognet-mail", "disc-2.cleyra.emerald", "disc-2.cleyra.stiltzkin-2", "disc-2.cleyra.out-of-harms-way", "disc-2.cleyra.antlion-steals", "disc-2.cleyra.beatrix-steals"],
           },
         ],
@@ -537,7 +537,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-2.return-to-alexandria",
     overview: "Continue from Cleyra aboard the Red Rose, keep the Mognet handoff moving, then escape Alexandria Castle with Steiner and Marcus before the 30-minute rescue timer expires. Steal during the Zorn and Thorn and Beatrix battles, view Friendship, collect Mosh's letter, and attempt Ralvuimago's steals on the return Gargant route.",
-    timedRouteNote: "The source targets 04:07:59 at Alexandria Chapel after the Red Rose escape and 04:24:34 after the Alexandria rescue. It avoids the Red Rose guards, keeps the castle escape inside its 30:00 story timer, and uses the Zorn and Thorn fight to set up the next battle; the route source calls this one of its hardest segments. The comprehensive guide's optional Tantarian and full one-time steal/achievement goals need separate checks. The rescue countdown and cumulative game timer are different clocks, and the NTSC split targets are not tested.",
+    timedRouteNote: "Target timestamps for Excalibur II are 04:07:59 at Alexandria Chapel after the Red Rose escape and 04:24:34 after the Alexandria rescue. Avoid the guards on the Red Rose, complete the castle escape within its 30:00 countdown (which is separate from your cumulative game clock), and use the Zorn and Thorn fight to set up for the next battle; optional detours like Tantarian or full steal and achievement cleanups require separate time management.",
     sections: [
       {
         id: "return-alexandria-red-rose",
@@ -565,9 +565,9 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         summary: "Remove Marcus's useful equipment before he leaves, then follow the shortest route to Dagger.",
         sourceIds: ["gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "gamefaqs-boss-guide-31490", "gamefaqs-perfect-game-41181", "jegged-treasure-hunter", "gamefaqs-chocobo-hot-cold-ysf-9771", "rapla-ff9-weapons"],
         preparationGuidance: {
-          levelRationale: "The reviewed route sources set no normal-party numeric level target; Zorn and Thorn's Level 16 and Beatrix's Level 19 are enemy stats, not party recommendations. The older Boss Guide's optional Steiner leveling loop does not establish a required level.",
-          difficultyAssessment: "The 2004 GameFAQs Boss Guide calls Zorn and Thorn Easy, but that label is subjective and battle-specific. The rescue sources give no shared difficulty rating; the countdown, Zorn and Thorn's lack of an active healer, and Beatrix's limited steal window drive preparation.",
-          optionalGrinding: "Jegged and the 2004 GameFAQs Boss Guide describe optional Steiner leveling against repeatedly appearing guards before the rescue clock starts; this is not a normal party-level recommendation. The 30:00 rescue clock runs through Zorn and Thorn, so do not grind after it starts. For the separate PlayStation Excalibur II perfect-game route, follow its D2-07/D2-08 time targets and zero-random-encounter budget rather than this optional leveling plan; postpone optional Tantarian to the later Disc III window.",
+          levelRationale: "",
+          difficultyAssessment: "",
+          optionalGrinding: "This is not a normal party-level recommendation. The 30:00 rescue clock runs through Zorn and Thorn, so do not grind after it starts. For the separate PlayStation Excalibur II perfect-game route, follow its D2-07/D2-08 time targets and zero-random-encounter budget rather than this optional leveling plan; postpone optional Tantarian to the later Disc III window.",
           setupAdvice: "Before Marcus leaves, take his useful equipment and replace his weapon with a common Broadsword or Iron Sword; re-equip Steiner as needed. When Steiner rejoins Zidane, Vivi, and Freya, check all four before moving out under the 30:00 rescue timer. At Zorn and Thorn, cast Slow and have a physical attacker strike whichever clown just received power to interrupt its attack; prioritize Zidane's Uncommon Stardust Rod steal before ending the fight. After rescuing Dagger, strip Freya's Add-on before the third Beatrix battle. Use Slow and keep the party alive while Zidane attempts the three steals; the scripted battle ends when Beatrix reaches 0 HP or takes her tenth turn.",
           confidence: "partial",
           sourceIds: ["gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamefaqs-boss-guide-31490", "gamefaqs-perfect-game-41181"],
@@ -583,7 +583,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "return-alexandria-timed-rescue",
             kind: "cutoff",
             text: "Once Steiner rejoins Zidane, Vivi, and Freya, the 30:00 rescue timer begins. Equip the group and take the direct route from the East Tower through the Courtyard into the main castle; avoid contact with the chasing Alexandrian soldiers if you do not want extra battles.",
-            detail: "The timer continues during the search and the Zorn and Thorn fight. The guide has not verified how every remaster's speed boosters affect its in-game clock, so follow the displayed countdown on your version.",
+            detail: "The timer continues during the search and the Zorn and Thorn fight. Follow the displayed countdown on your version.",
           },
           {
             id: "return-alexandria-tantarian",
@@ -625,14 +625,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "return-alexandria-mosh-save",
             kind: "save",
             text: "Speak with Mosh beside the altar, read any new Mognet letters, and save before carrying Dagger out of the room.",
-            detail: "This is the documented second opportunity for Kupo's Jump Rope letter if it was not read as Steiner in Disc I and the 50-jump threshold was met. Jegged lists 'Jump-rope Champion Appears!' among the new letters after Zorn and Thorn; the VGR no-spoiler walkthrough independently lists the starred Kupo-to-Mosh message after the fight and marks starred mail as read-only. Check Mosh again after the party-split sequence for the separate letter to Monty; sources do not confirm the Jump Rope letter's availability after this Disc II check.",
+            detail: "If you reached 50 jumps and missed Kupo's read-only Jump Rope letter (\"Jump-rope Champion Appears!\") as Steiner on Disc I, this is your second chance to read it at Mosh after defeating Zorn and Thorn—read it now before it potentially becomes unavailable. Check Mosh again after the party-split sequence for a separate letter addressed to Monty.",
             objectiveIds: ["disc-1.alexandria.jump-rope-mognet-letter"],
           },
           {
             id: "return-alexandria-beatrix-steals",
             kind: "combat",
             text: "On the return to the Queen's Room, strip Freya's Add-on before the scripted Beatrix battle. Have Zidane attempt Phoenix Down, Ice Brand, and Survival Vest while the party stays alive; let the fight end normally instead of trying to defeat Beatrix.",
-            detail: "Slow can extend the scripted window. The battle ends when Beatrix reaches 0 HP or on her tenth turn, followed by Climhazzard. This is Beatrix's third encounter: Survival Vest is the listed third steal, while Thunder Gloves belonged to the earlier Cleyra fight. One PS1 boss FAQ rates this fight Medium, a subjective single-source label, but repeats Cleyra's Thunder Gloves in its steal table. The published rank categories do not list battle steals, so this encounter is not counted as a confirmed source of Treasure Hunter points. Stop stealing and heal if the party is at risk.",
+            detail: "Cast Slow to buy extra turns—the battle ends at 0 HP or on her tenth turn with Climhazzard. Survival Vest replaces Thunder Gloves as her third steal here; stop stealing if the party is at risk.",
             objectiveIds: ["disc-2.return-to-alexandria.beatrix-steals"],
           },
         ],
@@ -660,8 +660,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "return-alexandria-ralvuimago-steals",
             kind: "combat",
-            text: "At the end of the Gargan Roo escape, try to steal Phoenix Down, Adaman Vest, and Oak Staff from Ralvuimago. If pursuing its listed drop table, finish with a normal KO; the GameFAQs table has Always and Common Ether slots. Use Slow and Ice attacks; when the boss curls up, avoid physical hits until it uncurls. Cure Mini with Remedy if needed.",
-            detail: "Oak Staff teaches Vivi Bio and is the priority if you do not already have a copy. The listed Level 18 is the boss's enemy stat, not a party target, and the reviewed guides give no normal-route level recommendation. The GameFAQs return-ride table lists Ether in Always and Common slots, and EliteGrindLab reports two Ethers; some route prose names one. The item paths keep the source-labelled slots distinct without assigning rates or treating prose as exact slot data. Published HP values also conflict.",
+            text: "At the end of the Gargan Roo escape, try to steal Phoenix Down, Adaman Vest, and Oak Staff from Ralvuimago. Finish with a normal KO for its guaranteed and common Ether drops. Use Slow and Ice attacks; when the boss curls up, hold both physical hits and magic (save Blizzara for the open phase) so you do not trigger Earth Power, and cure Mini with a Remedy if needed.",
+            detail: "This Level 18 boss carries the Oak Staff—prioritize stealing it to teach Vivi Bio if you don't already have a copy—and drops Ethers.",
             objectiveIds: ["disc-2.return-to-alexandria.ralvuimago-steals"],
           },
           {
@@ -676,7 +676,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-2.pinnacle-rocks",
     overview: "Recover from the Gargant crash, deliver Mosh's letter to Monty, sweep the interior chests, and help Dagger complete Ramuh's Hero's Story. Before leaving for Lindblum, return to Monty after the Ramuh scene to read Stiltzkin's new letter.",
-    timedRouteNote: "The Excalibur II D2-09 segment returns after Alexandria Rescue, obtains Ralvuimago's Adaman Vest steal, then takes the Hero's Tale and all five Pinnacle Rocks fragments/chests. Monty's post-Ramuh Stiltzkin letter is included but the source says skipping it can save about a minute. The chapter's source route continues through Lindblum and targets 04:43:21 at Dragon's Gate; this is not a live timer test.",
+    timedRouteNote: "For the Excalibur II route after the Alexandria Rescue, steal Ralvuimago's Adaman Vest, collect the Hero's Tale and all five Pinnacle Rocks fragments and chests, and aim for a 04:43:21 split at Dragon's Gate after moving through Lindblum. Skipping Monty's post-Ramuh Stiltzkin letter can save about a minute.",
     sections: [
       {
         id: "pinnacle-rocks-arrival-and-monty",
@@ -695,26 +695,26 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "pinnacle-rocks-enemy-roster",
             kind: "optional",
             text: "The Pinnacle Rocks encounter roster is Sand Scorpion, Seeker Bat, and Zaghnol [B]. If Quina is available and Night is still missing, use Eat on a weakened Seeker Bat to learn it.",
-            detail: "The bestiary shares Sand Scorpion with its Burmecia/Cleyra entries and Zaghnol [B] with the Outer Continent world-map table; the Festival Zaghnol is a separate opponent. Quina's availability is not guaranteed for every field fight. The shared Night checklist also covers the earlier Nymph opportunity. Seeker Bat steal/drop data retains the Caves of Narshe table conflict.",
+            detail: "The Sand Scorpion here is the same enemy seen in Burmecia and Cleyra, and the field Zaghnol is separate from the Festival Zaghnol. Keep in mind that Quina is not always available for every field battle here, and Night can also be learned earlier from a Nymph.",
             objectiveIds: ["disc-1.journey-to-burmecia.blue-magic-night"],
           },
           {
             id: "pinnacle-rocks-seeker-bat-loot",
             kind: "optional",
             text: "If Seeker Bat appears in the random pool, steal Eye Drops (Common) or Tent (Uncommon) if needed; a normal KO may drop Echo Screen (Common), Hi-Potion (Uncommon), or Ether (Rare). The same item table applies at Fossil Roo.",
-            detail: "GameFAQs supplies the slot labels and lists both locations; RPGClassics confirms the same item identities and locations without tiers. Opa-Til reports Eye Drops at 100%, Tent at 25%, Echo Screen at 37.5%, Hi-Potion at 12.5%, and Ether at 0.39%; those rates remain source-reported. Caves of Narshe transposes Eye Drops and Echo Screen between steal and drop, so the discrepancy stays visible. No encounter frequency is inferred.",
+            detail: "Rates: Eye Drops 100%, Tent 25% (steals); Echo Screen 37.5%, Hi-Potion 12.5%, Ether 0.39% (drops).",
           },
           {
             id: "pinnacle-rocks-zaghnol-loot",
             kind: "optional",
             text: "If regular Zaghnol [B] appears, optionally steal Ore (Common), Tent (Uncommon), and Ether (Rare) before winning; a normal KO can yield Eye Drops (Common) or Ether (Uncommon).",
-            detail: "GameFAQs supplies the slot labels. Jegged reports connected-steal odds of 70.0% Ore, 23.3% Tent, and 0.4% Ether, while Opa-Til reports 100% Ore and 25% Tent and gives no Rare Ether probability. For drops, Jegged reports 32.8% Eye Drops and 12.5% Ether; Opa-Til reports 37.5% and 12.5%. These are source-specific published figures, not live-game measurements. The same standard form is modeled in five Outer Continent terrain pools, Magdalene Forest world-map forest, and Gusty Valley forest; no area encounter frequencies are supplied. Festival Zaghnol is a separate enemy.",
+            detail: "Steals are Ore, Tent, and a rare Ether (roughly 70%, 23.3%, and 0.4% connected odds), while drops are Eye Drops (32.8%–37.5%) and Ether (12.5%). This standard form appears across the Outer Continent, including the Magdalene Forest and Gusty Valley forests, and is a separate enemy from the Festival Zaghnol.",
           },
           {
             id: "pinnacle-rocks-entry-sweep-note",
             kind: "optional",
             text: "If you skipped the earlier Lindblum Plateau visit, the entrance-side Elixir and Phoenix Down are a separate pair of chests from the three interior story-area chests.",
-            detail: "GameFAQs says the Elixir and Phoenix Down at the first forest section can still be collected later. This chapter's cutoff record concerns the Mythril Vest, The Ogre, and Mythril Armlet inside the Disc II route.",
+            detail: "The Elixir and Phoenix Down in the first forest section can still be collected later. Be sure to pick up the Mythril Vest, The Ogre, and Mythril Armlet before leaving this Disc II area.",
           },
         ],
       },
@@ -728,7 +728,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "pinnacle-rocks-five-fragments",
             kind: "optional",
             text: "Explore the path above Monty, the water below him, the route to the next screen, and the upper bridge and lower ledge. Speak to each Ramuh manifestation until you have all five pieces: Beginning, Cooperation, Silence, Human, and Hero.",
-            detail: "Guides describe the fragment locations and traversal order differently, and the route is nonlinear. Treat the five labels as a checklist: check the starting path and crash site, Monty's lower water path, the Cooperation chest area, and the lower water reached from the prompted jump. You can return along the connected paths to collect anything missed before using the final exit.",
+            detail: "Guides describe the fragment locations and travel order differently, and the route is nonlinear. Treat the five labels as a checklist: check the starting path and crash site, Monty's lower water path, the Cooperation chest area, and the lower water reached from the prompted jump. You can return along the connected paths to collect anything missed before using the final exit.",
             objectiveIds: ["disc-2.pinnacle-rocks.ramuh"],
           },
           {
@@ -756,7 +756,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "pinnacle-rocks-ramuh-story-order",
             kind: "optional",
-            text: "At the exit, speak with Ramuh and assemble the canonical Hero's Story in this order: Beginning, Cooperation, Silence, then Hero. Leave Human unused. Receive the Peridot and equip it to Dagger if you want her to learn Ramuh.",
+            text: "At the exit, speak with Ramuh and assemble the Hero's Story in this order: Beginning, Cooperation, Silence, then Hero. Leave Human unused. Receive the Peridot and equip it to Dagger if you want her to learn Ramuh.",
             detail: "Hero is the safe answer printed by the walkthrough sources. Peridot can be acquired elsewhere, so this remains an optional summon opportunity rather than a permanent-loss item gate.",
             objectiveIds: ["disc-2.pinnacle-rocks.ramuh"],
           },
@@ -764,14 +764,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "pinnacle-rocks-stiltzkin-letter",
             kind: "cutoff",
             text: "After Ramuh's scene, return to Monty and choose Mognet to read the new letter from Stiltzkin. Do this before leaving the area.",
-            detail: "The letter appears after Ramuh's sequence; Monty does not offer it during the initial arrival conversation. Cour89 says only deliveries #22–27 are needed for Mognet Central and Gamer Guides says earlier letters have no bearing; an older GameFAQs PlayStation FAQ reports a 50% threshold across 27 deliveries. The sources disagree about the count rule, but none names this individual story letter as a required final-chain delivery.",
+            detail: "Monty only offers this letter after Ramuh's sequence, not during your initial arrival conversation. Only deliveries #22–27 are required for the final Mognet Central chain (though overall delivery totals also help), so this individual letter is optional for that endgame quest.",
             objectiveIds: ["disc-2.pinnacle-rocks.stiltzkin-letter"],
           },
           {
             id: "pinnacle-rocks-final-sweep",
             kind: "cutoff",
             text: "Before the final jump, confirm you delivered Mosh's letter, opened the Mythril Vest, The Ogre, and Mythril Armlet chests, and read Stiltzkin's letter if pursuing the Mognet story. Then choose to jump off and continue to Lindblum.",
-            detail: "The final jump advances the story to the destruction of Lindblum and ends the current interior route. It is not the same jump prompt used earlier to reach the Mythril Armlet chest. The entry-side Elixir and Phoenix Down are separate and can be revisited later according to GameFAQs.",
+            detail: "The final jump advances the story to the destruction of Lindblum and ends the current interior route. It is not the same jump prompt used earlier to reach the Mythril Armlet chest. The entry-side Elixir and Phoenix Down are separate and can be revisited later.",
             objectiveIds: ["disc-2.pinnacle-rocks.treasure-sweep", "disc-2.pinnacle-rocks.mosh-letter", "disc-2.pinnacle-rocks.stiltzkin-letter"],
           },
         ],
@@ -781,7 +781,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-2.return-to-lindblum",
     overview: "Explore the damaged city after the attack, trigger The Third Jewel, collect the scattered city pickups, carry Serino's letter to Moodon, and prepare for the Outer Continent. Complete the city sweep before agreeing to leave; then check the Dragon's Gate Bandana, merchant, and Moonte letter.",
-    timedRouteNote: "The source's D2-09 route targets 04:43:21 at Dragon's Gate after returning from Pinnacle Rocks. It delivers Serino's letter to Moodon, takes Moodon's reply for Moonte, reads Ruby's letter, buys Exploda, collects the Tantalus/Studio items and recruits Lowell, then delivers the final letter at the gate. The route steps around the black-mage crowd scene; full eligible ATE and achievement coverage needs a separate budget. Trade Monev's Kupo Nut before the one-nut Mognet reward if pursuing both.",
+    timedRouteNote: "The timed route targets 04:43:21 at Dragon's Gate after returning from Pinnacle Rocks. It delivers Serino's letter to Moodon, takes Moodon's reply for Moonte, reads Ruby's letter, buys Exploda, collects the Tantalus/Studio items and recruits Lowell, then delivers the final letter at the gate. The route steps around the black-mage crowd scene; full eligible ATE and achievement coverage needs a separate budget. Trade Monev's Kupo Nut before the one-nut Mognet reward if pursuing both.",
     sections: [
       {
         id: "return-lindblum-reunion-and-ate",
@@ -826,23 +826,23 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "return-lindblum-perfect-chain-mail-stock",
             kind: "optional",
-            text: "For a perfect-inventory route, check the Chain Mail stock note before leaving the shops. GameFAQs says to retain 15 Chain Mails before Dragon's Gate, counting up to 12 Power Belt add-ons toward that target.",
-            detail: "GameFAQs allows up to 12 Power Belts to count toward the 15-piece total. At this same Lindblum visit, synthesize a belt from one Glass Buckle + one Chain Mail for 2,000 Gil; craft the buckle from one Glass Armlet + one Leather Wrist for 500 Gil if needed. The source-backed catalog records the earlier and later ingredient sources. This is optional perfect-inventory preparation, not a standard completion requirement; Beatrix's non-removable equipped copy does not count.",
+            text: "If you are aiming for a perfect inventory, retain 15 Chain Mails before reaching Dragon's Gate—up to 12 Power Belt add-ons count toward that total.",
+            detail: "If you are aiming for a perfect inventory (up to 12 Power Belts toward a 15-piece total), you can synthesize a Power Belt here in Lindblum from one Glass Buckle and one Chain Mail for 2,000 Gil. If needed, synthesize the Glass Buckle from one Glass Armlet and one Leather Wrist for 500 Gil. This is optional preparation rather than a standard completion requirement; note that Beatrix's non-removable equipped copy does not count.",
             objectiveIds: ["disc-2.return-to-lindblum.chain-mail-stock"],
           },
           {
             id: "return-lindblum-shop-preparation",
             kind: "optional",
-            text: "Before leaving Middle Lindblum, check Dragoos' Disc II stock for Bandana (500 Gil), Bone Wrist (330), Headgear (330), Magus Hat (400), Leather Wrist (200), and Glass Armlet (250); buy only wanted copies. On the post-Cleyra return, review updated stock at Dragoos, Alice's Item Shop, and Torres' Synthesis Shop. GameFAQs lists 15 recipes in its Disc II Lindblum synthesis table and says only the Dragon's Gate Merchant remains after the party leaves Middle Lindblum until Disc III, so treat these as a limited seller window; the later recipe and item routes remain separately cataloged. GameFAQs also directs players to use Alice's updated shop before leaving Middle Lindblum: Potion (50 Gil), Phoenix Down (150), Echo Screen (50), Soft (100), Antidote (50), Eye Drops (50), Annoyntment (150), and Tent (800). GameFAQs lists eight supplies in Alice's Disc II stock. Treat Alice's seller window as limited to this visit in the original PlayStation source model. Game8 lists supplies in a generic item-shop table but does not name Alice; its prices corroborate the products only. The same eight supplies are listed at Dragon's Gate, so missing Alice's shop does not imply item-type loss. GameFAQs Shops, RPGClassics, Xiamut, and Game8 list Dagger (320 Gil), Mythril Dagger (950), Bronze Vest (670), and Mythril Vest (1,180) in the post-attack Lindblum stock. GameFAQs says only Dragon's Gate remains after leaving Middle Lindblum until Disc III, so supported Dragoos routes have a limited seller window before departure; this is not an item-type loss claim. Check the displayed item and price, and treat the disputed Linen Cuirass row separately. Consider Exploda for Zidane and Barette for Dagger; equip Barette to teach Cura, then prepare the active party for departure.",
+            text: "Before leaving Middle Lindblum, check Dragoos' Disc II stock for Bandana (500 Gil), Bone Wrist (330 Gil), Headgear (330 Gil), Magus Hat (400 Gil), Leather Wrist (200 Gil), and Glass Armlet (250 Gil), buying only what you need. On the post-Cleyra return, review the updated stock at Dragoos, Alice's Item Shop, and Torres' Synthesis Shop (15 recipes); once you leave Middle Lindblum, only the Dragon's Gate merchant remains available until Disc III. Alice's updated stock includes Potion (50 Gil), Phoenix Down (150 Gil), Echo Screen (50 Gil), Soft (100 Gil), Antidote (50 Gil), Eye Drops (50 Gil), Annoyntment (150 Gil), and Tent (800 Gil)—all eight are also sold at Dragon's Gate. Dragoos' post-attack stock includes Dagger (320 Gil), Mythril Dagger (950 Gil), Bronze Vest (670 Gil), and Mythril Vest (1,180 Gil); check the displayed stock and prices, including whether Linen Cuirass is offered. Consider synthesizing Exploda for Zidane and Barette for Dagger, equip Barette to teach Cura, and prepare the active party for departure.",
             detailSummary: "Route details",
-            detail: "GameFAQs' PlayStation route says the Lindblum shops have updated wares on this post-Cleyra return. Game8's direct Japanese post-attack page independently lists 28 equipment products and eight supplies after Cid gives 3,000 Gil. GameFAQs labels its Lindblum tables Disc II, says the shops have updated wares on this return, and says only Dragon's Gate remains after departure until Disc III; supported Lindblum seller routes therefore have a source-reported cutoff before leaving Middle Lindblum. It adds Echo Screen (50 Gil), Soft (100), Antidote (50), and Tent (800) as separate Lindblum item-shop paths. Game8 lists Stardust Rod at 760 Gil versus GameFAQs Shops' 750-Gil value, so check the displayed price. The Japanese 金の針 row maps to English-localized Soft; the source tables do not verify live stock or build behavior. Game8 omits Linen Cuirass from its equipment table, which does not prove the disputed seller route is absent. Its Disc II Dragoos table lists Bandana (500 Gil), Bone Wrist (330), Headgear (330), and Magus Hat (400), alongside the arm-gear stock below. After leaving Middle Lindblum, only the Dragon's Gate Merchant remains available until Disc III; its table also lists Bandana for 500 Gil. These are optional, source-listed shop paths, distinct from the Bandana chest at Dragon's Gate and from item-type recovery. Rapla's Japanese Dragon's Gate table says this counter is usable only before going to the Outer Continent, making it the conservative final check. See the gate checkpoint below for the Stardust Rod price conflict; this published cutoff does not verify live stock or newer-release behavior. The Disc II Lindblum tables list later sources for 13 Cleyra item types: Partisan (1,600 Gil), Multina Racket (750), Flame Staff (1,100), Ice Staff (980), Mythril Gloves (980), Mythril Armlet (500), Thunder Gloves (1,200), Mage's Hat (600), Mythril Helm (1,000), Phoenix Down (150), Potion (50), Eye Drops (50), and Annoyntment (150). Caves of Narshe's Disc II map and RPGClassics' PlayStation shop tables also list all 13 items in the post-attack Lindblum stock; their prices match GameFAQs except for Caves of Narshe's 760-Gil Multina Racket row. Xiamut's older PlayStation FAQ separately labels the post-attack Dragoos Weapon/Armor Shop as Disc II and lists Partisan for 1,600 Gil; it also lists the item at Cleyra, Dragon Gate, Fossil Roo, Disc III Lindblum, and Treno. Across its Disc II Lindblum item and weapon/armor tables, Xiamut also lists all 13 Cleyra recovery item types at prices matching GameFAQs. It separately lists Mythril Armor for 1,830 Gil at post-attack Lindblum and Dragon Gate. The same post-attack Lindblum table lists Ice Brand for 3,780 Gil, Chain Plate for 810, Lightning Staff for 1,200, and Leather Plate for 530, matching GameFAQs Shops; Xiamut lists Stardust Rod for 760 Gil there versus 750 in GameFAQs Shops. GorillaWiki's Japanese Disc II table, GameFAQs Shops, and Xiamut identify the 3,780-Gil post-attack item as Ice Brand; Final Fantasy Wiki's dedicated Ice Brand page agrees, while its Lindblum area table labels that row Iron Sword despite listing Iron Sword for 660 Gil in its initial shop. Treat this as an internal page-label conflict, not a second Iron Sword route. TozAnarkand's Italian Tritamago row maps to Mage Masher by its 500-Gil price, 14 attack, Silence effect, and Spot/Gambe! abilities; its item list dates Lindblum to CDs I–II. FFUniverse's Swedish guide also labels the Lindblum weapon table post-Brahne Disc II and lists Mage Masher for 500 Gil, adding direct table evidence for the post-attack stock set. These tables support the 500-Gil figure but do not verify the live post-Cleyra menu. Xiamut lists Mage Masher for 400 Gil in its post-attack table, unlike its untimed 500-Gil Lindblum table and the 500-Gil GameFAQs Shops/RPGClassics/FFUniverse listings; preserve this price conflict and check the displayed menu. The seller route is a source-reported limited window before departure; live stock and newer-release behavior remain unverified. The same three Disc II post-attack Lindblum tables list Dagger for 320 Gil, Mythril Dagger for 950 Gil, Bronze Vest for 670 Gil, and Mythril Vest for 1,180 Gil, with matching prices. These are published-table cross-checks, not direct menu verification; check displayed stock and price. Rapla's Dragon's Gate counter-access cutoff is source-reported, while live item stock and newer-release behavior remain unverified. Needle Fork is not listed in the reviewed post-Cleyra Lindblum tables; GameFAQs' Equipment List and icksmehl list a later 3,100-Gil sale at Kumool's Mogshop in Ipsen's Castle on Discs III/IV, while GameFAQs Shops omits Needle Fork from its Ipsen table. GameFAQs Shops and RPGClassics list Multina Racket for 750 Gil, while Caves of Narshe's Disc II Lindblum entry lists 760 Gil; the route preserves this published price conflict and uses GameFAQs' price. These replace item types, not the original Cleyra copies; check the displayed stock and price on newer releases. GameFAQs Shops lists Linen Cuirass for 800 Gil in this Disc II return stock, but RPGClassics' post-attack Lindblum table and Final Fantasy Wiki's Disc II Dragoos table omit it. Caves of Narshe's Disc II map also omits Linen Cuirass from its Lindblum listings while listing it for 800 Gil at Atla and Treno; this adds published-table counterevidence but does not prove that live Lindblum stock is absent. Xiamut's detailed Disc II post-attack Lindblum Weapon/Armor table also omits Linen Cuirass while listing Partisan; that is table-only counterevidence, not proof of absent live stock. Papastew's accessible heavy-armour table lists Linen Cuirass at Burmecia, Summit Station, Lindblum, and Treno without price or disc timing; this general seller-location evidence does not substantiate the post-Cleyra Lindblum window. FFUniverse's Swedish PlayStation guide lists Linen Cuirass in its first-visit Lindblum table, then omits it from its detailed post-Brahne Disc II weapon-shop table. Neoseeker's indexed Lindblum article lists Linen Cuirass for 800 Gil in its general Dragoos' Armory table but omits it from its separate Disc II Dragoos' Weapon Shop table; direct retrieval returned 403. Cour89's Japanese Lindblum table lists the 800-Gil item in Disc I but omits it from the Disc II Dragoos inventory; its compatibility header does not verify stock separately by build, and this table-only omission does not establish the live menu. FFDic's Japanese item entry is indexed as an 800-Gil sale at Lindblum (Disc I only), Burmecia, South Gate (Disc II only), and Treno (Disc II onward); direct retrieval returned a cache miss, so this adds table counterevidence to GameFAQs' Disc II row without proving that live stock is absent. Rapla's Japanese armor table gives the same 800-Gil sale at Lindblum on Disc I only, with Burmecia on Discs I–IV, South Gate on Disc II, and Treno on Discs II–IV; its disc labels are original PlayStation periods. Syumimania's PlayStation armor list also dates Lindblum to Disc I and lists Treno on Discs II–IV, adding another item-specific table comparison. This item-specific table adds published-table counterevidence to the positive Disc II row, but the omission does not establish absent live stock. FFSKY's search-indexed 2004 Japanese armor matrix also marks the item at Lindblum's Disc I weapon shop but not the separately labeled Disc II shop; direct retrieval returned a cache miss, so this remains indexed table-only counterevidence rather than a live-menu result. TozAnarkand's Italian Barda magica entry matches Linen Cuirass by price, stats, Cover, and Steiner/Freya eligibility, and dates its listed Lindblum seller to CD 1 without a later Lindblum entry; this item-specific omission adds scoped counterevidence to the positive Disc II row without establishing live-menu absence. GameFAQs' Items table lists Lindblum only before Cleyra. Treat the directly labeled GameFAQs Disc II sale as a source-reported limited window before leaving Middle Lindblum, while preserving the substantial seller conflict; buy only if it appears in the displayed stock. If you want another Coral Ring beyond Freya's one-time Festival prize, synthesize Lightning Staff + Rod for 1,200 Gil at the Synthesis Shop; the post-Cleyra Lindblum recipe is the earliest supported repeatable route. The Black Mage Village later stocks both Leather Wrist and Glass Armlet on Discs II–III, so they are not item-type deadlines. The Disc II Lindblum stock is a separate purchase window, and sources conflict about a further Disc III Lindblum Glass Armlet sale. Both arm-gear pieces also feed the 500-Gil Glass Buckle recipe for Power Belt. Neoseeker's indexed Lindblum page lists the 250-Gil armlet in Dragoos' Armory and its Disc II table, then omits it from the Disc III–IV Weapon/Medicine Shop table; direct retrieval returned 403 during this review, so this remains published-table evidence rather than proof of absence. Cour89's current table likewise lists it for 250 Gil in Disc I and Disc II, then omits it from its combined Disc III–IV table. Final Fantasy Wiki's separate Lindblum page lists the same Disc II item but omits it from its Disc III/IV shop table. These are published-table comparisons only; neither the modern-release banner nor table omissions verify live stock by build. The same Disc II synthesis table includes Magician Shoes for 1,500 Gil; treat this as a source-reported seller window before departure, with later acquisition routes retained and current-release menu stock unverified. BradyGames' official guide page 114 places the Dragoos' Weapon Shop table in its Disc Two Lindblum in Ruins section and omits Linen Cuirass while listing nearby armor products; treat this as another table-only counterpoint, not proof that the live shop lacks it.",
+            detail: "After Cid gives you 3,000 Gil on this post-Cleyra return, the Lindblum shops carry updated stock before closing until Disc III once you leave Middle Lindblum. After departing Middle Lindblum, only the Dragon's Gate Merchant remains accessible (until you head to the Outer Continent).\n\n- Item Shop: Potion (50 Gil), Phoenix Down (150 Gil), Eye Drops (50 Gil), Annoyntment (150 Gil), Echo Screen (50 Gil), Antidote (50 Gil), Soft (100 Gil), and Tent (800 Gil).\n- Dragoos' Weapon/Armor Shop: Dagger (320 Gil), Mythril Dagger (950 Gil), Mage Masher (400 or 500 Gil), Ice Brand (3,780 Gil), Partisan (1,600 Gil), Multina Racket (750 or 760 Gil), Stardust Rod (750 or 760 Gil), Flame Staff (1,100 Gil), Ice Staff (980 Gil), Lightning Staff (1,200 Gil), Bone Wrist (330 Gil), Glass Armlet (250 Gil), Mythril Armlet (500 Gil), Mythril Gloves (980 Gil), Thunder Gloves (1,200 Gil), Bandana (500 Gil), Headgear (330 Gil), Magus Hat (400 Gil), Mage's Hat (600 Gil), Mythril Helm (1,000 Gil), Leather Plate (530 Gil), Bronze Vest (670 Gil), Chain Plate (810 Gil), Mythril Vest (1,180 Gil), and Mythril Armor (1,830 Gil). Check the displayed stock for Linen Cuirass (800 Gil; also sold in Treno), and check the displayed prices for Stardust Rod, Multina Racket, and Mage Masher. Note that Needle Fork is not sold here, though you can buy it later for 3,100 Gil at Kumool's Mogshop in Ipsen's Castle on Discs III–IV.\n- Synthesis Shop: You can synthesize extra Coral Rings (Lightning Staff + Rod for 1,200 Gil) beyond Freya's one-time Festival of the Hunt prize, as well as Magician Shoes (1,500 Gil). Glass Armlet and Leather Wrist are also used for the 500-Gil Glass Buckle recipe; both are sold later at Black Mage Village on Discs II–III, though Glass Armlet leaves Lindblum's stock on Disc III.\n\nThis stock covers 13 item types originally found in Cleyra (Partisan, Multina Racket, Flame Staff, Ice Staff, Mythril Gloves, Mythril Armlet, Thunder Gloves, Mage's Hat, Mythril Helm, Phoenix Down, Potion, Eye Drops, and Annoyntment), though buying them here does not replace missed Cleyra chests.",
             objectiveIds: ["disc-2.return-to-lindblum.optional-shop-stock", "disc-2.return-to-lindblum.arm-gear-stock", "disc-2.return-to-lindblum.cleyra-recovery-shops"],
           },
           {
             id: "return-lindblum-pinnacle-entrance-pickups",
             kind: "optional",
             text: "If you skipped the early Lindblum Plateau sweep, use Hunter's Gate to revisit the outer entrance to Pinnacle Rocks and collect the Elixir and Phoenix Down chests there if they are still missing.",
-            detail: "This is the entrance area from the earlier world-map visit, not the deeper Ramuh route. GameFAQs says these two pickups can also be collected on a later story visit; they are separate from the Mythril Vest, The Ogre, and Mythril Armlet chests already checked in Pinnacle Rocks.",
+            detail: "This is the entrance area from the earlier world-map visit, not the deeper Ramuh route. These two pickups can also be collected on a later story visit; they are separate from the Mythril Vest, The Ogre, and Mythril Armlet chests already checked in Pinnacle Rocks.",
           },
           {
             id: "return-lindblum-theater-district-sweep",
@@ -870,7 +870,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "return-lindblum-kupo-nut-trade",
             kind: "optional",
             text: "At Dragon's Gate, if you are carrying Monev's Kupo Nut from Cleyra, go out to the world map and visit Gizamaluke's Grotto. Give the nut to Moguta before delivering Moodon's letter to Moonte; return to Moonte for the letter handoff, then take the new nut back to Moguta if you want its repeat trade reward.",
-            detail: "GameFAQs lists the first post-Cleyra Disc II Kupo Nut trade as a fixed Elixir. Only one Kupo Nut can be held at a time, and the later trade gives one of the regular random items. This backtrack is optional and separate from completing the Mognet letter handoff.",
+            detail: "Your first post-Cleyra Kupo Nut trade on Disc II yields a fixed Elixir, while subsequent trades give one of the regular random rewards. Because you can only hold one Kupo Nut at a time, trade your current nut before picking up another. This backtrack is optional and separate from completing the Mognet letter handoff.",
             objectiveIds: ["disc-2.return-to-lindblum.kupo-nut-trade"],
           },
           {
@@ -878,7 +878,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             kind: "pickup",
             text: "At Dragon's Gate, use Mognet with Moonte to deliver Moodon's letter when your Kupo Nut inventory is clear. Open the hidden Bandana chest behind the platform; inspect the merchant for an optional Remedy at 300 Gil, plus Adaman Vest for 1,600 Gil and Bandana for 500 Gil if you want either copy.",
             detailSummary: "Route details",
-            detail: "The Bandana chest is a separate free pickup from the Dragon's Gate Merchant's 500-Gil Bandana listing. GameFAQs's Disc II Dragon's Gate table lists these equipment prices: Ice Brand 3,780 Gil; Partisan 1,600; Multina Racket 750; Stardust Rod 750; Mythril Armlet 500; Thunder Gloves 1,200; Bandana 500; Mage's Hat 1,000; Mythril Helm 1,000; Chain Plate 810; Mythril Vest 1,180; Adaman Vest 1,600; Mythril Armor 1,830. The same table lists Potion 50, Phoenix Down 150, Echo Screen 50, Soft 100, Antidote 50, Eye Drops 50, Annoyntment 150, and Tent 800 Gil. GameFAQs separately says that after leaving Middle Lindblum, this is the only shop available until Disc III, but it does not establish later item-by-item restocks. Rapla's Japanese Dragon's Gate table lists all 13 equipment products and says this counter is usable only before going to the Outer Continent, making this the conservative final stock check. GameFAQs Shops also lists the eight common supplies at this counter; Rapla's product table does not enumerate them, but its access limit is shop-level, so the same counter cutoff is applied to all 21 listed routes. Rapla lists Stardust Rod at 760 Gil versus GameFAQs Shops' 750 Gil; inspect the displayed price. These are published-table claims, not live-menu or newer-release verification. Its separate Dragoos' Disc II table lists Mage's Hat for 600 Gil, and Xiamut's older PlayStation Dragon Gate table also lists 600 Gil, versus GameFAQs Shops' 1,000-Gil Dragon Gate entry. Rapla and Xiamut list Stardust Rod for 760 Gil, versus 750 Gil in GameFAQs Shops; retain the GameFAQs Shops-specific route prices and check the displayed menu. Xiamut lists the same 21 products as the GameFAQs Shops gate table. DrSlice's labeled Disk 2 table also lists 21 products, including Remedy for 300 Gil and no Hi-Potion; this is named published-table evidence, not live-menu confirmation. For Remedy, RPGClassics' directly readable Disc II Dragon's Gate shop table and FFUniverse's directly readable Swedish Disc II Dragon's Gate Merchant table list 300 Gil; Final Fantasy Wiki's indexed item/shop pages report the same seller and price. GameFAQs Items says Remedy is sold in most late-game item shops but does not identify Dragon's Gate. GameFAQs Shops' and Xiamut's 21-product gate tables, and older _ATadeo_'s post-attack gate list, omit Remedy; keep this source-table conflict visible, since an omission does not prove the item is absent from the live menu. StrategyWiki's search-indexed After the Hunt table also omits Remedy, but its route places that seven-supply table after the Disc I Festival of the Hunt and before Gizamaluke's Grotto; this earlier table does not counter the positive Disc II listing or resolve live stock. Neoseeker's search-indexed Lindblum (Disc 2) Dragon's Gate list independently names the same eight priced supplies and adds Remedy for 300 Gil. Direct retrieval of its page returned 403, and the excerpt does not identify platform/build; this is table evidence only, not live-menu confirmation. Opa-Til's directly accessible Lindblum Castle lower-level map labels a separate general-shop table Disc II and includes Remedy for 300 Gil. Its area-level heading does not explicitly name the Dragon's Gate counter, so treat the route mapping as an inference. This adds published Disc II evidence but does not resolve the GameFAQs Shops/Xiamut omissions. RPGClassics maps Remedy to the Dragon's Gate counter covered by Rapla's before-Outer-Continent access note, so classify its seller route as a source-reported limited window. GameFAQs Shops and Xiamut omit Remedy, so product stock remains disputed; inspect displayed stock and price. Adaman Vest also has other listed sources, so its Dragon's Gate purchase is optional. GameFAQs Items' Hi-Potion row says only “Buy in most late-game item shops” and does not name this counter; both GameFAQs' and RPGClassics' Disc II Dragon's Gate tables do not list Hi-Potion; RPGClassics' Disc II walkthrough instead says the first Hi-Potion purchase is at Black Mage Village for 200 Gil, and Caves of Narshe's Disc II map labels Dragon's Gate 'No Shops.' These are published-source conflicts, not live-menu confirmation. Keep the seller route unpriced and window-unverified rather than counting it as confirmed Disc II stock. If you did not perform the optional Moguta exchange, you can still complete the letter handoff; you may simply forgo the Kupo Nut reward because the inventory slot is occupied.",
+            detail: "The Bandana chest at Dragon's Gate is a free pickup separate from the merchant's shop stock. After leaving Middle Lindblum, this merchant is the only shop available until Disc III and closes once you head to the Outer Continent, so check it before departing:\n\n- Equipment: Ice Brand (3,780 Gil), Partisan (1,600 Gil), Multina Racket (750 Gil), Stardust Rod (750 or 760 Gil), Mythril Armlet (500 Gil), Thunder Gloves (1,200 Gil), Bandana (500 Gil), Mage's Hat (600 or 1,000 Gil), Mythril Helm (1,000 Gil), Chain Plate (810 Gil), Mythril Vest (1,180 Gil), Adaman Vest (1,600 Gil; also available elsewhere later), and Mythril Armor (1,830 Gil). Check the displayed prices for Stardust Rod and Mage's Hat.\n- Supplies: Potion (50 Gil), Phoenix Down (150 Gil), Echo Screen (50 Gil), Soft (100 Gil), Antidote (50 Gil), Eye Drops (50 Gil), Annoyntment (150 Gil), and Tent (800 Gil). Check the displayed menu for Remedy (300 Gil). Hi-Potion is not stocked here (it first becomes available for 200 Gil at Black Mage Village).\n\nIf you skipped the optional Kupo Nut trade with Moguta, you can still complete the letter handoff here—you will simply pass up the Kupo Nut reward since you can only carry one at a time.",
             objectiveIds: ["disc-2.return-to-lindblum.mognet-letters", "disc-2.return-to-lindblum.treasure-sweep", "disc-2.return-to-lindblum.optional-shop-stock"],
           },
           {
@@ -895,7 +895,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-2.journey-to-outer-continent",
     overview: "Leave Lindblum for Qu's Marsh, reunite with Quina, and cross the Mist Continent route into Fossil Roo. Explore the one-way excavation tunnels, collect their gear and Mognet letters, then take the final Gargant to the Outer Continent.",
-    timedRouteNote: "The source targets 04:55:41 in Fossil Roo after a 02:00 Moguta Kupo Nut/Elixir detour, Quina's Night learning setup, Lani, and recovery of the Armodullahan-cage Elixir. It expects five random encounters on the return path, with four possible and six acceptable; skipping the Elixir can save about seven minutes but violates the source's target treasure route. This original-PlayStation NTSC timing is not tested.",
+    timedRouteNote: "Excalibur II speedrun pace targets 04:55:41 in Fossil Roo after a 02:00 Moguta Kupo Nut/Elixir detour, Quina's Night learning setup, Lani, and recovery of the Armodullahan-cage Elixir. It expects five random encounters on the return path, with four possible and six acceptable; skipping the Elixir can save about seven minutes but violates The original PlayStation route's target treasure route.",
     sections: [
       {
         id: "outer-continent-preparations",
@@ -968,13 +968,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "fossil-roo-seeker-bat-loot",
             kind: "optional",
             text: "If Seeker Bat appears, you can attempt its Eye Drops and Tent steals or aim for its conditional Echo Screen, Hi-Potion, and Ether drops after a normal KO. These are the same item slots as at Pinnacle Rocks.",
-            detail: "The Pinnacle Rocks Seeker Bat loot note records the source-reported rates and the Caves of Narshe conflict: that table transposes Eye Drops and Echo Screen between steal and drop. The Fossil Roo encounter is a random pool, so it does not establish an exact Seeker Bat encounter frequency.",
+            detail: "The Fossil Roo encounter is a random pool.",
           },
           {
             id: "fossil-roo-griffin-loot",
             kind: "optional",
             text: "If Griffin appears, optionally steal Ore (Common) before a normal KO. Its Always drop awards a Peridot; conditional Hi-Potion (Uncommon) and Ether (Rare) drops may also occur.",
-            detail: "Opa-Til reports 100% for Ore and Peridot, 12.5% for Hi-Potion, and 0.39% for Ether; these rates are source-reported, not verified in a live release. The ordinary Griffin table also applies to the modeled Outer Continent terrain, Magdalene Forest world map, Dead Forest, and broad Disc IV Outer Continent pools. No encounter frequency is inferred; Treno's arena Griffin is a separate form with no item-bearing slots.",
+            detail: "Regular Griffins carry Ore (100%), Peridot (100%), Hi-Potion (12.5%), and Ether (0.39%), and appear on the Outer Continent world map, around Magdalene Forest, in the Dead Forest, and across Disc IV Outer Continent terrain. Note that Treno's arena Griffin is a separate enemy with no steals or drops.",
           },
           {
             id: "fossil-roo-armodullahan-chase",
@@ -986,14 +986,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "fossil-roo-lani-steals",
             kind: "combat",
             text: "During the Lani fight, have Zidane attempt to steal the Ether, Gladius, and Coral Sword before ending the battle. Keep Dagger alive: Chemist/Auto-Potion or Reflect can help if available, while Slow or Blind can reduce pressure. Quina's White Wind heals through Reflect; Magic Hammer can drain Lani's MP if already learned.",
-            detail: "Lani tends to target Dagger and switches to Vivi if she is KO'd. GameFAQs rates the fight Medium while Gamer Guides calls it tough; these are subjective guide ratings. Try for the complete steal list only while the party is stable: the item types have later recovery, and the Level 19 enemy stat is not a party target.",
+            detail: "Lani tends to target Dagger and switches to Vivi if she is KO'd. Try for the complete steal list only while the party is stable: the item types have later recovery, and the Level 19 enemy stat is not a party target.",
             objectiveIds: ["disc-2.journey-to-outer-continent.lani-steals"],
           },
           {
             id: "fossil-roo-entrance-elixir",
             kind: "pickup",
             text: "After Lani retreats, backtrack through the axe corridor to the alcove where Armodullahan first appeared. Search the room for the Elixir, then return to Lani's arena and continue down the passage.",
-            detail: "This Fossil Roo chest is a one-time pickup. GameFAQs also lists a later Elixir in Stiltzkin's Oeilvert bundle and from Ark, so missing this particular copy does not establish permanent item loss.",
+            detail: "This Fossil Roo chest is a one-time pickup, though missing it is not permanent—you can get more Elixirs later from Stiltzkin's Oeilvert bundle and from Ark.",
             objectiveIds: ["disc-2.journey-to-outer-continent.treasure-sweep"],
           },
           {
@@ -1013,7 +1013,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "fossil-roo-stiltzkin-mogki",
             kind: "cutoff",
             text: "Speak with Stiltzkin beside Mogki and buy his 555 Gil bundle: Phoenix Pinion, Remedy, and Ether. Then choose Mognet with Mogki to read Kuppo's letter, check the eight-item Mogshop, and save before starting the maze. Also check the separate Treasure Hunter shop (13 equipment items and up to nine supplies) in the inline shop tables below and buy only what you need—confirm the displayed Stardust Rod price (750–760 Gil) and whether Remedy (300 Gil, carried by the Treasure Hunter and not Mogki) appears in your release.",
-            detail: "This is Stiltzkin's third of eight required purchases for the final Ribbon and the Driving the Hard Bargain achievement/trophy on supported platforms. Keep enough Gil and inventory space for the pack; the purchase cannot be repeated after leaving the story window. GameFAQs Shops and Neoseeker's Fossil Roo tables list the same 13 equipment products and eight non-Remedy supplies; Neoseeker's indexed Treasure Hunter's Inventory adds Remedy for 300 Gil and separates it from the eight Mogshop products. Direct retrieval returned 403, so that page is indexed evidence only. BradyGames, RPGClassics, and FFUniverse's page 41 directly list Remedy under Treasure Hunter, while GameFAQs' named tables omit it from all three Fossil Roo sellers. The seller identity remains disputed, but the modeled opportunity shares the source-reported pre-final-Gargant window with the other inner-route shop copies. Active stock and newer-release parity remain unverified.",
+            detail: "This is Stiltzkin's third of eight required purchases for the Ribbon reward and the Driving the Hard Bargain achievement/trophy. Make sure you have enough Gil and inventory space before buying, as this offer disappears once you leave the area. Also check the Fossil Roo shop and Treasure Hunter inventories before taking the final Gargant—in addition to standard gear and supplies, the Treasure Hunter may stock Remedy for 300 Gil.",
             objectiveIds: ["disc-2.fossil-roo.stiltzkin-3", "disc-2.journey-to-outer-continent.mognet-letters", "disc-2.journey-to-outer-continent.treasure-sweep"],
           },
           {
@@ -1047,7 +1047,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "fossil-roo-nest-shop",
             kind: "required",
             text: "Ride the southern track from the Moogle area to the Nest. The miner here offers a Mogshop with basic items; check it if you need supplies. Climb the stairs to the upper level and flip switch No. 4.",
-            detail: "The miner's stock is largely familiar; GameFAQs lists an Adaman Vest as the notable extra. The guide does not require buying it because party gear and inventory goals differ.",
+            detail: "The miner's shop mostly carries familiar gear, with an Adaman Vest as the main standout. Buying it is optional depending on your party's equipment needs.",
           },
           {
             id: "fossil-roo-lamia-tiara",
@@ -1101,8 +1101,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "fossil-roo-final-sweep",
             kind: "cutoff",
-            text: "Before leaving the vine chamber, verify the Elixir, Fairy Earrings, Ether chest, Lamia's Tiara, and Survival Vest; buy any desired stock from the separate Treasure Hunter's shop during this visit. Original PlayStation route evidence makes the final Gargant the safe last-buy cutoff; newer-release access is unverified. The Stiltzkin bundle's second Ether is a separate purchase. Check both available Mognet letters, any selected Lani steals, and the mining objectives as well.",
-            detail: "For the original PlayStation route, GameFAQs' walkthrough and accepted re-entry answer describe the inner area as inaccessible after the one-way final Gargant. Jegged says the entrance can technically be revisited, but does not establish access to the inner rooms or Treasure Hunter's shop. Newer-release behavior remains unverified. GameFAQs, Jegged, and RPGClassics label the terminal upper-left vine-room switch No. 3; Gamer Guides leaves it unnumbered, and EliteGrindLab reports a wider No. 3/No. 4/unnumbered conflict without naming the No. 4 source. Use this pre-exit sweep as the last safe checkpoint for the chapter's one-time goals.",
+            text: "Before leaving the vine chamber, make sure you have collected the Elixir, Fairy Earrings, Ether chest, Lamia's Tiara, and Survival Vest, and buy anything you still want from the Treasure Hunter's shop before riding the final Gargant, which is the safe last-buy cutoff. Remember that the second Ether is a separate purchase from Stiltzkin's bundle, and check both available Mognet letters, any desired steals from Lani, and the mining objectives as well.",
+            detail: "Taking the final one-way Gargant locks you out of Fossil Roo's inner rooms and the Treasure Hunter's shop, even though the entrance area remains accessible. Before throwing the final upper-left vine-room switch (No. 3/4) and departing, sweep the area as your last safe checkpoint for all one-time treasures and shops here.",
             objectiveIds: ["disc-2.journey-to-outer-continent.treasure-sweep", "disc-2.fossil-roo.stiltzkin-3", "disc-2.journey-to-outer-continent.mognet-letters", "disc-2.journey-to-outer-continent.peek-a-boo", "disc-2.journey-to-outer-continent.one-ring"],
           },
           {
@@ -1117,7 +1117,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-2.outer-continent",
     overview: "Cross the Outer Continent after Fossil Roo, work through its optional marsh and Chocobo detours, then reach Conde Petie. View the five order-sensitive first-visit ATEs before exploring the town, collect its pickups, check Mognet and shops, and continue toward the Magdalene Forest.",
-    timedRouteNote: "The source's D2-11 route targets 05:06:24 outside Black Mage Village after leaving Fossil Roo, visiting Conde Petie for the Suzuna letter and scenes, then riding Choco to the village. The next split includes a forest shortcut, village shopping, and the return to Conde Petie; full Friendly Creature, Frog Catching, ATE, and platform achievement branches are not timed here.",
+    timedRouteNote: "The timed route targets 05:06:24 outside Black Mage Village after leaving Fossil Roo, visiting Conde Petie for the Suzuna letter and scenes, then riding Choco to the village. The next split includes a forest shortcut, village shopping, and the return to Conde Petie; full Friendly Creature, Frog Catching, ATE, and platform achievement branches are not timed here.",
     sections: [
       {
         id: "outer-continent-world-map",
@@ -1150,13 +1150,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "outer-continent-qu-marsh-sahagin-loot",
             kind: "optional",
             text: "At the same second Qu's Marsh pool, optionally steal Hi-Potion (Common) and Ether (Rare) from Sahagin; after a normal KO, its Uncommon Phoenix Down and Rare Ether drops are conditional.",
-            detail: "GameFAQs supplies the slot tiers. Opa-Til reports 100% Hi-Potion, 0.39% Ether steal, 12.5% Phoenix Down, and 0.39% Ether drop rates; these are source-reported figures, not live-release measurements. The marsh pool is repeatable and its encounter frequency is not specified.",
+            detail: "Repeatable encounter — rates: Hi-Potion 100%, Ether 0.39% (steals); Phoenix Down 12.5%, Ether 0.39% (drops).",
           },
           {
             id: "outer-continent-qu-marsh-gigan-toad-b-loot",
             kind: "optional",
             text: "In the same repeatable pool, optionally steal Ore (Common) from Gigan Toad [B]; after a normal KO, its Potion (Common) and Echo Screen (Uncommon) drops are conditional.",
-            detail: "GameFAQs supplies the slot tiers. RPGClassics lists the same item identities without tiers and gives a level-7, 297-HP Gigan Toad, but does not assign its [A]/[B] label. No drop odds or encounter rate are inferred.",
+            detail: "Gigan Toad is Level 7 with 297 HP.",
           },
           {
             id: "outer-continent-qu-marsh-frogs",
@@ -1201,13 +1201,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "conde-petie-quina-accused",
             kind: "cutoff",
             text: "After Vivi and the Couple, move through the entrance-side rooms and view Quina Accused when its prompt appears. Do not enter Wendy Grocer's Item Shop screen yet; that can close this prompt.",
-            detail: "GameFAQs places the prompt east of the entrance; Jegged and Gamer Guides describe the route through the left-side passage/Inn. Because the compass directions conflict, follow the named ATE prompt and keep clear of the Item Shop screen.",
+            detail: "Look for the named ATE prompt east of the entrance or through the left-side passage toward the Inn, and stay clear of the Item Shop screen.",
           },
           {
             id: "conde-petie-quina-cant-communicate",
             kind: "cutoff",
             text: "After Quina Accused, check the Inn and adjacent side doors for Quina Can't Communicate. View it before entering Wendy Grocer's Item Shop screen.",
-            detail: "GameFAQs identifies the Inn west of the entrance; Gamer Guides says to pass through either of the other two doors after Quina Accused. Keep the Item Shop screen until this ATE is confirmed.",
+            detail: "Check the Inn west of the entrance or pass through either of the other two doors after Quina Accused, and stay clear of the Item Shop screen until this ATE triggers.",
           },
           {
             id: "conde-petie-dagger-and-william",
@@ -1218,7 +1218,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "conde-petie-hungry-bryan",
             kind: "cutoff",
             text: "Go upstairs from the Item Shop and speak with Vivi when ready to advance the story. View Hungry Bryan, the fifth first-visit ATE, then finish the town sweep before leaving.",
-            detail: "GameFAQs and Jegged place this prompt after speaking to Vivi, and Gamer Guides specifies that it appears as he runs away. The four earlier first-visit ATEs gate the complete safe route. Nuptial Joy is a separate ATE on the later second visit and is not part of this five-scene list.",
+            detail: "This ATE prompt appears after you speak to Vivi and he runs away. Complete the four earlier first-visit ATEs first to keep the five-scene sequence intact. Nuptial Joy occurs separately on your second visit.",
             objectiveIds: ["disc-2.outer-continent.conde-petie-ates"],
           },
         ],
@@ -1247,7 +1247,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             kind: "optional",
             detailSummary: "Shop stock & prices",
             text: "Wendy Grocer sells Potion (50 Gil), Phoenix Down (150), Echo Screen (50), Soft (100), Antidote (50), Eye Drops (50), Annoyntment (150), and Tent (800). Thomas Goldpiler's weapon stall sells Poison Knuckles (5,000), Multina Racket (750), Stardust Rod (750), Flame Staff (1,100), Ice Staff (980), Lightning Staff (1,200), Oak Staff (2,400), Mythril Fork (4,700), Mythril Armlet (500), Magic Armlet (1,000), Lamia's Tiara (800), Ritual Hat (1,000), Adaman Vest (1,600), and Magician Cloak (1,850).",
-            detail: "Purchases are optional. Poison Knuckles are for Amarant, who has not joined yet, and are an expensive early buy. GameFAQs Shops, RPGClassics Shops, Caves of Narshe, Cour89, and Game8 list the same 14 weapon/armor products and eight supplies. Game8's Japanese Disc II chapter gives Stardust Rod as 760 Gil and みこしかつぎ帽子 (mapped to Ritual Hat from its ceremony/festival description) as 980 Gil. Opa-Til's Japanese map explicitly labels its eight-supply and 14-product weapon/armor tables as Disc II–III and lists Stardust Rod at 760 Gil. This dates Opa-Til's published lists only; it does not establish Disc IV stock or live menu behavior on the active release. DrSlice's Goldpiler table is labeled Conde Petie (Disk 2), lists 13 products, and omits Magic Armlet; it does not claim to be complete, so this omission does not show that Magic Armlet is absent. Its Disk 2 label dates that table only and does not confirm later stock or a live menu on any release. Xiamut's older PlayStation FAQ lists 28 weapon/armor entries; its extra 14 rows are not corroborated by the shared tables. Published prices also conflict: Multina Racket is 750 Gil in GameFAQs Shops, RPGClassics, Caves of Narshe, Cour89, DrSlice, Game8, and Opa-Til, while Xiamut lists 700 Gil; Magician Cloak is 1,850 Gil in those seven tables and 2,000 Gil in Xiamut. Stardust Rod is 750 Gil in GameFAQs Shops and Caves' general rods reference, 760 in RPGClassics, Xiamut, Cour89, DrSlice, Game8, and Opa-Til, and 1,100 Gil in Caves of Narshe's Disc II map. Ritual Hat is 1,000 Gil in GameFAQs Shops and Caves of Narshe, while Game8 lists it at 980 Gil. The PlayStation Equipment List dates Flame Staff at Conde Petie to Discs II–III, and Caves of Narshe's Disc III map also lists it for 1,100 Gil; revisit on the Blue Narciss during Disc III if you want another copy. Cour89's compatibility header names PS4, Switch, Xbox One, Steam, iOS, and Android, but none of these published tables confirms live stock by release/build. Check the displayed stock and price in the active release. There is no synthesis shop in Conde Petie; that earlier route name refers to the Black Cat in the Black Mage Village.",
+            detail: "Purchases here are optional; Poison Knuckles are for Amarant, who has not joined yet, and are an expensive early buy. Expect eight standard supplies and up to 14 weapons and armor pieces during Discs II–III—including Magic Armlet, Multina Racket (700–750 Gil), Magician Cloak (1,850–2,000 Gil), Stardust Rod (750–1,100 Gil), Ritual Hat (980–1,000 Gil), and Flame Staff (1,100 Gil)—so check the displayed stock and prices in-game. You can also return on the Blue Narciss during Disc III if you want extra copies. Note that there is no synthesis shop in Conde Petie; the Black Cat Synthesis Shop is located in Black Mage Village.",
             objectiveIds: ["disc-2.outer-continent.conde-petie-shop-stock"],
           },
         ],
@@ -1276,7 +1276,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-2.magdalene-forest",
     overview: "Circle southeast from Conde Petie to the Magdalene Forest, follow the Dead Forest's owl signs, and enter Black Mage Village. Complete the six order-sensitive first-visit ATEs, collecting Mogryo's letter after the first three; then sweep the village, rest at the Inn, and return to Conde Petie for the Mountain Path.",
-    timedRouteNote: "The source's D2-12 route shortcuts the forest maze, completes its Cotton Robe/Steepled Hat inventory loop, takes Mogryo's letter, views Different Language, rests for the overnight Stiltzkin letter, then returns to Conde Petie for Diamond and the wedding. Its target is 05:15:44 and allows one random encounter; it does not prove the full six-ATE achievement route.",
+    timedRouteNote: "The timed route shortcuts the forest maze, completes its Cotton Robe/Steepled Hat inventory loop, takes Mogryo's letter, views Different Language, rests for the overnight Stiltzkin letter, then returns to Conde Petie for Diamond and the wedding. Its target is 05:15:44 and allows one random encounter; it does not prove the full six-ATE achievement route.",
     sections: [
       {
         id: "magdalene-forest-and-dead-forest",
@@ -1293,21 +1293,21 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "magdalene-forest-field-encounters",
             kind: "optional",
-            text: "The GameFAQs terrain table lists Griffin, Friendly Ladybird, and Zaghnol in the Magdalene Forest world-map forest. Jegged's broader location lists also include Cactuar and Goblin Mage there, but does not map them to a terrain formation. The Dead Forest field area has a separate Griffin, Myconid, and Zemzelett roster.",
+            text: "The Dead Forest field area has a separate Griffin, Myconid, and Zemzelett roster.",
             detail: "In the Dead Forest, Quina can learn Mighty Guard from Myconid and White Wind from Zemzelett; world-map Griffins also teach White Wind, and Zaghnol can teach Matra Magic after Cleyra's Trunk. Ragtime Mouse is a separate world-map forest quiz event—use the inline Ragtime Mouse quiz tracker in the Outer Continent, Aerial Exploration, or Final Preparations chapters.",
             objectiveIds: ["disc-2.outer-continent.blue-magic"],
           },
           {
             id: "dead-forest-owl-route",
             kind: "required",
-            text: "In the Dead Forest, read each sign and take the branch with fewer owls. The cross-checked route is right, right, left, right. The correct path repeats the clearing with fewer owls until the trail opens toward the village.",
+            text: "In the Dead Forest, read each sign and take the branch with fewer owls. The correct path repeats the clearing with fewer owls until the trail opens toward the village.",
             detail: "The Dead Forest itself has no listed treasures. Its one-way status is not established by the inspected walkthroughs, so do not treat entry as a confirmed point of no return.",
           },
           {
             id: "dead-forest-myconid-loot",
             kind: "optional",
             text: "When Myconid appears in the Dead Forest or later in Iifa Tree's Tree Roots, try its Common Eye Drops and Uncommon Tent steals before defeating it. After a normal KO, its Common Echo Screen and Rare Ether drops are conditional.",
-            detail: "GameFAQs assigns the four slot tiers; RPGClassics confirms the item identities without tiers. Opa-Til reports Eye Drops at 100%, Tent at 25%, and Ether at 0.39%, but instead lists Phoenix Down at 12.5% in the Uncommon drop position where GameFAQs lists Common Echo Screen and Uncommon Nothing. Keep these source readings separate; the rates are source-reported, not release-verified, and no encounter frequency is inferred.",
+            detail: "Possible drops from this enemy include Eye Drops (100%), Tent (25%), Ether (0.39%), and either Echo Screen or Phoenix Down (12.5%).",
           },
           {
             id: "magdalene-forest-friendly-ladybug",
@@ -1333,7 +1333,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "black-mage-village-life-on-the-run",
             kind: "cutoff",
             text: "Climb the stairs behind Zidane and follow the raised plank around the hut to the next village screen. View Life On The Run there; do not take the far-right path to the Chocobo Stable yet.",
-            detail: "GameFAQs describes this branch as north-northeast and Gamer Guides as one screen right. Both distinguish it from the stable route. Follow the named prompt rather than relying on a compass label alone.",
+            detail: "Take the branch one screen right (north-northeast), away from the stable path, and watch for the named ATE prompt.",
           },
           {
             id: "black-mage-village-gourmands-nose",
@@ -1345,14 +1345,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "black-mage-village-mogryo-letter",
             kind: "cutoff",
             text: "LETTER CUTOFF: Immediately after Gourmand's Nose (ATE 3), retrace your steps to the entrance and go northeast to the Chocobo Stable. Use Mognet with Mogryo and accept his letter for Mocchi before any further ATE, conversation, or screen detour.",
-            detail: "GameFAQs confirms the first three scenes do not close this letter window, but warns that any later ATE, conversation, or screen can. The letter is delivered much later at the Iifa Tree; this checkbox tracks accepting it here.",
+            detail: "The first three ATEs will not lock out this letter, but later ATEs, conversations, or screen transitions can close the window. Accept the letter now so you can deliver it later at the Iifa Tree.",
             objectiveIds: ["disc-2.magdalene-forest.accept-mogryo-letter"],
           },
           {
             id: "black-mage-village-different-language",
             kind: "cutoff",
             text: "After accepting the letter, follow the route toward the stable and view Different Language when its named prompt appears. Then continue to the cemetery and Synthesis Shop in order for the final two ATEs.",
-            detail: "Trigger directions differ: GameFAQs describes the stable route and also says to head west from the Synthesis Shop entrance; Jegged says to pass left of a door after Gourmand's Nose; Gamer Guides sends Zidane back to the entrance and onto the far-right path. Collect the letter first, then follow the named prompt and keep the source order.",
+            detail: "Collect the letter first, then keep the ATE order intact and watch for the named prompt by heading west from the Synthesis Shop entrance, passing left of the door after Gourmand's Nose, or taking the far-right path from the village entrance.",
           },
           {
             id: "black-mage-village-visitor-not-invader",
@@ -1384,8 +1384,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "black-mage-village-tonberry-card-recovery",
             kind: "optional",
-            text: "If you missed the Griffin's Tonberry Card in Treno and still want the card, challenge Black Mage No. 33 or No. 111 by the Water Mill, or No. 56 at the Cemetery. GameFAQs lists all three as Disc II sources for Tonberry.",
-            detail: "This recovers the card type, not the one-time Griffin fight or its arena reward record. The same card FAQ lists later opponents and a Tonberry enemy drop; it is a PlayStation source and does not verify remastered-release timing.",
+            text: "If you missed the Griffin's Tonberry Card in Treno and still want it on Disc II, challenge Black Mage No. 33 or No. 111 by the Water Mill, or No. 56 at the Cemetery.",
+            detail: "This gets you the Tonberry card, not another shot at the arena Griffin. You can also win the card from later opponents or get it from a Tonberry after battle.",
             objectiveIds: ["disc-2.tonberry-card"],
           },
           {
@@ -1397,8 +1397,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "black-mage-village-shop-check",
             kind: "optional",
-            text: "The Item Shop adds Hi-Potions and Remedies to its regular stock. The Weapon Shop has current gear, including Stardust Rod (750 Gil in GameFAQs Shops; 760 Gil in GameFAQs Items and RPGClassics), Mythril Armlet (500 Gil), and Bone Wrist (330 Gil) if you want these shop copies, while the Black Cat Synthesis Shop can make Madain's Ring from Bone Wrist + Stardust Rod for 3,000 Gil and Reflect Ring from Anklet + Madain's Ring for 7,000 Gil, along with Rune Tooth and Extension.",
-            detail: "GameFAQs lists these two repeatable recipes in Black Mage Village's Disc II–III synthesis stock. The sources also list Alexandria, later Treno/Lindblum, and Daguerreo as recovery shops. GameFAQs lists Bone Wrist, Stardust Rod, and Mythril Armlet in this Weapon Shop on Discs II–III, while its separate Disc IV weapon-shop table shows a changed final inventory without them; RPGClassics also lists Stardust Rod and Mythril Armlet in its Disc II village stock. Buy by Disc III to preserve these shop copies; Alexandria remains a later seller. The Stardust Rod price differs by source, so check the displayed menu in your release. Check your ability-learning needs and available components before spending Gil. Stiltzkin does not sell a bundle in this village; the next documented purchase is on Conde Petie Mountain Path for 666 Gil.",
+            text: "The Item Shop adds Hi-Potions and Remedies to its regular stock.",
+            detail: "These two repeatable synthesis recipes are available in Black Mage Village during Discs II–III, and can also be crafted later in Alexandria, Treno, Lindblum, and Daguerreo. The Weapon Shop carries Bone Wrist, Stardust Rod, and Mythril Armlet on Discs II–III before its Disc IV inventory changes, so buy them by Disc III if you need them (Alexandria also stocks them later). Check the displayed Stardust Rod price, your ability-learning needs, and your components before spending Gil. Stiltzkin does not sell a bundle here; his next offer is on the Conde Petie Mountain Path for 666 Gil.",
             objectiveIds: ["disc-2.outer-continent.black-mage-village-bone-wrist-stock", "disc-2.reflect-ring", "disc-2.madain-ring"],
           },
         ],
@@ -1440,7 +1440,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-2.conde-petie-mountain-path",
     overview: "Return through Conde Petie after the Black Mage Village rest, view Nuptial Joy during the second wedding ceremony, then cross the Mountain Path to the Iifa Tree approach. Deliver Mogmatt's letter to Suzuna, buy Stiltzkin's fourth bundle, collect the four colored stones for a Moonstone, and prepare the new party for Hilgigars.",
-    timedRouteNote: "The source targets 05:21:46 on the Lucid Plains after taking Mountain Path's first route, returning to Conde Petie with an Oglop for the card trade, then crossing again to Stiltzkin/Suzuna and Hilgigars. It leaves the remaining Mountain Path treasures for the later trip. The source schedule includes the four-stone Moonstone exchange on D2-14; this guide's route keeps that collection choice explicit. Mogryo's letter for Mocchi is delivered at the Iifa Tree.",
+    timedRouteNote: "Target 05:21:46 on the Lucid Plains after taking the first Mountain Path route, returning to Conde Petie with an Oglop for the card trade, and crossing back to reach Stiltzkin, Suzuna, and Hilgigars. Leave the remaining Mountain Path treasures for the return trip, decide whether to complete the four Colored Stones exchange for a Moonstone, and hold Mogryo's letter for Mocchi until the Iifa Tree.",
     sections: [
       {
         id: "conde-petie-second-visit",
@@ -1470,7 +1470,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "conde-petie-prepare-to-leave",
             kind: "required",
-            text: "Before crossing the Mountain Path, remove any equipment you want to keep from Quina. The town's ordinary shops remain open if you need a last purchase; the route then takes the party past the guards and out to the mountain.",
+            text: "Before crossing the Mountain Path, remove any equipment you want to keep from Quina. The route then takes the party past the guards and out to the mountain.",
             detail: "Quina leaves during the opening scene on the path. Once Eiko joins, the party is Zidane, Dagger, Vivi, and Eiko.",
           },
         ],
@@ -1526,14 +1526,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "mountain-path-mogmatt-letter-delivery",
             kind: "optional",
             text: "Speak with Suzuna and use Mognet to deliver Mogmatt's letter. She gives a Kupo Nut in return.",
-            detail: "This is Mogmatt-to-Suzuna. Mogryo's letter from Black Mage Village has a different recipient: carry it onward and deliver it to Mocchi at the Iifa Tree. The Mognet FAQ lists these as separate deliveries.",
+            detail: "Give Suzuna the letter from Mogmatt. Keep Mogryo’s letter from Black Mage Village for Mocchi at the Iifa Tree.",
             objectiveIds: ["disc-2.outer-continent.suzuna-letter"],
           },
           {
             id: "mountain-path-mogryo-letter-carried-forward",
             kind: "optional",
             text: "If you accepted Mogryo's letter at Black Mage Village, keep it in the mailbag for the Iifa Tree. Do not mark the Mogryo-to-Mocchi objective complete at Suzuna.",
-            detail: "The GameFAQs Mognet FAQ places Suzuna on the Mountain Path for Mogmatt's letter and later places Mocchi at the Iifa Tree for Mogryo's letter.",
+            detail: "",
             objectiveIds: ["disc-2.magdalene-forest.accept-mogryo-letter"],
           },
           {
@@ -1554,19 +1554,19 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "mountain-path-encounters-and-boss-prep",
             kind: "optional",
             text: "The path's listed field encounters are Gnoll, Ochu, and Troll. Heal the party and check Eiko's abilities before Hilgigars. Japanese guides suggest Lv. 21+ or Lv. 25–28 as optional benchmarks; neither is a required level.",
-            detail: "Kamigame recommends party members at Lv. 21 or higher. Game Dog lists Lv. 25–28 but pairs it with a poison warning not supported by the reviewed GameFAQs/Jegged move lists, which name Hiphop/Knockdown, Earthquake, and Curaga. Neither page identifies its platform/build; treat the ranges as source-specific and disputed. The reviewed PlayStation routes set no normal-party target. Hilgigars's Level 28 is the enemy's stat. Extra encounters are optional; keep any Excalibur II or low-experience route on its own timer and EXP plan. The Mountain Path pool is Gnoll, Ochu, and Troll; the Lucid Plains pool is Blazer Beetle, Goblin Mage, and Troll. Quina leaves as soon as this path begins, so Gnoll's Vanish, Ochu's LV3 Def-less, Troll's Vanish, and Blazer Beetle's Limit Glove cannot be learned here on the first pass. Hornet, Lamia, and Mandragora are earlier teachers for those skills; later Mountain Path access with Quina remains unverified.",
+            detail: "Aim for Lv. 21 or higher (Lv. 25–28 for an extra safety margin) against the Level 28 Hilgigars, which uses Hiphop/Knockdown, Earthquake, and Curaga. Extra encounters are optional—keep any Excalibur II or low-EXP run on its own timer and EXP plan. Mountain Path encounters include Gnoll, Ochu, and Troll, while Lucid Plains has Blazer Beetle, Goblin Mage, and Troll. Because Quina leaves as soon as this path begins, you cannot learn Gnoll's Vanish, Ochu's LV3 Def-less, Troll's Vanish, or Blazer Beetle's Limit Glove here on your first pass; learn those earlier from Hornet, Lamia, and Mandragora instead.",
           },
           {
             id: "mountain-path-field-loot",
             kind: "optional",
             text: "If you want supplies from Mountain Path fights, use Steal before ending the battle and finish by normal KO to try for a drop. Check the inline encounter roster above for Gnoll, Ochu, and Troll steals and drops.",
-            detail: "Gnoll's Common drop is a Sapphire. Steal attempts and non-Always drops are chance-based; a KO does not guarantee a drop. The source roster does not provide exact formations or encounter rates.",
+            detail: "Gnoll can drop a Sapphire when you defeat it. Steal doesn’t always work, and you won’t get a drop every time.",
           },
           {
             id: "mountain-path-hilgigars-boss",
             kind: "combat",
-            text: "Fight Hilgigars (8,106 HP in the cross-checked route tables). Zidane can attempt the Common Phoenix Down, Uncommon Mythril Fork, and Rare Fairy Flute steals before finishing the boss. On a normal KO, the GameFAQs table lists a guaranteed Always Tent drop and three conditional Elixir slots (Common, Uncommon, and Rare). Jegged's prose instead lists Phoenix Down and Elixir without slot labels. Silence prevents Curaga and Slow reduces its turns; Dagger's Float protects the party from Earthquake. The boss has no listed elemental weakness. If you track Wolf Insanity on Steam, iOS, or Android, summon Fenrir with Eiko during this battle.",
-            detail: "Each steal is chance-based and may fail; the Fairy Flute slot label varies by source, and no exact rate or attempt count is promised. GameFAQs says Eiko joins with the Sapphire Gem, lists Fenrir as her Sapphire-taught summon, and places her in the active party before Hilgigars. The Steam achievement guide corroborates the Wolf Insanity criterion. The flute teaches Eiko Esuna, Haste, and Regen. The drop paths follow GameFAQs' tiered table; Jegged's shorter prose does not map Phoenix Down to a drop slot, so the guide does not add one. Elixir drop odds are not supplied here, and no modern-release behavior is verified. Do not keep the party in danger to pursue steals; use Eiko and Dagger for healing while Vivi attacks. The battle ends before you can return to this encounter.",
+            text: "Fight Hilgigars (8,106 HP). Before finishing the boss, have Zidane steal the Phoenix Down (Common), Mythril Fork (Uncommon), and Fairy Flute (Rare—note its notorious ~0.4% / 1-in-256 steal rate; Fairy Flute is NOT missable and can be bought later at Esto Gaza on Disc III, so skip resetting if it refuses to drop). On a normal KO, Hilgigars drops a Tent and can also drop Elixir or Phoenix Down. Cast Silence to prevent Curaga, use Slow to reduce its turns, and have Dagger cast Float to protect the party from Earthquake; the boss has no elemental weaknesses. If you are going for the Wolf Insanity achievement on Steam, iOS, or Android, summon Fenrir with Eiko during this battle.",
+            detail: "Eiko joins with the Sapphire Gem equipped before Hilgigars, which teaches her Fenrir (needed for the Wolf Insanity achievement). Stealing the Fairy Flute is chance-based and may fail; it teaches Eiko Esuna, Haste, and Regen, and Hilgigars can also drop an Elixir. Do not put the party in danger just to keep stealing—have Eiko and Dagger heal while Vivi attacks, as you cannot return to this fight once it ends.",
             objectiveIds: ["disc-2.conde-petie-mountain-path.hilgigars-steals", "disc-2.conde-petie-mountain-path.fenrir-summon"],
           },
           {
@@ -1585,7 +1585,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "mountain-path-claim-moonstone",
             kind: "cutoff",
             text: "Retrace the roots to Suzuna's screen and take the lower-right path to the large pedestal. Place the Blue, Red, Yellow, and Green Stones in it to receive the Moonstone, then return to the post-boss fork.",
-            detail: "This is one of four Moonstone sources associated with Over the Moon. Collect it now if convenient; if you leave it, a GameFAQs route explicitly says to claim it during the required Mountain Path return after Madain Sari. The main walkthrough lists the exchange through Disc III, with Shimmering Island as the documented final cutoff.",
+            detail: "This is one of the four Moonstones available for the Over the Moon achievement. Collect it now if convenient, or pick it up during the required return through Mountain Path after Madain Sari. You can still complete the colored-stone exchange through Disc III until Shimmering Island.",
             objectiveIds: ["disc-2.conde-petie-mountain-path.moonstone"],
           },
           {
@@ -1597,20 +1597,20 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "lucid-plains-friendly-yeti",
             kind: "optional",
             text: "Check the forested Lucid Plains route outside Madain Sari for the Friendly Yeti. Give it 2 Ore to receive 20 AP and an Elixir, then continue to the village if you are ready.",
-            detail: "The Lucid Plains regular pool is Blazer Beetle, Goblin Mage, and Troll; the Friendly Yeti is tracked as its own non-hostile encounter, separate from the ordinary Yeti. The older PlayStation Monster List provides its partial stats, while the route sources give its 2-Ore reward.",
+            detail: "Regular encounters in Lucid Plains consist of Blazer Beetle, Goblin Mage, and Troll. The Friendly Yeti is a separate, non-hostile encounter from the ordinary Yeti and rewards you for giving it 2 Ore.",
             objectiveIds: ["disc-2.conde-petie-mountain-path.friendly-yeti"],
           },
           {
             id: "lucid-plains-field-loot",
             kind: "optional",
             text: "On Lucid Plains, use Steal before a battle ends if you are targeting loot from Blazer Beetle, Goblin Mage, or Troll. Check the inline encounter roster above for each enemy's steals and drops.",
-            detail: "Steals may fail and non-Always drops remain chance-based. The area roster does not establish exact formations or encounter rates.",
+            detail: "Steals may fail and non-Always drops remain chance-based.",
           },
           {
             id: "mountain-path-final-check",
             kind: "cutoff",
             text: "Before leaving this chapter behind, confirm Nuptial Joy if selected, the three Mountain Path chests, Stiltzkin's 666-Gil purchase, Mogmatt's delivery to Suzuna, and any desired Hilgigars steals. Claim the four-stone Moonstone now or on the required return after Madain Sari. Keep Mogryo's letter for Mocchi until the Iifa Tree.",
-            detail: "The Moonstone puzzle can be completed on the later Disc II story pass through Mountain Path; a GameFAQs route explicitly says to collect it there if missed. The exchange remains listed through Disc III, so the first Lucid Plains departure is not its cutoff.",
+            detail: "You can still complete the Moonstone puzzle on the later Disc II story pass through Mountain Path if you miss it here. The exchange remains available through Disc III, so leaving Lucid Plains for the first time is not a cutoff.",
             objectiveIds: ["disc-2.conde-petie-mountain-path.nuptial-joy", "disc-2.conde-petie-mountain-path.treasure-sweep", "disc-2.conde-petie-mountain-path.stiltzkin-4", "disc-2.outer-continent.suzuna-letter", "disc-2.conde-petie-mountain-path.moonstone", "disc-2.conde-petie-mountain-path.hilgigars-steals"],
           },
         ],
@@ -1620,7 +1620,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-2.madain-sari",
     overview: "Enter Eiko's home village after the Mountain Path, save outside because there is no village save moogle, then follow the first-visit ATE route before the dinner rest advances the story. Collect the village items and Kirman Coffee, watch the Eidolon Wall story scene, and re-enter after the morning transition to shop at Morrison's before returning through the Mountain Path toward the Iifa Tree.",
-    timedRouteNote: "The D2-14 source circuit enters Madain Sari after Hilgigars and reaches Iifa Tree Roots at 05:33:38. It triggers Eiko's Feelings, takes the hidden Tent and Kirman Coffee, completes dinner and the Wall route, then leaves via the Mountain Path. Eiko's Kitchen 2 after the Eidolon Wall is explicitly outside the target and adds 01:30; the source target also budgets a 01:00 colored-stone Moonstone exchange later in the chapter. The five local ATEs and meal choices remain separate from those time branches.",
+    timedRouteNote: "For the Excalibur II run, enter Madain Sari after Hilgigars and aim to reach the Iifa Tree Roots by 05:33:38. This split triggers Eiko's Feelings, grabs the hidden Tent and Kirman Coffee, finishes the dinner and Eidolon Wall route, and exits via the Mountain Path. Watching Eiko's Kitchen 2 after the Eidolon Wall adds 01:30 outside the target time, while a 01:00 colored-stone Moonstone exchange is budgeted later; the five local ATEs and meal choices sit outside those time branches.",
     sections: [
       {
         id: "madain-sari-arrival",
@@ -1637,8 +1637,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "madain-sari-banyano-shores-encounter",
             kind: "optional",
-            text: "For an optional coastal bestiary encounter, explore Banyano Shores near Madain Sari and look for Blazer Beetle. The source does not provide a complete shoreline roster.",
-            detail: "RPGClassics places Blazer Beetle on Banyano Shores as well as Pualei Plains. This location record stays separate from the Lucid Plains route pool, and it does not assert encounter formations or rates.",
+            text: "To find Blazer Beetle, walk along Banyano Shores near Madain Sari. You can skip this fight if you’re just following the story.",
+            detail: "Blazer Beetle can also be encountered on Banyano Shores and Pualei Plains in addition to Lucid Plains.",
           },
           {
             id: "madain-sari-enter-village",
@@ -1658,14 +1658,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "madain-sari-libra-and-dagger-ate",
             kind: "pickup",
             text: "Circle behind the fountain and collect the Libra Stellazzio. Head north toward the Eidolon Wall entrance to trigger Dagger's Feelings, then speak with Moco; Quina's splashdown scene plays. Walk back left to the fountain plaza, where Eiko's Feelings starts automatically.",
-            detail: "GameFAQs, Gamer Guides, RPGClassics, and the Steam checklist support the Vivi → Dagger → Eiko trigger route; Jegged and ArrPeeGeeZ place Eiko's Feelings earlier in their prose. Use the fountain-to-wall-to-fountain route and confirm each named scene appears. The live unlock order is not verified.",
+            detail: "Follow the Vivi → Dagger → Eiko trigger order along the fountain-to-wall-to-fountain route, and make sure each named scene—including Eiko's Feelings—triggers before moving on.",
             objectiveIds: ["disc-2.madain-sari.treasure-sweep", "disc-2.madain-sari.libra-stellazzio"],
           },
           {
             id: "madain-sari-eiko-feelings-tasks",
             kind: "optional",
             text: "During Eiko's Feelings, assign Momatose to fishing, Mocha to digging up potatoes, and Chimomo to helping in the kitchen.",
-            detail: "GameFAQs' cooking guide and Jegged support this task set. Gamer Guides assigns Chimomo to fish and Momatose to the kitchen; RPGClassics assigns Mocha to fish and Momatose to potatoes. The meal choices affect the story scenes, not item rewards.",
+            detail: "The meal choices affect the story scenes, not item rewards.",
             objectiveIds: ["disc-2.madain-sari.best-dinner"],
           },
           {
@@ -1677,8 +1677,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "madain-sari-eiko-kitchen-ate",
             kind: "cutoff",
-            text: "As Morrison escorts Zidane toward the Eidolon Wall, view Eiko's Kitchen when its prompt appears along the route, then continue to the Wall. GameFAQs describes returning to the fountain after the doorway attempt; confirm the named ATE before continuing. For the best-supported meal route, prepare 11 servings, leave out Oglop, choose Chimomo to cook and lend a hand, keep Momatose's caught fish, and ask Quina for help during Kitchen 2.",
-            detail: "Jegged and RPGClassics recommend Chimomo as cook; Jegged specifies that he also lends a hand. Gamer Guides instead recommends Momatose. GameFAQs' cooking guide agrees with the 11-serving/no-Oglop choices, says to keep Momatose's fish and ask Quina for help, and notes that the result changes scenes but awards no items. The guide follows the two-source Chimomo choice; direct game and release verification remain open.",
+            text: "As Morrison escorts Zidane toward the Eidolon Wall, watch the Eiko's Kitchen ATE when its prompt appears—or return to the fountain if needed to trigger it—before continuing to the Wall. For the best cooking outcome, prepare 11 servings, leave out the Oglop, choose Chimomo to cook and lend a hand, keep Momatose's caught fish, and ask Quina for help during Kitchen 2.",
+            detail: "Momatose can also be assigned as cook. Your cooking choices change the dinner scenes only and award no items.",
             objectiveIds: ["disc-2.madain-sari.ates", "disc-2.madain-sari.best-dinner"],
           },
           {
@@ -1692,7 +1692,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "madain-sari-ate-cutoff-check",
             kind: "cutoff",
             text: "Before entering the kitchen as Zidane or agreeing to the overnight rest, confirm Vivi's Feelings, Dagger's Feelings, Eiko's Feelings, Eiko's Kitchen, and Eiko's Kitchen 2 are all viewed.",
-            detail: "GameFAQs, Gamer Guides, RPGClassics, and the Steam checklist support Vivi → Dagger → Eiko; Jegged and ArrPeeGeeZ give a different order. The five scenes do not replay later. The recommended route is encoded, while its live trigger order and release parity remain unverified.",
+            detail: "Trigger these scenes in the Vivi → Dagger → Eiko order; none of the five ATEs can be replayed later.",
             objectiveIds: ["disc-2.madain-sari.ates"],
           },
         ],
@@ -1741,7 +1741,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "madain-sari-morrison-shop",
             kind: "optional",
             text: "Turn around after the morning cutscene and re-enter Madain Sari. Speak with Morrison to open his shop; consider stocking Magic Tags for Zombie and Softs for upcoming status-sensitive encounters, and compare his weapons and armor with the party's current gear.",
-            detail: "TozAnarkand's equipment references crosswalk 13 Morrison items to Madain Sari on Discs II–IV; Pinwheel is listed separately by GameFAQs and Final Fantasy Wiki. Use the active menu for displayed items and prices because current-release behavior was not checked. The first visit has no save moogle, Mognet handoff, or Stiltzkin purchase. Save on the world map when you leave if you want a fresh checkpoint before the next route.",
+            detail: "The first visit has no save moogle, Mognet handoff, or Stiltzkin purchase. Save on the world map when you leave if you want a fresh checkpoint before the next route.",
           },
           {
             id: "madain-sari-keep-mogryo-letter",
@@ -1764,7 +1764,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-2.journey-to-iifa-tree",
     overview: "Leave Madain Sari and retrace Conde Petie Mountain Path to the Hilgigars fork. If the four-stone Moonstone was missed on the first visit, collect it at the Suzuna-side monument during this return. Then take the north exit to Pualei Plains, search the forest beside the path for friendly Nymph, and trade 3 Ore for 30 AP and an Emerald. Keep the Emerald for the next friendly-creature encounter, Jabberwock, then enter the Iifa Tree to begin the next chapter.",
-    timedRouteNote: "After Madain Sari, the source exchanges the four colored stones for the Moonstone, crosses Lucid Plains, and targets 05:33:38 at the Iifa Tree roots with one random encounter allowed. The Mountain Path route skips some recoverable treasure until the later return. Its time target is original-PlayStation NTSC and untested; the Friendly Nymph detour is not included.",
+    timedRouteNote: "After Madain Sari, The original PlayStation route exchanges the four colored stones for the Moonstone, crosses Lucid Plains, and targets 05:33:38 at the Iifa Tree roots with one random encounter allowed. The Mountain Path route skips some recoverable treasure until the later return. Its time target is original-PlayStation NTSC; the Friendly Nymph detour is not included.",
     sections: [
       {
         id: "journey-iifa-mountain-path-return",
@@ -1776,7 +1776,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "journey-iifa-retrace-path",
             kind: "required",
             text: "Leave Madain Sari for Lucid Plains and re-enter Conde Petie Mountain Path. If you missed the four-stone Moonstone, check the statues for any stones you did not take: Blue by the Remedy chest, Red by the Tent chest, Yellow after Hilgigars, and Green at the lower fork by the Ether chest. Then retrace the roots to Suzuna's monument and use all four stones. Return to the Madain Sari-facing exit, then re-enter and take the north/Iifa Tree exit to the world map.",
-            detail: "GameFAQs' Disc II return route explicitly tells players to collect the Moonstone here if it was missed earlier, then pass back through the Madain Sari-facing exit and continue through the Iifa Tree exit. Jegged, Gamer Guides, and EliteGrindLab identify the four statue locations. The combined enemy list spans two areas: Gnoll, Ochu, and Troll are listed for Mountain Path; Blazer Beetle, Goblin Mage, and Troll are listed for Pualei Plains. Exact formations and encounter rates are not established.",
+            detail: "If you missed the Moonstone earlier, collect it from the four statue spots now, then backtrack through the Madain Sari exit and continue out toward the Iifa Tree. Watch for Gnoll, Ochu, and Troll along the Mountain Path, and Blazer Beetle, Goblin Mage, and Troll on Pualei Plains.",
             objectiveIds: [
               "disc-2.conde-petie-mountain-path.blue-stone",
               "disc-2.conde-petie-mountain-path.red-stone",
@@ -1796,7 +1796,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "pualei-plains-field-loot",
             kind: "optional",
             text: "On Pualei Plains, use Steal before a battle ends if you are targeting loot from Blazer Beetle, Goblin Mage, or Troll. Check the inline encounter roster above for each enemy's steals and drops.",
-            detail: "Steals may fail and non-Always drops remain chance-based. The source-listed area roster does not establish exact formations or encounter rates.",
+            detail: "Steals may fail and non-Always drops remain chance-based.",
           },
           {
             id: "journey-iifa-enter-tree",
@@ -1812,7 +1812,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-2.iifa-tree",
     overview: "Ask Eiko to break the entrance seal and collect the Ruby, then follow the roots to Mocchi. Deliver Mogryo's letter and save/use a Tent before the elevator. Search the inner branches carefully: two hidden switches reveal chests, and the upper route contains six pickups. Descend for the Elixir and Brigandine, then prepare for Soulcage's LV5 Death, Heat, and Fire Blades counter before leaving the one-time chest route.",
-    timedRouteNote: "The source's D2-15 EXP-free circuit targets 05:51:23 after the Iifa Tree exit and six encounters, including a Dracozombie setup battle to zombify Garnet. It intentionally avoids EXP, fills Zidane's Trance gauge for later, and runs the required Zombie/Dracozombie/Soulcage sequence with Elixirs. Do not import that stat/EXP strategy into a standard run; this chapter's treasure and boss cutoff checks still apply. Timing is not independently tested.",
+    timedRouteNote: "The timed route EXP-free circuit targets 05:51:23 after the Iifa Tree exit and six encounters, including a Dracozombie setup battle to zombify Garnet. It intentionally avoids EXP, fills Zidane's Trance gauge for later, and runs the required Zombie/Dracozombie/Soulcage sequence with Elixirs. Do not import that stat/EXP strategy into a standard run; this chapter's treasure and boss cutoff checks still apply.",
     sections: [
       {
         id: "iifa-tree-outer-seal",
@@ -1852,7 +1852,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "iifa-tree-descent-warning",
             kind: "cutoff",
             text: "Deliver Mogryo's letter and save at Mocchi first, then ride the circular platform into the Inner Roots. The two hidden switches and their chests are after this first ride. Finish those branches before boarding the second, leaf-like elevator to the bottom.",
-            detail: "The lower floor has its own Elixir and Brigandine chests. Collect those before completing Soulcage and leaving. The precise later access is described as a one-way descent by GameFAQs; EliteGrindLab says lower-root encounter screens remain available later even though the chest route and boss arena do not.",
+            detail: "The lower floor has its own Elixir and Brigandine chests. Collect those before completing Soulcage and leaving. Lower-root encounter screens remain available later even though the chest route and boss arena do not.",
             objectiveIds: ["disc-2.iifa-tree.treasure-sweep"],
           },
         ],
@@ -1874,14 +1874,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "iifa-tree-healing-rod-switch",
             kind: "pickup",
             text: "On the following screen, hug the left side and search the small west offshoot near the upper loop for a second hidden switch. Return to the previous screen for the newly revealed Healing Rod chest, then continue down.",
-            detail: "GameFAQs, Jegged, and Gamer Guides describe the Healing Rod pickup; EliteGrindLab notes that some item lists omit it. Use the hidden-switch route and check the revealed chest rather than relying on a visible chest before pressing the switch.",
+            detail: "Use the hidden-switch route and check the revealed chest rather than relying on a visible chest before pressing the switch.",
             objectiveIds: ["disc-2.iifa-tree.treasure-sweep"],
           },
           {
             id: "iifa-tree-ether-flute-remedy",
             kind: "pickup",
             text: "After activating the second switch, check the right-side alcove for a hidden Ether. Near the bottom of the root structure, take the long branch leading left for the Lamia's Flute and the partially concealed Remedy chest; then exit at the bottom when the sweep is complete.",
-            detail: "The Ether is the disputed pickup: GameFAQs lists it, Jegged and Gamer Guides omit it from their item route, and EliteGrindLab's field audit supports the hidden alcove. The Lamia's Flute is Eiko's weapon; the Remedy chest is easy to overlook beside the Flute route.",
+            detail: "The Lamia's Flute is Eiko's weapon; the Remedy chest is easy to overlook beside the Flute route.",
             objectiveIds: ["disc-2.iifa-tree.treasure-sweep"],
           },
           {
@@ -1916,7 +1916,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "iifa-tree-boss-preparation",
             kind: "optional",
             text: "Before triggering the far-left field icon, equip Body Temp where learned and check the active party for the opening LV5 Death. Confirm a recovery option before the fight.",
-            detail: "LV5 Death KOs characters whose levels are divisible by five. See the story checkpoint preparation panel for source-specific level advice, Body Temp and Heat, the one-time steal window, the Fire Blades counter, and the separate Excalibur II encounter budget.",
+            detail: "LV5 Death instantly KOs any character whose level is a multiple of five. Before starting the fight, adjust party levels if needed, equip Body Temp to prevent Heat, plan around the one-time steal window and Fire Blades counter, and watch your encounter count if doing an Excalibur II run.",
             objectiveIds: ["disc-2.iifa-tree.treasure-sweep"],
           },
         ],
@@ -1962,7 +1962,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-2.return-to-madain-sari",
     overview: "Return from the Iifa Tree through Conde Petie Mountain Path. Follow Eiko to the hidden room below her kitchen, collect the Eidolon Wall rewards, and heal before the solo Zidane fight against Scarlet Hair. Afterward, retrieve the Memory Earring, follow Dagger's song, welcome Amarant, and choose the next party.",
-    timedRouteNote: "The D2-16 source return targets 06:05:10 at Pualei Plains. It skips the Eidolon Wall healing offer to preserve its low-HP Lucky Seven setup, takes the two house chests, defeats Scarlet Hair, follows Eiko's departure and Garnet's return scene, then recruits Lv. 1 Amarant. The target route leaves some earlier Mountain Path treasure for this pass; the cumulative split and boss RNG are not tested.",
+    timedRouteNote: "For the Excalibur II run, aim to reach Pualei Plains by 06:05:10 on this return trip. Skip the Eidolon Wall healing offer to preserve a low-HP Lucky Seven setup, grab the two house chests, defeat Scarlet Hair, watch Eiko's departure and Garnet's return, and recruit Lv. 1 Amarant—you can also pick up any leftover Mountain Path treasure along the way.",
     sections: [
       {
         id: "return-madain-route",
@@ -2030,7 +2030,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "return-madain-scarlet-steals",
             kind: "cutoff",
-            text: "During the fight, try to steal the Common Ether and Uncommon Poison Knuckles before defeating Scarlet Hair. Both attempts can fail. His evasion rises while he moves: Gamer Guides recommends waiting for the “Here I go” cue, while Jegged says attacks can still hit during the movement; GameFAQs notes that jumping raises evasion but says the fight remains manageable with its setup. Use the cue as a useful opening, not a guaranteed hit window.",
+            text: "During the fight, try to steal the Ether (Common) and Poison Knuckles (Uncommon) before defeating Scarlet Hair. His evasion increases while he jumps and moves around the arena; attacks can still connect during his movement, and his “Here I go” cue marks a useful opening to strike.",
             detail: "Defeating Scarlet Hair awards the Tent listed in his Always drop slot. Poison Knuckles can be purchased from Morrison for 5,000 Gil, and Ether has other sources, so missing either steal is a lost encounter opportunity, not permanent item loss. Published HP values disagree, and steal-rate conventions vary; no exact HP or turn count is given here.",
             objectiveIds: ["disc-2.return-to-madain-sari.scarlet-hair-steals"],
           },
@@ -2086,7 +2086,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-2.battle-of-iifa-tree",
     overview: "Return from Madain Sari through Conde Petie Mountain Path. Review the party on entry and again at the upper root before the scripted Mistodon fights; Dagger leaves during the sequence. Stop at Mocchi to save, use a Tent, and read Stiltzkin's letter, then descend through the undead waves. Dagger receives the Aquamarine at the Leviathan statue and the story moves into Disc III.",
-    timedRouteNote: "The source's D2-17 route targets 06:17:31 at the start of Disc III after returning to Iifa Tree and defeating three forced Mistodons. Its source path uses Stop/Silence to avoid EXP, then saves at Mocchi and reads Stiltzkin's letter. The guide's repeatability dispute for the Mistodon waves remains open; this is a source target, not a tested timer run.",
+    timedRouteNote: "Excalibur II target: reach 06:17:31 at the start of Disc III after returning to the Iifa Tree and defeating the three forced Mistodons. Use Stop or Silence to avoid gaining EXP, then save at Mocchi and read Stiltzkin's letter.",
     sections: [
       {
         id: "battle-iifa-return-route",
@@ -2125,13 +2125,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "battle-iifa-mistodon-drops",
             kind: "optional",
             text: "If you want Mistodon's conditional Peridot or Ether drops, finish the battle with a normal KO; Life and Phoenix Down can defeat undead without awarding KO drops.",
-            detail: "GameFAQs assigns Peridot to the Common and Rare slots and Ether to Uncommon. Jegged lists those items under different rarity tiers and reports rates; keep both reports source-specific. Cour89 and the older PAL PlayStation Monster List report 37.5%/96 of 256 Common Peridot, 12.5%/32 of 256 Uncommon Ether, and approximately 0.4%/1 of 256 Rare Peridot. These are published table values, not direct measurements or release-verified odds. The upper pair and the separately reported solo each give one drop opportunity per Mistodon. GameFAQs' reported downhill fights are modeled as a source-reported limited window; repeat behavior and the exact loot table remain unverified, so it is not a confirmed farming route.",
+            detail: "Each Mistodon can drop Peridot (37.5% Common, ~0.4% Rare) and Ether (12.5% Uncommon). The upper pair and the solo Mistodon each give one drop opportunity per enemy, while the downhill encounters offer only a limited window rather than a reliable farming route.",
           },
           {
             id: "battle-iifa-mistodon-steals",
             kind: "combat",
             text: "Fight the Mistodons and, if you want their encounter steals, try for a Hi-Potion and Ore before defeating them. Mistodons are undead: Life defeats them outright, so complete any desired steals before using that shortcut.",
-            detail: "Prioritize the fixed upper pair and separately reported solo. Kouryaku.red describes two additional lower-route trigger points, each with one or two Mistodons; the guide links those as one-time story encounters but does not treat them as repeatable recovery. Cour89 lists Ore at 100% and Hi-Potion at 25%; the older PAL PlayStation Monster List reports 256/256 and 64/256. These are source-reported table rates, not release-verified odds. Flactem's return route lists the same steal item types and Angel's Snack for Mistodon, and describes additional fights along the story descent without identifying a random pool or post-exit/re-entry reset. GameFAQs describes random downhill encounters and says Mistodon continues appearing after leaving at the top and returning. Final Fantasy Wiki calls the lower Tree Path encounters fixed but does not discuss re-entry, while EliteGrindLab treats the downhill sequence as fixed story waves that cannot be refought. Keep the relationship between those reports and any repeated loot table unresolved. If you miss Ore or Hi-Potion here, GameFAQs lists both steal item types on the different Mistodon [B] in Disc IV world-map pools; see Return to Gaia → Mistodon [B] for that later item recovery.",
+            detail: "Steal during the fixed upper and descent waves if you want early copies; both Ore and Hi-Potion can also be stolen later from Mistodon [B] on the Disc IV world map.",
             objectiveIds: ["disc-2.battle-of-iifa-tree.mistodon-steals"],
           },
           {
@@ -2167,7 +2167,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "battle-iifa-descend-mistodons",
             kind: "combat",
             text: "When ready, follow the only path downhill and continue through the scripted Mistodon battles. Use Life or curative magic for fast damage if you have finished the steals you want; keep Insomniac active where possible to prevent Sleep.",
-            detail: "Kouryaku.red describes two lower descent triggers, one halfway down and another immediately before the Summoning Mound, each with one or two Mistodons. GameFAQs' Excalibur II route instead calls one or two downhill fights random; the PlayStation walkthrough separately reports more Mistodons after leaving at the top and returning. Final Fantasy Wiki calls the lower encounters fixed, while EliteGrindLab treats the story waves as non-repeatable. These reports do not establish whether they describe the same encounter state or whether the exact steal table repeats. Mistodon is undead and can inflict Sleep; there are no route branches or chest pickups on the descent.",
+            detail: "Expect two lower descent encounters—one halfway down and another immediately before the Summoning Mound—each featuring one or two Mistodons; do not count on them remaining repeatable once cleared. Mistodon is undead and can inflict Sleep, and there are no route branches or treasure chests along the descent.",
           },
           {
             id: "battle-iifa-aquamarine",

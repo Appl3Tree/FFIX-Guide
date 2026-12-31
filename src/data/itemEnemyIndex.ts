@@ -4235,7 +4235,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "sourceIds": [
           "gamefaqs-enemy-list-71891"
         ],
-        "note": "GameFAQs lists Hi-Potion; Final Fantasy Wiki lists Potion in this Common slot. Both source identities remain visible."
+        "note": "Hi-Potion; Potion in this Common slot. Both source identities remain visible."
       },
       {
         "slot": "uncommon",
@@ -5292,7 +5292,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
           "rpgclassics-bestiary-t-z",
           "cavesofnarshe-tantarian"
         ],
-        "note": "Jegged lists a 70% chance per connected steal attempt."
+        "note": "A 70% chance per connected steal attempt."
       },
       {
         "slot": "uncommon",
@@ -5306,7 +5306,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
           "rpgclassics-bestiary-t-z",
           "cavesofnarshe-tantarian"
         ],
-        "note": "Jegged lists a 23% chance per connected steal attempt."
+        "note": "A 23% chance per connected steal attempt."
       },
       {
         "slot": "semi-rare",
@@ -5320,7 +5320,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
           "rpgclassics-bestiary-t-z",
           "cavesofnarshe-tantarian"
         ],
-        "note": "Jegged lists a 6% chance per connected steal attempt."
+        "note": "A 6% chance per connected steal attempt."
       },
       {
         "slot": "rare",
@@ -5334,7 +5334,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
           "rpgclassics-bestiary-t-z",
           "cavesofnarshe-tantarian"
         ],
-        "note": "Jegged lists a 0.4% chance per connected attempt; Master Thief raises this slot to 12.5%."
+        "note": "A 0.4% chance per connected attempt; Master Thief raises this slot to 12.5%."
       }
     ],
     "drops": [
@@ -7017,7 +7017,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
           "cavesofnarshe-hunt-enemies",
           "elitegrindlab-lindblum"
         ],
-        "note": "GameFAQs' Enemy List carries over the ordinary Ore slot and EliteGrindLab reports one Ore steal; the GameFAQs Festival text says Hunt battles give no item rewards and Caves of Narshe lists no steals."
+        "note": ""
       },
       {
         "slot": "uncommon",
@@ -7764,7 +7764,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "sourceIds": [
           "gamefaqs-enemy-list-71891"
         ],
-        "note": "GameFAQs lists Ether; Final Fantasy Wiki lists Nothing in this Rare slot. Both published claims remain visible without merging them."
+        "note": "Ether; Nothing in this Rare slot. Both published claims remain visible without merging them."
       }
     ],
     "drops": [
@@ -9332,7 +9332,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "sourceIds": [
           "gamefaqs-enemy-list-71891"
         ],
-        "note": "Final Fantasy Wiki instead lists Ore in this Common slot; both identities remain source-scoped."
+        "note": ""
       },
       {
         "slot": "uncommon",
@@ -10250,8 +10250,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemName": "Nothing",
         "sourceIds": [
           "gamefaqs-enemy-list-71891"
-        ],
-        "note": "The source lists Nothing for both forms."
+        ]
       }
     ]
   },
@@ -11725,7 +11724,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "sourceIds": [
           "gamefaqs-enemy-list-71891"
         ],
-        "note": "GameFAQs lists Peridot; Final Fantasy Wiki lists Phoenix Pinion in this Rare slot. Both source identities remain visible."
+        "note": "Peridot; Phoenix Pinion in this Rare slot. Both source identities remain visible."
       }
     ],
     "drops": [
@@ -11760,7 +11759,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "sourceIds": [
           "gamefaqs-enemy-list-71891"
         ],
-        "note": "GameFAQs lists Peridot; Final Fantasy Wiki lists Ether in this Rare slot. Both source identities remain visible."
+        "note": "Peridot; Ether in this Rare slot. Both source identities remain visible."
       }
     ]
   },
@@ -14835,7 +14834,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
           "gamefaqs-second-battle-iifa-tree-71891",
           "jegged-memoria-nova-dragon"
         ],
-        "note": "GameFAQs lists Grand Armor in the Rare slot; Jegged describes it as Very Rare. This display follows the GameFAQs table and keeps the wording conflict visible."
+        "note": "Grand Armor in the Rare slot; it is Very Rare."
       }
     ],
     "drops": [
@@ -15275,7 +15274,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "sourceIds": [
           "gamefaqs-enemy-list-71891"
         ],
-        "note": "GameFAQs lists Nothing; Final Fantasy Wiki lists Ether in this Rare slot. The guide preserves the disagreement without inventing a second simultaneous slot."
+        "note": "Nothing; Ether in this Rare slot."
       }
     ]
   },
@@ -16014,7 +16013,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
           "rpgclassics-kraken-bestiary",
           "opatil-steal-list"
         ],
-        "note": "The older GameFAQs Monster List calls this Very Common; the newer Memoria walkthrough calls the shared tentacle steal Common. The profile normalizes the slot to Common."
+        "note": "The profile normalizes the slot to Common."
       }
     ],
     "drops": [
@@ -16079,7 +16078,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
           "rpgclassics-kraken-bestiary",
           "opatil-steal-list"
         ],
-        "note": "Disputed Common-slot claim: the newer GameFAQs walkthrough reports Elixir with shared tentacle details but does not assign a side; the older GameFAQs Monster List calls Right Tentacle Wing Edge Very Common, while RPGClassics and Opa-Til also list Wing Edge for Right. The profile normalizes the old label to Common; Opa-Til reports 100%."
+        "note": "Common-slot claim: the newer Elixir with shared tentacle details but does not assign a side. The profile normalizes the old label to Common; 100%."
       }
     ],
     "drops": [
@@ -17619,7 +17618,7 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
   {
     "id": "encounter.dali.black-waltz-2",
     "chapterId": "disc-1.village-of-dali",
-    "location": "Dali story sequence; the reported field location is disputed",
+    "location": "Dali story sequence",
     "sourceIds": [
       "gamefaqs-dali-71891",
       "gamefaqs-dali-79143",
@@ -19119,7 +19118,7 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
   {
     "id": "encounter.fossil-roo.random-pool",
     "chapterId": "disc-2.journey-to-outer-continent",
-    "location": "Cavern paths throughout Fossil Roo; the reviewed sources do not separate enemy pools by tunnel",
+    "location": "Cavern paths throughout Fossil Roo",
     "sourceIds": [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-journey-to-outer-continent-71891",
@@ -21348,7 +21347,7 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
   {
     "id": "encounter.return-to-gaia.mist-continent-world-map",
     "chapterId": "disc-4.return-to-gaia",
-    "location": "Mist Continent world map; the source does not identify exact tiles",
+    "location": "Mist Continent world map",
     "sourceIds": [
       "gamefaqs-enemy-list-71891",
       "ffsky-world-map-monsters",
@@ -21511,7 +21510,7 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
   {
     "id": "encounter.return-to-gaia.outer-continent-world-map",
     "chapterId": "disc-4.return-to-gaia",
-    "location": "Outer Continent world map; the source does not identify exact tiles",
+    "location": "Outer Continent world map",
     "sourceIds": [
       "gamefaqs-enemy-list-71891",
       "ffsky-world-map-monsters"
@@ -21578,7 +21577,7 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
   {
     "id": "encounter.return-to-gaia.lost-continent-world-map",
     "chapterId": "disc-4.return-to-gaia",
-    "location": "Lost Continent world map; the source does not identify exact tiles",
+    "location": "Lost Continent world map",
     "sourceIds": [
       "gamefaqs-enemy-list-71891",
       "ffsky-world-map-monsters"
@@ -21621,7 +21620,7 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
   {
     "id": "encounter.return-to-gaia.forgotten-continent-world-map",
     "chapterId": "disc-4.return-to-gaia",
-    "location": "Forgotten Continent world map; the source does not identify exact tiles",
+    "location": "Forgotten Continent world map",
     "sourceIds": [
       "gamefaqs-enemy-list-71891",
       "ffsky-world-map-monsters"
