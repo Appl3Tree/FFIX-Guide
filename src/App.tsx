@@ -390,8 +390,17 @@ function App() {
     return () => mq.removeEventListener("change", onChange);
   }, [themePref]);
 
+  const currentViewRef = useRef<View>(view);
+  currentViewRef.current = view;
+
   useEffect(() => {
-    const handleHash = () => setView(readView());
+    const handleHash = () => {
+      const next = readView();
+      if (currentViewRef.current !== next) {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+      setView(next);
+    };
     window.addEventListener("hashchange", handleHash);
     return () => window.removeEventListener("hashchange", handleHash);
   }, []);

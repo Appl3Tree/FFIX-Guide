@@ -406,10 +406,10 @@ input:checked + .custom-check svg { opacity: 1; }
 .ate-chapter-heading span { display: block; margin-top: 3px; color: #686c67; font: 11px var(--mono); }
 .ate-chapter-heading .text-action { flex: 0 0 auto; }
 .ate-event-list { padding: 2px 13px; border-bottom: 1px solid #e8e6df; }
-.ate-event-row { min-height: 53px; display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: start; gap: 10px; padding: 10px 0; border-bottom: 1px solid #eeece5; cursor: pointer; }
+.ate-event-row { min-height: 53px; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: start; gap: 10px; padding: 10px 0; border-bottom: 1px solid #eeece5; cursor: pointer; }
 .ate-event-row.is-tutorial-only { grid-template-columns: minmax(0, 1fr) auto; cursor: default; }
 .ate-event-row:last-child { border-bottom: 0; }
-.ate-event-row input { width: 15px; height: 15px; margin: 2px 0 0; accent-color: #58796f; }
+.ate-event-row input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: #58796f; }
 .ate-event-copy { display: grid; gap: 3px; }
 .ate-event-copy strong { color: #526159; font-size: 11px; font-weight: 600; }
 .ate-event-copy small { color: #6a706a; font-size: 12px; line-height: 1.5; }
@@ -1428,7 +1428,7 @@ button.ragtime-tracker-pill[aria-pressed="true"] { background: var(--teal); bord
   .ate-access-heading { align-items: flex-start; flex-direction: column; gap: 5px; }
   .ate-access-objective-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
   .ate-chapter-heading { align-items: flex-start; flex-direction: column; gap: 8px; }
-  .ate-event-row { grid-template-columns: 18px minmax(0, 1fr); }
+  .ate-event-row { grid-template-columns: 20px minmax(0, 1fr); }
   .ate-event-row.is-tutorial-only { grid-template-columns: minmax(0, 1fr); }
   .ate-event-status, .ate-event-kind { grid-column: 2; justify-self: start; margin-top: -4px; }
   .ate-event-row.is-tutorial-only .ate-event-kind { grid-column: 1; }
