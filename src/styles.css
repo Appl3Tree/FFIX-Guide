@@ -649,6 +649,7 @@ input:checked + .custom-check svg { opacity: 1; }
 .gate-review-heading h2 { margin: 0; color: #3e4a43; font: 500 21px/1.3 var(--serif); }
 .gate-review-dialog > p { margin: 14px 0; color: #6f7972; font-size: 11px; line-height: 1.7; }
 .gate-warning-list { display: grid; gap: 0; max-height: 36dvh; overflow: auto; margin: 0; padding: 0; border-top: 1px solid #e8e5dc; list-style: none; }
+.gate-warning-list:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .gate-warning-list li { display: grid; gap: 4px; padding: 10px 2px; border-bottom: 1px solid #e8e5dc; }
 .gate-warning-list li strong { color: #4a5750; font: 500 14px var(--serif); }
 .gate-warning-list li span { color: #7a847c; font-size: 12px; line-height: 1.55; }

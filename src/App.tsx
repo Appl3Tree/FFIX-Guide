@@ -1097,7 +1097,7 @@ function GateReviewDialog({ targetAreaId, records, onCancel, onAcknowledgeAndCon
   >
     <div className="gate-review-heading"><span className="gate-review-icon"><AlertTriangle size={18} aria-hidden="true" /></span><div><span className="eyebrow">ONE-WAY GATE REVIEW</span><h2 id="gate-review-title">Review cutoff warnings before moving on</h2></div></div>
     <p id="gate-review-description">Moving your current area to <strong>{targetArea?.title ?? "the selected chapter"}</strong> passes one or more open warning windows. Acknowledging them records that you reviewed the route; it does not mark their objectives complete.</p>
-    <ul className="gate-warning-list">{records.map((record) => <li key={record.id}><strong>{formatPlayerText(record.title)}</strong><span>{formatPlayerText(record.deadline)} {formatPlayerText(record.action)}</span></li>)}</ul>
+    <ul className="gate-warning-list" tabIndex={0} aria-label="Open cutoff warnings">{records.map((record) => <li key={record.id}><strong>{formatPlayerText(record.title)}</strong><span>{formatPlayerText(record.deadline)} {formatPlayerText(record.action)}</span></li>)}</ul>
     <div className="gate-review-actions"><button ref={stayButtonRef} className="secondary-button" type="button" onClick={onCancel}>Stay in current area</button><button className="record-checkpoint-button" type="button" onClick={onAcknowledgeAndContinue}>Acknowledge warnings and continue</button></div>
   </dialog>;
 }
