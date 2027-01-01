@@ -342,7 +342,7 @@ const zidaneActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] 
     abilityName: "Thievery",
     apToMaster: 100,
     mpCost: 8,
-    effect: "Deals 1 physical damage per successful Steal across the save file, including steals made as Marcus, Blank, or Cinna; damage caps at 9,999.",
+    effect: "Deals non-elemental damage equal to floor(Successful Steals × Zidane's Speed / 2), counting steals made earlier in the save—including as Marcus, Blank, or Cinna—capped at 9,999.",
     equipmentNames: ["Angel Bless", "The Tower"],
     apSourceIds: ["piggyback-ffix-sample-pages", "rpgclassics-abilities"],
     detailSourceIds: ["gamefaqs-abilities-71891", "rpgclassics-abilities"],

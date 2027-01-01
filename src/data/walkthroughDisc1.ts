@@ -20,7 +20,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "name-zidane",
             kind: "required",
             text: "Before lighting the candle, search the back-left corner for 47 Gil and the far side for a Potion. Light the candle and name Zidane to start the fight.",
-            detail: "On the original PlayStation version you can rename Zidane later by showing the Namingway Card to the researcher in Daguerreo.",
+            detail: "On the original PlayStation version you can rename Zidane much later by finding a rare card and showing it to a hidden researcher.",
           },
           {
             id: "masked-man-preparation",
@@ -182,7 +182,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "equip-mage-masher",
             kind: "required",
-            text: "After the performance, equip Zidane with the Mage Masher if you stole it from Baku in the opening battle. Go up the stairs and continue through the Hooded Girl scene; either response leads to the same escape.",
+            text: "After the performance, equip Zidane with the Mage Masher if you stole it in the opening battle. Go up the stairs and continue through the Hooded Girl scene; either response leads to the same escape.",
           },
           {
             id: "claim-brahne-reward",
@@ -340,7 +340,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "blank-medicine-and-cinna-shop",
             kind: "required",
             text: "Before exiting the wreck, speak with Blank to receive Blank's Medicine. Speak to Cinna and buy supplies if needed: Potions, Phoenix Downs, Antidotes, Eye Drops, and Tents. Cinna's Phoenix Downs are an immediate replacement for the fixed crash-site pickup.",
-            detail: "Cinna sells five items priced at 50, 150, 50, 50, and 800 Gil, all of which can also be obtained later in Dali and beyond after the Prima Vista closes. Treasure Hunter Rank S requires 340 points (about 75% of all treasures) from opened chests and searched hidden field icons, so you do not need every pickup—and do not count on the fixed crash-site or bunk Gil pickups toward that total.",
+            detail: "Cinna sells five items priced at 50, 150, 50, 50, and 800 Gil, all of which can also be obtained later in Dali and beyond after the Prima Vista closes. A late-game Treasure Hunter rank awards Rank S at 340 points (about 75% of all chests and hidden \"!\" pickups), so you do not need every single item here—and do not count on the fixed crash-site or bunk Gil pickups toward that total.",
             objectiveIds: ["disc-1.evil-forest.treasure-sweep"],
           },
           {
@@ -1583,7 +1583,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "burmecia-atla-vault-mognet",
             kind: "optional",
             text: "In the Vault, collect the Lightning Staff from the back chest before speaking with Atla. If you are carrying Mogki's letter from Lindblum, choose Mognet to deliver it; Atla gives you a Kupo Nut and a letter for Monev. Review Atla's optional Mogshop stock: Headgear costs 330 Gil and Magus Hat 400 Gil. Headgear teaches Undead Killer if you want it. Save, then buy Stiltzkin's Soft, Hi-Potion, and Ether bundle for 333 Gil as soon as he appears at the room entrance.",
-            detail: "Opening the Lightning Staff chest is what triggers Stiltzkin's appearance. Buying this first bundle is required for the full eight-stop Stiltzkin chain and its later Ribbon/Driving the Hard Bargain reward. The optional Mogshop review covers only Atla's first-visit copies; later seller paths are tracked separately. Atla is reachable again on the Disc II pre-Cleyra route and Disc IV Mognet route, but sources do not establish access to every other pickup room; collect the Disc I chests now.",
+            detail: "Opening the Lightning Staff chest is what triggers Stiltzkin's appearance. Buying this first bundle is required for the full eight-stop Stiltzkin chain and its later Ribbon reward. Atla stays reachable on a later return visit, so collect every Burmecia chest on this first trip to be safe.",
             objectiveIds: ["disc-1.burmecia.treasure-sweep", "disc-1.burmecia.atla-mogshop-stock", "disc-1.burmecia.stiltzkin-1", "disc-1.burmecia.mognet-atla-monev"],
           },
           {
@@ -1613,14 +1613,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "burmecia-beatrix-steals",
             kind: "combat",
             text: "In the Beatrix battle, have Vivi try Slow if available, keep the party alive, and use Zidane to attempt the Common Phoenix Down and Uncommon Chain Plate steals first; either chance-based attempt can fail. Try for the Rare Mythril Sword only if the early copy matters; that attempt can fail too, and later shops provide the weapon. Heal or revive with other characters and stop stealing if the party is in danger. The battle ends after Beatrix takes her tenth turn or her HP reaches zero; her finisher leaves the party at 1 HP.",
-            detail: "Beatrix has 3,630 HP in Burmecia and ends the fight with her scripted finisher (Stock Break or Climhazzard) after the HP condition or ten turns; Mythril Sword has a very low steal rate and later shop sources.",
+            detail: "Beatrix has 3,630 HP in Burmecia and ends the fight with her scripted finisher (Stock Break) after reaching 0 HP or taking ten turns; Mythril Sword has a very low ~0.4% steal chance and can be bought in Treno on Disc II.",
             objectiveIds: ["disc-1.burmecia.beatrix-steals"],
           },
           {
             id: "burmecia-disc-transition",
             kind: "required",
             text: "After Beatrix's finisher, watch the story scenes. The route moves to the Summit Station chapter; any Burmecia pickups or the Stiltzkin purchase you skipped are no longer available on this first visit.",
-            detail: "Atla is reachable again in the back of Burmecia on Disc IV for Mognet Central. The sources inspected do not establish whether every Suburb/Uptown chest is reachable then, so the guide recommends a complete first-visit sweep without calling all city pickups permanently lost.",
+            detail: "Atla remains reachable in the back of Burmecia during a late-game Mognet quest, but collect all Suburb and Uptown chests on your first visit so nothing is left behind.",
           },
         ],
       },

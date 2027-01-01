@@ -1,6 +1,10 @@
-import { useState } from "react";
+import { Suspense, lazy, useState, type KeyboardEvent } from "react";
 import { AlertTriangle, Search } from "lucide-react";
 import { missables, objectives } from "../data/guide";
+
+const LazyTetraMasterGuidePanel = lazy(() =>
+  import("./TetraMasterGuidePanel").then((module) => ({ default: module.TetraMasterGuidePanel })),
+);
 import { tetraMasterCards } from "../data/tetraMasterCards";
 import { objectiveAppliesToProfile, type PlaythroughProfile } from "../domain/progress";
 import { formatPlayerText, isInternalProvenanceNote } from "../lib/playerCopy";
@@ -13,13 +17,21 @@ export function TetraMasterReference({ profile, onToggleObjective, onOpenChapter
   initialQuery?: string;
   queryNonce?: number;
 }) {
-  const [query, setQuery] = useState(initialQuery ?? "");
+  const isRulesQuery = (initialQuery ?? "").trim().toLowerCase() === "rules";
+  const [subView, setSubView] = useState<"collection" | "rules">(() => (isRulesQuery ? "rules" : "collection"));
+  const [query, setQuery] = useState(() => (isRulesQuery ? "" : (initialQuery ?? "")));
   const [prevNonce, setPrevNonce] = useState(queryNonce);
-  const [cardsOpen, setCardsOpen] = useState(() => queryNonce !== undefined || Boolean(initialQuery?.trim()));
+  const [cardsOpen, setCardsOpen] = useState(() => !isRulesQuery && (queryNonce !== undefined || Boolean(initialQuery?.trim())));
   if (queryNonce !== undefined && queryNonce !== prevNonce) {
     setPrevNonce(queryNonce);
-    setQuery(initialQuery ?? "");
-    setCardsOpen(true);
+    if ((initialQuery ?? "").trim().toLowerCase() === "rules") {
+      setSubView("rules");
+      setQuery("");
+    } else {
+      setSubView("collection");
+      setQuery(initialQuery ?? "");
+      setCardsOpen(true);
+    }
   }
   const cardsForProfile = tetraMasterCards.filter((card) => {
     const objective = objectives.find((entry) => entry.id === card.objectiveId);
@@ -50,6 +62,59 @@ export function TetraMasterReference({ profile, onToggleObjective, onOpenChapter
       </div>
       <button type="button" className="inline-link" onClick={() => onOpenChapter("disc-4.final-preparations")}>Open final collection checkpoint</button>
     </div>
+    <div
+      className="tetra-master-view-switch"
+      role="tablist"
+      aria-label="Tetra Master views"
+      onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
+        const tabs: readonly ("collection" | "rules")[] = ["collection", "rules"];
+        const idx = tabs.indexOf(subView);
+        const nextIdx =
+          event.key === "ArrowRight" || event.key === "ArrowDown"
+            ? (idx + 1) % tabs.length
+            : event.key === "ArrowLeft" || event.key === "ArrowUp"
+              ? (idx - 1 + tabs.length) % tabs.length
+              : event.key === "Home"
+                ? 0
+                : event.key === "End"
+                  ? tabs.length - 1
+                  : null;
+        if (nextIdx === null) return;
+        event.preventDefault();
+        setSubView(tabs[nextIdx]);
+        const buttons = event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+        buttons[nextIdx]?.focus();
+      }}
+    >
+      <button
+        id="tm-subtab-collection"
+        type="button"
+        role="tab"
+        aria-selected={subView === "collection"}
+        tabIndex={subView === "collection" ? 0 : -1}
+        className={`ffix-mech-filter-btn${subView === "collection" ? " is-active" : ""}`}
+        onClick={() => setSubView("collection")}
+      >
+        Card Collection ({heldCards}/100)
+      </button>
+      <button
+        id="tm-subtab-rules"
+        type="button"
+        role="tab"
+        aria-selected={subView === "rules"}
+        tabIndex={subView === "rules" ? 0 : -1}
+        className={`ffix-mech-filter-btn${subView === "rules" ? " is-active" : ""}`}
+        onClick={() => setSubView("rules")}
+      >
+        Rules, Card Math &amp; Collector Rank
+      </button>
+    </div>
+    {subView === "rules" ? (
+      <Suspense fallback={<p className="reference-loading" role="status">Loading Tetra Master rules &amp; math…</p>}>
+        <LazyTetraMasterGuidePanel onOpenChapter={onOpenChapter} />
+      </Suspense>
+    ) : (
+      <>
     {alerts.map(({ card, record }) => {
       const noteText = record.note && !isInternalProvenanceNote(record.note) ? formatPlayerText(record.note) : "";
       return <aside className="tetra-master-card-alert" key={record.id} aria-labelledby={`tetra-master-card-alert-${card.number}`}>
@@ -101,12 +166,14 @@ export function TetraMasterReference({ profile, onToggleObjective, onOpenChapter
         <ul>
           <li>You can hold up to 100 cards at once and bring 5 into any match. Losing a match can cost you a card, so clear a mark if you lose your only copy.</li>
           <li>Collector’s Rank depends on unique card types, unique arrow layouts, and cards reaching X or A power classes.</li>
-          <li>For extra copies of transport cards, play the Four-Armed Man at Daguerreo before revealing his identity (Invincible and Viltgance are exceptions).</li>
+          <li>For extra copies of airship and transport cards, play the Four-Armed Man at Daguerreo before revealing his identity.</li>
           <li>On original PlayStation hardware, reaching 1,700 Collector’s Rank points can trigger a rank display glitch; stopping at 1,699 avoids it.</li>
           <li>Tetra Master is optional except for the Treno Card Tournament on Disc III — keep a strong five-card hand ready before entering.</li>
         </ul>
       </details>
       <p className="tetra-master-card-note">Mark a card type while you hold at least one copy. Match-win achievements are tracked separately under Achievements.</p>
     </details>
+      </>
+    )}
   </section>;
 }

@@ -35,11 +35,11 @@ const treasureMethodLabels: Record<string, string> = {
   reward: "Reward",
 };
 
-const stealSlotRates: Record<string, { label: string; roll: string; boosted?: boolean }> = {
-  common: { label: "Common 100%", roll: "256/256" },
-  uncommon: { label: "Uncommon 25%", roll: "64/256" },
-  "semi-rare": { label: "Semi-rare 6.25%", roll: "16/256", boosted: true },
-  rare: { label: "Rare 0.39%", roll: "1/256", boosted: true },
+const stealSlotRates: Record<string, { label: string; boosted?: boolean }> = {
+  common: { label: "Common 100%" },
+  uncommon: { label: "Uncommon 25%" },
+  "semi-rare": { label: "Semi-rare ~6.3%", boosted: true },
+  rare: { label: "Rare ~0.4%", boosted: true },
 };
 const banditChapterIndex = guideChapterSequence.indexOf("disc-1.village-of-dali");
 const masterThiefChapterIndex = guideChapterSequence.indexOf("disc-3.on-the-high-seas");
@@ -135,8 +135,8 @@ function StealPill({ steal, enemyName, stolen, masterThief, onToggleMark, onPeek
     >
       <input type="checkbox" checked={stolen} aria-label={`Mark ${steal.itemName} stolen from ${enemyName}`} onChange={() => onToggleMark(steal.markId)} />
       <ItemNameTrigger name={steal.itemName} onPeekItem={onPeekItem} />
-      <small title={slot ? `${slot.label} (${slot.roll}) if the earlier rolls fail` : undefined}>{slot?.label ?? steal.slot}</small>
-      {masterThief && slot?.boosted && <small className="wt-steal-boost" title="With Master Thief equipped, this roll is 12.5% (32/256)">Master Thief: 12.5%</small>}
+      <small title={slot ? `${slot.label} if earlier rarer-slot rolls miss` : undefined}>{slot?.label ?? steal.slot}</small>
+      {masterThief && slot?.boosted && <small className="wt-steal-boost" title="With Master Thief equipped, this slot rolls at 12.5%">Master Thief: 12.5%</small>}
     </div>
   );
 }

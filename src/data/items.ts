@@ -7652,7 +7652,7 @@ const cactuarRepeatableLootPaths: ItemAcquisitionPath[] = [
     availability: "repeatable" as const,
     conditions: entry.slot === "always"
       ? `On a KO victory, Cactuar's Always drop slot yields this item in any linked encounter pool. ${entry.reportedRate}; non-KO victories award no drops.`
-      : `On a KO victory, Cactuar's ${entry.slot} drop slot can yield this item in repeatable Outer Continent and Forgotten Continent dirt encounters and the broad Disc IV Outer Continent roster; this slot is conditional and not guaranteed. ${entry.reportedRate}.5% (96/256) Common, 12.5% (32/256) Uncommon, and ~0.39% (1/256) Rare. These are source claims, not release- behavior; Disc IV exact tiles and formations are not specified.`,
+      : `On a KO victory, Cactuar's ${entry.slot} drop slot can yield this item in repeatable Outer Continent and Forgotten Continent dirt encounters and the broad Disc IV Outer Continent roster; this slot is conditional and not guaranteed. Base drop chances are 37.5% Common, 12.5% Uncommon, and ~0.4% Rare.`,
     notes: entry.slot === "common"
       ? "Preserve both reports without inferring the live rate. Multiple drop slots are checked separately."
       : "Multiple drop slots are checked separately. Non-KO victories award no drops.",

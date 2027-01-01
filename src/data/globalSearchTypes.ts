@@ -10,6 +10,7 @@ export type ReferenceSectionKey =
   | "frogs"
   | "abilities"
   | "commands"
+  | "mechanics"
   | "cards"
   | "sidecontent";
 

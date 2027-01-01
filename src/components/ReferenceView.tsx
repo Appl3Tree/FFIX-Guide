@@ -24,7 +24,7 @@ type ReferenceTabId =
   | "collections"
   | "minigames";
 
-type AbilitiesSubTab = "abilities" | "summons" | "commands";
+type AbilitiesSubTab = "abilities" | "summons" | "commands" | "mechanics";
 type ShopsSubTab = "shops" | "synthesis";
 type CollectionsSubTab = "trackers" | "sidecontent";
 type MinigamesSubTab = "ragtime" | "chocographs" | "frogs" | "cards";
@@ -51,6 +51,9 @@ const LazySynthesisReference = lazy(() => import("./SynthesisReference").then((m
 const LazyShopReference = lazy(() => import("./ShopReference").then((module) => ({ default: module.ShopReference })));
 const LazyTreasureReference = lazy(() => import("./TreasureReference").then((module) => ({ default: module.TreasureReference })));
 const LazyRagtimeReference = lazy(() => import("./RagtimeReference").then((module) => ({ default: module.RagtimeReference })));
+const LazyCombatMechanicsReference = lazy(() =>
+  import("./CombatMechanicsReference").then((module) => ({ default: module.CombatMechanicsReference })),
+);
 
 function tabForDeepLink(section?: ReferenceSectionKey): ReferenceTabId {
   switch (section) {
@@ -58,7 +61,8 @@ function tabForDeepLink(section?: ReferenceSectionKey): ReferenceTabId {
     case "items": return "items";
     case "abilities":
     case "summons":
-    case "commands": return "abilities";
+    case "commands":
+    case "mechanics": return "abilities";
     case "shops":
     case "synthesis": return "shops";
     case "treasures": return "treasures";
@@ -89,7 +93,9 @@ export function ReferenceView({ profile, profileCount, profileMessage, deepLink,
   const resolveToggleMark = onToggleMark ?? onToggleObjective;
   const [activeTab, setActiveTab] = useState<ReferenceTabId>(() => tabForDeepLink(deepLink?.section));
   const [abilitiesSub, setAbilitiesSub] = useState<AbilitiesSubTab>(() =>
-    deepLink?.section === "summons" || deepLink?.section === "commands" ? deepLink.section : "abilities",
+    deepLink?.section === "summons" || deepLink?.section === "commands" || deepLink?.section === "mechanics"
+      ? deepLink.section
+      : "abilities",
   );
   const [shopsSub, setShopsSub] = useState<ShopsSubTab>(() =>
     deepLink?.section === "synthesis" ? "synthesis" : "shops",
@@ -107,7 +113,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, deepLink,
     if (!deepLink) return;
     const { section } = deepLink;
     setActiveTab(tabForDeepLink(section));
-    if (section === "abilities" || section === "summons" || section === "commands") setAbilitiesSub(section);
+    if (section === "abilities" || section === "summons" || section === "commands" || section === "mechanics") setAbilitiesSub(section);
     else if (section === "shops" || section === "synthesis") setShopsSub(section);
     else if (section === "sidecontent") setCollectionsSub("sidecontent");
     else if (section === "ragtime" || section === "chocographs" || section === "frogs" || section === "cards") setMinigamesSub(section);
@@ -198,11 +204,12 @@ export function ReferenceView({ profile, profileCount, profileMessage, deepLink,
               className="ref-subtab-bar"
               role="tablist"
               aria-label="Ability sub-databases"
-              onKeyDown={(event) => handleTablistKeyDown(event, ["abilities", "summons", "commands"] as const, abilitiesSub, setAbilitiesSub)}
+              onKeyDown={(event) => handleTablistKeyDown(event, ["abilities", "summons", "commands", "mechanics"] as const, abilitiesSub, setAbilitiesSub)}
             >
               <button type="button" role="tab" aria-selected={abilitiesSub === "abilities"} tabIndex={abilitiesSub === "abilities" ? 0 : -1} className={`ref-subtab-pill${abilitiesSub === "abilities" ? " is-active" : ""}`} onClick={() => setAbilitiesSub("abilities")}>Support, Action &amp; Blue Magic</button>
               <button type="button" role="tab" aria-selected={abilitiesSub === "summons"} tabIndex={abilitiesSub === "summons" ? 0 : -1} className={`ref-subtab-pill${abilitiesSub === "summons" ? " is-active" : ""}`} onClick={() => setAbilitiesSub("summons")}>Summons / Eidolons (12)</button>
               <button type="button" role="tab" aria-selected={abilitiesSub === "commands"} tabIndex={abilitiesSub === "commands" ? 0 : -1} className={`ref-subtab-pill${abilitiesSub === "commands" ? " is-active" : ""}`} onClick={() => setAbilitiesSub("commands")}>Character Commands &amp; Trance (8)</button>
+              <button type="button" role="tab" aria-selected={abilitiesSub === "mechanics"} tabIndex={abilitiesSub === "mechanics" ? 0 : -1} className={`ref-subtab-pill${abilitiesSub === "mechanics" ? " is-active" : ""}`} onClick={() => setAbilitiesSub("mechanics")}>Combat &amp; Boss Steals</button>
             </div>
 
             {abilitiesSub === "abilities" && (
@@ -275,6 +282,16 @@ export function ReferenceView({ profile, profileCount, profileMessage, deepLink,
                   })}
                 </div>
               </section>
+            )}
+
+            {abilitiesSub === "mechanics" && (
+              <Suspense fallback={<p className="reference-loading" role="status">Loading combat &amp; boss steal reference…</p>}>
+                <LazyCombatMechanicsReference
+                  onOpenChapter={onOpenChapter}
+                  initialQuery={queryFor("mechanics")}
+                  queryNonce={nonceFor("mechanics")}
+                />
+              </Suspense>
             )}
           </div>
         )}

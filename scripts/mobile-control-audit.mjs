@@ -106,7 +106,7 @@ const REFERENCE_TABS = [
 ];
 
 const REFERENCE_SUBTABS = {
-  abilities: ["Support, Action & Blue Magic", "Summons / Eidolons", "Character Commands & Trance"],
+  abilities: ["Support, Action & Blue Magic", "Summons / Eidolons", "Character Commands & Trance", "Combat & Boss Steals"],
   shops: ["Shops, Mogshops & Auction", "Synthesis Recipes"],
   collections: ["Iconic Quest Trackers", "Full Side-Content Index"],
   minigames: ["Ragtime Quiz", "Chocographs", "Frog Catching", "Tetra Master"],

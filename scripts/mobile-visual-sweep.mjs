@@ -74,7 +74,7 @@ const referenceTabs = [
   { id: "collections", label: "Quests & Collections", subs: ["Iconic Quest Trackers (8)", "Full Side-Content Index"] },
   { id: "enemies", label: "Bestiary", subs: [] },
   { id: "items", label: "Items & Gear", subs: [] },
-  { id: "abilities", label: "Abilities", subs: ["Support, Action & Blue Magic", "Summons / Eidolons", "Character Commands & Trance"] },
+  { id: "abilities", label: "Abilities", subs: ["Support, Action & Blue Magic", "Summons / Eidolons", "Character Commands & Trance", "Combat & Boss Steals"] },
   { id: "shops", label: "Shops & Synth", subs: ["Shops, Mogshops & Auction", "Synthesis Recipes"] },
   { id: "treasures", label: "Treasures", subs: [] },
   { id: "minigames", label: "Minigames & Cards", subs: ["Ragtime Quiz", "Chocographs", "Frog Catching", "Tetra Master"] },
@@ -127,6 +127,8 @@ async function waitForReferencePanel(page, tabId, subLabel = "") {
       await page.locator(".summon-entry").first().waitFor({ state: "visible", timeout: 15000 });
     } else if (subLabel.includes("Commands")) {
       await page.locator(".character-command-index-list").waitFor({ state: "visible", timeout: 15000 });
+    } else if (subLabel.includes("Combat")) {
+      await page.locator("#combat-mechanics-heading").waitFor({ state: "visible", timeout: 15000 });
     } else {
       await page.locator(".equipment-ability-index-list").waitFor({ state: "visible", timeout: 15000 });
     }

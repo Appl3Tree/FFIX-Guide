@@ -22,7 +22,45 @@ export async function loadGlobalSearchIndex(): Promise<GlobalSearchEntry[]> {
       import("../data/globalSearchPart3.ts").then((m) => m.globalSearchPart3),
       import("../data/globalSearchPart4.ts").then((m) => m.globalSearchPart4),
     ]).then(([p1, p2, p3, p4]) => {
-      cachedBaseIndex = [...p1, ...p2, ...p3, ...p4];
+      const mechanicsSearchEntries: GlobalSearchEntry[] = [
+        {
+          id: "gs.ref.tetra-master-rules",
+          category: "sidequest",
+          badge: "Tetra Master Rules",
+          title: "Tetra Master Rules, Card Math & Collector Rank",
+          subtitle: "Hex 0-F stats, P/M/X/A classes, arrow clashes, combos, 1,700 Collector Rank, and Treno tournament tips",
+          keywords: "tetra master rules card math hex 0-f p m x a arrow clash combo perfect win collector rank 1700 1699 memoria phantoms namingway",
+          target: { view: "reference", refSection: "cards", query: "rules" },
+        },
+        {
+          id: "gs.ref.combat-boss-steals",
+          category: "ability",
+          badge: "Combat Reference",
+          title: "Combat Mechanics & Boss Steal Stop-Rules",
+          subtitle: "Steal odds, Bandit & Master Thief, Hilgigars Fairy Flute stop-rule, Beatrix, Tantarian, and Ozma steals",
+          keywords: "combat mechanics boss steal stop rules bandit master thief mug steal gil hilgigars fairy flute beatrix mythril sword tantarian ozma",
+          target: { view: "reference", refSection: "mechanics", query: "steals" },
+        },
+        {
+          id: "gs.ref.fixed-damage-formulas",
+          category: "ability",
+          badge: "Combat Reference",
+          title: "9,999 Fixed-Damage Formulas (Thievery, Dragon's Crest, Frog Drop, Limit Glove)",
+          subtitle: "Exact damage scaling, Shock, No Mercy, Doomsday Shadow absorption, Auto-Regen, and Stat Growth",
+          keywords: "9999 fixed damage formulas thievery dragon's crest frog drop limit glove shock no mercy charge doomsday shadow auto-regen auto-haste spirit ipsen stat growth",
+          target: { view: "reference", refSection: "mechanics", query: "formulas" },
+        },
+        {
+          id: "gs.ref.ps1-hd-boosters",
+          category: "sidequest",
+          badge: "Version Notes",
+          title: "PlayStation vs. Modern HD Boosters & Achievement-Disabling Cheats",
+          subtitle: "Which 4 pause boosters keep trophies enabled vs. 3 config cheats that disable trophies, Excalibur II clock, and Nero Family",
+          keywords: "ps1 hd pc ps4 switch xbox boosters cheats achievements trophies disable excalibur ii jump rope 1000 bloodlust 10000 nero family",
+          target: { view: "reference", refSection: "mechanics", query: "boosters" },
+        },
+      ];
+      cachedBaseIndex = [...mechanicsSearchEntries, ...p1, ...p2, ...p3, ...p4];
       return cachedBaseIndex;
     });
   }
